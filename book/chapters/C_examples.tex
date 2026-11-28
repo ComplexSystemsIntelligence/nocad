@@ -1,0 +1,97 @@
+\chapter{The example gallery}\label{app:examples}
+\begin{roadmap}
+Every method of the toolbox has at least one runnable example script. The scripts generate or load their own networks, explain the method in their comments, and end with a study of the main parameters. The same scripts produce the gallery of the online documentation, the Jupyter notebooks, and every computed figure and code listing of this book. The tables below list them by folder of \code{examples/}, with the first figure of the book that each script produced.
+\end{roadmap}
+
+\section[Networks]{Networks, matchings, and input/output design}
+Folder \code{examples/01\_basics/}. The methods are described in \cref{ch:matching}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_state\_space\_network.py} & From a state-space model to the network of its state variables & \ref{fig:found:ex1a} \\[2pt]
+\code{plot\_02\_maximum\_matching.py} & Maximum matching and the minimum number of driver nodes & \ref{fig:matching:ex1a} \\[2pt]
+\code{plot\_03\_path\_finding\_signal\_sharing.py} & Source components: signal sharing, path finding and the exact minimum & \ref{fig:matching:ex2a} \\[2pt]
+\code{plot\_04\_structural\_vs\_numeric.py} & Structural and numerical controllability & \ref{fig:found:ex2a} \\[2pt]
+\code{plot\_05\_interoperability.py} & Interoperability: NetworkX, files and role annotations & \ref{fig:found:ex3a} \\[2pt]
+\end{longtable}}
+
+\section[Visualization of controllability]{Visualization of controllability and observability}
+Folder \code{examples/02\_visualization/}. The methods are described in \cref{ch:viz}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_scc\_hierarchy.py} & The SCC hierarchy: where inputs and outputs must go & \ref{fig:viz:ex1a} \\[2pt]
+\code{plot\_02\_bipartite\_view.py} & The bipartite view: matchings, dilations and edge classes & \ref{fig:viz:ex2a} \\[2pt]
+\code{plot\_03\_control\_cacti.py} & Control cacti: a picture of why a system is controllable & \ref{fig:viz:ex3a} \\[2pt]
+\code{plot\_04\_structure\_matrix.py} & The system matrix in block-triangular order & \ref{fig:viz:ex4a} \\[2pt]
+\code{plot\_05\_depth\_maps.py} & Control and observation depth maps & \ref{fig:viz:ex5a} \\[2pt]
+\code{plot\_06\_operability\_plane.py} & The operability plane & \ref{fig:viz:ex6a} \\[2pt]
+\code{plot\_07\_dashboard.py} & An operability dashboard & \ref{fig:viz:ex7} \\[2pt]
+\end{longtable}}
+
+\section[Roles, profiles, and robustness]{Roles, profiles, and robustness}
+Folder \code{examples/03\_roles\_robustness/}. The methods are described in \cref{ch:roles}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_node\_roles.py} & Node roles across all maximum matchings & \ref{fig:roles:ex1a} \\[2pt]
+\code{plot\_02\_control\_profiles.py} & Control profiles of real and model networks & \ref{fig:roles:ex2a} \\[2pt]
+\code{plot\_03\_driver\_types.py} & Driver and sensor types of a design & \ref{fig:roles:ex3} \\[2pt]
+\code{plot\_04\_robustness.py} & Robustness of input and output configurations & \ref{fig:roles:ex4a} \\[2pt]
+\end{longtable}}
+
+\section[Connection types and system dynamics]{Connection types and system dynamics}
+Folder \code{examples/04\_connection\_types/}. The methods are described in \cref{ch:connection}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_connection\_types.py} & The seven connection types & \ref{fig:connection:ex1a} \\[2pt]
+\code{plot\_02\_network\_sets.py} & Networks with and without system dynamics & \ref{fig:connection:ex2a} \\[2pt]
+\code{plot\_03\_dynamics\_heatmap.py} & Heat maps of node and edge dynamics & \ref{fig:connection:ex3a} \\[2pt]
+\end{longtable}}
+
+\section[System characterisation]{System characterisation}
+Folder \code{examples/05\_measures/}. The methods are described in \cref{ch:measures}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_network\_measures.py} & System characterisation: network and node measures & \ref{fig:measures:ex1a} \\[2pt]
+\code{plot\_02\_control\_centrality.py} & Control centrality & \ref{fig:measures:ex2} \\[2pt]
+\code{plot\_03\_similarity.py} & Similarity of drivers, sensors and edges & \ref{fig:measures:ex3a} \\[2pt]
+\end{longtable}}
+
+\section[Relative degree and placement]{Relative degree and placement}
+Folder \code{examples/06\_placement/}. The methods are described in \cref{ch:placement}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_relative\_degree.py} & Relative degree in the network & \ref{fig:placement:ex1a} \\[2pt]
+\code{plot\_02\_heuristics.py} & Set covering and centrality-based placement & \ref{fig:placement:ex2a} \\[2pt]
+\code{plot\_03\_annealing.py} & Simulated annealing: mCLASA and GDFCMSA & \ref{fig:placement:ex3a} \\[2pt]
+\code{plot\_04\_method\_comparison.py} & Comparing the five placement methods & \ref{fig:placement:ex4} \\[2pt]
+\end{longtable}}
+
+\section[Applications]{Applications}
+Folder \code{examples/07\_applications/}. The methods are described in \cref{ch:applications}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_heat\_exchanger\_network.py} & Heat exchanger networks & \ref{fig:applications:ex1a} \\[2pt]
+\code{plot\_02\_celegans.py} & The frontal neural network of C. elegans & \ref{fig:applications:ex2a} \\[2pt]
+\code{plot\_03\_dynamical\_benchmarks.py} & State matrices of real dynamical systems & \ref{fig:applications:ex3} \\[2pt]
+\end{longtable}}
+

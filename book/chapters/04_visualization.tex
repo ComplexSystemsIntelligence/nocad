@@ -1,0 +1,260 @@
+\chapter{Visualizing controllability and observability}\label{ch:viz}
+\begin{roadmap}
+A force-directed drawing of a network shows its density and its clusters, but it does not show whether the network is controllable, where its inputs must go, or why a given design works. This chapter develops drawings in which the geometry carries the theory: a layered layout of the strongly connected components that turns accessibility into height, a bipartite layout that turns a matching into horizontal lines, a decomposition of a design into Lin's cacti with a tree layout that makes the proof of controllability readable, a block-triangular view of the system matrix, and depth maps and an operability plane that show how far the states are from the inputs and outputs. Each view is introduced with the condition it certifies and the algorithm that produces it.
+\end{roadmap}
+
+\section{Problem and idea}\label{sec:viz:problem}
+
+General-purpose layouts place nodes so that edges have similar lengths and few crossings: spring embedders \cite{fruchterman:1991} and stress minimization \cite{kamada:1989} are the defaults of network software. They are good at showing clusters and poor at showing direction: whether a node can be reached from another, which nodes have no predecessors, and which edges a matching uses are invisible in them. The questions an engineer asks about an input--output configuration are of exactly this kind:
+\begin{enumerate}
+\item \emph{Where must the inputs and outputs go?} Every source component needs a driver node and every sink component a sensor node (accessibility, condition (i) of Lin's theorem).
+\item \emph{Why is a configuration sufficient?} A matching assigns a parent to every state and the cacti of Lin's theorem cover the network; a reader should be able to check this certificate on the picture.
+\item \emph{How well does it work?} The relative degree of a state with respect to an input is the length of the shortest path plus one; long paths mean slow, poorly conditioned control \cite{daoutidis:1992,leitold:2018:sensors}.
+\item \emph{How robust is it?} Which edges and nodes are indispensable, and which are interchangeable (\cref{ch:roles}).
+\end{enumerate}
+The idea of the chapter is to let each question decide the layout, and to encode the answer in the most effective visual channel, position \cite{munzner:2014}: accessibility becomes height in a layered drawing, a matching becomes a set of horizontal lines, a cactus becomes a tree, a block-triangular structure becomes a staircase, and the depth of a state becomes its color and its coordinate in a plane (\cref{fig:viz:map}). The same colors are used in every view and throughout the book: driver nodes blue, sensor nodes vermilion, nodes that are both purple, matched edges green, from the colorblind-safe palette of Okabe and Ito \cite{okabe:ito:2008}.
+
+\begin{figure}[htbp]\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[font=\small,
+  q/.style={block, minimum width=31mm, text width=29mm, minimum height=11mm},
+  c/.style={data, minimum width=36mm, text width=34mm, minimum height=11mm},
+  v/.style={result, minimum width=40mm, text width=38mm, minimum height=11mm}]
+  \foreach \i/\qq/\cc/\vv [count=\k from 0] in {
+    1/{where must inputs and outputs go?}/{source and sink components (Lin (i))}/{SCC hierarchy\\ \footnotesize\cref{sec:viz:hierarchy}},
+    2/{why is the design sufficient?}/{matching, cacti, generic rank (Lin (ii))}/{bipartite view, cacti, structure matrix\\ \footnotesize\cref{sec:viz:bipartite,sec:viz:cacti,sec:viz:matrix}},
+    3/{how well does it work?}/{depths $\rho^C_i$, $\rho^O_i$; relative degrees}/{depth maps, operability plane\\ \footnotesize\cref{sec:viz:depth,sec:viz:plane}},
+    4/{how robust is it?}/{node roles, edge classes, critical nodes}/{role and robustness maps\\ \footnotesize\cref{ch:roles}}}{
+    \node[q] (q\i) at (0,-1.5*\k) {\qq};
+    \node[c] (c\i) at (4.35,-1.5*\k) {\cc};
+    \node[v] (v\i) at (9.0,-1.5*\k) {\vv};
+    \draw[arrow] (q\i) -- (c\i); \draw[arrow] (c\i) -- (v\i);
+  }
+  \node[note, above=1mm of q1] {question};
+  \node[note, above=1mm of c1] {condition or quantity};
+  \node[note, above=1mm of v1] {view};
+\end{tikzpicture}
+\end{adjustbox}
+\caption[The questions, the conditions that answer them and the views that show them.]{The questions about an input--output configuration, the conditions or quantities that answer them, and the views of this chapter that show them.}
+\label{fig:viz:map}
+\end{figure}
+
+\section{Theory}\label{sec:viz:theory}
+
+\subsection{The SCC hierarchy}\label{sec:viz:hierarchy}
+
+The condensation of $\G$ is acyclic, so its components can be drawn on horizontal levels with all edges pointing downward, as in the layered drawing method of Sugiyama, Tagawa and Toda \cite{sugiyama:1981}. Three choices adapt the method to controllability.
+
+\emph{Layering.} Component $\Cc$ is put on level $\lambda(\Cc)=0$ if it has no predecessor and on level $\lambda(\Cc)=1+\max_{\Cc'\to\Cc}\lambda(\Cc')$ otherwise (longest-path layering\index{longest-path layering} \cite{gansner:1993}). The top level then consists of exactly the source components: every component drawn on top needs a driver node, every component below receives the influence of some component above it. For observability the levels are counted upward from the sink components, which then form the bottom level and need the sensor nodes. The level of a component is the number of components on the longest chain above it; it bounds how many component boundaries a signal has to cross, not the length of the shortest path, which the depth maps of \cref{sec:viz:depth} show.
+
+\emph{Order within the levels.} The components of a level are reordered by alternating downward and upward barycenter sweeps \cite{sugiyama:1981,eades:1994}: a component moves to the mean position of its neighbors on the previous level. Horizontal coordinates are then assigned by packing the components with their widths and pulling each toward the barycenter of all its neighbors under separation constraints, a simple variant of the priority method of Sugiyama et al.; Brandes and Köpf \cite{brandes:2001} give a more elaborate linear-time alternative.
+
+\emph{Components as circles.} A nontrivial component is drawn as a circle of radius growing with the square root of its size, its nodes in the order of a greedy walk along its edges, so that consecutive nodes on the circle are mostly joined by edges and the cycles that make the component strongly connected show as arcs. The vertical gap between two levels adapts to the largest circles on them, so that circles of adjacent levels never overlap. \Cref{alg:viz:hierarchy} summarizes the layout; with Tarjan's algorithm for the components \cite{tarjan:1972} it takes $O(N+|\Es|)$ time plus $O(s\,|\Es_c|)$ for $s$ sweeps over the $|\Es_c|$ edges of the condensation.
+
+\begin{algobox}{SCC hierarchy layout}{viz:hierarchy}
+\begin{algorithm}[H]
+\KwIn{network $\G$, direction (control or observation), number of sweeps $s$}
+\KwOut{node positions; component centers, radii and levels}
+compute the condensation $\G_c$ with components in topological order\;
+\eIf{control}{$\lambda(\Cc)\leftarrow 0$ for sources, else $1+\max$ over predecessors}{$h(\Cc)\leftarrow 0$ for sinks, else $1+\max$ over successors; $\lambda\leftarrow\max h-h$}
+\For{$t=1,\dots,s$}{
+  sweep the levels downward ($t$ odd) or upward ($t$ even); sort each level by the barycenter of the neighbors on the previous level\;
+}
+pack each level by component widths; pull components toward the barycenter of their neighbors, keeping the separations\;
+level gaps $\leftarrow$ max(minimum gap, sum of the largest circle radii on the two levels)\;
+\ForEach{nontrivial component $\Cc$}{place its nodes on a circle in the order of a greedy walk along its edges}
+\end{algorithm}
+\end{algobox}
+\index{SCC hierarchy}\index{hierarchy_layout@\code{hierarchy\_layout}}
+
+\subsection{The bipartite view}\label{sec:viz:bipartite}
+
+In the bipartite representation $\mathcal{B}(\G)$ (\cref{sec:matching:matching}) the out-copies $x_j^+$ are drawn in a left column, the in-copies $x_i^-$ in a right column. The out-copies keep the natural order; the in-copy of every matched node $x_i$ is placed level with the out-copy of its matching partner, and the in-copies of the unmatched nodes fill the remaining rows. Because a matching pairs distinct out-copies with distinct in-copies, this is a valid placement, and it makes every matched edge horizontal: the matching reads as a stack of parallel lines, and the unmatched in-copies, the driver nodes, are the right-hand ends without a horizontal line. A dilation, a set $S$ of states with fewer distinct parents $T(S)$ than members, appears as a fan: few out-copies joined to many in-copies, at least $|S|-|T(S)|$ of which stay unmatched by Hall's theorem. Edges are colored by their class (critical, ordinary, redundant; \cref{sec:roles:edges}), so the view also shows which horizontal lines could be exchanged for others.
+
+\subsection{Control cacti}\label{sec:viz:cacti}
+
+Lin's proof of his theorem constructs a spanning subgraph of a special shape \cite{lin:1974}. A \emph{stem} is a directed path that starts at an input; a \emph{bud} is a directed cycle together with one extra edge, the \emph{distinguished edge}, that enters the cycle; a \emph{cactus} is a stem to which buds are attached recursively, the distinguished edge of every bud starting at a node of the stem (other than its last node) or of a bud attached earlier. A system is structurally controllable iff its graph is spanned by a disjoint union of cacti. A design matching provides almost all of this: the matched edges form paths that start at the driver nodes (the stems) and cycles (the buds without their distinguished edges). What is missing is the choice of the distinguished edges. \Cref{alg:viz:cacti} chooses them by a breadth-first search over the cycles.
+
+\begin{algobox}{Control cacti decomposition}{viz:cacti}
+\begin{algorithm}[H]
+\KwIn{network $\G$, matching $\M$ of a design, shared nodes $\Sset_{\rm sh}$}
+\KwOut{stems, buds, distinguished edges, depth of every bud}
+\ForEach{unmatched node $d$}{stem $\leftarrow$ follow the matched edges from $d$; depth of its nodes $\leftarrow 0$}
+buds $\leftarrow$ the remaining cycles of $\M$\;
+attach every bud that contains a shared node to the shared input, depth $0$\;
+\Repeat{no bud can be attached}{
+  among all edges $x_u\to x_v$ from an attached node into an unattached bud $b$, choose one with the smallest depth of $x_u$\;
+  distinguished edge of $b\leftarrow x_u\to x_v$; depth of the nodes of $b\leftarrow$ depth$(x_u)+1$\;
+}
+\Return stems, buds, distinguished edges; buds left unattached form the uncontrollable part\;
+\end{algorithm}
+\end{algobox}
+\index{control cacti}\index{control_cacti@\code{control\_cacti}}
+
+\begin{proposition}\label{prop:viz:cacti}
+Let $\M$ be a matching of $\G$, $\Dset$ its unmatched nodes and $\Sset_{\rm sh}$ the nodes that receive a shared input. \Cref{alg:viz:cacti} attaches every bud iff every node of $\G$ is reachable from $\Dset\cup\Sset_{\rm sh}$. The attached stems and buds then form a spanning set of disjoint cacti, and the depth of every bud is the smallest number of buds through which it can be reached from a stem or a shared input.
+\end{proposition}
+\begin{proof}
+If all buds are attached, every node lies on a stem or on a bud that is reached through a chain of distinguished edges from a stem or from a shared input, so it is reachable. Conversely, suppose the algorithm stops with a nonempty set $X$ of nodes on unattached buds. No edge leads from an attached node into $X$, otherwise the loop would continue; all nodes outside $X$ are attached, because stems are attached from the start. Hence no edge enters $X$ from outside, and $X$ contains no node of $\Dset$ (stems are attached) and no node of $\Sset_{\rm sh}$ (buds with a shared node are attached first): the nodes of $X$ are not reachable. For the depths, the depths of the anchors chosen in successive steps never decrease: an anchor of smaller depth that was available earlier would have been chosen earlier, because the bud it leads to was unattached then. The search is therefore a breadth-first search on the graph of buds, which assigns shortest distances.
+\end{proof}
+
+\noindent For a design that makes the system controllable (every source component contains a driver node or a shared node), every node is reachable, so the decomposition always succeeds and the picture of the cacti is a certificate of controllability that a reader can check edge by edge. Buds left unattached by an arbitrary matching mark exactly the inaccessible part of the network. Observation cacti are the control cacti of the reversed network; drawn mirrored, their stems end at the sensors.
+
+\paragraph{Cactus layout.} Every cactus is drawn as a horizontal tree (\cref{fig:viz:cactus}). The input is the root, at the left; the stem is the spine, one node per step to the right. The children of a stem node are the next stem node and the buds whose distinguished edges start at it; the children of a bud are the buds attached to any of its nodes. The first child continues the row of its parent, further children are stacked alternately above and below. Every subtree is measured first (the height it needs above and below its row), and every child is given its own horizontal band, so siblings never overlap; this is a banded simplification of the tidy-tree algorithms of Reingold and Tilford \cite{reingold:1981} and Walker \cite{walker:1990}, sufficient because cacti are shallow. A bud is drawn as a circle whose node on the distinguished edge faces the anchor, the others following along the cycle. The cacti of different inputs are stacked vertically, buds fed by a shared input hang below the first cactus, and unattached buds go to the bottom row. The layout takes $O(N)$ time after the decomposition.
+
+\begin{figure}[htbp]\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[>={Stealth[length=2.2mm]}, x=1.15cm, y=1cm]
+  \fill[fcblue!5, rounded corners=3pt] (0.55,-0.45) rectangle (6.55,0.45);
+  \fill[fcgreen!7, rounded corners=3pt] (2.55,0.55) rectangle (6.55,1.95);
+  \fill[fcorange!8, rounded corners=3pt] (3.55,-0.55) rectangle (6.55,-1.95);
+  \node[inp] (u) at (0,0) {$u_1$};
+  \node[drv] (a) at (1,0) {x1}; \node[st] (b) at (2,0) {x2}; \node[st] (c) at (3,0) {x3}; \node[st] (d) at (4,0) {x4};
+  \draw[ied] (u) -- (a); \draw[sed] (a) -- (b); \draw[sed] (b) -- (c); \draw[sed] (c) -- (d);
+  \node[st] (e) at (3.0,1.25) {x5}; \node[st] (f) at (3.85,1.25) {x6};
+  \draw[med] (e) to[bend left=30] (f); \draw[med] (f) to[bend left=30] (e);
+  \draw[aed] (b) -- (e);
+  \node[st] (g) at (5.0,1.25) {x7}; \node[st] (h) at (5.85,1.25) {x8};
+  \draw[med] (g) to[bend left=30] (h); \draw[med] (h) to[bend left=30] (g);
+  \draw[aed] (f) -- (g);
+  \node[st] (i) at (4.6,-1.25) {x9}; \draw[med] (i) to[loop below, looseness=5] (i);
+  \draw[aed] (c) -- (i);
+  \node[note, anchor=west, text width=3.2cm, align=left] at (6.7,0) {stem: spine of the tree, depth 0};
+  \node[note, anchor=west, text width=3.2cm, align=left] at (6.7,1.25) {band of the subtree of x2: buds at depth 1 and 2};
+  \node[note, anchor=west, text width=3.2cm, align=left] at (6.7,-1.25) {band of the subtree of x3: a self-loop bud};
+\end{tikzpicture}
+\end{adjustbox}
+\caption[The cactus layout.]{The cactus layout. The stem $u_1\to x_1\to x_2\to x_3\to x_4$ (blue) is the spine; the bud $\{x_5,x_6\}$ is attached by the distinguished edge $x_2\to x_5$ (dashed orange) and carries the bud $\{x_7,x_8\}$ in its own row; the self-loop bud $x_9$ hangs from $x_3$. Each subtree gets a band (shaded) whose height is computed before placement, so subtrees never overlap.}
+\label{fig:viz:cactus}
+\end{figure}
+
+\subsection{The structure matrix}\label{sec:viz:matrix}
+
+The same conditions read in matrix language. Write the zero pattern of the system matrix $\left[\begin{smallmatrix}\mA&\mB\\ \mC&\mathbf{0}\end{smallmatrix}\right]$ with rows for the equations $\dot x_i$ and columns for the states $x_j$; the non-zero $a_{ij}$ is the edge $x_j\to x_i$. Ordering the states by a topological order of the strongly connected components, source components first, makes $\mA$ block lower triangular\index{block-triangular form}: an edge between components runs from an earlier to a later component, so its entry lies below the diagonal blocks, which are the components themselves (the Frobenius normal form; the Dulmage--Mendelsohn decomposition refines it \cite{dulmage:1958,pothen:1990,murota:2000}). The rows of a source block have non-zeros only inside the block, so at least one of them needs a non-zero in $\mB$: this is accessibility. The entries of the control matching are a transversal, non-zeros in distinct rows and columns; the rows they leave uncovered are the rows of the driver nodes, which the entries of $\mB$ cover, so $[\mA\ \mB]$ has full generic rank. Dually, the columns of a sink block have non-zeros only inside the block, so $\mC$ needs a non-zero in one of them.
+
+\subsection{Depth maps and regions}\label{sec:viz:depth}
+
+For a set $\Dset$ of driver nodes, the \emph{control depth}\index{control depth} of state $x_i$ is its distance from the nearest driver node and its \emph{control region} is that driver,
+\begin{equation}
+\rho^C_i=\min_{d\in\Dset}\ell_{di},\qquad R_C(i)=\arg\min_{d\in\Dset}\ell_{di},
+\label{eq:viz:depth}
+\end{equation}
+with ties broken in favor of the smaller index. Both follow from one breadth-first search started from all driver nodes at once, in $O(N+|\Es|)$ time; the regions are the cells of the graph Voronoi diagram\index{graph Voronoi diagram} of the driver nodes \cite{erwig:2000}. The observation depth $\rho^O_i$ and region $R_O(i)$ are the same quantities for the sensor nodes on the reversed network. For generic parameters, a state $x_i$ at distance $\ell_{di}$ from the driver node of input $u_k$ has relative degree $\ell_{di}+1$ with respect to $u_k$ \cite{daoutidis:1992}: the input appears in the $(\ell_{di}+1)$-th time derivative of $x_i$ and not earlier. The largest depth $\max_i\rho^C_i$ is the \emph{relative order} of the configuration used by the placement methods of \cref{ch:placement}. A depth map colors every state by its depth on a discrete sequential scale (blues for control, oranges for observation), outlines the regions by padded convex hulls of their nodes, and marks states that no driver reaches with an empty vermilion circle. The same numbers in matrix form, states sorted by region and depth against the configured nodes, give the distance matrix (the \code{controlling} and \code{observing} matrices of the MATLAB toolbox).
+
+\subsection{The operability plane}\label{sec:viz:plane}
+
+The operability plane places\index{operability plane} every state at the point $(\rho^C_i,\rho^O_i)$. Because the minima in \cref{eq:viz:depth} separate,
+\begin{equation}
+\rho^C_i+\rho^O_i=\min_{d\in\Dset,\ s\in\Sset}\bigl(\ell_{di}+\ell_{is}\bigr),
+\label{eq:viz:plane}
+\end{equation}
+the length of the shortest walk from a driver node to a sensor node through $x_i$; the dotted anti-diagonals of the plane are its level lines. States in the lower left corner are close to both an input and an output; states to the right are slow to steer, states at the top slow to see, and the largest coordinates are the relative orders of the input and the output configuration. Marginal bar charts count the states at each depth. Many states share integer coordinates, so coincident points are spread on a small sunflower spiral \cite{vogel:1979}, which separates them deterministically without moving any point across a cell boundary. The plane compares configurations at a glance: adding drivers moves the cloud to the left, adding sensors moves it down.
+
+\begin{summarybox}{Views of controllability and observability}
+\begin{itemize}
+\item SCC hierarchy: longest-path layering of the condensation; the top level is exactly the set of source components (the bottom level the sinks in the observation view).
+\item Bipartite view: matched edges horizontal; the free in-copies are the driver nodes, dilations are fans.
+\item Control cacti: stems from the matching, buds attached by breadth-first search; succeeds iff every node is reachable from the inputs, giving a checkable certificate of controllability with buds as shallow as possible.
+\item Structure matrix: block-triangular order; source blocks need $\mB$, sink blocks need $\mC$, the matching is a transversal.
+\item Depth maps and the operability plane: distances from the nearest driver and to the nearest sensor (relative degree minus one), regions as graph Voronoi cells.
+\end{itemize}
+\end{summarybox}
+
+\section{Using it in nocad}\label{sec:viz:api}
+
+All views live in \code{nocad.viz}; each plotting function takes the network and optionally the driver and sensor nodes or a matching, designs them with \code{InputOutputDesign} when they are omitted, draws into a given \code{ax} and returns it.
+
+\begin{apibox}{layouts in nocad.viz}
+\code{hierarchy\_layout(adj, direction)} returns \code{pos}, \code{level}, \code{center}, \code{radius}, \code{levels} and the \code{condensation}; \code{bipartite\_layout(adj, matching)} returns \code{out\_pos} and \code{in\_pos}; \code{control\_cacti(adj, method, matching, shared)} returns \code{stems}, \code{buds}, \code{attach}, \code{owner}, \code{depth}, \code{unattached}; \code{cactus\_layout(cacti, n\_states)} returns \code{pos}, \code{inputs}, \code{bud\_center}, \code{bud\_radius}.
+\end{apibox}
+
+\begin{apibox}{plots in nocad.viz}
+\code{plot\_scc\_hierarchy}, \code{plot\_bipartite\_matching}, \code{plot\_control\_cacti(kind="control"|"observation")}, \code{plot\_structure\_matrix(order="scc"|"natural")}, \code{plot\_depth\_map(adj, nodes, kind)}, \code{plot\_distance\_matrix}, \code{plot\_operability\_plane(adj, drivers, sensors, r\_max)}, \code{plot\_operability\_summary(adj, method)}, and \code{plot\_annotation(adj, column)}, which colors the nodes by any column of the annotation table (\cref{sec:found:io}); the role and robustness maps of \cref{ch:roles} complete the set. Every view accepts NetworkX graphs, whose node names become the labels, and NetworkX \code{pos} dictionaries; \code{nocad.plotting.as\_pos\_dict} turns the layouts of this chapter into such dictionaries, and \code{nocad.io.to\_dot} hands the hierarchy to Graphviz.
+\end{apibox}
+
+\noindent The hierarchy of the nine-state example of the NOCAD manual:
+\pysnippet{examples/02_visualization/plot_01_scc_hierarchy.py}{hierarchy}
+\noindent Its control cactus, as lists:
+\pysnippet{examples/02_visualization/plot_03_control_cacti.py}{cacti}
+\noindent Depths and regions:
+\pysnippet{examples/02_visualization/plot_05_depth_maps.py}{depth}
+\noindent The block-triangular matrix, the operability plane and the four-panel summary are one call each:
+\pysnippet{examples/02_visualization/plot_04_structure_matrix.py}{matrix}
+\pysnippet{examples/02_visualization/plot_06_operability_plane.py}{plane}
+\pysnippet{examples/02_visualization/plot_07_dashboard.py}{summary}
+
+\section{Examples}\label{sec:viz:examples}
+
+\subsection{The SCC hierarchy}
+
+The nine-state example has five components (\cref{fig:viz:ex1a}): the source $\{x_8\}$ on top, the cycle $\{x_4,x_5,x_6\}$ below it, the cycle $\{x_1,x_2,x_3\}$ and the node $x_7$ on the third level and the sink $x_9$ at the bottom. The single driver node $x_8$ sits on the only source component; the green matched edges run from it down through all levels. The observation view (\cref{fig:viz:ex1b}) counts the levels from the sinks, $\{x_1,x_2,x_3\}$ and $\{x_9\}$, which carry the two sensor nodes $x_1$ and $x_9$.
+
+\exfig[0.62\textwidth]{02_visualization/plot_01_scc_hierarchy_1}{Control view of the SCC hierarchy of the NOCAD example: the source component (blue halo) on top carries the driver node $x_8$; matched edges in green.}{viz:ex1a}
+
+\exfig[0.62\textwidth]{02_visualization/plot_01_scc_hierarchy_2}{Observation view of the same network: levels are counted upward from the sink components (vermilion halos), which carry the sensor nodes $x_1$ and $x_9$.}{viz:ex1b}
+
+A sparse random network with 30 nodes and mean degree 1.4 decomposes into 28 components on nine levels (\cref{fig:viz:ex1c}); its nine source and eleven sink components explain most of the twelve driver and twelve sensor nodes, the rest come from dilations. The parameter study of \cref{fig:viz:ex1d} shows how the condensation of random networks changes with the density: the share of components and of source components falls steeply once a giant strongly connected component forms, and the number of levels peaks near mean degree one, where long chains of small components are most frequent.
+
+\exfig[0.85\textwidth]{02_visualization/plot_01_scc_hierarchy_3}{SCC hierarchy of a sparse random network (30 nodes, mean degree 1.4): many trivial source components on top, each with its own driver node.}{viz:ex1c}
+
+\exfig[0.6\textwidth]{02_visualization/plot_01_scc_hierarchy_4}{Number of components, source components and levels of the condensation of random networks (100 nodes, five networks per point) against the mean degree, relative to $N$.}{viz:ex1d}
+
+\subsection{The bipartite view}
+
+In the bipartite view of the NOCAD example (\cref{fig:viz:ex2a}) eight of the nine rows carry a horizontal matched edge; the remaining in-copy $x_8^-$ has no edge at all, because $x_8$ has no parent. The edge classes on the network show which matched edges are indispensable: $x_1\to x_2$, $x_2\to x_3$, $x_3\to x_1$, $x_4\to x_5$, $x_7\to x_9$ and $x_8\to x_6$ are critical, $x_5\to x_4$, $x_5\to x_7$, $x_6\to x_4$ and $x_6\to x_7$ ordinary, and the remaining five edges redundant. A star $x_1\to\{x_2,x_3,x_4\}$ is the smallest dilation (\cref{fig:viz:ex2b}): one out-copy and three in-copies form a fan, two leaves stay unmatched, and since any leaf may be the matched one, all three edges are ordinary. Across random networks (\cref{fig:viz:ex2c}) critical edges are frequent only in very sparse networks, redundant edges peak at intermediate densities, and dense networks consist almost entirely of ordinary, interchangeable edges.
+
+\exfig[0.85\textwidth]{02_visualization/plot_02_bipartite_view_1}{Bipartite view of the NOCAD example with matched edges horizontal (left) and the edge classes on the network (right).}{viz:ex2a}
+
+\exfig[0.5\textwidth]{02_visualization/plot_02_bipartite_view_2}{A dilation in the bipartite view: the out-copy $x_1^+$ fans out to three in-copies, two of which remain unmatched in every maximum matching.}{viz:ex2b}
+
+\exfig[0.6\textwidth]{02_visualization/plot_02_bipartite_view_3}{Shares of critical, ordinary and redundant edges of Erdős--Rényi networks with 150 nodes against the mean degree.}{viz:ex2c}
+
+\subsection{Control cacti}
+
+The control cactus of the NOCAD example (\cref{fig:viz:ex3a}) has the stem $u_1\to x_8\to x_6\to x_7\to x_9$ and two buds: $\{x_4,x_5\}$, attached by $x_6\to x_4$, and $\{x_1,x_2,x_3\}$, attached by $x_4\to x_2$ to the first bud, at depth two, because no edge leads to it from the stem. The observation cacti (\cref{fig:viz:ex3b}) mirror the picture: two stems end at the sensors, $x_2\to x_3\to x_1$ and $x_8\to x_6\to x_7\to x_9$, and the bud $\{x_4,x_5\}$ is seen through the edge $x_4\to x_2$.
+
+\exfig[0.75\textwidth]{02_visualization/plot_03_control_cacti_1}{Control cactus of the NOCAD example: the stem (blue) starts at the input $u_1$, buds (green cycles) hang from distinguished edges (dashed orange); the other edges of the network in light gray.}{viz:ex3a}
+
+\exfig[0.75\textwidth]{02_visualization/plot_03_control_cacti_2}{Observation cacti of the NOCAD example, drawn mirrored: the stems end at the outputs $y_1$ and $y_2$.}{viz:ex3b}
+
+The two designs of the cycle with a tail differ visibly (\cref{fig:viz:ex3c}): with signal sharing the cycle $\{x_1,x_2\}$ stays a bud fed directly by the shared input, with path finding it has been opened into the stem. In the heat exchanger network of \cref{ch:applications} every exchanger contributes a two-node cycle and every unit a self-loop; one input controls the whole network through one stem carrying 21 buds, the deepest of them seven buds away from the stem (\cref{fig:viz:ex3d}). Path finding and the exact minimum give the same cactus structure here.
+
+\exfig[0.85\textwidth]{02_visualization/plot_03_control_cacti_3}{The cycle with a tail: with signal sharing (left) the matched source cycle is a bud on the shared input (dotted), with path finding (right) it is part of the stem.}{viz:ex3c}
+
+\exfig[0.8\textwidth]{02_visualization/plot_03_control_cacti_4}{Control cactus of the heat exchanger network (cactus edges only): one stem, 21 buds formed by exchanger cycles and self-loops, the deepest at depth seven.}{viz:ex3d}
+
+\subsection{The structure matrix}
+
+In natural order the non-zeros of the NOCAD example are scattered (\cref{fig:viz:ex4a}, left); in SCC order (right) they form a block lower triangular pattern whose diagonal blocks are the five components. The single non-zero of $\mB$ lies in the row of the source block $\{x_8\}$, the two non-zeros of $\mC$ in columns of the sink blocks, and the matched entries (green rings) cover every row except that of $x_8$. For the heat exchanger network (\cref{fig:viz:ex4b}) the design methods differ in $\mC$: path finding uses three outputs, one per sink component, signal sharing one output that reads the three sinks together.
+
+\exfig[0.8\textwidth]{02_visualization/plot_04_structure_matrix_1}{Zero pattern of $\left[\begin{smallmatrix}\mA&\mB\\ \mC&\mathbf{0}\end{smallmatrix}\right]$ of the NOCAD example in natural order (left) and in block-triangular SCC order (right); source blocks outlined blue, sink blocks vermilion, matched entries ringed green.}{viz:ex4a}
+
+\exfig[0.9\textwidth]{02_visualization/plot_04_structure_matrix_2}{Structure matrix of the heat exchanger network for the path finding (left) and signal sharing (right) designs: the same $\mB$, different $\mC$.}{viz:ex4b}
+
+\subsection{Depth maps and the distance matrix}
+
+With the single driver $x_8$ the control depths of the NOCAD example are $(4,3,4,2,3,1,2,0,3)$ for $x_1,\dots,x_9$ (\cref{fig:viz:ex5a}): the states of the cycle $\{x_1,x_2,x_3\}$ are reached only after four edges, so their relative degree is five. The observation depths are $(0,1,1,2,2,2,1,3,0)$; the sensor $x_1$ is responsible for $x_1,\dots,x_5$, the sensor $x_9$ for $x_6,\dots,x_9$. The distance matrix (\cref{fig:viz:ex5b}) shows the same numbers per driver; adding the driver $x_4$ takes over all states except $x_8$ and lowers the largest depth from four to two.
+
+\exfig[0.9\textwidth]{02_visualization/plot_05_depth_maps_1}{Control depth map with the driver $x_8$ (left) and observation depth map with the sensors $x_1$ and $x_9$ (right); shaded hulls are the regions.}{viz:ex5a}
+
+\exfig[0.75\textwidth]{02_visualization/plot_05_depth_maps_2}{Distance matrices (number of derivations $\ell+1$) for one driver, $x_8$ (left), and for the drivers $x_4$ and $x_8$ (right); rows sorted by region and depth.}{viz:ex5b}
+
+On the heat exchanger network (\cref{fig:viz:ex5c}) the single driver \code{E9.h} controls all 22 states, but the farthest only after seven edges (mean depth 3.95). Two drivers added by the GDFCMSA placement of \cref{ch:placement} lower the largest depth to four (mean 1.82), four added drivers to three (mean 1.14); the regions show which driver serves which part of the network.
+
+\exfig[\textwidth]{02_visualization/plot_05_depth_maps_3}{Control depth maps of the heat exchanger network with one, three and five driver nodes.}{viz:ex5c}
+
+\subsection{The operability plane and the dashboard}
+
+The minimal design of the heat exchanger network, one driver and three sensors, spreads the states over the whole plane (\cref{fig:viz:ex6a}): control depths reach seven, observation depths six, and the longest shortest input--output walk through a state has nine edges. Requiring control and observation depths of at most two (dashed lines) needs six drivers and seven sensors; the cloud then collapses into the lower left corner (\cref{fig:viz:ex6b}).
+
+\exfig[0.6\textwidth]{02_visualization/plot_06_operability_plane_1}{Operability plane of the minimal design of the heat exchanger network: every state at its control and observation depth, with marginal counts.}{viz:ex6a}
+
+\exfig[0.6\textwidth]{02_visualization/plot_06_operability_plane_2}{Operability plane after GDFCMSA placement with depth bound two (dashed lines): six driver and seven sensor nodes.}{viz:ex6b}
+
+The dashboard combines the views for a scale-free network with 40 states (\cref{fig:viz:ex7}). The network has 38 components, 14 of them sources and 8 sinks. Path finding needs 14 driver and 11 sensor nodes: the hierarchy shows that every driver node sits on a source component and eight of the sensor nodes on sink components, the depth maps and the plane that all but two states lie within two edges of a driver node and of a sensor node.
+
+\exfig[\textwidth]{02_visualization/plot_07_dashboard_1}{Operability dashboard of a scale-free network with 40 states: SCC hierarchy with the designed inputs and outputs, control and observation depth maps, and the operability plane.}{viz:ex7}
+
+\section{Further reading}\label{sec:viz:reading}
+
+Layered drawing goes back to Sugiyama, Tagawa and Toda \cite{sugiyama:1981}; Gansner and co-authors \cite{gansner:1993} refined layering and coordinate assignment, Eades and Wormald \cite{eades:1994} analyzed the barycenter and median heuristics, and Brandes and Köpf \cite{brandes:2001} gave a fast coordinate assignment. Tidy trees are due to Reingold and Tilford \cite{reingold:1981} and Walker \cite{walker:1990}; the textbook of Di Battista, Eades, Tamassia and Tollis \cite{dibattista:1999} covers all of these. Graph Voronoi diagrams were introduced by Erwig \cite{erwig:2000}. Lin's cacti are in \cite{lin:1974}; Liu, Slotine and Barabási \cite{liu:2011:nature} used them to explain the minimum input theorem, and the relation between distances and relative degrees is due to Daoutidis and Kravaris \cite{daoutidis:1992}. Munzner \cite{munzner:2014} discusses the effectiveness of visual channels that guided the design of the views.

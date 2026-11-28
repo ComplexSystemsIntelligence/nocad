@@ -1,0 +1,72 @@
+\chapter{Migration from the MATLAB toolbox}\label{app:migration}
+The MATLAB/Octave NOCAD toolbox \cite{nocad:matlab} is organized in three modules. Every function maps onto \code{nocad} as listed below. Node indices are 0-based in Python; \code{matchedBy} becomes \code{matched\_by} with $-1$ for unmatched nodes. As in MATLAB, functions of a \emph{network} take the adjacency matrix and functions of a \emph{system} the state matrix $\mA=\mW\T$.
+\section*{Module 1: network mapping}
+\addcontentsline{toc}{section}{Module 1: network mapping}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.6\textwidth}@{}}
+\toprule MATLAB & \code{nocad} \\ \midrule\endhead
+\code{components} & \code{nocad.components.components}, \code{condensation} \\
+\code{maximumMatching} & \code{nocad.maximum\_matching} \\
+\code{maximumMatchingPF} & \code{nocad.maximum\_matching\_pf} \\
+\code{maximumMatchingSS} & \code{nocad.maximum\_matching\_ss} \\
+--- & \code{nocad.maximum\_matching\_min} (exact minimum, new) \\
+\code{generateMatricesPF} & \code{nocad.generate\_matrices\_pf} / \code{generate\_matrices(adj, "path\_finding")} \\
+\code{generateMatricesSS} & \code{nocad.generate\_matrices\_ss} / \code{generate\_matrices(adj, "signal\_sharing")} \\
+\bottomrule\end{longtable}
+\section*{Module 2: system characterization}
+\addcontentsline{toc}{section}{Module 2: system characterization}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.6\textwidth}@{}}
+\toprule MATLAB & \code{nocad} \\ \midrule\endhead
+\code{numOfNodes}, \code{numOfEdges}, \code{density} & \code{nocad.measures.num\_nodes}, \code{num\_edges}, \code{density} \\
+\code{allShortestPaths}, \code{diam} & \code{nocad.distances.all\_shortest\_paths}, \code{diameter} \\
+\code{degreeIn}, \code{degreeOut}, \code{degree} & \code{nocad.measures.degree\_in}, \code{degree\_out}, \code{degree} \\
+\code{degreeScott}, \code{degreeVariance} & \code{nocad.measures.degree\_scott}, \code{degree\_variance} \\
+\code{degreeFreeman} & \code{nocad.measures.degree\_freeman} \\
+\code{pearsonDir}, \code{sumSq} & \code{nocad.measures.pearson\_dir} \\
+\code{degreeCorrel} & \code{nocad.measures.degree\_correlation} \\
+\code{percentLoopSym} & \code{nocad.measures.percent\_loop\_sym} \\
+\code{closenessCentrality} & \code{nocad.measures.closeness\_centrality} \\
+\code{nBetweenness}, \code{betweenness} & \code{nocad.measures.node\_betweenness}, \code{edge\_betweenness} \\
+\code{pageRank} & \code{nocad.measures.pagerank} \\
+\code{isControllable}, \code{isObservable} & \code{nocad.is\_controllable}, \code{nocad.is\_observable} \\
+\code{degreeRel} & \code{nocad.relative\_degree} \\
+\code{controlCentrality}, \code{observeCentrality} & \code{nocad.control\_centrality}, \code{observe\_centrality} \\
+\code{driverNodes}, \code{sensorNodes} & non-zero rows of \code{B} / columns of \code{C} \\
+\code{driverType}, \code{sensorType} & \code{nocad.driver\_types}, \code{sensor\_types} \\
+\code{clusterControl}, \code{clusterObserve} & \code{nocad.distances.control\_distance\_matrix}, \code{observation\_distance\_matrix} \\
+\code{driverSimilarity}, \code{sensorSimilarity} & \code{nocad.measures.driver\_similarity}, \code{sensor\_similarity} \\
+\code{jaccard}, \code{simWeighting} & \code{nocad.measures.jaccard}, \code{sim\_weighting} \\
+\code{reachC}, \code{reachO}, \code{reachability} & \code{nocad.measures.reach\_c}, \code{reach\_o}, \code{reachability} \\
+\code{endpointSim}, \code{similarity} & \code{nocad.measures.endpoint\_similarity}, \code{edge\_similarity} \\
+\code{getNumNodes} & \code{nocad.n\_driver\_nodes}, \code{nocad.sensor\_nodes} \\
+\code{addEdges} & \code{nocad.connection.add\_edges} \\
+\code{heatmaps} & \code{nocad.dynamics\_heatmap} + \code{nocad.viz.plot\_dynamics\_heatmap} \\
+\code{getConfig}, \code{matricesToStruct} & \code{nocad.measures.get\_config}, \code{system\_measures} / \code{measures\_tables} \\
+\bottomrule\end{longtable}
+\section*{Module 3: improvement and robustness}
+\addcontentsline{toc}{section}{Module 3: improvement and robustness}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.6\textwidth}@{}}
+\toprule MATLAB & \code{nocad} \\ \midrule\endhead
+\code{setCover}, \code{setCoverExcept} & \code{nocad.placement.set\_cover}, \code{set\_cover\_except} \\
+\code{greedyscp} & \code{nocad.placement.greedy\_set\_cover} \\
+\code{analyseComponents}, \code{measures} & \code{nocad.placement.centrality\_retrofit} \\
+\code{mCLASArMax}, \code{mCLASAaddMax} & \code{Placement(method="mclasa", r\_max=...)} / \code{n\_add=...} \\
+\code{GDFCMSArMax}, \code{GDFCMSAaddMax} & \code{Placement(method="gdfcmsa", r\_max=...)} / \code{n\_add=...} \\
+\code{getCost} & \code{nocad.placement\_cost} \\
+\code{getSensors} & \code{nocad.driver\_nodes} / \code{nocad.sensor\_nodes} \\
+\code{isCont}, \code{isObs} & \code{nocad.is\_structurally\_controllable} with a dedicated \code{B} \\
+\code{evolveOperability}, \code{extendData} & \code{nocad.placement.improve\_configuration} \\
+\code{robust} & \code{nocad.node\_removal\_robustness}, \code{robustness\_table} \\
+\bottomrule\end{longtable}
+\section*{Exchanging data with the MATLAB toolbox}
+\addcontentsline{toc}{section}{Exchanging data with the MATLAB toolbox}
+The function \code{nocad.io.write\_mat}, also called by \code{write\_network} for a file name ending in \code{.mat}, stores $\mA$, $\mB$, $\mC$, $\mD$, the adjacency matrix \code{adj}, the node \code{labels} and the 1-based \code{drivers} and \code{sensors} for MATLAB; \code{nocad.io.read\_mat} reads a file with \code{A} (and optionally \code{B}, \code{C}, \code{D}) as a state-space model, or any square matrix as a network.
+\section*{Differences}
+\addcontentsline{toc}{section}{Differences}
+\begin{itemize}
+\item \textbf{Controllability tests.} \code{isControllable} took the structural rank of the numerically formed Kalman matrix. That value is an upper bound of the generic rank, so it can report a dilation-ridden system as controllable. \code{nocad} uses Lin's exact graph test (\code{method="structural"}), a numerical test on the given values (\code{"kalman"}) or on a random realization (\code{"generic"}). On the example of the manual this changes the robustness of the improved configuration: removing $x\_8$ leaves $x\_4$ as the only driver with two children that have no other parent, a dilation, so $x\_8$ is a critical node too (robustness 5/9, not 6/9).
+\item \textbf{Control centrality} is the generic dimension of the controllable subspace (random realization, orthogonal Krylov iteration); \code{method="sprank"} reproduces the MATLAB value.
+\item \textbf{Percentage of symmetric edges.} The manual defines it per edge (40 \% in its example); the MATLAB code counted node pairs (25 \%). \code{nocad} follows the manual.
+\item \textbf{Annealing.} The replacement node is never one that is already configured; the run keeps the best configuration it visited.
+\item \textbf{Driver types.} Besides the MATLAB closure test, a driver node is internal if some maximum matching leaves it unmatched (Kőnig's theorem); the closure test alone misses dilations inside large balanced components.
+\item \textbf{New in nocad}: the exact minimum of dedicated inputs, node roles and edge classes, control profiles, edge-removal robustness, the visualization module, import and export with role annotations, and the bundled networks.
+\end{itemize}

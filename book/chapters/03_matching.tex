@@ -1,0 +1,173 @@
+\chapter{Maximum matching and the design of inputs and outputs}\label{ch:matching}
+\begin{roadmap}
+Lin's theorem tells whether a given set of inputs makes a system controllable; this chapter turns it into a design method. A maximum matching of the state network gives the minimum number of driver nodes and, by its unmatched nodes, one place for them (the minimum input theorem\index{minimum input theorem} of Liu, Slotine and Barabási). Matchings alone, however, overlook source components that are perfectly matched by cycles. The chapter presents the two remedies of the NOCAD toolbox, signal sharing and path finding, and an exact formulation that computes the minimum number of dedicated inputs with one more matching. Sensors follow by duality.
+\end{roadmap}
+
+\section{Problem and idea}\label{sec:matching:problem}
+
+Condition (ii) of Lin's theorem asks for a matching that assigns a distinct parent to every state; an input can serve as the parent of one state. If a matching $\M$ of the state network already assigns parents to $|\M|$ states, the remaining $N-|\M|$ states, the \emph{unmatched} ones, each need an input of their own. The fewer unmatched nodes, the fewer inputs, so the matching should be as large as possible: a \emph{maximum} matching\index{maximum matching}. This is the minimum input theorem \cite{liu:2011:nature}.
+
+The theorem settles condition (ii); condition (i), accessibility, is a separate matter. Every source component of the condensation must contain a driver node, because nothing outside it can reach it. If a source component contains an unmatched node, that node is a driver node and the component is reached. If all its nodes are matched, the matching covers it by cycles, and the minimum input theorem places no input in it at all (\cref{fig:matching:scc}). Liu and co-authors repaired this by sending the signal of an existing input into such a component as well (\emph{signal sharing})\index{signal sharing} \cite{liu:2013:pnas}. Leitold, Vathy-Fogarassy and Abonyi observed that the defect comes from cycles of the matching that close inside a source component: by exchanging one matched edge, the cycle can be opened into a path that continues into an unmatched node outside, so that one new driver node controls both the component and the node outside, and every input drives a single state (\emph{path finding}) \cite{leitold:2017:connection}.
+
+\begin{figure}[htbp]\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[>={Stealth[length=2.2mm]}]
+  \begin{scope}
+    \node[note, font=\small, anchor=south] at (1.0,1.05) {(a) maximum matching};
+    \node[st] (x1) at (0,0.5) {x1}; \node[st] (x2) at (0,-0.5) {x2};
+    \node[drv] (x3) at (1.1,-0.5) {x3}; \node[st] (x4) at (2.2,-0.5) {x4};
+    \draw[med] (x1) to[bend left=25] (x2); \draw[med] (x2) to[bend left=25] (x1);
+    \draw[ed] (x2) -- (x3); \draw[med] (x3) -- (x4);
+    \node[inp] (u) at (1.1,0.5) {$u_1$}; \draw[ied] (u) -- (x3);
+    \node[note, text width=3.3cm, anchor=north] at (1.0,-1.0) {cycle $\{x_1,x_2\}$ matched, no input reaches it};
+  \end{scope}
+  \begin{scope}[shift={(4.3,0)}]
+    \node[note, font=\small, anchor=south] at (1.0,1.05) {(b) signal sharing};
+    \node[drv] (x1) at (0,0.5) {x1}; \node[st] (x2) at (0,-0.5) {x2};
+    \node[drv] (x3) at (1.1,-0.5) {x3}; \node[st] (x4) at (2.2,-0.5) {x4};
+    \draw[med] (x1) to[bend left=25] (x2); \draw[med] (x2) to[bend left=25] (x1);
+    \draw[ed] (x2) -- (x3); \draw[med] (x3) -- (x4);
+    \node[inp] (u) at (1.1,0.5) {$u_1$}; \draw[ied] (u) -- (x3); \draw[ied, densely dotted] (u) -- (x1);
+    \node[note, text width=3.3cm, anchor=north] at (1.0,-1.0) {$u_1$ is shared: one input, two driver nodes};
+  \end{scope}
+  \begin{scope}[shift={(8.6,0)}]
+    \node[note, font=\small, anchor=south] at (1.1,1.05) {(c) path finding};
+    \node[drv] (x1) at (0,0.5) {x1}; \node[st] (x2) at (0,-0.5) {x2};
+    \node[st] (x3) at (1.1,-0.5) {x3}; \node[st] (x4) at (2.2,-0.5) {x4};
+    \draw[med] (x1) to[bend left=25] (x2); \draw[ed] (x2) to[bend left=25] (x1);
+    \draw[med] (x2) -- (x3); \draw[med] (x3) -- (x4);
+    \node[inp] (u) at (-0.95,0.5) {$u_1$}; \draw[ied] (u) -- (x1);
+    \node[note, text width=3.6cm, anchor=north] at (1.1,-1.0) {$x_2\to x_1$ exchanged for $x_2\to x_3$: one input, one driver node};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\caption[A perfectly matched source component and its two remedies.]{A perfectly matched source component and its two remedies. (a) The maximum matching (green) covers the cycle $\{x_1,x_2\}$ and leaves only $x_3$ unmatched; the cycle is not reached by the input. (b) Signal sharing feeds the cycle with the signal of $u_1$. (c) Path finding exchanges the matched edge $x_2\to x_1$ for $x_2\to x_3$: the stem now starts at $x_1$, runs through the cycle and continues to $x_4$.}
+\label{fig:matching:scc}
+\end{figure}
+
+\section{Theory}\label{sec:matching:theory}
+
+\subsection{Matchings in directed networks}\label{sec:matching:matching}
+
+A \emph{matching} $\M\subseteq\Es$ of a directed network is a set of edges no two of which share a start node or an end node; a node is \emph{matched} if an edge of $\M$ ends in it and \emph{unmatched} otherwise. Splitting every node $x_i$ into an out-copy $x_i^+$ and an in-copy $x_i^-$ and every edge $x_j\to x_i$ into an undirected edge $\{x_j^+,x_i^-\}$ gives the bipartite representation\index{bipartite representation} $\mathcal{B}(\G)$; directed matchings of $\G$ are exactly the matchings of $\mathcal{B}(\G)$. In a matching, every node has at most one incoming and one outgoing matched edge, so the matched edges form vertex-disjoint directed paths and cycles; every path starts at an unmatched node. The size of a maximum matching equals the generic rank of $\mA$, and the Hopcroft--Karp algorithm\index{Hopcroft--Karp algorithm} finds one in $O(|\Es|\sqrt N)$ time \cite{hopcroft:1973}. (The MATLAB toolbox obtained the matching from the Dulmage--Mendelsohn decomposition \cite{dulmage:1958,pothen:1990}.)
+
+\begin{definition}[minimum input theorem \cite{liu:2011:nature}]
+The minimum number of inputs that make $\G$ structurally controllable, when an input may act on several states, is $N_D=\max(N-|\M^\ast|,1)$, where $\M^\ast$ is a maximum matching; the unmatched nodes of $\M^\ast$ are a set of driver nodes.
+\end{definition}
+
+\noindent The theorem relies on the freedom to let one input act on several states: in a perfectly matched source component the extra signal needed for accessibility comes from an existing input. The number of driver nodes is unique, their positions are not: a network generally has many maximum matchings, and \cref{ch:roles} studies what they have in common. Sensor nodes are obtained by the same construction on the reversed network $\G\T$, since observability of $(\mA,\mC)$ is controllability of $(\mA\T,\mC\T)$ \cite{liu:2013:pnas}.
+
+\subsection{Signal sharing}\label{sec:matching:ss}
+
+Let $\Cc$ be a source component all of whose nodes are matched. Signal sharing gives every unmatched node a dedicated input and adds one node of every such component to the first input. The input matrix then has $\max(N-|\M|,1)$ columns, the first of which may contain several non-zeros. The number of inputs is minimal in the sense of the minimum input theorem; the number of driver nodes is larger by the number of shared components. Because the shared nodes depend on which maximum matching was found, the number of driver nodes can vary between runs.
+
+\subsection{Path finding}\label{sec:matching:pf}
+
+A matched source component $\Cc$ is covered by cycles of $\M$. If an edge $x_j\to x_k$ leaves $\Cc$ toward an unmatched node $x_k$, the node $x_j$ is matched inside $\Cc$ by an edge $x_j\to x_i$. Removing $x_j\to x_i$ from $\M$ and adding $x_j\to x_k$ keeps the size of the matching, makes $x_i$ unmatched, and matches $x_k$: the cycle through $x_j$ is opened into a path that starts at the new driver node $x_i$ and continues into $x_k$, so one input controls both. If no such edge exists, one matched edge inside $\Cc$ is removed and its end node becomes a driver node. The method processes the components one after the other (\cref{alg:matching:pf}); a component whose nodes already continue outward through a matched edge, or that contains an unmatched node, needs nothing. The number of driver nodes is the number of unmatched nodes plus the number of matched source components that cannot be opened toward an unmatched node; when several components point to the same unmatched node, only one of them can use it \cite{leitold:2017:connection}.
+
+\begin{algobox}{Path finding (maximumMatchingPF)}{matching:pf}
+\begin{algorithm}[H]
+\KwIn{network $\G$}
+\KwOut{matching $\M$ whose unmatched nodes are dedicated driver nodes}
+$\M\leftarrow$ a maximum matching of $\G$\;
+\ForEach{nontrivial strongly connected component $\Cc$ (topological order)}{
+  \lIf{some edge enters $\Cc$ from outside, or a node of $\Cc$ is unmatched}{\textbf{continue}}
+  \lIf{a matched edge leaves $\Cc$}{remove one matched edge inside $\Cc$; \textbf{continue}}
+  \eIf{an edge $x_j\to x_k$ leaves $\Cc$ toward an unmatched node $x_k$}{
+    let $x_j\to x_i\in\M$ with $x_i\in\Cc$\;
+    $\M\leftarrow\M\setminus\{x_j\to x_i\}\cup\{x_j\to x_k\}$\tcp*{$x_i$ becomes the driver node}
+  }{
+    remove one matched edge inside $\Cc$\tcp*{one more driver node}
+  }
+}
+\Return $\M$\;
+\end{algorithm}
+\end{algobox}
+\index{path finding}\index{maximum_matching_pf@\code{maximum\_matching\_pf}}
+
+\subsection{The exact minimum of dedicated inputs}\label{sec:matching:min}
+
+Path finding is greedy: the components claim unmatched nodes in the order they are visited, and the initial maximum matching decides which nodes are unmatched in the first place. Both choices can cost driver nodes. The exact minimum follows from Lin's theorem directly. A set $\Dset$ of driver nodes with dedicated inputs makes $\G$ controllable iff (ii) the unmatched nodes of some matching $\M$ of $\G$ lie in $\Dset$ (an input is the parent of one node) and (i) every source component contains a node of $\Dset$. Hence
+\begin{equation}
+  |\Dset|\ \ge\ (N-|\M|)+\bigl(\beta-h(\M)\bigr),
+  \label{eq:matching:bound}
+\end{equation}
+where $\beta$ is the number of source components and $h(\M)$ the number of source components that contain an unmatched node of $\M$. Extend the bipartite graph $\mathcal{B}(\G)$ by one slack out-vertex $s_k$ per source component $\Cc_k$, joined to the in-copies of the nodes of $\Cc_k$, and call the extended graph $\mathcal{B}'$. A matching of $\mathcal{B}'$ consists of a matching $\M$ of $\G$ and, for some source components, a distinct node of the component left unmatched by $\M$; its size is $|\M|+h(\M)$ at most. Every pair $(\M,h)$ is realized this way, so the bound \cref{eq:matching:bound} is minimized by a maximum matching $\M'$ of $\mathcal{B}'$:
+\begin{equation}
+  N_D^{\min}=N+\beta-|\M'|.
+  \label{eq:matching:min}
+\end{equation}
+The bound is attained by the unmatched nodes of $\M$ plus one node of every source component that $\M'$ leaves unhit; in such a component one matched edge is removed, so that every driver node is the start of a stem, as in path finding (\cref{alg:matching:min}). The same count was derived by Commault and Dion \cite{commault:2013} and, as the minimum number of dedicated inputs, by Pequito, Kar and Aguiar \cite{pequito:2016}; the extended matching makes it one call of the Hopcroft--Karp algorithm.
+
+\begin{algobox}{Exact minimum of dedicated inputs}{matching:min}
+\begin{algorithm}[H]
+\KwIn{network $\G$}
+\KwOut{matching $\M$ whose unmatched nodes are a minimum set of dedicated driver nodes}
+compute the source components $\Cc_1,\dots,\Cc_\beta$ of $\G$\;
+build $\mathcal{B}'$: the bipartite graph of $\G$ plus slack vertices $s_k$ joined to $x_i^-$ for $x_i\in\Cc_k$\;
+$\M'\leftarrow$ a maximum matching of $\mathcal{B}'$ (Hopcroft--Karp)\;
+$\M\leftarrow$ the edges of $\M'$ that belong to $\G$\tcp*{nodes matched to slacks become unmatched}
+\ForEach{source component $\Cc_k$ whose slack $s_k$ is unmatched}{
+  remove the matched edge entering one node of $\Cc_k$\tcp*{its node becomes a driver node}
+}
+\Return $\M$\tcp*{$N_D^{\min}=N+\beta-|\M'|$}
+\end{algorithm}
+\end{algobox}
+\index{exact minimum of dedicated inputs}\index{maximum_matching_min@\code{maximum\_matching\_min}}
+
+\begin{summarybox}{Input and output design by matching}
+\begin{itemize}
+\item Unmatched nodes of a maximum matching are driver nodes (minimum input theorem); sensors come from the reversed network.
+\item Perfectly matched source components need extra care: signal sharing (one input, several nodes) or path finding (open a cycle into a stem).
+\item Path finding gives dedicated inputs; it is greedy and may exceed the minimum when components compete for the same unmatched nodes.
+\item The exact minimum $N+\beta-|\M'|$ needs one matching of the bipartite graph extended by a slack vertex per source component.
+\item Every design is checked by Lin's theorem: \code{InputOutputDesign.is\_controllable()}.
+\end{itemize}
+\end{summarybox}
+
+\section{Using it in nocad}\label{sec:matching:api}
+
+\begin{apibox}{nocad.InputOutputDesign(method="path\_finding")}
+\code{method}: \code{"path\_finding"}, \code{"signal\_sharing"}, \code{"minimum"} (exact, \cref{alg:matching:min}) or \code{"matching"} (unmatched nodes only, for comparison). \code{fit(adj)} sets \code{A\_}, \code{B\_}, \code{C\_}, \code{D\_} (sparse), \code{control\_matching\_}, \code{observation\_matching\_}, \code{driver\_nodes\_}, \code{sensor\_nodes\_}, \code{shared\_driver\_nodes\_}, \code{n\_inputs\_}, \code{n\_drivers\_}, \code{n\_outputs\_}, \code{n\_sensors\_}; methods \code{matrices()}, \code{is\_controllable()}, \code{is\_observable()}.
+\end{apibox}
+
+\begin{apibox}{functions of nocad.matching and nocad.design}
+\code{maximum\_matching(adj)} returns a \code{Matching} with \code{matched\_by}, \code{matched}, \code{unmatched}, \code{edges}, \code{size}; \code{all\_maximum\_matchings(adj)} enumerates them for small networks; \code{maximum\_matching\_pf}, \code{maximum\_matching\_ss} and \code{maximum\_matching\_min} return the corrected matchings in the format of the MATLAB functions; \code{driver\_nodes(adj, method)}, \code{sensor\_nodes(adj, method)} and \code{generate\_matrices(adj, method)} give the nodes and the matrices directly.
+\end{apibox}
+
+\noindent The matching of the four-node example of the NOCAD manual:
+\pysnippet{examples/01_basics/plot_02_maximum_matching.py}{matching}
+\noindent The three designs of the cycle with a tail, as input matrices:
+\pysnippet{examples/01_basics/plot_03_path_finding_signal_sharing.py}{methods}
+
+\section{Examples}\label{sec:matching:examples}
+
+\subsection{A three-cycle with a tail}
+
+The four-node network of the NOCAD manual (\cref{fig:matching:ex1a}) has matchings of size three: one node stays unmatched and one input suffices. There are two maximum matchings (\cref{fig:matching:ex1b}). The first covers the cycle $x_1\to x_2\to x_3\to x_1$ and leaves the tail $x_4$ unmatched. The second runs the stem from $x_1$ through the cycle into $x_4$. Both are valid designs: with the input at $x_4$ the cycle is a source component that receives nothing, which path finding repairs by exchanging $x_3\to x_1$ for $x_3\to x_4$, the second matching. Nodes $x_1$ and $x_4$ are driver nodes in some minimum driver set, $x_2$ and $x_3$ in none.
+
+\exfig[0.85\textwidth]{01_basics/plot_02_maximum_matching_1}[A maximum matching in two pictures.]{A maximum matching in two pictures: matched edges on the network (left) and in the bipartite representation (right), where the unmatched in-copy $x_4^-$ marks the driver node. Edge colors in the bipartite view: critical (green) edges are in every maximum matching, ordinary (orange) edges in some (\cref{ch:roles}).}{matching:ex1a}
+
+\exfig[0.75\textwidth]{01_basics/plot_02_maximum_matching_2}{The two maximum matchings of the four-node network leave different nodes unmatched: the number of driver nodes is unique, their positions are not.}{matching:ex1b}
+
+The share of driver nodes of random networks falls with the mean degree (\cref{fig:matching:ex1c}), the classical result of Liu, Slotine and Barabási \cite{liu:2011:nature}. Sparse networks contain many source and sink nodes and many dilations; heterogeneous (scale-free) networks need more driver nodes than Erdős--Rényi networks of the same mean degree.
+
+\exfig[0.7\textwidth]{01_basics/plot_02_maximum_matching_3}{Share of driver nodes of Erdős--Rényi and scale-free networks with 300 nodes against the mean degree.}{matching:ex1c}
+
+\subsection{Signal sharing, path finding and the exact minimum}
+
+For the cycle $x_1\leftrightarrow x_2$ feeding the chain $x_3\to x_4$ (\cref{fig:matching:ex2a}), the maximum matching covers the cycle and leaves $x_3$ unmatched. Signal sharing therefore uses one input acting on two states, $x_3$ and $x_1$ ($\mB\T=[1,0,1,0]$), whereas path finding and the exact minimum use one input acting on $x_1$ alone ($\mB\T=[1,0,0,0]$).
+
+\exfig[\textwidth]{01_basics/plot_03_path_finding_signal_sharing_1}{The three designs of a cycle with a tail. Signal sharing feeds the matched source cycle with the signal of the input at $x_3$ (dotted); path finding and the exact minimum open the cycle into a stem that starts at $x_1$.}{matching:ex2a}
+
+Two cycles that compete for the same unmatched node show where the greedy method loses (\cref{fig:matching:ex2b}). The cycle $\{x_1,x_2\}$ points to $x_5$ and $x_6$, the cycle $\{x_3,x_4\}$ only to $x_5$. Path finding opens the first cycle toward $x_5$; the second has nothing left to claim, so it is cut, and $x_6$ keeps its own input: three dedicated inputs. The exact minimum lets the first cycle continue to $x_6$ and the second to $x_5$: two inputs. Signal sharing also uses two inputs, but drives four nodes.
+
+\exfig[\textwidth]{01_basics/plot_03_path_finding_signal_sharing_2}{Two source cycles compete for $x_5$: path finding needs three dedicated inputs, the exact minimum two; signal sharing uses two inputs and four driver nodes.}{matching:ex2b}
+
+\Cref{fig:matching:ex2c} repeats the comparison on sparse random networks with an increasing share of self-loops, which turn single nodes into strongly connected components. Signal sharing needs the fewest inputs: with self-loops on every node the matching is perfect and a single shared input remains. Counted in driver nodes with dedicated inputs, path finding stays within a few percent of the exact minimum.
+
+\exfig[0.72\textwidth]{01_basics/plot_03_path_finding_signal_sharing_3}{Inputs and driver nodes of random networks (200 nodes, mean degree 1.5) as self-loops are added: signal sharing minimizes the inputs, path finding and the exact minimum the dedicated driver nodes.}{matching:ex2c}
+
+\section{Further reading}\label{sec:matching:reading}
+
+The minimum input theorem is due to Liu, Slotine and Barabási \cite{liu:2011:nature}, its observability counterpart and signal sharing to \cite{liu:2013:pnas}, path finding to Leitold, Vathy-Fogarassy and Abonyi \cite{leitold:2017:connection,leitold:2020:book}. Commault and Dion \cite{commault:2013} and Pequito, Kar and Aguiar \cite{pequito:2016} characterize the minimal numbers of additional and of dedicated inputs; Olshevsky \cite{olshevsky:2014} shows that the corresponding numerical problem, the minimal controllability problem for a given matrix, is NP-hard, which underlines the value of the structural formulation. Hopcroft and Karp \cite{hopcroft:1973} give the matching algorithm, Dulmage and Mendelsohn \cite{dulmage:1958} and Pothen and Fan \cite{pothen:1990} the decomposition behind the MATLAB implementation.

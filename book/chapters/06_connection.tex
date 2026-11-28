@@ -1,0 +1,160 @@
+\chapter{Connection types and system dynamics}\label{ch:connection}
+\begin{roadmap}
+The networks used in controllability studies are often taken as they are recorded: who regulates whom, who links to whom. A dynamical system built on such a network, however, almost always contains self-influence (a state that decays, a level that drives its own outflow) and interactions (flows driven by differences). This chapter introduces the seven connection types of the NOCAD study, proves that self-loops and interactions can only reduce the number of driver and sensor nodes and computes what remains when they are present everywhere, and compares networks with and without system dynamics. The conclusion is practical: driver and sensor counts computed from bare networks can overestimate the inputs and outputs a dynamical system needs by an order of magnitude.
+\end{roadmap}
+
+\section{Problem and idea}\label{sec:connection:problem}
+
+Two tanks connected by a pipe illustrate why the bare network is not enough (\cref{fig:connection:tanks}). If a pump moves liquid from the first tank to the second at a rate that does not depend on the levels, the level $x_1$ influences nothing and the network has a single edge $x_1\to x_2$ at most. If the liquid flows out by gravity, the outflow depends on the level above the outlet: $\dot x_1$ depends on $x_1$ (a self-loop) and $\dot x_2$ on $x_1$; with a free outlet on the second tank, $\dot x_2$ also depends on $x_2$. If the two tanks are connected vessels, the flow depends on the difference of the levels and runs in both directions: the edge becomes an interaction $x_1\leftrightarrow x_2$, again with self-loops. The three cases have the same physical layout and different networks, and the numbers of inputs and outputs needed to control and observe them differ. Leitold, Vathy-Fogarassy and Abonyi \cite{leitold:2017:connection} classified the possible patterns between two connected states into seven connection types and showed\index{connection types} that the type of the connections, not only the topology, decides the driver and sensor nodes.
+
+\begin{figure}[htbp]\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, font=\small]
+  \tikzset{tank/.pic={
+      \fill[fcsky!35] (0,0) rectangle (0.8,0.55);
+      \draw[thick, fcink] (0,1.0) -- (0,0) -- (0.8,0) -- (0.8,1.0);}}
+  % (a) pump between equal tanks
+  \node[note, font=\small] at (1.45,1.55) {(a) pump: type a};
+  \pic at (0,0) {tank}; \pic at (2.1,0) {tank};
+  \node[font=\scriptsize] at (0.4,0.3) {$x_1$}; \node[font=\scriptsize] at (2.5,0.3) {$x_2$};
+  \draw[thick, fcink] (0.8,0.08) -- (2.1,0.08); \draw[fcblue, thick] (1.45,0.08) circle (0.12);
+  \draw[->, fcblue] (1.2,0.28) -- (1.7,0.28);
+  % (b) free discharge from a higher tank
+  \begin{scope}[shift={(4.6,0)}]
+    \node[note, font=\small] at (1.45,1.55) {(b) gravity outflow: type d};
+    \pic at (0,0.3) {tank}; \pic at (2.1,-0.6) {tank};
+    \node[font=\scriptsize] at (0.4,0.6) {$x_1$}; \node[font=\scriptsize] at (2.5,-0.3) {$x_2$};
+    \draw[thick, fcink] (0.8,0.38) -- (2.45,0.38) -- (2.45,0.15);
+    \draw[->, fcblue] (1.3,0.55) -- (1.8,0.55);
+    \draw[thick, fcink] (2.9,-0.52) -- (3.3,-0.52); \draw[->, fcblue] (2.95,-0.37) -- (3.35,-0.37);
+  \end{scope}
+  % (c) connected vessels
+  \begin{scope}[shift={(9.2,0)}]
+    \node[note, font=\small] at (1.45,1.55) {(c) connected vessels: type g};
+    \pic at (0,0) {tank}; \pic at (2.1,0) {tank};
+    \node[font=\scriptsize] at (0.4,0.3) {$x_1$}; \node[font=\scriptsize] at (2.5,0.3) {$x_2$};
+    \draw[thick, fcink] (0.8,0.06) -- (2.1,0.06);
+    \draw[<->, fcblue] (1.15,0.24) -- (1.75,0.24);
+    \draw[thick, fcink] (2.9,0.06) -- (3.3,0.06); \draw[->, fcblue] (2.95,0.21) -- (3.35,0.21);
+  \end{scope}
+  % networks
+  \begin{scope}[shift={(0.55,-1.5)}]
+    \node[st] (a1) at (0,0) {x1}; \node[st] (a2) at (1.7,0) {x2}; \draw[ed] (a1) -- (a2);
+  \end{scope}
+  \begin{scope}[shift={(5.15,-1.5)}]
+    \node[st] (d1) at (0,0) {x1}; \node[st] (d2) at (1.7,0) {x2}; \draw[ed] (d1) -- (d2);
+    \draw[loop] (d1) to[out=200, in=160] (d1); \draw[loop] (d2) to[out=-20, in=20] (d2);
+  \end{scope}
+  \begin{scope}[shift={(9.75,-1.5)}]
+    \node[st] (g1) at (0,0) {x1}; \node[st] (g2) at (1.7,0) {x2};
+    \draw[ed] (g1) to[bend left=18] (g2); \draw[ed] (g2) to[bend left=18] (g1);
+    \draw[loop] (g1) to[out=200, in=160] (g1); \draw[loop] (g2) to[out=-20, in=20] (g2);
+  \end{scope}
+  \node[note, text width=13cm] at (6.6,-2.35) {(a) and (b): one input at $x_1$ and one output at $x_2$; (c): one input and one output, each at either state};
+\end{tikzpicture}
+\end{adjustbox}
+\caption[One layout, three networks.]{One physical layout, three networks. (a) A pump: the flow does not depend on the levels. (b) Gravity outflow: each outflow depends on the level above it, which adds self-loops. (c) Connected vessels: the flow depends on the level difference, which adds the reverse edge.}
+\label{fig:connection:tanks}
+\end{figure}
+
+\section{Theory}\label{sec:connection:theory}
+
+\subsection{Seven connection types}\label{sec:connection:types}
+
+Let $x_i\to x_j$ be an edge. The $2\times2$ block $\left[\begin{smallmatrix}a_{ii}&a_{ij}\\a_{ji}&a_{jj}\end{smallmatrix}\right]$ of the two states, with $a_{ji}\neq0$, can take seven essentially different zero patterns \cite{leitold:2017:connection}: the bare edge (type a), the edge with a self-loop on its start (b), on its end (c) or on both (d), the interaction $x_i\leftrightarrow x_j$ (e), and the interaction with a self-loop on one end (f) or on both (g). Self-loops stand for self-influence: capacities and accumulation in process systems \cite{hangos:2001}, decay and degradation in biological networks, inertia in mechanical ones. Interactions stand for flows driven by differences, such as conduction, diffusion and pressure-driven flow, and for every pair of mutually coupled conservation balances. The MATLAB toolbox and \code{nocad.connection} count the types of a network, add self-loops and reverse edges, and turn every edge into a given type.
+
+\subsection{Dynamics can only help}\label{sec:connection:monotone}
+
+\begin{proposition}\label{prop:connection:monotone}
+Adding edges, in particular self-loops or reverse edges, never increases the minimum number of driver nodes with dedicated inputs, nor the minimum number of sensor nodes.
+\end{proposition}
+\begin{proof}
+Let $\Dset$ be a minimum set of dedicated driver nodes of $\G$. Every state of $\G$ is reachable from $\Dset$, and some matching of $\G$ leaves only nodes of $\Dset$ unmatched (Lin's conditions, \cref{sec:matching:min}). Both properties survive the addition of edges: paths and matchings of $\G$ remain paths and matchings of the larger network. Hence $\Dset$ is a valid design for the larger network, whose minimum is at most $|\Dset|$. Sensors follow by duality.
+\end{proof}
+
+\noindent The heat maps of \cref{sec:connection:examples} are therefore monotone in expectation. What remains when the dynamics are present everywhere is determined by two graph quantities.
+
+\begin{proposition}\label{prop:connection:limits}
+(a) If every node has a self-loop, the minimum number of dedicated inputs equals the number $\beta$ of source components of $\G$, and the minimum number of dedicated outputs the number of sink components. (b) If, in addition, every edge is an interaction, both equal the number of weakly connected components.
+\end{proposition}
+\begin{proof}
+(a) Every source component needs a driver node (accessibility), so at least $\beta$ inputs are necessary. The self-loops form a perfect matching, so condition (ii) holds for any set of driver nodes; one driver node in every source component makes every node reachable, so $\beta$ inputs suffice. (b) With every edge reversible, every weakly connected component is strongly connected and has no incoming edge, so it is a source (and a sink) component; part (a) applies.
+\end{proof}
+
+\noindent Type d applies self-loops to every node that has an edge, type g in addition reverses every edge; isolated nodes are components on their own. Interactions alone (type e) do not give a perfect matching: an undirected network keeps the dilations of its bipartite double cover, such as the leaves of a star, which is why some networks need more than one input after type e and only one after type g. Self-loops alone leave the source components untouched, so they cannot remove the driver nodes that sit on source nodes; interactions can, because a reverse edge gives every source node a parent.
+
+\subsection{Heat maps of node and edge dynamics}\label{sec:connection:heatmaps}
+
+To see how quickly the driver and sensor nodes disappear, the NOCAD study adds a share $p_\ell$ of the missing self-loops and a share $p_s$ of the missing reverse edges at random and records the mean numbers of driver and sensor nodes on a grid of $(p_\ell,p_s)$ values (\cref{alg:connection:heatmap}). The corners of the grid are the bare network ($p_\ell=p_s=0$), type d ($p_\ell=1$), type e ($p_s=1$) and type g (both); by \cref{prop:connection:limits} the last corner shows the number of weakly connected components.
+
+\begin{algobox}{Dynamics heat map (heatmaps)}{connection:heatmap}
+\begin{algorithm}[H]
+\KwIn{network $\G$, levels $p_1<\dots<p_L$ in $[0,1]$, repetitions $R$, design method}
+\KwOut{mean numbers of driver and sensor nodes, $L\times L$}
+$F_\ell\leftarrow$ nodes without a self-loop; $F_s\leftarrow$ edges without a reverse edge\;
+\ForEach{pair of levels $(p_a,p_b)$}{
+  \For{$r=1,\dots,R$ (once at the corners, where the result is deterministic)}{
+    add self-loops to $\mathrm{round}(p_a|F_\ell|)$ random nodes of $F_\ell$ and reverse edges to $\mathrm{round}(p_b|F_s|)$ random edges of $F_s$\;
+    count the driver and sensor nodes of the result\;
+  }
+  store the means\;
+}
+\end{algorithm}
+\end{algobox}
+\index{connection types}\index{dynamics heat map}\index{dynamics_heatmap@\code{dynamics\_heatmap}}
+
+\subsection{Networks with and without system dynamics}\label{sec:connection:sets}
+
+The NOCAD study compared three sets of networks \cite{leitold:2017:connection}. Set I contains networks used in controllability studies whose dynamics can be interpreted: the neural network of \textit{C.\,elegans}, the transcription networks of \textit{E.\,coli} and yeast, the macaque cortex and three electronic circuits \cite{liu:2011:nature}. Set II contains networks without system dynamics: the dolphin social network \cite{lusseau:2003}, a social network of researchers and two food webs. Set III contains\index{network sets} the state matrices of real dynamical systems from the benchmark collection of Chahlaoui and Van Dooren \cite{chahlaoui:2002}: structural models, thermal and fluid systems, circuit models, an \textit{International Space Station} module, a CD player and others. Self-loops and interactions are frequent in Set III and rare in Sets I and II; turning the connections of Sets I and II into types with self-influence and interactions removes most of their driver and sensor nodes, while those of Set III do not change, because their state matrices contain these dynamics already. Networks stripped of their dynamics therefore overestimate the number of inputs and outputs a dynamical system needs.
+
+\begin{summarybox}{Connection types}
+\begin{itemize}
+\item Seven types describe the pattern of two connected states: bare edge (a), self-loops (b--d), interaction (e), interaction with self-loops (f, g).
+\item Adding self-loops or reverse edges never increases the minimum numbers of driver and sensor nodes.
+\item With self-loops everywhere one input per source component and one output per sink component suffice; with self-loops and interactions, one of each per weakly connected component.
+\item Heat maps over the shares of added self-loops and interactions show how fast the counts fall; real dynamical systems already contain these dynamics.
+\end{itemize}
+\end{summarybox}
+
+\section{Using it in nocad}\label{sec:connection:api}
+
+\begin{apibox}{functions of nocad.connection}
+\code{CONNECTION\_TYPES} maps \code{"a"}--\code{"g"} to (loop on start, loop on end, reverse edge); \code{connection\_type(adj, i, j)} and \code{connection\_type\_counts(adj)} classify the existing connections; \code{apply\_connection\_type(adj, kind)} turns every edge into a type; \code{add\_node\_dynamics} and \code{add\_edge\_dynamics} add a share of the missing self-loops or reverse edges; \code{dynamics\_heatmap(adj, levels, n\_repeats, method, random\_state)} returns \code{drivers}, \code{sensors}, \code{loop\_percent}, \code{sym\_percent}; \code{connection\_type\_study(networks, method)} tabulates the driver and sensor shares of every type; \code{nocad.viz.plot\_dynamics\_heatmap} draws the result.
+\end{apibox}
+
+\noindent The driver shares of three networks under every connection type:
+\pysnippet{examples/04_connection_types/plot_01_connection_types.py}{types}
+\noindent The comparison of the three network sets:
+\pysnippet{examples/04_connection_types/plot_02_network_sets.py}{sets}
+\noindent A heat map:
+\pysnippet{examples/04_connection_types/plot_03_dynamics_heatmap.py}{heatmap}
+
+\section{Examples}\label{sec:connection:examples}
+
+\subsection{The seven types on three networks}
+
+\Cref{fig:connection:ex1a} shows the seven patterns. Applied to every edge of a sparse random network, the dolphin network and the \textit{s208} circuit (\cref{fig:connection:ex1b}), they change the share of driver nodes from 0.29, 0.31 and 0.24 (type a) to 0.21, 0.24 and 0.08 with self-loops on the targets or on both ends (types c and d), and to 0.07, 0.02 and 0.01 with interactions and self-loops (type g). Types c and d give the same counts: nodes without incoming edges are drivers anyway, and every other node receives a self-loop under both types. Type b leaves the sinks without self-loops, so more of them remain unmatched. For type b, path finding needs more driver nodes than the exact minimum (0.30 instead of 0.21 on the random network, 0.32 instead of 0.26 on the dolphins): many self-looped source nodes compete for the same unmatched nodes, the situation of \cref{fig:matching:ex2b}.
+
+\exfig[\textwidth]{04_connection_types/plot_01_connection_types_1}{The seven connection types between two connected states $x_i\to x_j$.}{connection:ex1a}
+
+\exfig[0.9\textwidth]{04_connection_types/plot_01_connection_types_2}{Shares of driver (left) and sensor (right) nodes of three networks when every edge is turned into one connection type (exact minimum of dedicated inputs and outputs).}{connection:ex1b}
+
+\subsection{Three network sets}
+
+The networks of Sets I and II have almost no self-loops and few symmetric edges, whereas most state matrices of Set III have self-loops on half or all of their states and symmetric patterns (\cref{fig:connection:ex2a}). Turning every edge into type g reduces the mean share of driver nodes of Set I from 0.32 to 0.02 and that of Set II from 0.34 to 0.02, with similar reductions for the sensors (\cref{fig:connection:ex2b}). The shares of Set III do not change at all. Their mean, 0.21, is dominated by four models whose state matrices are diagonal or block diagonal, the CD player, the ISS module, the transmission line and the FOM benchmark: each diagonal block is a separate source component and needs its own input, as \cref{prop:connection:limits} predicts; the other models of Set III need a single input or very few.
+
+\exfig[0.9\textwidth]{04_connection_types/plot_02_network_sets_1}{Self-loops (\% of the nodes) and symmetric edges (\% of the edges) in the three network sets.}{connection:ex2a}
+
+\exfig[0.9\textwidth]{04_connection_types/plot_02_network_sets_2}{Mean shares of driver (left) and sensor (right) nodes of the three sets for the original networks and after turning every edge into type d, e or g.}{connection:ex2b}
+
+\subsection{Heat maps}
+
+The frontal network of \textit{C.\,elegans} (131 neurons, 764 edges, 20\% symmetric edges) needs twelve driver nodes as recorded (\cref{fig:connection:ex3a}). Self-loops alone reduce them only to ten, because most driver nodes sit on neurons without incoming edges; interactions alone bring them down to one, and so do both together, since the network is weakly connected. The dolphin network (62 nodes, stored with one direction per tie) behaves similarly (\cref{fig:connection:ex3b}): 19 driver nodes as stored, 15 with all self-loops, two with all interactions, one with both.
+
+\exfig[0.9\textwidth]{04_connection_types/plot_03_dynamics_heatmap_1}{Mean numbers of driver (left) and sensor (right) nodes of the \textit{C.\,elegans} frontal network as shares of the missing self-loops (rows) and reverse edges (columns) are added.}{connection:ex3a}
+
+\exfig[0.9\textwidth]{04_connection_types/plot_03_dynamics_heatmap_2}{Heat maps of the dolphin social network: interactions remove the driver and sensor nodes much faster than self-loops.}{connection:ex3b}
+
+\section{Further reading}\label{sec:connection:reading}
+
+The connection types and the three network sets are from Leitold, Vathy-Fogarassy and Abonyi \cite{leitold:2017:connection}; the book \cite{leitold:2020:book} treats them in the broader context of network-based analysis of dynamical systems. Cowan et al. \cite{cowan:2012} showed earlier that self-loops (nodal dynamics) change the controllability of networks fundamentally, and the role of self-influence in process systems is discussed by Hangos and Cameron \cite{hangos:2001}. The Set III benchmarks are described by Chahlaoui and Van Dooren \cite{chahlaoui:2002}.

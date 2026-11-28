@@ -1,0 +1,44 @@
+% ---------------------------------------------------------------------------
+% nocad visual identity (shared with fuzzyclust): colors, display font and the logo mark.
+% Shared by the book (preamble.tex), the cover, the banner and the software
+% documentation. Colors: Pannon blue for structure, the Okabe--Ito triple
+% (blue, vermilion, bluish green) of the logo and of every data figure.
+% ---------------------------------------------------------------------------
+\definecolor{fcnavy}{HTML}{14304A}   % cover and dark backgrounds
+\definecolor{fcbrand}{HTML}{285780}  % headings, rules, links
+\definecolor{fcink}{HTML}{1F2A36}    % running text in headings
+\definecolor{fcblue}{HTML}{0072B2}
+\definecolor{fcverm}{HTML}{D55E00}
+\definecolor{fcgreen}{HTML}{009E73}
+\definecolor{fcpurple}{HTML}{CC79A7}
+\definecolor{fcorange}{HTML}{E69F00}
+\definecolor{fcsky}{HTML}{56B4E9}
+\definecolor{fcgray}{HTML}{6B7785}
+\definecolor{fcpaper}{HTML}{F4F6F8}
+\definecolor{fclight}{HTML}{9CC3E6}  % light accent on dark backgrounds
+
+% display face: Raleway (Type 1 via the raleway package)
+\providecommand{\fcdisplay}{\fontfamily{Raleway-TLF}\selectfont}
+\providecommand{\fcblack}{\fontfamily{Raleway-TLF}\fontseries{k}\selectfont}
+\providecommand{\fcbold}{\fontfamily{Raleway-TLF}\fontseries{b}\selectfont}
+\providecommand{\fcsemi}{\fontfamily{Raleway-TLF}\fontseries{sb}\selectfont}
+\providecommand{\fcmedium}{\fontfamily{Raleway-TLF}\fontseries{mb}\selectfont}
+\providecommand{\fclightface}{\fontfamily{Raleway-TLF}\fontseries{l}\selectfont}
+
+% logo mark of nocad: an input node (blue) drives a stem through a state into a
+% sensor node (vermilion); a two-node cycle (green bud) hangs from the stem -- a
+% control cactus. \fclogo[<scale>][<edge color>]; unit = 1cm at scale 1.
+\newcommand{\fclogo}[1][1]{\fclogoink[#1]{fcgray}}
+\newcommand{\fclogoinv}[1][1]{\fclogoink[#1]{fclight}}
+\newcommand{\fclogoink}[2][1]{%
+  \begin{tikzpicture}[scale=#1, every node/.style={transform shape}, >={Stealth[length=2.4mm,width=2.2mm]}]
+    \coordinate (u) at (-1.45,-0.6); \coordinate (m) at (0,-0.6); \coordinate (s) at (1.45,-0.6);
+    \coordinate (a) at (-0.62,0.78); \coordinate (b) at (0.62,0.78);
+    \draw[#2, line width=1.6pt, ->, shorten >=4.2mm, shorten <=4.2mm] (u) -- (m);
+    \draw[#2, line width=1.6pt, ->, shorten >=4.2mm, shorten <=4.2mm] (m) -- (s);
+    \draw[fcorange, line width=1.5pt, ->, densely dashed, shorten >=4.0mm, shorten <=4.0mm] (m) -- (a);
+    \draw[fcgreen, line width=1.7pt, ->, shorten >=3.9mm, shorten <=3.9mm] (a) to[bend left=40] (b);
+    \draw[fcgreen, line width=1.7pt, ->, shorten >=3.9mm, shorten <=3.9mm] (b) to[bend left=40] (a);
+    \fill[fcblue] (u) circle (0.36); \fill[fcgray!75] (m) circle (0.36); \fill[fcverm] (s) circle (0.36);
+    \fill[fcgreen] (a) circle (0.31); \fill[fcgreen] (b) circle (0.31);
+  \end{tikzpicture}}

@@ -1,0 +1,160 @@
+\chapter{Placement of additional drivers and sensors}\label{ch:placement}
+\begin{roadmap}
+A configuration with the minimum number of inputs and outputs is rarely a good one: the states are far from the inputs and outputs, so the effect of an input arrives after many integrations and a disturbance is seen late. In the network this distance is the relative degree. This chapter shows that the relative degree equals the network distance plus one, defines the cost of a configuration used in the NOCAD papers, and presents the methods of the third NOCAD module that add driver and sensor nodes: grassroot and retrofit set covering, centrality-based retrofit, and two simulated annealing methods, mCLASA and the fuzzy-clustering-based GDFCMSA.
+\end{roadmap}
+
+\section{Problem and idea}\label{sec:placement:problem}
+
+The relative degree of an output with respect to an input counts the integrations between them, and it matters for control design: it fixes the delay with which an input acts on an output, it is the order of the derivative that input--output linearization needs, and a large relative degree makes a loop sluggish and sensitive to uncertainty \cite{isidori:1995,daoutidis:1992}. Daoutidis and Kravaris \cite{daoutidis:1992} showed that, for generic parameters, it can be read from the structure of the system as a path length. A minimal configuration of a chain of $N$ states needs one input and one output and has relative degree $N$; an additional driver in the middle halves the largest distance (\cref{fig:placement:chain}). The placement problem is to add as few driver or sensor nodes as possible so that every state lies within a required distance, or to place a given number of them so that the distances are as small as possible. Leitold, Vathy-Fogarassy and Abonyi formulated both problems on the network and solved them by set covering, centrality and simulated annealing \cite{leitold:2018:sensors,leitold:2019:nocad}.
+
+\begin{figure}[htbp]\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[>={Stealth[length=2.2mm]}]
+  \begin{scope}
+    \node[note, font=\small, anchor=west] at (-0.8,1.6) {(a) one driver: largest control depth 5};
+    \node[inp] (u) at (-0.8,0) {$u_1$};
+    \foreach \i/\c in {1/95,2/83,3/71,4/59,5/47,6/35}{\node[st, fill=fcblue!\c] (a\i) at (\i*0.92-0.8,0) {x\i};}
+    \draw[ied] (u) -- (a1);
+    \foreach \i/\j in {1/2,2/3,3/4,4/5,5/6}{\draw[ed] (a\i) -- (a\j);}
+    \foreach \i/\d in {1/0,2/1,3/2,4/3,5/4,6/5}{\node[font=\scriptsize, fcgray, below=1mm of a\i] {\d};}
+  \end{scope}
+  \begin{scope}[shift={(6.9,0)}]
+    \node[note, font=\small, anchor=west] at (-0.8,1.6) {(b) two drivers: largest control depth 2};
+    \node[inp] (u) at (-0.8,0) {$u_1$};
+    \foreach \i/\c in {1/95,2/83,3/71,4/95,5/83,6/71}{\node[st, fill=fcblue!\c] (b\i) at (\i*0.92-0.8,0) {x\i};}
+    \node[inp] (u2) at (b4.north) [yshift=6mm] {$u_2$};
+    \draw[ied] (u) -- (b1); \draw[ied] (u2) -- (b4);
+    \foreach \i/\j in {1/2,2/3,3/4,4/5,5/6}{\draw[ed] (b\i) -- (b\j);}
+    \foreach \i/\d in {1/0,2/1,3/2,4/0,5/1,6/2}{\node[font=\scriptsize, fcgray, below=1mm of b\i] {\d};}
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\caption[An additional driver halves the largest distance.]{An additional driver halves the largest distance. Numbers below the nodes are the control depths $\rho^C_i$; the relative degree of an output at $x_i$ with respect to the nearest input is $\rho^C_i+1$.}
+\label{fig:placement:chain}
+\end{figure}
+
+\section{Theory}\label{sec:placement:theory}
+
+\subsection{Relative degree and network distance}\label{sec:placement:reldeg}
+
+The relative degree $r_{kl}$\index{relative degree} of output $y_k=\bc_k\bx$ with respect to input $u_l$ (acting through $\bb_l$) is the smallest $r$ with $\bc_k\mA^{r-1}\bb_l\neq0$: the input appears in the $r$-th derivative of the output and not earlier.
+
+\begin{proposition}[Daoutidis and Kravaris \cite{daoutidis:1992}]\label{prop:placement:reldeg}
+Let $u_l$ act on the driver node $d$ and $y_k$ read the sensor node $s$. For generic values of the free parameters, $r_{kl}=\ell_{ds}+1$, where $\ell_{ds}$ is the length of the shortest path from $d$ to $s$ ($r_{kl}=\infty$ if there is none).
+\end{proposition}
+\begin{proof}
+The entry $(\mA^{t})_{sd}$ is the sum, over all walks of length $t$ from $d$ to $s$, of the products of the edge weights along the walk. It vanishes identically for $t<\ell_{ds}$. For $t=\ell_{ds}$ the walks are the shortest paths; distinct shortest paths use distinct sets of edges, so their products are distinct monomials in the free parameters and their sum is a non-zero polynomial, which is non-zero for almost all parameter values.
+\end{proof}
+
+\noindent When disturbances may act on every state, the worst case over the states matters. With $\rho_i$ the control depth $\rho^C_i$ (distance from the nearest driver node) or the observation depth $\rho^O_i$ (distance to the nearest sensor node) of \cref{sec:viz:depth}, the \emph{relative order}\index{relative order} of a configuration is $\max_i\rho_i$, and the NOCAD papers measure its quality by
+\begin{equation}
+\mathrm{cost}(\Sset,\beta)=\beta\max_i\rho_i+(1-\beta)\frac1N\sum_{i=1}^N\rho_i,
+\label{eq:placement:cost}
+\end{equation}
+which weighs the worst state against the average \cite{leitold:2018:sensors}. States that no configured node reaches are given the distance $N$, as in the MATLAB code.
+
+\subsection{Set covering}\label{sec:placement:cover}
+
+Let $R_v(r)$ be the set of states that node $v$ reaches within $r$ steps. Every state lies within distance $r_{\max}$ of a configuration $\Sset$ iff the sets $R_v(r_{\max})$, $v\in\Sset$, cover all states: the smallest such configuration is a minimum set cover. Set cover is NP-hard, and the greedy algorithm, which repeatedly takes the set that covers most uncovered states, is within a factor $H(\max_v|R_v|)\le1+\ln N$ of the optimum \cite{chvatal:1979}. \emph{Grassroot} set covering applies it to the whole network. It ignores the matching condition and can lose controllability: in a star $x_1\to\{x_2,x_3,x_4\}$ the single node $x_1$ covers every state within one step, but two leaves remain unmatched. \emph{Retrofit} set covering\index{retrofit set covering} keeps the nodes of a matching-based design and covers only what they leave uncovered. Since adding dedicated inputs to a structurally controllable system keeps it controllable, every configuration that contains a valid design is valid; this holds for retrofit, for the centrality-based method and for the annealing methods below.
+
+\subsection{Centrality-based retrofit}\label{sec:placement:centrality}
+
+The MATLAB function \code{analyseComponents} assigns the states to their nearest configured node (the control regions of \cref{sec:viz:depth}) and, in every region whose largest depth exceeds $r_{\max}$, adds the node with the largest product of normalized betweenness and out-closeness in the subnetwork of the region: a node through which many shortest paths pass and from which the region is reached quickly. \code{nocad} repeats the rounds on the re-partitioned network until the bound holds, which always terminates and agrees with the recursive MATLAB version when regions do not interact.
+
+\subsection{Simulated annealing: mCLASA and GDFCMSA}\label{sec:placement:annealing}
+
+With a fixed number $K^+$ of additional nodes, \cref{eq:placement:cost} is a medoid problem on the network: the configured nodes are medoids and every state belongs to its closest one \cite{kaufman:1990}. The $K$ nodes of the matching-based design stay fixed; the additional ones move. Simulated annealing \cite{kirkpatrick:1983} proposes to replace a randomly chosen additional node by another state, accepts the move if it does not increase the cost, and otherwise with probability $\exp(-\Delta/T)$, while the temperature decreases geometrically from $T_{\max}=10$ to $T_{\min}=0.01$. The two methods differ in the proposal \cite{leitold:2018:sensors}:
+\begin{itemize}
+\item \emph{mCLASA}, a modified clustering-large-applications method based on simulated annealing \cite{chu:2001:kmedoids}, draws the new node uniformly from the states;
+\item \emph{GDFCMSA}, geodesic-distance-based fuzzy $c$-medoid clustering with simulated annealing \cite{kiraly:2016:gdfcm,feil:2007:geodesic}, draws it by roulette wheel from the fuzzy memberships of the states in the removed medoid,
+\begin{equation}
+\mu_{ij}=\Bigl[\sum_{k}\bigl(d_{ij}/d_{kj}\bigr)^{2/(m-1)}\Bigr]^{-1},
+\label{eq:placement:membership}
+\end{equation}
+computed from symmetrized geodesic distances, with a fuzziness exponent $m$ that falls from 10 to 2 along the run: early moves explore widely, late moves stay close to the hard assignment.
+\end{itemize}
+To meet a bound $r_{\max}$, the number of additional nodes is increased one at a time, with several independent runs for each, until the best configuration found satisfies it (\cref{alg:placement:sa}).
+
+\begin{algobox}{Placement by simulated annealing (GDFCMSArMax)}{placement:sa}
+\begin{algorithm}[H]
+\KwIn{distances $d_{vi}$, fixed nodes $\Sset_0$, bound $r_{\max}$, weight $\beta$, iterations $t_{\max}$, runs $n_r$}
+\KwOut{configuration $\Sset\supseteq\Sset_0$ with $\max_i\rho_i\le r_{\max}$}
+\For{$K^+=1,2,\dots$}{
+  \For{$n_r$ independent runs}{
+    $\Sset\leftarrow\Sset_0\cup\{K^+$ random states$\}$; $T\leftarrow T_{\max}$; $m\leftarrow m_{\max}$\;
+    \For{$t=1,\dots,t_{\max}$}{
+      pick an additional node $v\in\Sset\setminus\Sset_0$\;
+      draw $w\notin\Sset$: uniformly (mCLASA) or with probability $\propto\mu_{vw}$ (GDFCMSA)\;
+      $\Sset'\leftarrow\Sset\setminus\{v\}\cup\{w\}$; accept if $\Delta\le0$ or with probability $e^{-\Delta/T}$\;
+      $T\leftarrow\alpha T$, $m\leftarrow\alpha_m m$ (geometric schedules)\;
+    }
+  }
+  keep the best configuration; \lIf{its $\max_i\rho_i\le r_{\max}$}{\Return it}
+}
+\end{algorithm}
+\end{algobox}
+\index{placement}\index{set covering}\index{GDFCMSA}\index{mCLASA}\index{Placement@\code{Placement}}
+
+\begin{summarybox}{Placement}
+\begin{itemize}
+\item Generically, relative degree $=$ network distance $+1$; the relative order of a configuration is the largest depth of a state.
+\item Cost: $\beta\max_i\rho_i+(1-\beta)\,\mathrm{mean}_i\,\rho_i$.
+\item Grassroot set covering bounds the relative order with few nodes but may lose controllability; retrofit set covering, centrality-based retrofit and annealing keep the matching-based nodes and therefore controllability.
+\item mCLASA and GDFCMSA solve the medoid problem for a given number of additional nodes; GDFCMSA guides its moves by geodesic fuzzy memberships.
+\end{itemize}
+\end{summarybox}
+
+\section{Using it in nocad}\label{sec:placement:api}
+
+\begin{apibox}{nocad.placement.Placement(kind="drivers", method="gdfcmsa", r\_max=None, n\_add=None, beta=0.5, n\_iter=500, n\_runs=10, base="path\_finding", random\_state=None)}
+\code{kind}: \code{"drivers"} or \code{"sensors"}; \code{method}: \code{"set\_cover"} (grassroot), \code{"retrofit"}, \code{"centrality"}, \code{"mclasa"}, \code{"gdfcmsa"}; give \code{r\_max} (bound) or \code{n\_add} (number of nodes). \code{fit(adj)} sets \code{base\_nodes\_}, \code{nodes\_}, \code{n\_added\_}, \code{cost\_}, \code{max\_order\_}, \code{mean\_order\_}, \code{depth\_} and, for the annealing methods, \code{history\_}.
+\end{apibox}
+
+\begin{apibox}{functions}
+\code{relative\_degree\_matrix(adj, drivers, sensors, classical)}, \code{relative\_degree}, \code{placement\_cost(dist, nodes, beta)}; \code{nocad.placement.configuration\_cost(adj, nodes, kind, beta)}, \code{improve\_configuration(adj, r\_max)} (all five methods for drivers and sensors, MATLAB \code{extendData}), \code{set\_cover}, \code{set\_cover\_except}, \code{centrality\_retrofit}, \code{anneal}, \code{annealing\_placement}, \code{reach\_within}; \code{nocad.viz.plot\_placement\_history}.
+\end{apibox}
+
+\noindent Relative degrees and costs of the NOCAD example:
+\pysnippet{examples/06_placement/plot_01_relative_degree.py}{reldeg}
+\noindent The three heuristics with bound two:
+\pysnippet{examples/06_placement/plot_02_heuristics.py}{heuristics}
+\noindent The annealing methods for an increasing number of sensors:
+\pysnippet{examples/06_placement/plot_03_annealing.py}{annealing}
+\noindent All five methods at once, with their robustness:
+\pysnippet{examples/06_placement/plot_04_method_comparison.py}{compare}
+
+\section{Examples}\label{sec:placement:examples}
+
+\subsection{Relative degrees and the cost}
+
+With the input at $x_8$, the relative degrees of outputs at $x_1,\dots,x_9$ are 5, 4, 5, 3, 4, 2, 3, 1 and 4; the first non-zero Markov parameter of a random realization gives the same numbers (\cref{fig:placement:ex1a}). The sensors $x_1$ and $x_9$ of the minimal design have relative degrees five and four; the relative order of the configuration is four. With the single driver $x_8$ the cost with $\beta=0.5$ is 3.22 (largest depth four, mean 2.44); a second driver at $x_4$ lowers it to 1.56 (largest depth two, mean 1.11), the improvement suggested in the NOCAD manual. Ranking all second drivers (\cref{fig:placement:ex1b}) shows that $x_4$ and $x_5$ tie as the best choice for every $\beta$, whereas the order of the others depends on the weight: with $\beta=1$ the drivers $x_1$, $x_2$, $x_3$ and $x_6$ tie, with $\beta=0$ the mean distance prefers $x_2$.
+
+\exfig[0.6\textwidth]{06_placement/plot_01_relative_degree_1}{Relative degree of an output at every state with respect to the input at $x_8$: network distance plus one (blue) and the first non-zero Markov parameter of a random realization (green).}{placement:ex1a}
+
+\exfig[0.6\textwidth]{06_placement/plot_01_relative_degree_2}{Cost of the configurations $\{x_8,x_k\}$ for three values of $\beta$.}{placement:ex1b}
+
+\subsection{Heuristics}
+
+The minimal design of the heat exchanger network has three sensors and observation depths up to six. With the bound $r_{\max}=2$ (\cref{fig:placement:ex2a}), grassroot set covering needs seven sensors (mean depth 0.95), retrofit set covering adds four to the three of the minimal design (mean depth 1.00), and the centrality-based retrofit adds five (mean depth 0.86, the lowest cost). As the bound is relaxed from zero, where every state needs a sensor, to six, the number of sensors falls from 22 to three for every heuristic (\cref{fig:placement:ex2b}); on this network all configurations remain observable. The star of \cref{sec:placement:cover} shows the failure that grassroot set covering can cause: it returns the single driver $x_1$, which leaves two leaves uncontrollable, while retrofit returns $x_1$, $x_3$ and $x_4$.
+
+\exfig[\textwidth]{06_placement/plot_02_heuristics_1}{Observation depth maps of the heat exchanger network for the sensors placed by grassroot set covering, retrofit set covering and centrality-based retrofit with $r_{\max}=2$.}{placement:ex2a}
+
+\exfig[0.6\textwidth]{06_placement/plot_02_heuristics_2}{Number of sensors needed by the three heuristics on the heat exchanger network against the bound $r_{\max}$.}{placement:ex2b}
+
+\subsection{Simulated annealing}
+
+For the sensors of the heat exchanger network both annealing methods find the same best configurations for every number of additional sensors (\cref{fig:placement:ex3a}): the cost falls from 4.32 with the minimal design (largest depth six) to 1.46 with four additional sensors (largest depth two) and 0.77 with seven (largest depth one). The difference is in the effort (\cref{fig:placement:ex3b}): for four additional sensors, the mean final cost of twenty runs of GDFCMSA is lower than that of mCLASA for 50 to 200 iterations, and both reach the same value with 400 iterations.
+
+\exfig[0.9\textwidth]{06_placement/plot_03_annealing_1}{Best cost (left) and largest relative order (right) of five annealing runs against the number $K^+$ of additional sensors of the heat exchanger network; the curves of the two methods coincide.}{placement:ex3a}
+
+\exfig[0.6\textwidth]{06_placement/plot_03_annealing_2}{Final cost of twenty runs with $K^+=4$ against the number of iterations: mean and the 10--90\% range.}{placement:ex3b}
+
+\subsection{Comparison of the five methods}
+
+On the NOCAD example with $r_{\max}=2$, all five methods add one driver to $x_8$, at $x_4$ (four methods) or $x_5$ (mCLASA), with the same cost 1.56. The two choices differ in robustness: with $x_5$ the configuration tolerates seven of nine node removals, with $x_4$ five. For the sensors, grassroot set covering replaces the matching-based sensor $x_1$ by $x_2$ and $x_7$ (cost 1.44); the other methods keep $x_1$ and $x_9$ and add $x_4$ or $x_7$ (cost 1.39). On the heat exchanger network (\cref{fig:placement:ex4}) the methods need between nine and twelve nodes for $r_{\max}=1$ and five to seven for $r_{\max}=3$; the centrality-based retrofit needs the most in three of the four cases, the annealing methods always need the fewest, and no configuration loses controllability or observability.
+
+\exfig[0.9\textwidth]{06_placement/plot_04_method_comparison_1}{Number of driver and sensor nodes found by the five methods on the heat exchanger network for $r_{\max}=1$ (left) and $r_{\max}=3$ (right).}{placement:ex4}
+
+\section{Further reading}\label{sec:placement:reading}
+
+The structural characterization of the relative degree is due to Daoutidis and Kravaris \cite{daoutidis:1992}; Isidori \cite{isidori:1995} explains its role in nonlinear control. The placement methods are from Leitold, Vathy-Fogarassy and Abonyi \cite{leitold:2018:sensors,leitold:2019:nocad}, and their application to heat exchanger networks from \cite{leitold:2019:energies,leitold:2018:cet}. Greedy set cover is analyzed by Chvátal \cite{chvatal:1979}, simulated annealing introduced by Kirkpatrick, Gelatt and Vecchi \cite{kirkpatrick:1983}, medoid clustering described by Kaufman and Rousseeuw \cite{kaufman:1990}, and geodesic fuzzy $c$-medoid clustering by Király, Vathy-Fogarassy and Abonyi \cite{kiraly:2016:gdfcm}. Summers, Cortesi and Lygeros \cite{summers:2016} and Pasqualetti, Zampieri and Bullo \cite{pasqualetti:2014} study input placement from the energy point of view, a complementary, numerical criterion.

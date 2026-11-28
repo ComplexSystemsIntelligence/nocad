@@ -1,0 +1,79 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nocad"
+version = "1.0"
+description = "Network-based observability and controllability analysis of dynamical systems: maximum matching, driver and sensor nodes, structural controllability, relative degree, sensor placement and visualization."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+  { name = "János Abonyi", email = "janos@abonyilab.com" },
+  { name = "Dániel Leitold" },
+  { name = "Ágnes Vathy-Fogarassy" },
+]
+keywords = ["structural controllability", "observability", "maximum matching", "driver nodes", "sensor placement", "network science", "dynamical systems", "complex networks"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering",
+  "Topic :: Scientific/Engineering :: Mathematics",
+  "Operating System :: OS Independent",
+]
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.11",
+  "networkx>=3.0",
+  "pandas>=2.0",
+  "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+docs = [
+  "sphinx>=7", "pydata-sphinx-theme", "sphinx-gallery>=0.15", "numpydoc",
+  "myst-parser", "sphinx-copybutton", "sphinx-design",
+]
+test = ["pytest>=7", "pytest-cov"]
+interop = ["control>=0.10", "igraph>=0.11", "openpyxl>=3.1"]
+book = ["beautifulsoup4>=4.12", "lxml", "pillow"]
+dev = ["nocad[docs,test,interop]", "ruff", "build", "twine"]
+
+[project.urls]
+Homepage = "https://github.com/ComplexSystemsIntelligence/nocad"
+Documentation = "https://complexsystemsintelligence.github.io/nocad"
+Repository = "https://github.com/ComplexSystemsIntelligence/nocad"
+Issues = "https://github.com/ComplexSystemsIntelligence/nocad/issues"
+Changelog = "https://github.com/ComplexSystemsIntelligence/nocad/blob/main/CHANGELOG.md"
+"Book (PDF)" = "https://complexsystemsintelligence.github.io/nocad/nocad-book.pdf"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nocad"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/nocad", "tests", "examples", "README.md", "LICENSE", "CITATION.cff", "CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "src/nocad"]
+addopts = "-q --doctest-modules --ignore=examples --ignore=docs --ignore=book --ignore=tools"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+src = ["src", "tests", "examples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "NPY"]
+ignore = ["E741", "B028"]
+
+[tool.ruff.lint.per-file-ignores]
+"examples/**" = ["E402", "E501"]

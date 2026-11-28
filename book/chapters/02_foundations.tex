@@ -1,0 +1,264 @@
+\chapter{Foundations: controllability and observability of structured systems}\label{ch:found}
+\begin{roadmap}
+This chapter collects the notions the rest of the book builds on: linear state-space models, controllability and observability with the tests of Kalman and of Popov, Belevitch and Hautus, structured systems and their generic properties, the network of the state variables, and Lin's theorem\index{Lin's theorem}, which reduces structural controllability to two conditions on that network. It also fixes the notation of the book and the conventions of the \code{nocad} API, and shows on two small examples why the network must be built from the state equations and where structural results end.
+\end{roadmap}
+
+\section{Problem and idea}\label{sec:found:problem}
+
+A linear time-invariant system with $N$ state variables, $M$ inputs and $K$ outputs is written as
+\begin{equation}
+  \dot\bx(t)=\mA\bx(t)+\mB\bu(t),\qquad \by(t)=\mC\bx(t)+\mD\bu(t),
+  \label{eq:found:ss}
+\end{equation}
+with $\mA\in\R^{N\times N}$, $\mB\in\R^{N\times M}$, $\mC\in\R^{K\times N}$ and $\mD\in\R^{K\times M}$. The entry $a_{ij}$ tells how strongly the state variable $x_j$ influences the rate of change of $x_i$. Forgetting the values and keeping only whether an entry is zero leaves a directed network: the nodes are the state variables, and an edge $x_j\to x_i$ is drawn whenever $a_{ij}\neq0$ (\cref{fig:found:network}). The adjacency matrix of this network, whose row $j$ lists the successors of $x_j$, is the transpose of $\mA$. Inputs become extra nodes with edges into the states they act on, outputs extra nodes with edges from the states they measure.
+
+\begin{figure}[htbp]\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[>={Stealth[length=2.2mm]}]
+  \node[anchor=west, font=\small] at (-0.2,1.0) {(a) state equations};
+  \node[anchor=west, font=\small] at (-0.1,0.0) {$\begin{aligned}
+    \dot x_1&=a_{11}x_1+a_{13}x_3+b_{1}u\\
+    \dot x_2&=a_{21}x_1\\
+    \dot x_3&=a_{32}x_2\\
+    \dot x_4&=a_{43}x_3,\quad y=x_4
+  \end{aligned}$};
+  \begin{scope}[shift={(5.7,0.15)}]
+    \node[anchor=west, font=\small] at (-1.45,0.85) {(b) network of the states};
+    \node[st] (x1) at (0,0) {x1};
+    \node[st] (x2) at (1.2,0.55) {x2};
+    \node[st] (x3) at (1.2,-0.6) {x3};
+    \node[st] (x4) at (2.4,-0.6) {x4};
+    \node[inp] (u) at (-1.15,0) {$u$};
+    \node[outp] (y) at (3.4,-0.6) {$y$};
+    \draw[ed] (x1) -- (x2); \draw[ed] (x2) -- (x3); \draw[ed] (x3) -- (x1); \draw[ed] (x3) -- (x4);
+    \draw[loop] (x1) to[out=120,in=60] (x1);
+    \draw[ied] (u) -- (x1); \draw[oed] (x4) -- (y);
+  \end{scope}
+  \begin{scope}[shift={(10.0,0.0)}]
+    \node[anchor=west, font=\small] at (-0.35,1.0) {(c) $\mW=\mA\T$};
+    \node[font=\small] at (0.85,-0.05) {$\left[\begin{smallmatrix}1&1&0&0\\0&0&1&0\\1&0&0&1\\0&0&0&0\end{smallmatrix}\right]$};
+    \node[note, text width=2.0cm] at (0.85,-1.05) {row $j$: successors of $x_j$};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\caption[From state equations to the network of the state variables.]{From state equations to the network of the state variables. Every non-zero $a_{ij}$ of the state matrix becomes an edge $x_j\to x_i$, the diagonal entry $a_{11}$ a self-loop; the input is an extra node with an edge into $x_1$, the output an extra node fed by $x_4$. The adjacency matrix of the network is the transpose of the pattern of $\mA$.}
+\label{fig:found:network}
+\end{figure}
+
+The idea of the structural approach is that many properties of \cref{eq:found:ss} depend on this network only, for almost all values of the non-zero entries. Controllability is such a property: Lin showed that it holds for almost all values if and only if every state can be reached from an input and no group of states depends on fewer states and inputs than it contains \cite{lin:1974}. Both conditions are cheap to test on the network, which is what makes the analysis of large systems possible.
+
+\section{Theory}\label{sec:found:theory}
+
+\subsection{Controllability and observability}\label{sec:found:ctrl}
+
+The system \cref{eq:found:ss} is \emph{controllable} if for every initial state $\bx(0)$ and every target $\bx_f$ there is an input that drives the state to $\bx_f$ in finite time, and \emph{observable} if the initial state can be determined from the input and the output over a finite interval. Kalman's criterion\index{Kalman criterion} \cite{kalman:1963} reduces both to rank conditions,
+\begin{equation}
+\begin{aligned}
+  \rank\,\mathcal{C}&=N, & \mathcal{C}&=\bigl[\mB,\ \mA\mB,\ \dots,\ \mA^{N-1}\mB\bigr],\\
+  \rank\,\mathcal{O}&=N, & \mathcal{O}&=\bigl[\mC\T,\ (\mC\mA)\T,\ \dots,\ (\mC\mA^{N-1})\T\bigr]\T .
+\end{aligned}
+  \label{eq:found:kalman}
+\end{equation}
+The column space of $\mathcal{C}$ is the \emph{controllable subspace}: the states that the inputs can reach from the origin. Observability of $(\mA,\mC)$ is controllability of the dual pair $(\mA\T,\mC\T)$, so every result on controllability has an observability counterpart obtained by reversing all edges of the network. The Popov--Belevitch--Hautus (PBH) test gives the same answer mode by mode: $(\mA,\mB)$ is controllable iff $\rank[\mA-\lambda\mI,\ \mB]=N$ for every eigenvalue $\lambda$ of $\mA$; an eigenvalue that violates the condition is an uncontrollable mode.
+
+Numerically, the Kalman matrix is a poor object: its columns are the powers of $\mA$ applied to $\mB$, which grow or shrink geometrically, and its rank is ill-determined for systems of more than a few dozen states. \code{nocad} computes the dimension of the controllable subspace with an orthogonal Krylov iteration instead: the space spanned by $\mB,\mA\mB,\dots$ is built one orthonormal direction at a time, and the iteration stops when $\mA$ maps the current block into the space already found (\cref{alg:found:krylov}). This is the controllability staircase of numerical linear algebra.
+
+\begin{algobox}{Dimension of the controllable subspace}{found:krylov}
+\begin{algorithm}[H]
+\KwIn{$\mA\in\R^{N\times N}$, $\mB\in\R^{N\times M}$, tolerance $\epsilon$}
+\KwOut{$\dim\operatorname{span}\mathcal{C}$}
+$Q\leftarrow[\,]$;\quad $Z\leftarrow\mB$\;
+\Repeat{$Q$ has $N$ columns or no new direction was added}{
+  \ForEach{column $\mathbf{z}$ of $Z$}{
+    $\mathbf{w}\leftarrow \mathbf{z}-QQ\T\mathbf{z}$, repeated once (re-orthogonalization)\;
+    \lIf{$\norm{\mathbf{w}}>\epsilon$}{append $\mathbf{w}/\norm{\mathbf{w}}$ to $Q$ and to the new block $\mathbf{N}$}
+  }
+  $Z\leftarrow\mA\mathbf{N}$\;
+}
+\Return number of columns of $Q$\;
+\end{algorithm}
+\end{algobox}
+\index{Krylov iteration}\index{controllable subspace}\index{controllable_subspace_dimension@\code{controllable\_subspace\_dimension}}
+
+\subsection{Structured systems}\label{sec:found:structured}
+
+A \emph{structured} matrix is a matrix whose entries are either fixed zeros or free parameters. A property of a structured system holds \emph{generically} if it holds for all values of the free parameters except those on a proper algebraic variety, a set of measure zero. Controllability is generic in this sense: if it holds for one numerical realization of the pattern, it holds for almost all of them, and the system is then called \emph{structurally controllable}\index{structural controllability} \cite{lin:1974,shields:1976}. The \emph{generic rank\index{generic rank}} $\grank$ of a structured matrix is the rank of almost all its realizations; it equals the largest number of non-zero entries no two of which share a row or a column, the size of a maximum matching between the rows and the columns through the non-zero entries (König--Egerváry; see \cite{murota:2000}). Likewise, the dimension of the controllable subspace takes one value for almost all realizations, its \emph{generic dimension}, which Hosoe characterized by a graph-theoretic formula \cite{hosoe:1980}. \code{nocad} evaluates it by \cref{alg:found:krylov} on a random realization of the pattern: with probability one the generic value is attained.
+
+\subsection{The network of the state variables}\label{sec:found:network}
+
+The \emph{state network} $\G(\mA)=(\Vs,\Es)$ has the state variables as nodes and an edge $x_j\to x_i$ for every $a_{ij}\neq0$; a diagonal entry $a_{ii}\neq0$ is a self-loop. Its adjacency matrix is $\mW=\mA\T$. The \emph{system graph} $\G(\mA,\mB,\mC)$ adds the inputs $u_l$ with edges $u_l\to x_i$ for $b_{il}\neq0$ and the outputs $y_k$ with edges $x_j\to y_k$ for $c_{kj}\neq0$. A state that receives an edge from an input is a \emph{driver node}\index{driver node}, a state that sends an edge to an output a \emph{sensor node}\index{sensor node}. Paths, cycles, and strongly connected component\index{strongly connected component}s are used in their usual sense: a strongly connected component (SCC) is a maximal set of nodes that can all be reached from each other, a \emph{source} SCC receives no edge from outside, and a \emph{sink} SCC sends none. \Cref{tab:found:notation} summarizes the notation of the book.
+
+\begin{table}[htbp]\centering
+\caption{Notation of the book, the docstrings, and the code.}\label{tab:found:notation}
+{\small\begin{tabularx}{\textwidth}{@{}lXl@{}}\toprule
+Symbol & Meaning & Code \\\midrule
+$N,\ M,\ K$ & numbers of states, inputs, outputs & \code{n\_states} \\
+$\mA,\mB,\mC,\mD$ & state-space matrices; $a_{ij}\neq0$ iff $x_j$ appears in $\dot x_i$ & \code{A, B, C, D} \\
+$\mW=\mA\T$ & adjacency matrix of the state network, row $j$: successors of $x_j$ & \code{adj} \\
+$\G=(\Vs,\Es)$, $\G\T$ & state network and the reversed network & \code{adj}, \code{adj.T} \\
+$\M$ & matching: edges without common start or end node & \code{Matching} \\
+$x_i^+,\ x_i^-$ & out-copy and in-copy of $x_i$ in the bipartite representation & --- \\
+$\Dset,\ N_D$ & driver nodes and their number & \code{driver\_nodes\_} \\
+$\Sset,\ N_S$ & sensor nodes and their number & \code{sensor\_nodes\_} \\
+$\Cc_1,\dots,\Cc_p$ & strongly connected components & \code{condensation} \\
+$\ell_{ij}$ & length of the shortest path $x_i\to\cdots\to x_j$ ($\infty$ if none) & \code{geodesic\_distances} \\
+$r_{kl}=\ell_{d_l s_k}+1$ & relative degree of $y_k$ with respect to $u_l$ & \code{relative\_degree\_matrix} \\
+$\rho^C_i,\ \rho^O_i$ & control and observation depth of $x_i$ & \code{control\_depth} \\
+$\beta$ & weight of the worst case in the placement cost & \code{beta} \\
+\bottomrule\end{tabularx}}
+\end{table}
+
+\subsection{Lin's theorem}\label{sec:found:lin}
+
+Two structural defects make a system uncontrollable for all parameter values. A state is \emph{inaccessible} if no input can reach it in the system graph: its value is not influenced by the inputs at all. A set $S$ of states contains a \emph{dilation}\index{dilation} if the set $T(S)$ of nodes (states or inputs) with an edge into $S$ is smaller than $S$: $|T(S)|<|S|$. Then the $|S|$ rows of $[\mA,\mB]$ that belong to $S$ have their non-zeros in only $|T(S)|$ columns, the matrix cannot have full rank, and some combination of the states in $S$ cannot be steered independently. The simplest dilation is a star: one node $x_1$ feeding $x_2$ and $x_3$, which have no other parents (\cref{fig:found:lin}).
+
+\begin{definition}[structural controllability \cite{lin:1974,shields:1976}]
+The structured pair $(\mA,\mB)$ is structurally controllable iff (i) every state is accessible from an input in $\G(\mA,\mB)$ and (ii) $\G(\mA,\mB)$ contains no dilation, equivalently $\grank[\mA,\ \mB]=N$.
+\end{definition}
+
+Condition (ii) is a matching condition: $\grank[\mA,\mB]=N$ means that a matching in the bipartite graph between the columns (states and inputs) and the rows (states) covers every row, so that every state can be assigned a distinct parent. Lin also gave a constructive form of the theorem. A \emph{stem} is a directed path that starts at an input; a \emph{bud} is a directed cycle together with one extra edge, the \emph{distinguished edge}, that enters it from a node outside the cycle; a \emph{cactus} is a stem with buds attached to it, each bud attached through its distinguished edge to a node of the stem or of a bud attached earlier.
+
+\begin{remark}[cactus theorem]
+$(\mA,\mB)$ is structurally controllable iff the system graph is spanned by a disjoint union of cacti \cite{lin:1974}. A design found by maximum matching contains such a spanning set: its matched edges form the stems and the cycles, and an unmatched edge anchors every cycle (\cref{sec:viz:cacti}).
+\end{remark}
+
+\begin{figure}[htbp]\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[>={Stealth[length=2.2mm]}]
+  \begin{scope}
+    \node[note, font=\small, anchor=south] at (1.0,1.0) {(a) dilation};
+    \node[inp] (u) at (-0.2,0) {$u$};
+    \node[drv] (a) at (0.8,0) {x1};
+    \node[st] (b) at (1.9,0.55) {x2};
+    \node[st] (c) at (1.9,-0.55) {x3};
+    \draw[ied] (u) -- (a); \draw[ed] (a) -- (b); \draw[ed] (a) -- (c);
+    \node[note, text width=3.3cm, anchor=north] at (1.0,-0.95) {$S=\{x_2,x_3\}$, $T(S)=\{x_1\}$: $|T(S)|<|S|$};
+  \end{scope}
+  \begin{scope}[shift={(4.6,0)}]
+    \node[note, font=\small, anchor=south] at (1.0,1.0) {(b) inaccessible};
+    \node[inp] (u) at (-0.2,0) {$u$};
+    \node[drv] (a) at (0.8,0) {x1};
+    \node[st] (b) at (1.9,0) {x2};
+    \node[st] (c) at (1.35,-0.85) {x3};
+    \draw[ied] (u) -- (a); \draw[ed] (a) -- (b); \draw[ed] (c) -- (b);
+    \node[note, text width=3.3cm, anchor=north] at (1.0,-1.25) {no path from $u$ to $x_3$};
+  \end{scope}
+  \begin{scope}[shift={(9.2,0)}]
+    \node[note, font=\small, anchor=south] at (1.2,1.0) {(c) a cactus};
+    \node[inp] (u) at (-0.3,-0.3) {$u$};
+    \node[drv] (a) at (0.65,-0.3) {x1};
+    \node[st] (b) at (1.65,-0.3) {x2};
+    \node[st] (c) at (2.65,-0.3) {x3};
+    \node[bud] (d) at (1.15,0.65) {x4};
+    \node[bud] (e) at (2.15,0.65) {x5};
+    \draw[sed] (u) -- (a); \draw[sed] (a) -- (b); \draw[sed] (b) -- (c);
+    \draw[aed] (a) -- (d);
+    \draw[med] (d) to[bend left=25] (e); \draw[med] (e) to[bend left=25] (d);
+    \node[note, text width=3.5cm, anchor=north] at (1.2,-0.95) {stem $u\to x_1\to x_2\to x_3$, bud $\{x_4,x_5\}$ attached by $x_1\to x_4$};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\caption[The two defects of Lin's theorem and a cactus.]{The two defects of Lin's theorem and a cactus. (a) A dilation: two states depend on a single parent, so one input cannot steer them independently. (b) An inaccessible state: $x_3$ is not reachable from the input. (c) A cactus: a stem (blue) with a bud (a cycle of the matching, green) attached by its distinguished edge (orange, dashed); a system spanned by cacti is structurally controllable.}
+\label{fig:found:lin}
+\end{figure}
+
+Lin's two conditions are tested in linear time: a breadth-first search from the driver nodes decides accessibility, and a maximum bipartite matching between the columns and the rows of $[\mA,\mB]$ decides the generic rank (\cref{alg:found:lin}). Observability is tested on the reversed network with the outputs as inputs.
+
+\begin{algobox}{Lin's structural controllability test}{found:lin}
+\begin{algorithm}[H]
+\KwIn{zero patterns of $\mA$ ($N\times N$) and $\mB$ ($N\times M$)}
+\KwOut{\texttt{True} iff $(\mA,\mB)$ is structurally controllable}
+$\Dset\leftarrow\{i:\ b_{il}\neq0 \text{ for some } l\}$\tcp*{driver nodes}
+$R\leftarrow$ nodes reachable from $\Dset$ along the edges $x_j\to x_i$, $a_{ij}\neq0$ (breadth-first search)\;
+\lIf{$R\neq\Vs$}{\Return \texttt{False}\tcp*[f]{inaccessible states}}
+$\nu\leftarrow$ size of a maximum matching between the columns and the rows of $[\mA,\ \mB]$ (Hopcroft--Karp)\;
+\Return $\nu=N$\tcp*{no dilation}
+\end{algorithm}
+\end{algobox}
+\index{Lin's theorem}\index{structural controllability}\index{is_structurally_controllable@\code{is\_structurally\_controllable}}
+
+\begin{summarybox}{Structural controllability}
+\begin{itemize}
+\item A structured system is structurally controllable if almost all realizations of its pattern are controllable.
+\item Lin's theorem: every state accessible from an input, and $\grank[\mA,\mB]=N$ (no dilation).
+\item Equivalently, the system graph is spanned by disjoint cacti: stems from the inputs with buds attached.
+\item Both conditions are checked in $O(|\Es|\sqrt N)$ time; observability is the same test on the reversed network.
+\item Special parameter values (identical subsystems) can still destroy controllability: check numerically when symmetries are expected.
+\end{itemize}
+\end{summarybox}
+
+\section{Using it in nocad}\label{sec:found:api}
+
+The conventions of the package mirror those of the MATLAB toolbox and of the book. A network is passed as its adjacency matrix \code{adj} (a NumPy array, a SciPy sparse matrix, a NetworkX \code{DiGraph}, or a square pandas \code{DataFrame}); \code{nocad.as\_adjacency} converts any of these to a boolean sparse matrix. Functions of a \emph{network} take \code{adj}; functions of a \emph{system} take the state matrix \code{A}$\,=\,$\code{adj.T} and the input or output matrix: \code{driver\_nodes(adj)} but \code{is\_controllable(A, B)}. Nodes are numbered from zero. Estimators follow the scikit-learn style: parameters in the constructor, \code{fit(adj)} returns the estimator, results are attributes with a trailing underscore. Plotting functions take an optional \code{ax} and return the axes; layout algorithms return node positions that can be reused across panels.
+
+\begin{apibox}{nocad.is\_controllable(A, B, method="structural") / is\_observable(A, C, ...)}
+\code{method="structural"}: Lin's test on the zero patterns (exact, linear time); \code{"kalman"}: dimension of the controllable subspace of the given numerical matrices (\cref{alg:found:krylov}); \code{"generic"}: the same on a random realization of the patterns. Related functions: \code{is\_structurally\_controllable}, \code{structural\_rank}, \code{controllable\_subspace\_dimension}, \code{generic\_controllable\_dimension}, \code{pbh\_uncontrollable\_modes}, \code{adjacency\_to\_state\_matrix}.
+\end{apibox}
+
+\noindent The water tanks of \cref{sec:found:examples} are built and designed as follows:
+\pysnippet{examples/01_basics/plot_01_state_space_network.py}{tanks}
+\noindent and Lin's test is compared with the numerical test on a star:
+\pysnippet{examples/01_basics/plot_04_structural_vs_numeric.py}{lin}
+
+\subsection{Import, export and role annotations}\label{sec:found:io}
+
+Networks come from other software and results go back to it, so \code{nocad} keeps the names of the nodes and converts in both directions. A NetworkX graph, a pandas data frame or an igraph graph can be passed wherever a network is expected; its node names become the labels of every table and figure, and an estimator stores them as \code{labels\_}. Positions may be NetworkX \code{pos} dictionaries, and \code{default\_layout} offers the NetworkX layouts besides the layouts of \cref{ch:viz}. The function \code{nocad.annotate} collects in two pandas tables everything the toolbox knows about a configuration: for every node whether it is a driver or sensor node and through which input or output, its role across all maximum matchings, its driver or sensor type, its strongly connected component and level in the hierarchy, its control and observation depth and region, and its part in the cacti; for every edge whether it is matched, its class across all maximum matchings, its part in the cacti and its connection type. Every export carries these columns as attributes, so that other tools can filter and style the network by the same roles, and every file written by \code{nocad} is read back with its configuration (\cref{tab:found:formats}).
+
+\begin{table}[htbp]\centering\small
+\caption{File formats of \code{nocad.io.read} and \code{write}, chosen by the extension.}\label{tab:found:formats}
+\begin{tabularx}{\textwidth}{@{}l l c c X@{}}
+\toprule
+format & extension & read & write & typical use \\
+\midrule
+GraphML & \code{.graphml} & yes & yes & yEd, Cytoscape, NetworkX, igraph \\
+GEXF & \code{.gexf} & yes & yes & Gephi, with role colors and positions \\
+GML & \code{.gml} & yes & yes & igraph and other network tools \\
+Cytoscape JSON & \code{.cyjs} & yes & yes & Cytoscape and Cytoscape.js, with role classes and positions \\
+node-link JSON & \code{.json} & yes & yes & D3.js and web applications \\
+DOT & \code{.dot} & --- & yes & Graphviz; components of one level share a rank \\
+Pajek & \code{.net} & yes & yes & Pajek \\
+edge list & \code{.edgelist} & yes & yes & plain text with the node order in a header \\
+CSV, TSV & \code{.csv}, \code{.tsv} & yes & yes & spreadsheets; node table in \code{*\_nodes.csv} \\
+Excel & \code{.xlsx} & yes & yes & node, edge and summary sheets \\
+MATLAB & \code{.mat} & yes & yes & the NOCAD MATLAB toolbox: $\mA,\mB,\mC,\mD$ and labels \\
+NumPy & \code{.npz} & yes & yes & compact binary storage \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{apibox}{nocad.io and nocad.annotation}
+\code{read\_network(path)} and \code{write\_network(obj, path, layout="hierarchy")} (aliases of \code{io.read}, \code{io.write}); \code{from\_networkx(G, weight)}, \code{to\_networkx(adj, labels, annotate=True)}, \code{from\_igraph}, \code{to\_igraph}, \code{from\_pandas\_edgelist}, \code{to\_pandas}, \code{from\_state\_space(A, B, C, D)}, \code{from\_control(sys)} and \code{to\_control(design)} for python-control, \code{read\_mat}, \code{write\_mat}, \code{to\_dot}; \code{annotate(adj, design, drivers, sensors, centrality, robustness)} returns \code{nodes}, \code{edges} and \code{graph}; \code{InputOutputDesign.annotate()}, \code{.to\_networkx()} and \code{.write(path)} do the same for a fitted design; \code{nocad.viz.plot\_annotation(adj, column)} colors the nodes by any column.
+\end{apibox}
+
+\noindent A process network built in NetworkX is designed, annotated, exported and read back:
+\pysnippet{examples/01_basics/plot_05_interoperability.py}{interop}
+
+\section{Examples}\label{sec:found:examples}
+
+\subsection{Pipes are not state equations}
+
+Three tanks, the first feeding the other two, are read in three ways (\cref{fig:found:ex1a}). The physical topology has one edge per pipe; it contains a dilation at $h_1$ and two sinks, so two inputs and two outputs are needed. If the outflow of every tank depends on its own level, every state has a self-loop. A self-loop lets a state be matched by itself, which removes the dilation: one input at $h_1$ controls all three tanks. The two sinks remain, and with them the two outputs. If the tanks are connected vessels, the flow through a pipe depends on the levels at both ends, every pipe contributes a pair of edges, and the network becomes strongly connected: one input and one output suffice. \Cref{fig:found:ex1b} repeats the comparison for up to ten tanks. The physical reading needs an input and an output for nearly every tank, the dynamical readings need one input, and only the connected vessels also need just one output.
+
+\exfig[\textwidth]{01_basics/plot_01_state_space_network_1}[Three readings of the same three tanks.]{Three readings of the same three tanks. Left: the pipes only; middle: free outflow, every level depends on itself; right: connected vessels, flows depend on both levels. Blue arrows are inputs, vermilion arrows outputs, computed by path finding (\cref{ch:matching}).}{found:ex1a}
+
+\exfig[0.75\textwidth]{01_basics/plot_01_state_space_network_2}{Numbers of driver nodes (solid) and sensor nodes (dashed) of branching tanks: the physical topology needs an input and an output for nearly every tank, self-loops reduce the inputs to one, and connected vessels need a single input and a single output.}{found:ex1b}
+
+\subsection{Structurally controllable, numerically not always}
+
+A hub $x_1$ driving three leaves is the textbook dilation (\cref{fig:found:ex2a}, left): one input at the hub cannot control the leaves independently, and Lin's test fails. Self-loops on the leaves remove the dilation and the pattern becomes structurally controllable (right). Whether a particular realization is controllable depends on the values: when the three leaves have the same dynamics ($a_{ii}=-1$), the input acts on them identically and the controllable subspace has dimension two only, whereas distinct values ($-1,-2,-3$) give the full dimension four. \Cref{fig:found:ex2b} quantifies the effect. When the leaf dynamics are drawn from a small set of values, coincidences are frequent and many realizations are uncontrollable. With continuous random values every realization is controllable, as the generic nature of the property promises.
+
+\exfig[0.8\textwidth]{01_basics/plot_04_structural_vs_numeric_1}{A star driven from its hub is not structurally controllable (left: a dilation); with self-loops on the leaves it is (right).}{found:ex2a}
+
+\exfig[0.7\textwidth]{01_basics/plot_04_structural_vs_numeric_2}{Share of controllable realizations of the self-looped star when the leaf dynamics take one of $k$ values: coincidences make realizations uncontrollable, continuous random values never do.}{found:ex2b}
+
+\subsection{A named process network, from NetworkX and back}
+
+The process of the snippet above, a reactor with a cooling jacket and a separator whose bottom stream is recycled, has seven states named after the variables they stand for. The exact minimum needs one input, at the separator level \code{hS}, and one output, at the product concentration \code{cP}. The annotated graph that \code{design.to\_networkx()} returns carries enough information for NetworkX to draw the hierarchy on its own (\cref{fig:found:ex3a}): the multipartite layout takes the levels of the condensation from the \code{control\_level} attribute, the colors from \code{io\_role}, the thick edges from \code{control\_matched}. Every node is intermittent, since the self-loops and the recycle leave many maximum matchings. \Cref{fig:found:ex3b} shows two further columns of the table with \code{plot\_annotation} on a NetworkX layout: the control depth, which reaches four at the jacket temperature \code{TJ}, and the part of the control cactus, a stem $u_1\to$\code{hS}$\to$\code{cS}$\to$\code{cP} with the other states on buds hanging from it. For the frontal neurons of \textit{C.\,elegans} the same tables show at once that the ten critical neurons all start stems, and that the two driver nodes which are not source neurons are internal dilations.
+
+\exfig[0.62\textwidth]{01_basics/plot_05_interoperability_1}{The annotated process network drawn by NetworkX alone: layers from the \code{control\_level} attribute, colors from \code{io\_role}, matched edges (green, self-loops included) from \code{control\_matched}.}{found:ex3a}
+
+\exfig[0.95\textwidth]{01_basics/plot_05_interoperability_2}{Two columns of the annotation table drawn with \code{plot\_annotation} on a NetworkX layout: the control depth of every node (left) and its part in the control cactus (right).}{found:ex3b}
+
+\section{Further reading}\label{sec:found:reading}
+
+Kalman's paper \cite{kalman:1963} and any textbook of linear systems cover the rank tests. Lin \cite{lin:1974} introduced structural controllability for single inputs, Shields and Pearson \cite{shields:1976} extended it to several inputs, and Hosoe \cite{hosoe:1980} gave the generic dimension of the controllable subspace. Reinschke \cite{reinschke:1988} and Murota \cite{murota:2000} develop the graph and matroid theory of structured systems, and the survey of Dion, Commault and van der Woude \cite{dion:2003} collects the generic properties of structured systems and their graph characterizations. The role of the balance equations in the structure of process models is explained by Hangos and Cameron \cite{hangos:2001}.

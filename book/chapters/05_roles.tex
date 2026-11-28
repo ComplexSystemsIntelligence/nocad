@@ -1,0 +1,164 @@
+\chapter{Node roles, control profiles and robustness}\label{ch:roles}
+\begin{roadmap}
+A network usually has many maximum matchings, so a design is one choice among many. This chapter asks what all the choices have in common: which nodes are driver nodes in every minimum design, which in none, and which edges every design needs. The answers come from alternating paths in the bipartite graph and take linear time. Two further questions follow: why a network needs its driver nodes at all (the control profile and the driver types of a design), and what happens to a design when a state variable fails (node-removal robustness).
+\end{roadmap}
+
+\section{Problem and idea}\label{sec:roles:problem}
+
+The four-node example of \cref{fig:matching:ex1b} has two maximum matchings with different driver nodes. In general the number of maximum matchings grows exponentially with the size of the network, and enumerating them is out of the question beyond toy examples \cite{uno:1997}. All maximum matchings are, however, connected by simple exchanges. If $x_u$ is unmatched and an edge $x_j\to x_u$ leaves a node $x_j$ that is matched to $x_v$, then replacing $x_j\to x_v$ by $x_j\to x_u$ gives another maximum matching in which $x_v$ is unmatched instead of $x_u$ (\cref{fig:roles:swap}). Repeating the exchange walks along an \emph{alternating path} $x_u^-,x_j^+,x_v^-,\dots$ that uses non-matching and matching edges in turn. The symmetric difference of two maximum matchings consists of exactly such even alternating paths and of alternating cycles \cite{hopcroft:1973}, so a single maximum matching and a search for alternating paths reveal every node that can be unmatched and every edge that can be matched.
+
+\begin{figure}[htbp]\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[>={Stealth[length=2.2mm]}]
+  \begin{scope}
+    \node[note, font=\small, anchor=south] at (1.1,1.0) {(a) one maximum matching};
+    \node[st] (j) at (0,0) {xj}; \node[st] (v) at (2.2,0.55) {xv}; \node[drv] (u) at (2.2,-0.55) {xu};
+    \draw[med] (j) -- (v); \draw[ed] (j) -- (u);
+    \node[note, anchor=north] at (1.1,-1.0) {$x_u$ unmatched: driver node};
+  \end{scope}
+  \draw[-{Latex[length=3mm]}, thick, fcgray] (3.2,0) -- (4.3,0) node[midway, above, note] {exchange};
+  \begin{scope}[shift={(5.1,0)}]
+    \node[note, font=\small, anchor=south] at (1.1,1.0) {(b) another maximum matching};
+    \node[st] (j) at (0,0) {xj}; \node[drv] (v) at (2.2,0.55) {xv}; \node[st] (u) at (2.2,-0.55) {xu};
+    \draw[ed] (j) -- (v); \draw[med] (j) -- (u);
+    \node[note, anchor=north] at (1.1,-1.0) {$x_v$ unmatched instead};
+  \end{scope}
+  \begin{scope}[shift={(10.0,0.55)}]
+    \node[note, font=\small, anchor=south] at (0.9,0.45) {(c) alternating path in $\mathcal{B}(\G)$};
+    \tikzset{bp/.style={circle, fill=fcgray!45, minimum size=2.6mm, inner sep=0pt}}
+    \node[bp, label={[font=\scriptsize]left:$x_j^+$}] (jp) at (0,0) {};
+    \node[bp, label={[font=\scriptsize]right:$x_v^-$}] (vm) at (1.8,0) {};
+    \node[bp, fill=fcblue, label={[font=\scriptsize]right:$x_u^-$}] (u) at (1.8,-0.9) {};
+    \draw[thick, fcgray, densely dashed] (u) -- (jp);
+    \draw[line width=1.6pt, fcgreen] (jp) -- (vm);
+    \node[note, anchor=north, text width=3.4cm] at (0.9,-1.25) {free $x_u^-$, a non-matching and a matching edge: $x_v^-$ can be free};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\caption[Exchanging a matched edge moves the driver node.]{Exchanging a matched edge moves the driver node. (a) $x_j$ is matched to $x_v$ and also points to the unmatched node $x_u$. (b) Exchanging the two edges keeps the size of the matching and frees $x_v$. (c) The same step in the bipartite representation is an even alternating path from the free in-copy $x_u^-$.}
+\label{fig:roles:swap}
+\end{figure}
+
+The same exchanges explain which edges matter. An edge that lies in every maximum matching cannot be lost without losing a matched node: it is critical for controllability. An edge that lies in no maximum matching can be removed without any consequence for the minimum number of inputs. The \emph{reasons} for driver nodes are a different matter: a node without parents needs an input whatever else happens, whereas a dilation (more children than parents) can be cured by adding connections. Finally, a design that is minimal in the number of inputs is usually fragile: losing one state variable on a stem can disconnect the rest of the stem from its input.
+
+\section{Theory}\label{sec:roles:theory}
+
+\subsection{Node roles}\label{sec:roles:nodes}
+
+Following Jia et al. \cite{jia:2013}, a node is \emph{critical} if it is unmatched in every maximum matching (a driver node of every minimum design), \emph{redundant} if it is matched in every maximum matching, and \emph{intermittent} otherwise.
+
+\begin{proposition}\label{prop:roles:nodes}
+Let $\M$ be a maximum matching of $\G$ that is not perfect. (a) A node is critical iff it has no incoming edge. (b) A node is unmatched in some maximum matching iff it is unmatched in $\M$ or can be reached from an unmatched node of $\M$ by an even alternating path $x_u^-,x_{j_1}^+,x_{v_1}^-,x_{j_2}^+,x_{v_2}^-,\dots$ in $\mathcal{B}(\G)$, in which the steps $x^-\to x^+$ follow non-matching edges and the steps $x^+\to x^-$ matching edges.
+\end{proposition}
+\begin{proof}
+(a) A node without incoming edges can never be matched. If $x_i$ has a parent $x_j$ and is unmatched, either $x_j^+$ is free, and $x_j\to x_i$ can be added, contradicting maximality, or $x_j$ is matched to some $x_v$, and the exchange of \cref{fig:roles:swap} gives a maximum matching in which $x_i$ is matched. (b) Exchanging along an even alternating path from a free in-copy frees its last in-copy and keeps the size, which proves sufficiency. Conversely, if $x_v$ is unmatched in a maximum matching $\M'$ and matched in $\M$, the component of $\M\oplus\M'$ that contains $x_v^-$ is an even alternating path that ends at $x_v^-$ and starts at an in-copy that is free in $\M$ \cite{hopcroft:1973}.
+\end{proof}
+
+\noindent The search of (b) is a breadth-first search over the in-copies and takes $O(|\Es|)$ time; with a perfect matching a single driver node suffices and, by the convention $N_D=\max(N-|\M|,1)$, every node may be it, so all nodes are intermittent. Jia et al. observed that networks of the same density can be controlled in two modes \cite{jia:2013}: a \emph{centralized} mode\index{control modes}, in which most nodes are redundant and the few driver nodes are almost fixed, and a \emph{distributed} mode, in which most nodes are intermittent and the driver nodes can be chosen almost freely.
+
+\subsection{Edge classes}\label{sec:roles:edges}
+
+Liu, Slotine and Barabási classified the edges in the same way \cite{liu:2011:nature}: an edge is \emph{critical} if it belongs to every maximum matching (its removal increases the number of driver nodes), \emph{redundant} if it belongs to none (its removal never changes the minimum driver sets), and \emph{ordinary} otherwise. Orient the bipartite graph so that non-matching edges point from out-copies to in-copies, $x_j^+\to x_i^-$, and matching edges from in-copies to out-copies. Tassa \cite{tassa:2012} showed that an edge lies in some maximum matching iff it is matched, or both its ends lie in one strongly connected component of the oriented graph (an alternating cycle), or it lies on an even alternating path from a free vertex; a matched edge is missing from some maximum matching under the same conditions. One strongly connected components computation and two reachability searches therefore classify all edges in $O(N+|\Es|)$ time (\cref{alg:roles:edges}).
+
+\begin{algobox}{Node roles and edge classes}{roles:edges}
+\begin{algorithm}[H]
+\KwIn{network $\G$}
+\KwOut{role of every node, class of every edge}
+$\M\leftarrow$ a maximum matching (Hopcroft--Karp)\;
+\tcp{node roles}
+critical $\leftarrow$ nodes with zero in-degree\;
+$F\leftarrow$ in-copies reachable from free in-copies by even alternating paths (BFS)\;
+intermittent $\leftarrow F\setminus$ critical; redundant $\leftarrow$ the rest\tcp*{all intermittent if $\M$ is perfect}
+\tcp{edge classes}
+orient $\mathcal{B}(\G)$: non-matching edges $x^+\to x^-$, matching edges $x^-\to x^+$\;
+compute its strongly connected components and the vertices reachable from free out-copies or reaching free in-copies\;
+\ForEach{edge $e$}{
+  alt $\leftarrow$ ends of $e$ in one component, or $e$ on an alternating path from a free vertex\;
+  class $\leftarrow$ \lIf{$e\in\M$}{(alt ? ordinary : critical)} \lElse{(alt ? ordinary : redundant)}
+}
+\end{algorithm}
+\end{algobox}
+\index{node roles}\index{edge classes}\index{node_roles@\code{node\_roles}}\index{edge_classes@\code{edge\_classes}}
+
+\subsection{Why driver nodes are needed: control profiles and driver types}\label{sec:roles:profiles}
+
+Ruths and Ruths \cite{ruths:2014} attributed the driver nodes of a network to three structures: \emph{source nodes}, which have no parents; \emph{external dilations}, a surplus of sink nodes (no children) over source nodes, which cannot all be matched to distinct parents; and \emph{internal dilations}, which account for the rest. With $N_s$ source and $N_t$ sink nodes,
+\begin{equation}
+N_e=\max(0,N_t-N_s),\qquad N_i=N_D-N_s-N_e,\qquad (\eta_s,\eta_e,\eta_i)=\frac{(N_s,N_e,N_i)}{N_D},
+\label{eq:roles:profile}
+\end{equation}
+and the \emph{control profile}\index{control profile} $(\eta_s,\eta_e,\eta_i)$ places every network in a triangle. Networks in the source corner need inputs because nothing influences parts of them; networks in the dilation corners need them because of bottlenecks, which additional connections can remove. Ruths and Ruths found that networks from the same domain tend to have similar profiles and that common random network models do not produce profiles dominated by external dilations \cite{ruths:2014}.
+
+The MATLAB toolbox classifies the driver nodes of a particular design in the same spirit \cite{nocad:matlab}: a driver node is of type \emph{source} if it has no incoming edge, \emph{external} if it has no outgoing edge, \emph{internal} if it belongs to an internal dilation, and \emph{inaccessible} otherwise. To test for an internal dilation, the MATLAB code grows the parents $P$ of the driver node and their children $Q$ alternately (children of the parents, parents of the children) until they no longer change; the closure is the connected component of the driver's in-copy in $\mathcal{B}(\G)$, and $|Q|>|P|$ means that it has more in-copies than out-copies, a dilation. A component can, however, be balanced as a whole and still contain a dilation, so \code{nocad} also classifies a driver node as internal if some maximum matching leaves it unmatched: by Kőnig's theorem it then belongs to a set of states with fewer parents than members. The remaining type collects the driver nodes that exist for accessibility only, such as those that path finding places in source components that are cycles. Sensor types are the driver types of the reversed network.
+
+\subsection{Robustness against the loss of a state variable}\label{sec:roles:robustness}
+
+A sensor can fail, a valve can stick, a unit can be taken off line: in the network, a node disappears with its edges and with the input or output attached to it. A configuration is \emph{robust} against the loss of $x_v$ if the damaged system, with the remaining driver nodes, is still structurally controllable; its \emph{robustness}\index{robustness} is the share of the $N$ single-node removals it survives, and the nodes whose removal destroys controllability are its \emph{critical nodes}\index{critical node} (the \code{robust} function of the MATLAB toolbox). Each test is one application of Lin's theorem, so the full evaluation takes $N$ matchings, $O(N|\Es|\sqrt N)$ time. Losing a node on a stem cuts the stem, and the nodes behind the cut must then be reached in another way; a minimal design, in which every stem is the only route to its nodes, is typically fragile, and every additional driver node can create an alternative route. Edge removal is evaluated in the same way.
+
+\begin{summarybox}{Roles, profiles and robustness}
+\begin{itemize}
+\item Critical nodes (driver nodes of every minimum design) are exactly the nodes without parents; intermittent nodes are found from one maximum matching by an even-alternating-path search; all nodes are intermittent if the matching is perfect.
+\item Edge classes follow from the strongly connected components of the oriented bipartite graph (Tassa): critical edges are in every maximum matching, redundant edges in none.
+\item The control profile splits $N_D$ into source nodes, external and internal dilations; driver types explain the driver nodes of a given design.
+\item Robustness is the share of single-node removals after which Lin's conditions still hold; extra driver nodes create alternative routes.
+\end{itemize}
+\end{summarybox}
+
+\section{Using it in nocad}\label{sec:roles:api}
+
+\begin{apibox}{roles, profiles and robustness}
+\code{node\_roles(adj)} returns an array of \code{"critical"}, \code{"intermittent"}, \code{"redundant"}; \code{edge\_classes(adj)} a dictionary from \code{(start, end)} to \code{"critical"}, \code{"ordinary"}, \code{"redundant"}; \code{all\_maximum\_matchings(adj)} enumerates the matchings of small networks for checking; \code{control\_profile(adj)} and \code{observation\_profile(adj)} return $\eta_s,\eta_e,\eta_i$ and the counts; \code{driver\_types(A, B)} and \code{sensor\_types(A, C)} return boolean masks per type; \code{node\_removal\_robustness(adj, drivers, sensors)} returns \code{controllable}, \code{control\_robustness}, \code{control\_critical} and their observability counterparts; \code{edge\_removal\_robustness} and \code{robustness\_table} complete the set.
+\end{apibox}
+
+\begin{apibox}{maps in nocad.viz}
+\code{plot\_node\_roles}, \code{plot\_edge\_classes}, \code{plot\_control\_profiles(profiles, groups)} (ternary diagram), \code{plot\_robustness\_map(adj, result, drivers)}.
+\end{apibox}
+
+\noindent Roles from one maximum matching:
+\pysnippet{examples/03_roles_robustness/plot_01_node_roles.py}{roles}
+\noindent Control profiles of the bundled networks:
+\pysnippet{examples/03_roles_robustness/plot_02_control_profiles.py}{profiles}
+\noindent Driver and sensor types of a design:
+\pysnippet{examples/03_roles_robustness/plot_03_driver_types.py}{types}
+\noindent Robustness of two configurations of the NOCAD example:
+\pysnippet{examples/03_roles_robustness/plot_04_robustness.py}{robust}
+
+\section{Examples}\label{sec:roles:examples}
+
+\subsection{Node roles and the two control modes}
+
+A random network with 30 nodes and mean degree 1.8 needs six driver nodes (\cref{fig:roles:ex1a}). Three of them are critical, the nodes without parents; five further nodes are intermittent, and any three of them complete a minimum design; the remaining 22 nodes are redundant and never need an input. One maximum matching chooses $x_1$, $x_4$, $x_7$, $x_{18}$, $x_{25}$ and $x_{26}$.
+
+\exfig[0.62\textwidth]{03_roles_robustness/plot_01_node_roles_1}{Node roles of a random network with 30 nodes: critical nodes (vermilion) need an input in every minimum design, intermittent nodes (blue) in some, redundant nodes (gray) in none.}{roles:ex1a}
+
+\Cref{fig:roles:ex1b} repeats the classification for Erdős--Rényi networks with 300 nodes, eight networks per density. Sparse networks have many critical nodes and a moderate share of redundant ones. Between mean degrees of about 3.5 and 6 the networks of the same density split into the two modes of Jia et al.: in some almost all nodes are redundant (centralized), in others almost none (distributed). The densest networks have a perfect matching and are all distributed.
+
+\exfig[0.62\textwidth]{03_roles_robustness/plot_01_node_roles_2}{Shares of redundant and critical nodes of Erdős--Rényi networks (300 nodes, one dot per network) against the mean degree: the bimodality of the redundant share.}{roles:ex1b}
+
+\subsection{Control profiles}
+
+The bundled networks of the NOCAD study occupy different parts of the triangle (\cref{fig:roles:ex2a}). The \textit{E.\,coli} transcription network is controlled through its sources ($\eta_s=0.99$, 314 driver nodes), the neural networks of \textit{C.\,elegans} and of the macaque cortex mainly through sources as well. The yeast network and the food webs \textit{grass} and \textit{ythan} are dominated by external dilations ($\eta_e=0.82$ and $0.74$), the electronic circuits \textit{s208}, \textit{s420} and \textit{s838} by internal dilations ($\eta_i\approx0.7$). The dolphin network is stored with one direction per tie and therefore has many source nodes. The state matrices of the dynamical benchmarks of Set III have non-zero diagonals and a perfect matching; their single driver node counts as an internal dilation by the convention $N_D=\max(N-|\M|,1)$, which puts them all in the internal corner.
+
+\exfig[0.62\textwidth]{03_roles_robustness/plot_02_control_profiles_1}{Control profiles of the bundled networks in the triangle of source nodes, external and internal dilations.}{roles:ex2a}
+
+Random networks move from the source corner toward the internal corner as the density grows (\cref{fig:roles:ex2b}): Erdős--Rényi networks with mean degree 0.8 have $\eta_s=0.86$, with mean degree 3 still $0.68$, and with mean degree 6 they have a perfect matching. Their external share is zero, because sources and sinks are equally frequent; heterogeneous (scale-free) networks of mean degree 6 develop a small external share ($\eta_e=0.13$), but neither model reaches the external corner of the food webs, in line with the observation of Ruths and Ruths.
+
+\exfig[0.62\textwidth]{03_roles_robustness/plot_02_control_profiles_2}{Control profiles of Erdős--Rényi and scale-free networks with 300 nodes; labels give the mean degree.}{roles:ex2b}
+
+\subsection{Driver types of a design}
+
+The single driver node $x_8$ of the NOCAD example is a source. A path-finding design of a random network with 60 nodes and mean degree 1.5 has 14 driver nodes: eight sources, four external ones (three of them isolated nodes, which are sources as well) and five internal ones. \Cref{fig:roles:ex3} shows how the types change with the density: source drivers dominate at every density, external drivers matter only in very sparse networks, and internal ones peak near mean degree 1.5. No driver of the inaccessible type appears, because source components that are cycles are rare in Erdős--Rényi networks; in the heat exchanger network of \cref{ch:applications}, by contrast, the single driver node exists for accessibility only.
+
+\exfig[0.62\textwidth]{03_roles_robustness/plot_03_driver_types_1}{Driver types of path-finding designs of Erdős--Rényi networks (200 nodes, three networks per point) against the mean degree, relative to $N$; isolated nodes count as source and external.}{roles:ex3}
+
+\subsection{Robustness}
+
+With the single driver $x_8$, the NOCAD example survives the loss of only three of its nine states (\cref{fig:roles:ex4a}, left): $x_1$, $x_2$, $x_4$, $x_6$, $x_7$ and $x_8$ are critical. Adding the driver $x_4$, the improvement proposed in the NOCAD manual, raises the robustness to five of nine; $x_2$, $x_4$, $x_7$ and $x_8$ remain critical. On the heat exchanger network (\cref{fig:roles:ex4b}) the drivers added by GDFCMSA to lower the largest control depth from seven to one also raise the robustness, from 36\% with one driver to 73--77\% with seven or eight additional drivers. The increase is not monotone: the placement optimizes the depth, not the robustness, and the two criteria agree only on average.
+
+\exfig[0.9\textwidth]{03_roles_robustness/plot_04_robustness_1}{Robustness maps of the NOCAD example with the driver $x_8$ (left) and the drivers $x_4$, $x_8$ (right): nodes whose loss destroys controllability (critical nodes) are vermilion, nodes whose loss is tolerated green; driver nodes are ringed.}{roles:ex4a}
+
+\exfig[0.6\textwidth]{03_roles_robustness/plot_04_robustness_2}{Heat exchanger network: share of tolerated node removals and largest control depth against the number of drivers added by GDFCMSA.}{roles:ex4b}
+
+\section{Further reading}\label{sec:roles:reading}
+
+Node roles and the bimodality of control are due to Jia et al. \cite{jia:2013}, edge classes to Liu, Slotine and Barabási \cite{liu:2011:nature}; Tassa \cite{tassa:2012} gives the linear-time characterization of the edges that belong to some maximum matching, and Uno \cite{uno:1997} an algorithm that enumerates all maximum matchings. Control profiles are from Ruths and Ruths \cite{ruths:2014}; the review of Liu and Barabási \cite{liu:2016:rmp} surveys these and many related results, and Pósfai et al. \cite{posfai:2013} study how degree correlations change the number of driver nodes. The driver and sensor types and the robustness test come from the NOCAD MATLAB toolbox \cite{nocad:matlab,leitold:2020:book}.

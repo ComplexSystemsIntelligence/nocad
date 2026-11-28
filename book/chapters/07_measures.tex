@@ -1,0 +1,123 @@
+\chapter{Measures for system characterization}\label{ch:measures}
+\begin{roadmap}
+Comparing systems requires numbers. The second module of the NOCAD toolbox computes about fifty measures from the state-space matrices of a system: network-level values, node centralities, control and observe centrality, the types of the driver and sensor nodes, and similarity measures of drivers, sensors and edges built on reachability. This chapter defines them, states what they measure in terms of controllability and observability, and shows how \code{nocad} returns them as tables.
+\end{roadmap}
+
+\section{Problem and idea}\label{sec:measures:problem}
+
+The NOCAD papers relate the structure of a system to the effort of controlling and observing it \cite{leitold:2017:connection,leitold:2019:nocad}: how many inputs and outputs it needs, how far the states are from them, and how evenly the inputs share the work. Measures of complex networks answer part of these questions, provided that they are computed on the right network (the network of the state variables, $\mW=\mA\T$) and interpreted with the direction of the edges in mind. The toolbox therefore organizes its measures in four groups, from the whole system down to single edges, and returns them in a form that can be compared across systems (\cref{fig:measures:groups}).
+
+\begin{figure}[htbp]\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[font=\small, node distance=4mm and 5mm,
+  g/.style={result, text width=31mm, minimum height=24mm, align=left, font=\footnotesize}]
+  \node[data, text width=16mm, minimum width=18mm] (in) {$\mA,\mB,\mC,\mD$};
+  \node[block, right=of in, text width=21mm, minimum width=22mm] (net) {network $\mW=\mA\T$, drivers, sensors};
+  \node[g, right=9mm of net, yshift=15mm] (sys) {\textbf{system}\\ size, density, diameter, centralization, assortativity, self-loops and symmetric edges, relative degree};
+  \node[g, right=of sys] (node) {\textbf{nodes}\\ degrees, closeness, betweenness, PageRank, control and observe centrality, driver and sensor types};
+  \node[g, below=of sys] (conf) {\textbf{configuration}\\ controlling and observing matrices, driver and sensor similarity};
+  \node[g, right=of conf] (edge) {\textbf{edges}\\ edge betweenness, endpoint similarity, edge similarity};
+  \draw[arrow] (in) -- (net);
+  \draw[arrow] (net.east) -- ++(4mm,0) |- (sys.west);
+  \draw[arrow] (net.east) -- ++(4mm,0) |- (conf.west);
+  \draw[arrow] (sys) -- (node); \draw[arrow] (conf) -- (edge);
+\end{tikzpicture}
+\end{adjustbox}
+\caption[The four groups of measures.]{The four groups of measures of the system characterization module; \code{measures\_tables} returns the system values, the node values and the edge values as three tables.}
+\label{fig:measures:groups}
+\end{figure}
+
+\section{Theory}\label{sec:measures:theory}
+
+\subsection{System-level measures}\label{sec:measures:system}
+
+With $d_i^{\rm in}$ and $d_i^{\rm out}$ the in- and out-degrees of $x_i$ without self-loops and $d_i=d_i^{\rm in}+d_i^{\rm out}$, the toolbox computes:
+\begin{itemize}
+\item the \emph{density} $|\Es|/N^2$, counting self-loops as possible edges;
+\item the \emph{diameter}, the largest finite distance $\ell_{ij}$;
+\item the \emph{degree variance} of the $d_i$ and Freeman's \emph{degree centralization} $\sum_i(d_{\max}-d_i)/\bigl((N-1)(N-2)\bigr)$ \cite{freeman:1978}, which is one for a star and zero for a regular network;
+\item four \emph{degree assortativities} $r_{\rm in,in}$, $r_{\rm in,out}$, $r_{\rm out,out}$, $r_{\rm out,in}$: Pearson correlations, over the edges, between a degree of the start node and a degree of the end node \cite{newman:2002,newman:2003};
+\item the shares of nodes with a self-loop and of edges whose reverse edge exists (the connection dynamics of \cref{ch:connection});
+\item the \emph{relative degree} of the configuration, $r=\max_k\min_l\ell_{d_l s_k}$: every sensor node is assigned to its closest driver node and the worst sensor decides \cite{leitold:2018:sensors}.
+\end{itemize}
+
+\subsection{Node centralities}\label{sec:measures:nodes}
+
+Besides the degrees and Scott's normalized degree $d_i/(2(N-1))$, the toolbox computes three classical centralities on the directed network. The \emph{closeness} of $x_i$ is corrected for the nodes it cannot reach,
+\begin{equation}
+C^{\rm out}_i=\frac{|R^{\rm out}_i|}{N-1}\cdot\frac{|R^{\rm out}_i|}{\sum_{j\in R^{\rm out}_i}\ell_{ij}},
+\label{eq:measures:closeness}
+\end{equation}
+where $R^{\rm out}_i$ is the set of nodes reachable from $x_i$; in-closeness uses the nodes that reach $x_i$ \cite{freeman:1978}. The \emph{betweenness} of a node counts the shortest paths through it \cite{freeman:1977}, and \emph{PageRank} \cite{brin:1998} is the stationary distribution of a random walk with teleportation, reported in percent as in the MATLAB code. Out-closeness and betweenness measure how quickly and how centrally a node distributes the effect of an input, in-closeness how quickly it collects the information a sensor needs.
+
+\subsection{Control and observe centrality}\label{sec:measures:centrality}
+
+Liu, Slotine and Barabási \cite{liu:2012:centrality} defined the \emph{control centrality}\index{control centrality} of a node as the dimension of the subspace that an input acting on it alone can control, the generic rank of $[\bb_i,\mA\bb_i,\dots,\mA^{N-1}\bb_i]$ with $\bb_i$ the $i$-th unit vector. Hosoe's theorem\index{Hosoe's theorem} \cite{hosoe:1980} gives it a graph meaning: the generic dimension of the controllable subspace is the largest number of edges in a subgraph made of a stem from the input and of disjoint cycles that the input reaches. Observe centrality is the same quantity on the reversed network. \code{nocad} computes both from random realizations of the pattern with the orthogonal Krylov iteration of \cref{alg:found:krylov}, which returns the generic value with probability one.
+
+\begin{proposition}\label{prop:measures:centrality}
+The control centrality of $x_i$ is at most the number $|R^{\rm out}_i|$ of nodes that $x_i$ reaches (itself included), with equality if every node has a self-loop.
+\end{proposition}
+\begin{proof}
+States that the input cannot reach are not influenced by it, which gives the bound. If every node has a self-loop, the path from $x_i$ to itself is a stem of length zero and every other reachable node carries a cycle of its own, its self-loop, reached by the input; this subgraph covers all reachable nodes, so by Hosoe's theorem the generic dimension is $|R^{\rm out}_i|$.
+\end{proof}
+
+\noindent Without self-loops the gap between reach and control centrality measures the dilations on the way: in a tree only one root-to-leaf path can be a stem, so the root controls as many dimensions as the longest path has nodes, however many nodes it reaches. The MATLAB toolbox computed the structural rank of the numerically formed Kalman matrix; that value is an upper bound of the generic rank and can exceed it (\code{method="sprank"} reproduces it): for the NOCAD example without $x_8$ and with the input at $x_4$, the structural rank of the Kalman matrix is eight, the generic dimension seven.
+
+\subsection{Similarity of drivers, sensors and edges}\label{sec:measures:similarity}
+
+The NOCAD toolbox introduced three similarity measures built on reachability and the Jaccard index $J(X,Y)=|X\cap Y|/|X\cup Y|$ \cite{jaccard:1901}. Let $X_a$ be the set of states that driver node $d_a$ influences and $\ell_{ia}+1$ the number of derivations after which its input appears in $x_i$. The \emph{driver similarity}\index{driver similarity} of two driver nodes is
+\begin{equation}
+s(d_a,d_b)=J(X_a,X_b)\cdot\Bigl(1-\frac{\sum_{i\in X_a\cap X_b}|\ell_{ia}-\ell_{ib}|}{|X_a\cap X_b|\,\ell_{\max}}\Bigr),
+\label{eq:measures:driversim}
+\end{equation}
+the overlap of what they control, weighted by the agreement of the delays; two driver nodes with similarity close to one duplicate each other's work. Sensor similarity is the same on the reversed network. The \emph{endpoint similarity}\index{endpoint similarity} of an edge $x_j\to x_i$ is the product $J(R^{\rm out}_j,R^{\rm out}_i)\,J(R^{\rm in}_j,R^{\rm in}_i)$; it is one for edges inside a strongly connected component, whose endpoints reach and are reached by the same nodes, and low for edges at which what can be reached, or what reaches, changes much. The \emph{edge similarity} of two edges multiplies the Jaccard indices of the four corresponding sets of their endpoints; groups of similar edges mark redundant parts of a network, dissimilar edges the bridges that carry a unique share of the influence. The \emph{controlling} and \emph{observing} matrices list the number of derivations $\ell+1$ between every driver (sensor) node and every state.
+
+\begin{summarybox}{Measures}
+\begin{itemize}
+\item System: density, diameter, degree variance and centralization, four assortativities, shares of self-loops and symmetric edges, relative degree of the configuration.
+\item Nodes: degrees, closeness corrected for reachability, betweenness, PageRank, control and observe centrality, driver and sensor types.
+\item Control centrality is bounded by the reach of the node and equals it when every node has a self-loop; it is computed as a generic rank, not as the structural rank of a numerical Kalman matrix.
+\item Similarities: Jaccard indices of reachable sets, weighted by delays for drivers and sensors; endpoint and edge similarities for edges.
+\end{itemize}
+\end{summarybox}
+
+\section{Using it in nocad}\label{sec:measures:api}
+
+\begin{apibox}{nocad.measures}
+\code{measures\_tables(A, B, C, D, labels, config)} returns \code{system}, \code{nodes} and \code{edges} tables; \code{system\_measures} returns the same values in the nested structure of the MATLAB function \code{matricesToStruct}; \code{get\_config(**flags)} switches individual measures off. Single measures: \code{density}, \code{degree\_in}, \code{degree\_out}, \code{degree}, \code{degree\_scott}, \code{degree\_variance}, \code{degree\_freeman}, \code{pearson\_dir}, \code{percent\_loop\_sym}, \code{closeness\_centrality}, \code{node\_betweenness}, \code{edge\_betweenness}, \code{pagerank}, \code{reachability}, \code{driver\_similarity}, \code{sensor\_similarity}, \code{endpoint\_similarity}, \code{edge\_similarity}; \code{nocad.control\_centrality(A, nodes, method)} and \code{nocad.observe\_centrality}.
+\end{apibox}
+
+\noindent The tables of the NOCAD example:
+\pysnippet{examples/05_measures/plot_01_network_measures.py}{tables}
+\noindent Control centrality against reach:
+\pysnippet{examples/05_measures/plot_02_control_centrality.py}{centrality}
+\noindent The similarity measures:
+\pysnippet{examples/05_measures/plot_03_similarity.py}{similarity}
+
+\section{Examples}\label{sec:measures:examples}
+
+\subsection{Network and node measures}
+
+The nine-state example has 15 edges, density $15/81\approx0.185$, diameter four, degree variance 2.67, Freeman centralization 0.43 and 40\% symmetric edges, the values printed in the NOCAD manual; its relative degree is four (the sensor $x_1$ is four edges from the driver $x_8$). The node table (\cref{fig:measures:ex1a}) shows $x_4$ as the most central node by degree and closeness and, with $x_2$, by betweenness, whereas PageRank, which accumulates along the edges, favors the sink cycle $\{x_1,x_2,x_3\}$. The control centrality of the driver $x_8$ is nine, the observe centralities of the sensors $x_1$ and $x_9$ are seven and six. For Erdős--Rényi networks (\cref{fig:measures:ex1b}) the diameter peaks near mean degree 1.5, where the long chains of the emerging giant component appear, and falls afterward.
+
+\exfig[0.72\textwidth]{05_measures/plot_01_network_measures_1}{Normalized node centralities of the NOCAD example: Scott's degree, closeness, betweenness and PageRank.}{measures:ex1a}
+
+\exfig[0.6\textwidth]{05_measures/plot_01_network_measures_2}{Density, diameter and Freeman centralization of Erdős--Rényi networks with 100 nodes against the mean degree.}{measures:ex1b}
+
+\subsection{Control centrality}
+
+In the binary tree of seven nodes, the root reaches all seven nodes but controls only three dimensions, the nodes of one root-to-leaf path; each inner node reaches three and controls two. On a random network with 80 nodes (\cref{fig:measures:ex2}) control centrality equals reach for only 36\% of the nodes and stays far below it for the nodes that reach most (at most 17 controlled dimensions against up to 47 reached nodes). With a self-loop on every node the two coincide for every node, as \cref{prop:measures:centrality} states. The single driver of the heat exchanger network has control centrality 22, the full state dimension.
+
+\exfig[0.9\textwidth]{05_measures/plot_02_control_centrality_1}{Control centrality against the number of reachable nodes for a random network with 80 nodes, without (left) and with (right) self-loops on every node; the dashed line is equality.}{measures:ex2}
+
+\subsection{Similarities}
+
+With the drivers $x_4$, $x_6$ and $x_8$, the first two are the most similar pair (0.81; \cref{fig:measures:ex3a}): $x_4$ and $x_6$ lie on the same cycle and reach the same states with similar delays, whereas $x_8$ reaches the same states one step later. The edge similarity matrix groups the edges of each cycle into blocks. The endpoint similarities (\cref{fig:measures:ex3b}) are one on the edges of the two cycles and lowest on the edges into $x_7$ (0.20), into $x_2$ (0.21) and from the source $x_8$ (0.22), the places where reachability changes most.
+
+\exfig[0.9\textwidth]{05_measures/plot_03_similarity_1}{Driver similarity of the drivers $x_4$, $x_6$, $x_8$ (left) and edge similarity of all edges of the NOCAD example (right).}{measures:ex3a}
+
+\exfig[0.6\textwidth]{05_measures/plot_03_similarity_2}{Endpoint similarity of the edges of the NOCAD example (color and width).}{measures:ex3b}
+
+\section{Further reading}\label{sec:measures:reading}
+
+The measures and their use in the NOCAD studies are described in \cite{leitold:2019:nocad,leitold:2020:book}. Centralities are due to Freeman \cite{freeman:1977,freeman:1978} and Brin and Page \cite{brin:1998}, assortativity to Newman \cite{newman:2002}; Barabási's textbook \cite{barabasi:2016} covers these measures in the context of network science. Control centrality is from \cite{liu:2012:centrality}, its graph characterization from Hosoe \cite{hosoe:1980}.

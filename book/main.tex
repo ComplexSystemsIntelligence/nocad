@@ -1,0 +1,40 @@
+\documentclass[11pt,a4paper,twoside,openright]{book}
+\input{preamble}
+\newcommand{\fcversion}{1.0}
+\newcommand{\fcdate}{November 2026}
+\addbibresource{references.bib}
+\hypersetup{pdftitle={Network-Based Controllability and Observability Analysis in Python},pdfauthor={J\'anos Abonyi, D\'aniel Leitold, \'Agnes Vathy-Fogarassy},pdfsubject={The nocad toolbox},pdfkeywords={structural controllability, observability, maximum matching, driver nodes, sensor placement, network science, Python}}
+\begin{document}
+\pagenumbering{alph}
+\includepdf[pages=1,pagecommand={\thispagestyle{empty}}]{cover/cover.pdf}
+\cleardoublepage
+\frontmatter
+\input{titlepage}
+\cleardoublepage
+\input{chapters/00_preface}
+\cleardoublepage
+\tableofcontents
+\cleardoublepage
+\listoffigures
+\mainmatter
+\input{chapters/01_introduction}
+\input{chapters/02_foundations}
+\input{chapters/03_matching}
+\input{chapters/04_visualization}
+\input{chapters/05_roles}
+\input{chapters/06_connection}
+\input{chapters/07_measures}
+\input{chapters/08_placement}
+\input{chapters/09_applications}
+\appendix
+\input{chapters/A_api}
+\input{chapters/B_migration}
+\input{chapters/C_examples}
+\backmatter
+\printbibliography[heading=bibintoc]
+\printindex
+% the back cover goes on a left-hand (even) page
+\clearpage
+\ifodd\value{page}\null\thispagestyle{empty}\newpage\fi
+\includepdf[pages=2,pagecommand={\thispagestyle{empty}}]{cover/cover.pdf}
+\end{document}

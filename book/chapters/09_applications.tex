@@ -1,0 +1,96 @@
+\chapter{Applications}\label{ch:applications}
+\begin{roadmap}
+The last chapter applies the whole workflow to three kinds of systems studied with the NOCAD toolbox: a heat exchanger network, where the network of state variables follows from the balance equations; the frontal neural network of \textit{C.\,elegans}, a recorded network without known dynamics; and the state matrices of engineering benchmark models. Each case shows a different reason for the inputs and outputs a system needs, and each uses the views of \cref{ch:viz} to make that reason visible.
+\end{roadmap}
+
+\section{Problem and idea}\label{sec:applications:problem}
+
+The previous chapters introduced the analysis step by step: the network of the state variables (\cref{ch:found}), the design of inputs and outputs (\cref{ch:matching}), the views that explain a design (\cref{ch:viz}), roles and robustness (\cref{ch:roles}), connection types (\cref{ch:connection}), measures (\cref{ch:measures}) and placement (\cref{ch:placement}). In an application they are used together, and the order matters: first the network is derived and checked, then the minimal configuration is designed and explained, then it is improved for a small relative order and checked for robustness (\cref{fig:applications:workflow}).
+
+\begin{figure}[htbp]\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[font=\footnotesize, node distance=4mm and 3.2mm, b/.style={block, font=\footnotesize, minimum width=22mm, text width=21mm, minimum height=13mm}]
+  \node[data, font=\footnotesize, text width=19mm, minimum height=13mm] (m) {model or recorded network};
+  \node[b, right=of m] (n) {network $\mW=\mA\T$, connection types};
+  \node[b, right=of n] (d) {minimal design: matching, path finding, exact minimum};
+  \node[b, right=of d] (v) {explain: hierarchy, cacti, depth maps};
+  \node[result, font=\footnotesize, text width=19mm, minimum height=13mm, right=of v] (p) {improve: placement, robustness};
+  \foreach \a/\b in {m/n,n/d,d/v,v/p}{\draw[arrow] (\a) -- (\b);}
+  \draw[arrow, densely dashed] (p.south) -- ++(0,-5mm) -| node[note, pos=0.25, below] {new nodes change the configuration} (v.south);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{The workflow of a network-based controllability and observability analysis.}
+\label{fig:applications:workflow}
+\end{figure}
+
+\section{Heat exchanger networks}\label{sec:applications:hen}
+
+Heat exchanger networks recover\index{heat exchanger network} heat from hot process streams to cold ones and are a classical object of process integration. Leitold, Vathy-Fogarassy and Abonyi derived the network of their state variables from the energy balances of the units \cite{leitold:2019:energies,leitold:2018:cet} and used it for sensor placement \cite{leitold:2018:sensors}. A lumped exchanger cell has two states, the outlet temperatures of its hot and its cold side,
+\begin{equation}
+\begin{aligned}
+\dot T_{ho}&=\frac{v_h}{V_h}(T_{hi}-T_{ho})+\frac{UA}{c_{ph}\rho_hV_h}(T_{co}-T_{ho}),\\
+\dot T_{co}&=\frac{v_c}{V_c}(T_{ci}-T_{co})+\frac{UA}{c_{pc}\rho_cV_c}(T_{ho}-T_{co}),
+\end{aligned}
+\label{eq:applications:hen}
+\end{equation}
+so both outlet temperatures depend on themselves and on each other, a connection of type g. The inlet temperature of a unit is the outlet temperature of the previous unit on the same stream, which adds an edge from the upstream state to the downstream state of the same side; a utility cooler has a single state with a self-loop (\cref{fig:applications:hen}). Every unit is therefore a strongly connected component, the self-loops form a perfect matching, and by \cref{prop:connection:limits} the inputs and outputs are dictated by the source and sink components of the condensation, not by unmatched nodes.
+
+\begin{figure}[htbp]\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[>={Stealth[length=2.2mm]}, font=\small]
+  \begin{scope}
+    \node[note, font=\small] at (2.0,1.8) {(a) two exchangers, countercurrent};
+    \draw[->, thick, fcverm] (-0.3,0.6) -- (4.3,0.6) node[right, font=\scriptsize] {hot};
+    \draw[<-, thick, fcblue] (-0.3,-0.2) -- (4.3,-0.2) node[right, font=\scriptsize] {cold};
+    \foreach \x/\n in {1/E1,3/E2}{\draw[thick, fcink, fill=white] (\x,0.2) circle (0.55); \node[font=\scriptsize\bfseries] at (\x,0.2) {\n};}
+  \end{scope}
+  \begin{scope}[shift={(7.2,0.2)}]
+    \node[note, font=\small] at (1.2,1.6) {(b) network of the outlet temperatures};
+    \node[st] (h1) at (0,0.5) {}; \node[font=\scriptsize, left=1mm of h1] {E1.h};
+    \node[st] (c1) at (0,-0.5) {}; \node[font=\scriptsize, left=1mm of c1] {E1.c};
+    \node[st] (h2) at (2.4,0.5) {}; \node[font=\scriptsize, right=1mm of h2] {E2.h};
+    \node[st] (c2) at (2.4,-0.5) {}; \node[font=\scriptsize, right=1mm of c2] {E2.c};
+    \draw[ed] (h1) to[bend left=15] (c1); \draw[ed] (c1) to[bend left=15] (h1);
+    \draw[ed] (h2) to[bend left=15] (c2); \draw[ed] (c2) to[bend left=15] (h2);
+    \draw[ed, fcverm] (h1) -- (h2); \draw[ed, fcblue] (c2) -- (c1);
+    \foreach \v/\a in {h1/90,c1/270,h2/90,c2/270}{\draw[loop] (\v) to[out=\a-25, in=\a+25] (\v);}
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\caption[A heat exchanger network and its state variables.]{A heat exchanger network and its state variables. (a) The hot stream passes E1 and then E2, the cold stream E2 and then E1. (b) Each exchanger is a two-state component with self-loops and mutual heat transfer; the streams add edges between the units (vermilion: hot side, blue: cold side). Because the two streams run in opposite directions, E1 and E2 feed each other, and all four states form one strongly connected component.}
+\label{fig:applications:hen}
+\end{figure}
+
+The case study of this chapter has the composition of the network analyzed in \cite{leitold:2018:sensors}: six hot and two cold streams, ten exchanger cells and two coolers, 22 states and 56 edges; the matches between the streams are an illustrative design written for \code{nocad}, not the published one. The maximum matching leaves no node unmatched; path finding needs one driver node, the hot outlet of E9, which belongs to the only source component, and three sensor nodes on the three sink components (\cref{fig:applications:ex1a}). The minimal sensors see some states only through six edges. GDFCMSA with the bound two adds four sensors and lowers the mean observation depth from 2.64 to 0.91 (\cref{fig:applications:ex1b}). The stream structure decides the minimal design: splitting the two cold streams into five short branches creates more source and sink components, three drivers and four sensors, but reduces the largest observation depth to four.
+
+\pysnippet{examples/07_applications/plot_01_heat_exchanger_network.py}{hen}
+
+\exfig[0.8\textwidth]{07_applications/plot_01_heat_exchanger_network_1}{SCC hierarchy of the heat exchanger network with the minimal configuration: one driver on the source component, three sensors on the sink components.}{applications:ex1a}
+
+\exfig[0.95\textwidth]{07_applications/plot_01_heat_exchanger_network_2}{Observation depth of the heat exchanger network with the three minimal sensors (left) and with the seven sensors placed by GDFCMSA for the bound two (right).}{applications:ex1b}
+
+\section{The frontal neural network of \textit{C.\,elegans}}\label{sec:applications:celegans}
+
+The NOCAD software paper \cite{leitold:2019:nocad} analyzed the 131 frontal neurons\index{C. elegans@\textit{C.\,elegans}} of \textit{C.\,elegans} with their anatomical positions from Kaiser and Hilgetag \cite{kaiser:2006}. The network has 764 connections and 22 strongly connected components; its condensation is a bow tie (\cref{fig:applications:ex2a}): ten source neurons feed a core of 109 neurons, which feeds seven sink components, on five levels. All design methods agree on twelve driver and twelve sensor neurons; ten of the driver neurons are the source neurons (critical nodes), the remaining two come from dilations and can be chosen among 30 intermittent neurons; 91 neurons are redundant. On the anatomical layout (\cref{fig:applications:ex2b}) the control depth shows how far control has to travel: 98 of the 131 neurons lie within two connections of a driver neuron, the farthest at six.
+
+\pysnippet{examples/07_applications/plot_02_celegans.py}{celegans}
+
+\exfig[0.8\textwidth]{07_applications/plot_02_celegans_1}{SCC hierarchy of the frontal neural network of \textit{C.\,elegans}: source neurons on top, the core of 109 neurons, sink components at the bottom.}{applications:ex2a}
+
+\exfig[0.95\textwidth]{07_applications/plot_02_celegans_2}{Control depth of the frontal neurons of \textit{C.\,elegans} on their anatomical positions.}{applications:ex2b}
+
+\section{State matrices of engineering models}\label{sec:applications:setiii}
+
+The models of Set III (\cref{sec:connection:sets}) are the zero patterns of state matrices of engineering systems \cite{chahlaoui:2002}. Most of their states have self-loops and most of their edges are symmetric, so applying the connection type g changes none of their driver counts (\cref{fig:applications:ex3}): the network of a physical model already contains its self-influence and interactions. Eleven of the fifteen models with at most 1100 states need a single input or a few, one per strongly connected component; the four whose state matrices are diagonal or block diagonal (CD player, ISS module, FOM and transmission line) need one input per block, because the structure of $\mA$ alone shows no coupling between the blocks.
+
+\pysnippet{examples/07_applications/plot_03_dynamical_benchmarks.py}{setiii}
+
+\exfig[0.72\textwidth]{07_applications/plot_03_dynamical_benchmarks_1}{Driver nodes of the Set III models as recorded and after applying connection type g.}{applications:ex3}
+
+\section{Lessons}\label{sec:applications:lessons}
+
+Three lessons summarize the applications. First, where the network is derived from balance equations, the units are strongly connected and the minimal configuration follows from the hierarchy of the components; the minimum input theorem alone would suggest a single input. Second, in recorded networks without dynamics, the source and sink nodes dictate most inputs and outputs, and the counts drop sharply as soon as self-influence and interactions are added (\cref{ch:connection}); conclusions about the controllability of such networks should be drawn with the connection types in mind. Third, the minimal configuration is the starting point, not the goal: the depth maps and the operability plane show which states are far from the inputs and outputs, placement brings them closer, and the robustness test shows whether the configuration survives the loss of a state variable.
+
+\section{Further reading}\label{sec:applications:reading}
+
+The analyses of heat exchanger networks are in \cite{leitold:2019:energies,leitold:2018:cet,leitold:2018:sensors}, the \textit{C.\,elegans} case in \cite{leitold:2019:nocad} and the Set III comparison in \cite{leitold:2017:connection}; the book of Leitold, Vathy-Fogarassy and Abonyi \cite{leitold:2020:book} collects them. Gao, Liu, D'Souza and Barabási \cite{gao:2014:target} study the control of target subsets of nodes, Gates and Rocha \cite{gates:2016} compare structural controllability with the dynamics of biochemical networks, and Yan et al. \cite{yan:2012:energy} the energy needed to control a network, three directions in which the structural analysis of this book can be extended.
