@@ -35,6 +35,8 @@ def example():
 
 @pytest.mark.parametrize("ext", FORMATS)
 def test_file_round_trip(tmp_path, example, ext):
+    if ext == ".xlsx":
+        pytest.importorskip("openpyxl")
     labels = [f"state {i}" if ext not in (".net",) else f"s{i}" for i in range(1, 10)]
     paths = nio.write(example, tmp_path / f"net{ext}", labels=labels)
     assert all(p.exists() for p in paths)

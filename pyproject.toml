@@ -40,9 +40,9 @@ dependencies = [
 [project.optional-dependencies]
 docs = [
   "sphinx>=7", "pydata-sphinx-theme", "sphinx-gallery>=0.15", "numpydoc",
-  "myst-parser", "sphinx-copybutton", "sphinx-design",
+  "myst-parser", "sphinx-copybutton", "sphinx-design", "openpyxl>=3.1",
 ]
-test = ["pytest>=7", "pytest-cov"]
+test = ["pytest>=7", "pytest-cov", "openpyxl>=3.1"]
 interop = ["control>=0.10", "igraph>=0.11", "openpyxl>=3.1"]
 book = ["beautifulsoup4>=4.12", "lxml", "pillow"]
 dev = ["nocad[docs,test,interop]", "ruff", "build", "twine"]
@@ -77,3 +77,4 @@ ignore = ["E741", "B028"]
 
 [tool.ruff.lint.per-file-ignores]
 "examples/**" = ["E402", "E501"]
+"book/**" = ["E501"]  # build scripts emit long TikZ and LaTeX lines
