@@ -8,12 +8,6 @@ pandas and matplotlib.
 
    pip install nocad
 
-Until the first PyPI release is out, install directly from GitHub:
-
-.. code-block:: bash
-
-   pip install "git+https://github.com/ComplexSystemsIntelligence/nocad.git"
-
 Optional extras
 ---------------
 
