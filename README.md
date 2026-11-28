@@ -35,6 +35,12 @@ controllability visible.
 pip install nocad
 ```
 
+Until the first PyPI release is out, install directly from GitHub:
+
+```bash
+pip install "git+https://github.com/ComplexSystemsIntelligence/nocad.git"
+```
+
 Python ≥ 3.10; depends on numpy, scipy, networkx, pandas and matplotlib.
 `pip install "nocad[interop]"` adds python-control, igraph and openpyxl for the
 corresponding conversions.
