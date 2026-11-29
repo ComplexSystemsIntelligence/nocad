@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use nocad, please cite it as below, together with the original publications of the methods you use."
 type: software
 title: "nocad: network-based observability and controllability analysis of dynamical systems in Python"
-version: "1.0"
-date-released: 2026-11-28
+version: "1.0.1"
+date-released: 2026-11-29
 license: MIT
 repository-code: "https://github.com/ComplexSystemsIntelligence/nocad"
 url: "https://complexsystemsintelligence.github.io/nocad"

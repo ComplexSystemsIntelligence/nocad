@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 (2026-11-29)
+
+* First release archived on Zenodo, with a DOI.
+* Documentation and web book: program links (Colab, Binder, downloads, GitHub sources) open in a new tab.
+
 ## 1.0 (2026-11-28) — first release of the Python toolbox
 
 * Python successor of the NOCAD toolbox for MATLAB and Octave (Leitold, Vathy-Fogarassy, Abonyi, 2017–2019): all functions of its three modules (network mapping, system characterisation, improvement and robustness).
