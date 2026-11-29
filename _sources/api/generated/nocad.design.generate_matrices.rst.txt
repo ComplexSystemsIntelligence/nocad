@@ -1,0 +1,12 @@
+﻿nocad.design.generate\_matrices
+===============================
+
+.. currentmodule:: nocad.design
+
+.. autofunction:: generate_matrices
+
+.. include:: nocad.design.generate_matrices.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

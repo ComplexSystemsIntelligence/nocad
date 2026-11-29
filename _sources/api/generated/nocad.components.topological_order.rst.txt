@@ -1,0 +1,12 @@
+﻿nocad.components.topological\_order
+===================================
+
+.. currentmodule:: nocad.components
+
+.. autofunction:: topological_order
+
+.. include:: nocad.components.topological_order.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

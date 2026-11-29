@@ -1,0 +1,12 @@
+﻿nocad.datasets.make\_random\_network
+====================================
+
+.. currentmodule:: nocad.datasets
+
+.. autofunction:: make_random_network
+
+.. include:: nocad.datasets.make_random_network.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿nocad.io.write\_mat
+===================
+
+.. currentmodule:: nocad.io
+
+.. autofunction:: write_mat
+
+.. include:: nocad.io.write_mat.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

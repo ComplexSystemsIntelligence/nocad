@@ -1,0 +1,12 @@
+﻿nocad.viz.control\_cacti
+========================
+
+.. currentmodule:: nocad.viz
+
+.. autofunction:: control_cacti
+
+.. include:: nocad.viz.control_cacti.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿nocad.structural.is\_structurally\_observable
+=============================================
+
+.. currentmodule:: nocad.structural
+
+.. autofunction:: is_structurally_observable
+
+.. include:: nocad.structural.is_structurally_observable.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

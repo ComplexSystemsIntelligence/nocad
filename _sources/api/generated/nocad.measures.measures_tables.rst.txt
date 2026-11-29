@@ -1,0 +1,12 @@
+﻿nocad.measures.measures\_tables
+===============================
+
+.. currentmodule:: nocad.measures
+
+.. autofunction:: measures_tables
+
+.. include:: nocad.measures.measures_tables.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

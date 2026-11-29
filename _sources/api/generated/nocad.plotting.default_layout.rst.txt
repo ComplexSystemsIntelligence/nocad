@@ -1,0 +1,12 @@
+﻿nocad.plotting.default\_layout
+==============================
+
+.. currentmodule:: nocad.plotting
+
+.. autofunction:: default_layout
+
+.. include:: nocad.plotting.default_layout.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

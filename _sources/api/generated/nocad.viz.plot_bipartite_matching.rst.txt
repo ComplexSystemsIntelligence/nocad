@@ -1,0 +1,12 @@
+﻿nocad.viz.plot\_bipartite\_matching
+===================================
+
+.. currentmodule:: nocad.viz
+
+.. autofunction:: plot_bipartite_matching
+
+.. include:: nocad.viz.plot_bipartite_matching.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

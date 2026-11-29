@@ -1,0 +1,12 @@
+﻿nocad.annotation.node\_table
+============================
+
+.. currentmodule:: nocad.annotation
+
+.. autofunction:: node_table
+
+.. include:: nocad.annotation.node_table.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Example gallery &#8212; nocad</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a02677d6" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=292eb321"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'auto_examples/index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/new-tab.js?v=4c3773f5"></script>
+    <link rel="icon" href="../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Networks, matchings and input/output design" href="01_basics/index.html" />
+    <link rel="prev" title="Installation" href="../installation.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0.1" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">nocad</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../interoperability.html">
+    Interoperability
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../migration.html">
+    Migration from the MATLAB toolbox
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/nocad" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../interoperability.html">
+    Interoperability
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../migration.html">
+    Migration from the MATLAB toolbox
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/nocad" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="01_basics/index.html">Networks, matchings and input/output design</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="01_basics/plot_01_state_space_network.html">From a state-space model to the network of its state variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01_basics/plot_02_maximum_matching.html">Maximum matching and the minimum number of driver nodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01_basics/plot_03_path_finding_signal_sharing.html">Source components: signal sharing, path finding and the exact minimum</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01_basics/plot_04_structural_vs_numeric.html">Structural and numerical controllability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01_basics/plot_05_interoperability.html">Interoperability: NetworkX, files and role annotations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="02_visualization/index.html">Visualization of controllability and observability</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="02_visualization/plot_01_scc_hierarchy.html">The SCC hierarchy: where inputs and outputs must go</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_visualization/plot_02_bipartite_view.html">The bipartite view: matchings, dilations and edge classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_visualization/plot_03_control_cacti.html">Control cacti: a picture of why a system is controllable</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_visualization/plot_04_structure_matrix.html">The system matrix in block-triangular order</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_visualization/plot_05_depth_maps.html">Control and observation depth maps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_visualization/plot_06_operability_plane.html">The operability plane</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_visualization/plot_07_dashboard.html">An operability dashboard</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="03_roles_robustness/index.html">Roles, profiles and robustness</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="03_roles_robustness/plot_01_node_roles.html">Node roles across all maximum matchings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_roles_robustness/plot_02_control_profiles.html">Control profiles of real and model networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_roles_robustness/plot_03_driver_types.html">Driver and sensor types of a design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_roles_robustness/plot_04_robustness.html">Robustness of input and output configurations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="04_connection_types/index.html">Connection types and system dynamics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="04_connection_types/plot_01_connection_types.html">The seven connection types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_connection_types/plot_02_network_sets.html">Networks with and without system dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_connection_types/plot_03_dynamics_heatmap.html">Heat maps of node and edge dynamics</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="05_measures/index.html">System characterisation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="05_measures/plot_01_network_measures.html">System characterisation: network and node measures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05_measures/plot_02_control_centrality.html">Control centrality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05_measures/plot_03_similarity.html">Similarity of drivers, sensors and edges</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="06_placement/index.html">Relative degree and placement of additional inputs and outputs</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="06_placement/plot_01_relative_degree.html">Relative degree in the network</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06_placement/plot_02_heuristics.html">Set covering and centrality-based placement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06_placement/plot_03_annealing.html">Simulated annealing: mCLASA and GDFCMSA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06_placement/plot_04_method_comparison.html">Comparing the five placement methods</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="07_applications/index.html">Applications</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="07_applications/plot_01_heat_exchanger_network.html">Heat exchanger networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07_applications/plot_02_celegans.html">The frontal neural network of C. elegans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07_applications/plot_03_dynamical_benchmarks.html">State matrices of real dynamical systems</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Example gallery</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="example-gallery">
+<h1>Example gallery<a class="headerlink" href="#example-gallery" title="Link to this heading">#</a></h1>
+<p>Every example generates (or loads) its own network, explains the method and why the
+network exposes the property of interest, and ends with a study of the main parameter
+followed by a short take-away. The same scripts produce the figures of the book.</p>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"></div><section id="networks-matchings-and-input-output-design">
+<h2>Networks, matchings and input/output design<a class="headerlink" href="#networks-matchings-and-input-output-design" title="Link to this heading">#</a></h2>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A linear system \dot{\mathbf{x}}=\mathbf{A}\mathbf{x}+\mathbf{B}\mathbf{u} is turned into a network by drawing an edge x_j\to x_i for every non-zero a_{ij}: the adjacency matrix is \mathbf{A}^{\mathsf T}. Three water tanks, the first feeding the other two, show why the physical topology (the pipes) is not the network of the state variables: if the outflow of a tank depends on its level, every state has a self-loop; if the tanks are connected vessels, the flow depends on both levels and every pipe gives a pair of edges. The driver and sensor nodes, computed by maximum matching, change accordingly."><img alt="" src="../_images/sphx_glr_plot_01_state_space_network_thumb.png" />
+<p><a class="reference internal" href="01_basics/plot_01_state_space_network.html"><span class="doc">From a state-space model to the network of its state variables</span></a></p>
+  <div class="sphx-glr-thumbnail-title">From a state-space model to the network of its state variables</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A matching is a set of edges without common start or end nodes; a node is matched when a matching edge ends in it. Liu, Slotine and Barabási proved that the unmatched nodes of a maximum matching form a minimum set of driver nodes (the minimum input theorem). The four-node network of the NOCAD manual, a three-cycle with a tail, has several maximum matchings: the number of driver nodes is fixed, their positions are not. On random networks the share of driver nodes falls with the mean degree, the classical result of network controllability."><img alt="" src="../_images/sphx_glr_plot_02_maximum_matching_thumb.png" />
+<p><a class="reference internal" href="01_basics/plot_02_maximum_matching.html"><span class="doc">Maximum matching and the minimum number of driver nodes</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Maximum matching and the minimum number of driver nodes</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The unmatched nodes of a maximum matching are not always enough: a strongly connected component without incoming edges whose nodes are all matched (by cycles of the matching) receives no input. Signal sharing feeds such a component with the signal of an existing input; path finding (Leitold, Vathy-Fogarassy and Abonyi) exchanges one matched edge so that the stem of a new driver node runs through the component into an unmatched node outside, and every input drives a single node. Path finding processes the components greedily; the minimum method of nocad computes the smallest number of such dedicated inputs exactly, by one maximum matching on a graph extended with a slack vertex per source component."><img alt="" src="../_images/sphx_glr_plot_03_path_finding_signal_sharing_thumb.png" />
+<p><a class="reference internal" href="01_basics/plot_03_path_finding_signal_sharing.html"><span class="doc">Source components: signal sharing, path finding and the exact minimum</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Source components: signal sharing, path finding and the exact minimum</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Kalman&#x27;s criterion tests a numerical pair (\mathbf{A},\mathbf{B}); Lin&#x27;s theorem tests a zero pattern: a structured system is structurally controllable iff every state is reachable from an input and the generic rank of [\mathbf{A},\mathbf{B}] is N (no dilation). A star driven from its hub shows both conditions: without self-loops the leaves form a dilation; with self-loops the pattern is structurally controllable, yet a realization with identical leaf dynamics is not, because two leaves that behave the same cannot be told apart by one input. Almost every other realization is controllable."><img alt="" src="../_images/sphx_glr_plot_04_structural_vs_numeric_thumb.png" />
+<p><a class="reference internal" href="01_basics/plot_04_structural_vs_numeric.html"><span class="doc">Structural and numerical controllability</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Structural and numerical controllability</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="nocad takes networks from NetworkX, igraph, pandas edge lists, state-space matrices, python-control systems and a dozen file formats, and gives them back with every node and edge labelled by its role: driver or sensor node, critical, intermittent or redundant across all maximum matchings, driver type, strongly connected component and level of the hierarchy, control and observation depth, stem or bud of a cactus, matched edge, edge class, connection type. A small process with named state variables is built in NetworkX, designed, annotated, written to GraphML, GEXF (Gephi), Cytoscape JSON, Graphviz DOT, CSV, Excel and MATLAB files, read back, and drawn both with NetworkX&#x27;s own functions and with nocad.viz.plot_annotation."><img alt="" src="../_images/sphx_glr_plot_05_interoperability_thumb.png" />
+<p><a class="reference internal" href="01_basics/plot_05_interoperability.html"><span class="doc">Interoperability: NetworkX, files and role annotations</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Interoperability: NetworkX, files and role annotations</div>
+</div></div></section>
+<section id="visualization-of-controllability-and-observability">
+<h2>Visualization of controllability and observability<a class="headerlink" href="#visualization-of-controllability-and-observability" title="Link to this heading">#</a></h2>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Lin&#x27;s accessibility condition says that every state must be reachable from an input; in network terms, every source strongly connected component (one without incoming edges) needs a driver node, and, dually, every sink component needs a sensor node. nocad.viz.hierarchy_layout draws the condensation level by level: source components on top, every other component one level below its deepest predecessor, the nodes of a component on a circle in the order of a cycle through it. The nine-state example of the NOCAD manual and a random network with many components show the view; the observation direction counts the levels upward from the sinks."><img alt="" src="../_images/sphx_glr_plot_01_scc_hierarchy_thumb.png" />
+<p><a class="reference internal" href="02_visualization/plot_01_scc_hierarchy.html"><span class="doc">The SCC hierarchy: where inputs and outputs must go</span></a></p>
+  <div class="sphx-glr-thumbnail-title">The SCC hierarchy: where inputs and outputs must go</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="In the bipartite representation every node appears twice, as an out-copy x_j^+ and an in-copy x_i^-. nocad.viz.plot_bipartite_matching puts the in-copy of every matched node level with the out-copy of its partner, so the matched edges are horizontal and the unmatched in-copies, the driver nodes, are the ones left without a partner. Coloring the edges by class shows what all maximum matchings share: critical edges are in all of them (removing one adds a driver), redundant edges in none, ordinary edges in some."><img alt="" src="../_images/sphx_glr_plot_02_bipartite_view_thumb.png" />
+<p><a class="reference internal" href="02_visualization/plot_02_bipartite_view.html"><span class="doc">The bipartite view: matchings, dilations and edge classes</span></a></p>
+  <div class="sphx-glr-thumbnail-title">The bipartite view: matchings, dilations and edge classes</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Lin&#x27;s theorem states that a structured system is controllable iff its graph is spanned by cacti: a stem (a path starting at an input) with buds (cycles, each entered by one extra edge) hanging from it. A design found by maximum matching contains such a certificate: its matched edges form the stems and the cycles, and an edge from an already attached node anchors every cycle. nocad.viz.control_cacti extracts the decomposition and nocad.viz.plot_control_cacti draws every input on its own lane with the buds hanging free of the stems; the observation cacti are drawn mirrored, the stems running into the outputs."><img alt="" src="../_images/sphx_glr_plot_03_control_cacti_thumb.png" />
+<p><a class="reference internal" href="02_visualization/plot_03_control_cacti.html"><span class="doc">Control cacti: a picture of why a system is controllable</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Control cacti: a picture of why a system is controllable</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Structural controllability is also a statement about the zero pattern of [\mathbf{A},\mathbf{B}]: its generic rank must be full and every row must be connected to a column of \mathbf{B}. Sorting the states by a topological order of the strongly connected components makes \mathbf{A} block lower triangular; the diagonal blocks are the components, source blocks need an entry in \mathbf{B}, sink blocks an entry in \mathbf{C}. The entries of the control matching (rings) are a transversal: together with the input entries they cover every row."><img alt="" src="../_images/sphx_glr_plot_04_structure_matrix_thumb.png" />
+<p><a class="reference internal" href="02_visualization/plot_04_structure_matrix.html"><span class="doc">The system matrix in block-triangular order</span></a></p>
+  <div class="sphx-glr-thumbnail-title">The system matrix in block-triangular order</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="How many integrations separate a state from the nearest input? The control depth \rho^C_i is the network distance of state x_i from the nearest driver node, the observation depth \rho^O_i its distance to the nearest sensor node. nocad.viz.plot_depth_map colors the network by depth and outlines the regions of the drivers (sensors): the states that share their nearest configured node, the network Voronoi cells. The largest depth is the relative order that the placement methods of NOCAD reduce."><img alt="" src="../_images/sphx_glr_plot_05_depth_maps_thumb.png" />
+<p><a class="reference internal" href="02_visualization/plot_05_depth_maps.html"><span class="doc">Control and observation depth maps</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Control and observation depth maps</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Placing every state at the point (\rho^C_i,\rho^O_i), its control and its observation depth, gives a compact picture of a whole input--output configuration. The sum \rho^C_i+\rho^O_i is the length of the shortest input-to-output path through the state (dotted level lines); the largest coordinates are the relative orders of the input and output configurations; states in the upper right corner are slow both to steer and to see. Marginal bars count the states at every depth."><img alt="" src="../_images/sphx_glr_plot_06_operability_plane_thumb.png" />
+<p><a class="reference internal" href="02_visualization/plot_06_operability_plane.html"><span class="doc">The operability plane</span></a></p>
+  <div class="sphx-glr-thumbnail-title">The operability plane</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="nocad.viz.plot_operability_summary combines four views of one network: the SCC hierarchy with the designed inputs and outputs, the control and observation depth maps and the operability plane. Here it is applied to a random scale-free network with self-loops on a share of its nodes."><img alt="" src="../_images/sphx_glr_plot_07_dashboard_thumb.png" />
+<p><a class="reference internal" href="02_visualization/plot_07_dashboard.html"><span class="doc">An operability dashboard</span></a></p>
+  <div class="sphx-glr-thumbnail-title">An operability dashboard</div>
+</div></div></section>
+<section id="roles-profiles-and-robustness">
+<h2>Roles, profiles and robustness<a class="headerlink" href="#roles-profiles-and-robustness" title="Link to this heading">#</a></h2>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Because maximum matchings are not unique, the question &quot;is this node a driver node?&quot; has three answers (Jia et al. 2013): critical nodes are driver nodes in every minimum driver set (they have no incoming edge), redundant nodes in none, intermittent nodes in some. nocad.node_roles classifies all nodes from one maximum matching by alternating paths, without enumerating the matchings."><img alt="" src="../_images/sphx_glr_plot_01_node_roles_thumb.png" />
+<p><a class="reference internal" href="03_roles_robustness/plot_01_node_roles.html"><span class="doc">Node roles across all maximum matchings</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Node roles across all maximum matchings</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Ruths and Ruths (2014) explained the driver nodes by three structures: source nodes, external dilations (a surplus of sinks over sources) and internal dilations. The control profile (\eta_s,\eta_e,\eta_i) gives their shares and places a network in a triangle. The bundled networks of the NOCAD study fall into different corners. The state matrices of the dynamical systems of Set III shown here have a perfect matching and no source or sink nodes (their diagonals are non-zero); their single driver node counts as an internal dilation by the convention N_D=\max(N-|\mathcal{M}|,1), so they all sit in the internal-dilation corner."><img alt="" src="../_images/sphx_glr_plot_02_control_profiles_thumb.png" />
+<p><a class="reference internal" href="03_roles_robustness/plot_02_control_profiles.html"><span class="doc">Control profiles of real and model networks</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Control profiles of real and model networks</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The MATLAB toolbox classifies every driver node of a design as a source (no incoming edge), external (no outgoing edge), internal (it belongs to an internal dilation: a set of parents with more children than parents) or inaccessible (none of these: it is there for accessibility only); sensor nodes are classified on the reversed network. The classification explains a design node by node, while the control profile summarizes a whole network."><img alt="" src="../_images/sphx_glr_plot_03_driver_types_thumb.png" />
+<p><a class="reference internal" href="03_roles_robustness/plot_03_driver_types.html"><span class="doc">Driver and sensor types of a design</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Driver and sensor types of a design</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A configuration is robust if the system stays structurally controllable (observable) when a state variable fails. nocad.node_removal_robustness removes every state in turn, with its edges and its input or output, and tests Lin&#x27;s conditions on what is left; the states whose loss destroys controllability are the critical nodes. Minimal designs are fragile; additional drivers buy robustness."><img alt="" src="../_images/sphx_glr_plot_04_robustness_thumb.png" />
+<p><a class="reference internal" href="03_roles_robustness/plot_04_robustness.html"><span class="doc">Robustness of input and output configurations</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Robustness of input and output configurations</div>
+</div></div></section>
+<section id="connection-types-and-system-dynamics">
+<h2>Connection types and system dynamics<a class="headerlink" href="#connection-types-and-system-dynamics" title="Link to this heading">#</a></h2>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Between two connected state variables x_i\to x_j the block \left[\begin{smallmatrix}a_{ii}&amp;a_{ij}\a_{ji}&amp;a_{jj}\end{smallmatrix}\right] can take seven essentially different patterns (Leitold, Vathy-Fogarassy and Abonyi 2017): the bare edge (a), a self-loop on the source (b) or on the target (c) or on both (d), an interaction (e), and the interaction with one (f) or two (g) self-loops. Self-loops stand for capacities (accumulation, the dependence of a flow on the level it drains), symmetric pairs for flows driven by differences. Turning every edge of a network into one type changes its driver and sensor nodes."><img alt="" src="../_images/sphx_glr_plot_01_connection_types_thumb.png" />
+<p><a class="reference internal" href="04_connection_types/plot_01_connection_types.html"><span class="doc">The seven connection types</span></a></p>
+  <div class="sphx-glr-thumbnail-title">The seven connection types</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Leitold, Vathy-Fogarassy and Abonyi compared three sets of networks: networks used in controllability studies whose dynamics can be interpreted (Set I), networks without system dynamics (Set II) and the state matrices of real dynamical systems (Set III). Self-influence and interactions are common in Set III and rare elsewhere; adding them to Set I and II removes most driver and sensor nodes, while the counts of the real dynamical systems hardly change, because they contain these dynamics already."><img alt="" src="../_images/sphx_glr_plot_02_network_sets_thumb.png" />
+<p><a class="reference internal" href="04_connection_types/plot_02_network_sets.html"><span class="doc">Networks with and without system dynamics</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Networks with and without system dynamics</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="How quickly do the driver and sensor nodes disappear as self-influence and interactions are added? nocad.dynamics_heatmap adds a share of the missing self-loops and of the missing reverse edges at random, repeats this for every point of a grid and records the mean numbers of driver and sensor nodes (MATLAB heatmaps). The C. elegans frontal network and the dolphin social network reproduce the pattern of the NOCAD study: the counts fall in both directions, much faster along the interaction axis, because a reverse edge gives every source node a parent."><img alt="" src="../_images/sphx_glr_plot_03_dynamics_heatmap_thumb.png" />
+<p><a class="reference internal" href="04_connection_types/plot_03_dynamics_heatmap.html"><span class="doc">Heat maps of node and edge dynamics</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Heat maps of node and edge dynamics</div>
+</div></div></section>
+<section id="system-characterisation">
+<h2>System characterisation<a class="headerlink" href="#system-characterisation" title="Link to this heading">#</a></h2>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="The second module of NOCAD computes about fifty measures of a system from its state-space matrices: network-level values (size, density, diameter, degree centralization, assortativity, relative degree, the share of self-loops and of symmetric edges), node centralities (degrees, closeness, betweenness, PageRank, control and observe centrality) and the clustering and similarity measures of the drivers, sensors and edges. nocad.measures.measures_tables returns them as pandas tables. For the nine-state example of the NOCAD manual the density, diameter, degree variance, Freeman centralization and share of symmetric edges agree with the values printed in the manual."><img alt="" src="../_images/sphx_glr_plot_01_network_measures_thumb.png" />
+<p><a class="reference internal" href="05_measures/plot_01_network_measures.html"><span class="doc">System characterisation: network and node measures</span></a></p>
+  <div class="sphx-glr-thumbnail-title">System characterisation: network and node measures</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The control centrality of a node (Liu, Slotine and Barabási 2012) is the dimension of the subspace it can control alone: the generic rank of [\mathbf{b}_i,\mathbf{A}\mathbf{b}_i,\dots,\mathbf{A}^{N-1}\mathbf{b}_i]. nocad.control_centrality computes it from random realizations of the pattern with an orthogonal Krylov iteration. It is bounded by the number of nodes the node can reach, and the gap between the two measures the dilations on its way. The MATLAB toolbox took the structural rank of the numerically formed Kalman matrix, an upper bound (``method=&quot;sprank&quot;``)."><img alt="" src="../_images/sphx_glr_plot_02_control_centrality_thumb.png" />
+<p><a class="reference internal" href="05_measures/plot_02_control_centrality.html"><span class="doc">Control centrality</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Control centrality</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The NOCAD toolbox introduced three similarity measures built on reachability. Two driver nodes are similar if they influence the same states after a similar number of derivations (Jaccard index of the controlled sets, weighted by the agreement of the distances); the endpoint similarity of an edge compares what its two endpoints control and observe, and is one on cycles; the edge similarity of two edges compares the four sets of their endpoints and reveals parts of the network with redundancy."><img alt="" src="../_images/sphx_glr_plot_03_similarity_thumb.png" />
+<p><a class="reference internal" href="05_measures/plot_03_similarity.html"><span class="doc">Similarity of drivers, sensors and edges</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Similarity of drivers, sensors and edges</div>
+</div></div></section>
+<section id="relative-degree-and-placement-of-additional-inputs-and-outputs">
+<h2>Relative degree and placement of additional inputs and outputs<a class="headerlink" href="#relative-degree-and-placement-of-additional-inputs-and-outputs" title="Link to this heading">#</a></h2>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="The relative degree r_{kl} of output y_k with respect to input u_l counts the integrations between them: the smallest r with \mathbf{c}_k\mathbf{A}^{r-1}\mathbf{b}_l\neq0. In the network it is (generically) the shortest path from the driver node to the sensor node plus one. With disturbances acting on every state, the relative order of a configuration is the largest network distance of a state from its nearest driver (to its nearest sensor). The cost of the NOCAD papers weighs this worst case against the mean: \beta\max_i\rho_i+(1-\beta)\frac1N\sum_i\rho_i."><img alt="" src="../_images/sphx_glr_plot_01_relative_degree_thumb.png" />
+<p><a class="reference internal" href="06_placement/plot_01_relative_degree.html"><span class="doc">Relative degree in the network</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Relative degree in the network</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Three structural heuristics add driver or sensor nodes until every state is within a required distance r_{\max}: grassroot set covering covers the network with the r_{\max}-step reach of the selected nodes, retrofit set covering keeps the nodes of the matching-based design and covers the rest, and the centrality-based retrofit adds, in every region that violates the bound, the node with the largest product of betweenness and closeness. Grassroot set covering may lose controllability, because it ignores the matching."><img alt="" src="../_images/sphx_glr_plot_02_heuristics_thumb.png" />
+<p><a class="reference internal" href="06_placement/plot_02_heuristics.html"><span class="doc">Set covering and centrality-based placement</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Set covering and centrality-based placement</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Placing K^+ additional sensors to minimize the cost is a medoid problem on the network (every state belongs to its nearest sensor). Leitold, Vathy-Fogarassy and Abonyi solved it by simulated annealing: mCLASA replaces a random additional sensor by a random state, GDFCMSA draws the replacement from the fuzzy memberships of the states in the removed sensor, computed with geodesic distances and a fuzziness exponent that falls from 10 to 2 during the run. The nodes required for observability are kept fixed."><img alt="" src="../_images/sphx_glr_plot_03_annealing_thumb.png" />
+<p><a class="reference internal" href="06_placement/plot_03_annealing.html"><span class="doc">Simulated annealing: mCLASA and GDFCMSA</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Simulated annealing: mCLASA and GDFCMSA</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="nocad.placement.improve_configuration runs the five methods of the third NOCAD module for drivers and sensors with the same bound and reports the size, the cost, the maximal and mean relative order and the structural controllability (observability) of every configuration; nocad.robustness_table adds the share of single-node failures each one tolerates (MATLAB extendData and robust)."><img alt="" src="../_images/sphx_glr_plot_04_method_comparison_thumb.png" />
+<p><a class="reference internal" href="06_placement/plot_04_method_comparison.html"><span class="doc">Comparing the five placement methods</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Comparing the five placement methods</div>
+</div></div></section>
+<section id="applications">
+<h2>Applications<a class="headerlink" href="#applications" title="Link to this heading">#</a></h2>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Leitold, Vathy-Fogarassy and Abonyi analysed the controllability and observability of heat exchanger networks (HENs) on the network of their state variables. Every exchanger cell is a lumped unit with two states, the outlet temperatures of its hot and its cold side; both depend on themselves (self-loops) and on each other (heat transfer), and the outlet temperature of a unit is the inlet temperature of the next unit on the same stream. Every unit is therefore a strongly connected component, maximum matching finds no unmatched node at all, and path finding is needed. The network below has the composition of the Sensors 2018 case study: 6 hot and 2 cold streams, 10 exchanger cells and 2 coolers, 22 states and 56 edges."><img alt="" src="../_images/sphx_glr_plot_01_heat_exchanger_network_thumb.png" />
+<p><a class="reference internal" href="07_applications/plot_01_heat_exchanger_network.html"><span class="doc">Heat exchanger networks</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Heat exchanger networks</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The NOCAD software paper analysed the 131 frontal neurons of C. elegans (positions and labels from Kaiser and Hilgetag). The network has 764 connections; its condensation is a bow tie: a few source neurons feed one large strongly connected core, which feeds a few sinks. Maximum matching, path finding and the exact minimum agree on twelve driver neurons; the neurons&#x27; anatomical positions show where control enters and how far it has to travel."><img alt="" src="../_images/sphx_glr_plot_02_celegans_thumb.png" />
+<p><a class="reference internal" href="07_applications/plot_02_celegans.html"><span class="doc">The frontal neural network of C. elegans</span></a></p>
+  <div class="sphx-glr-thumbnail-title">The frontal neural network of C. elegans</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Set III of the NOCAD study contains the zero patterns of the state matrices of engineering models from the benchmark collection of Chahlaoui and Van Dooren (beams, buildings, CD player, heat equation, circuits). Their diagonals are full and most of their edges symmetric, so applying the connection types changes nothing: the network of a real dynamical system already contains its self-influence and interactions. One input and one output per connected component usually suffice."><img alt="" src="../_images/sphx_glr_plot_03_dynamical_benchmarks_thumb.png" />
+<p><a class="reference internal" href="07_applications/plot_03_dynamical_benchmarks.html"><span class="doc">State matrices of real dynamical systems</span></a></p>
+  <div class="sphx-glr-thumbnail-title">State matrices of real dynamical systems</div>
+</div></div><div class="toctree-wrapper compound">
+</div>
+<div class="sphx-glr-footer sphx-glr-footer-gallery docutils container">
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../_downloads/07fcc19ba03226cd3d83d4e40ec44385/auto_examples_python.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">all</span> <span class="pre">examples</span> <span class="pre">in</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">auto_examples_python.zip</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../_downloads/6f1e7a639e0699d6164445b55e6c116d/auto_examples_jupyter.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">all</span> <span class="pre">examples</span> <span class="pre">in</span> <span class="pre">Jupyter</span> <span class="pre">notebooks:</span> <span class="pre">auto_examples_jupyter.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../installation.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Installation</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="01_basics/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Networks, matchings and input/output design</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#networks-matchings-and-input-output-design">Networks, matchings and input/output design</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-of-controllability-and-observability">Visualization of controllability and observability</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#roles-profiles-and-robustness">Roles, profiles and robustness</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#connection-types-and-system-dynamics">Connection types and system dynamics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#system-characterisation">System characterisation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#relative-degree-and-placement-of-additional-inputs-and-outputs">Relative degree and placement of additional inputs and outputs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/auto_examples/index.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, János Abonyi, Dániel Leitold, Ágnes Vathy-Fogarassy.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>2 Foundations: controllability and observability of structured
+systems · Network-Based Controllability and Observability Analysis in Python</title>
+<meta name="description" content="Open-access book on network-based controllability and observability analysis of dynamical systems in Python with the nocad toolbox: structural controllability, maximum matching, input and output design, visualization of controllability, node roles, connection types, measures, sensor placement and applications, with runnable Colab examples." />
+<meta name="author" content="János Abonyi, Dániel Leitold, Ágnes Vathy-Fogarassy" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/nocad/book/02-foundations-controllability-and-observability-of.html" />
+<meta property="og:title" content="2 Foundations: controllability and observability of structured
+systems · Network-Based Controllability and Observability Analysis in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/nocad/book/02-foundations-controllability-and-observability-of.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/nocad/book/cover.png" />
+<meta property="og:description" content="Open-access book on network-based controllability and observability analysis of dynamical systems in Python with the nocad toolbox: structural controllability, maximum matching, input and output design, visualization of controllability, node roles, connection types, measures, sensor placement and applications, with runnable Colab examples." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Network-Based Controllability and Observability Analysis in Python</b><small>The nocad toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../nocad-book.pdf'>PDF</a><a href='../nocad-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/nocad' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li class='current'><a href='02-foundations-controllability-and-observability-of.html'><span class='num'>2</span>Foundations: controllability and observability of structured
+systems</a></li><li><a href='03-maximum-matching-and-the-design.html'><span class='num'>3</span>Maximum matching and the design of inputs and outputs</a></li><li><a href='04-visualizing-controllability-and-observability.html'><span class='num'>4</span>Visualizing controllability and observability</a></li><li><a href='05-node-roles-control-profiles-and.html'><span class='num'>5</span>Node roles, control profiles and robustness</a></li><li><a href='06-connection-types-and-system-dynamics.html'><span class='num'>6</span>Connection types and system dynamics</a></li><li><a href='07-measures-for-system-characterization.html'><span class='num'>7</span>Measures for system characterization</a></li><li><a href='08-placement-of-additional-drivers-and.html'><span class='num'>8</span>Placement of additional drivers and sensors</a></li><li><a href='09-applications.html'><span class='num'>9</span>Applications</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-migration-from-the-matlab-toolbox.html'><span class='num'>B</span>Migration from the MATLAB toolbox</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 2</span><br/><a id="x4-130002"></a>Foundations: controllability and observability of structured
+systems</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   This chapter collects the notions the rest of the book builds on: linear
+state-space models, controllability and observability with the tests of Kalman and
+of Popov, Belevitch and Hautus, structured systems and their generic properties,
+the network of the state variables, and Lin’s theorem, which reduces structural
+controllability to two conditions on that network. It also fixes the notation of the
+book and the conventions of the <span class="ec-lmtt-10x-x-109">nocad </span>API, and shows on two small examples
+why the network must be built from the state equations and where structural
+results end.
+</p>
+</div>
+<h3 class="sectionHead"><span class="titlemark">2.1   </span> <a id="x4-140002.1"></a>Problem and idea</h3>
+<!-- l. 8 --><p class="noindent">A linear time-invariant system with <!-- l. 8 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>N</mi></math>
+state variables, <!-- l. 8 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>M</mi></math>
+inputs and <!-- l. 8 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>K</mi></math>
+outputs is written as </p><table class="equation"><tr><td>
+<!-- l. 9 --><p class="indent">
+</p><!-- l. 9 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x4-14001r1"></mstyle><!-- endlabel --><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mo accent="true">˙</mo></mover><mo class="MathClass-open" stretchy="false">(</mo><mi>t</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-open" stretchy="false">(</mo><mi>t</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-bin" stretchy="false">+</mo> <mstyle mathvariant="bold"><mi>B</mi></mstyle><mstyle mathvariant="bold"><mi>u</mi></mstyle><mo class="MathClass-open" stretchy="false">(</mo><mi>t</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><mstyle mathvariant="bold"><mi>y</mi></mstyle><mo class="MathClass-open" stretchy="false">(</mo><mi>t</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>C</mi></mstyle><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-open" stretchy="false">(</mo><mi>t</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-bin" stretchy="false">+</mo> <mstyle mathvariant="bold"><mi>D</mi></mstyle><mstyle mathvariant="bold"><mi>u</mi></mstyle><mo class="MathClass-open" stretchy="false">(</mo><mi>t</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(2.1)</td></tr></table>
+<!-- l. 13 --><p class="indent">   with <!-- l. 13 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle> <mo class="MathClass-rel" stretchy="false">∈</mo> <msup><mrow><mi>ℝ</mi></mrow><mrow><mi>N</mi><mo class="MathClass-bin" stretchy="false">×</mo><mi>N</mi></mrow></msup></mrow></math>,
+<!-- l. 13 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>B</mi></mstyle> <mo class="MathClass-rel" stretchy="false">∈</mo> <msup><mrow><mi>ℝ</mi></mrow><mrow><mi>N</mi><mo class="MathClass-bin" stretchy="false">×</mo><mi>M</mi></mrow></msup></mrow></math>,
+<!-- l. 13 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>C</mi></mstyle> <mo class="MathClass-rel" stretchy="false">∈</mo> <msup><mrow><mi>ℝ</mi></mrow><mrow><mi>K</mi><mo class="MathClass-bin" stretchy="false">×</mo><mi>N</mi></mrow></msup></mrow></math> and
+<!-- l. 13 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>D</mi></mstyle> <mo class="MathClass-rel" stretchy="false">∈</mo> <msup><mrow><mi>ℝ</mi></mrow><mrow><mi>K</mi><mo class="MathClass-bin" stretchy="false">×</mo><mi>M</mi></mrow></msup></mrow></math>. The entry
+                                                                     
+
+                                                                     
+<!-- l. 13 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>a</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub></math> tells how strongly the
+state variable <!-- l. 13 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></math> influences
+the rate of change of <!-- l. 13 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></math>.
+Forgetting the values and keeping only whether an entry is zero leaves
+a directed network: the nodes are the state variables, and an edge
+<!-- l. 13 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">→</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math> is drawn
+whenever <!-- l. 13 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>a</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">≠</mo><mn>0</mn></mrow></math>
+(fig. <a href="#x4-14002r1">2.1</a>). The adjacency matrix of this network, whose row
+<!-- l. 13 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>j</mi></math> lists the
+successors of <!-- l. 13 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></math>, is
+the transpose of <!-- l. 13 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>A</mi></mstyle></math>.
+Inputs become extra nodes with edges into the states they act on, outputs extra
+nodes with edges from the states they measure.
+</p>
+<figure class="figure">
+<!-- l. 16 --><p class="noindent"><img alt="Figure 2.1" src="main_web1x.svg"/>
+<a id="x4-14002r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.1.           </span></span><span class="content"><span class="ec-lmr-10">From           state           equations           to           the
+network         of         the         state         variables.         Every         non-zero</span>
+<!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>a</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub></math>
+<span class="ec-lmr-10">of the state matrix becomes an edge </span><!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">→</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math><span class="ec-lmr-10">,
+the diagonal entry </span><!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>a</mi></mrow><mrow><mn>11</mn></mrow></msub></math>
+<span class="ec-lmr-10">a    self-loop;    the    input    is    an    extra    node    with    an    edge    into</span>
+<!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math><span class="ec-lmr-10">,
+the output an extra node fed by </span><!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub></math><span class="ec-lmr-10">.
+The  adjacency  matrix  of  the  network  is  the  transpose  of  the  pattern  of</span>
+<!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>A</mi></mstyle></math><span class="ec-lmr-10">.</span>
+</span></figcaption><!-- tex4ht:label?: x4-14002r1  -->
+</figure>
+<!-- l. 46 --><p class="indent">   The idea of the structural approach is that many properties of eq. (<a href="#x4-14001r1">2.1</a>)
+depend on this network only, for almost all values of the non-zero entries.
+Controllability is such a property: Lin showed that it holds for almost all values if
+and only if every state can be reached from an input and no group of states
+depends on fewer states and inputs than it contains [<a id="x4-14003"></a><a href="bibliography.html#cite.0@lin:1974">5</a>]. Both conditions are
+cheap to test on the network, which is what makes the analysis of large systems
+possible.
+</p>
+<h3 class="sectionHead"><span class="titlemark">2.2   </span> <a id="x4-150002.2"></a>Theory</h3>
+<!-- l. 50 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">2.2.1   </span> <a id="x4-160002.2.1"></a>Controllability and observability</h4>
+<!-- l. 52 --><p class="noindent">The system eq. (<a href="#x4-14001r1">2.1</a>) is <span class="ec-lmri-10x-x-109">controllable </span>if for every initial state
+<!-- l. 52 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-open" stretchy="false">(</mo><mn>0</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> and every target
+<!-- l. 52 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>f</mi></mrow></msub></math> there is an input that
+drives the state to <!-- l. 52 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>f</mi></mrow></msub></math>
+in finite time, and <span class="ec-lmri-10x-x-109">observable </span>if the initial state can be determined from the input
+and the output over a finite interval. Kalman’s criterion [<a id="x4-16001"></a><a href="bibliography.html#cite.0@kalman:1963">4</a>] reduces both to rank
+conditions, </p><table class="equation"><tr><td>
+<!-- l. 53 --><p class="indent">
+</p><!-- l. 53 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x4-16002r2"></mstyle><!-- endlabel --><mtable class="aligned"><mtr><mtd columnalign="right"><mtext class="qopname">rank</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="script"><mi>C</mi></mstyle></mtd><mtd columnalign="left"> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>N</mi><mo class="MathClass-punc" stretchy="false">,</mo></mtd><mtd columnalign="right"><mstyle mathvariant="script"><mi>C</mi></mstyle></mtd><mtd columnalign="left"> <mo class="MathClass-rel" stretchy="false">=</mo><mrow><mo class="MathClass-open" fence="true" mathsize="1.19em">[</mo><mrow><mstyle mathvariant="bold"><mi>B</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="nbsp" width="0.33em"></mspace><mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi>B</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="nbsp" width="0.33em"></mspace><mi>…</mi><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="nbsp" width="0.33em"></mspace><msup><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle></mrow><mrow><mi>N</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msup><mstyle mathvariant="bold"><mi>B</mi></mstyle></mrow><mo class="MathClass-close" fence="true" mathsize="1.19em">]</mo></mrow><mo class="MathClass-punc" stretchy="false">,</mo></mtd> <mtd columnalign="right"></mtd>
+</mtr><mtr><mtd columnalign="right"><mtext class="qopname">rank</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="script"><mi>O</mi></mstyle></mtd><mtd columnalign="left"> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>N</mi><mo class="MathClass-punc" stretchy="false">,</mo></mtd><mtd columnalign="right"><mstyle mathvariant="script"><mi>O</mi></mstyle></mtd><mtd columnalign="left"> <mo class="MathClass-rel" stretchy="false">=</mo><msup><mrow><mrow><mo class="MathClass-open" fence="true" mathsize="1.19em">[</mo><mrow><msup><mrow><mstyle mathvariant="bold"><mi>C</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="nbsp" width="0.33em"></mspace><msup><mrow><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>C</mi></mstyle><mstyle mathvariant="bold"><mi>A</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="nbsp" width="0.33em"></mspace><mi>…</mi><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="nbsp" width="0.33em"></mspace><msup><mrow><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>C</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle></mrow><mrow><mi>N</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msup><mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup></mrow><mo class="MathClass-close" fence="true" mathsize="1.19em">]</mo></mrow></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mo class="MathClass-punc" stretchy="false">.</mo></mtd>
+</mtr> </mtable>
+</mrow></math></td><td class="eq-no">(2.2)</td></tr></table>
+<!-- l. 60 --><p class="indent">   The column space of <!-- l. 60 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="script"><mi>C</mi></mstyle></math>
+is the <span class="ec-lmri-10x-x-109">controllable subspace</span>: the states that the inputs can reach from the origin. Observability
+of <!-- l. 60 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>A</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>C</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> is controllability
+of the dual pair <!-- l. 60 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><msup><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mo class="MathClass-punc" stretchy="false">,</mo><msup><mrow><mstyle mathvariant="bold"><mi>C</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>,
+so every result on controllability has an observability counterpart obtained by reversing all
+edges of the network. The Popov–Belevitch–Hautus (PBH) test gives the same answer mode
+by mode: <!-- l. 60 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>A</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>B</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> is
+controllable iff <!-- l. 60 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext class="qopname">rank</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">[</mo><mstyle mathvariant="bold"><mi>A</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mi>λ</mi><mstyle mathvariant="bold"><mi>I</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="nbsp" width="0.33em"></mspace><mstyle mathvariant="bold"><mi>B</mi></mstyle><mo class="MathClass-close" stretchy="false">]</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>N</mi></mrow></math> for
+every eigenvalue <!-- l. 60 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>λ</mi></math>
+of <!-- l. 60 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>A</mi></mstyle></math>; an
+eigenvalue that violates the condition is an uncontrollable mode.
+</p><!-- l. 62 --><p class="indent">   Numerically, the Kalman matrix is a poor object: its columns are the powers of
+<!-- l. 62 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>A</mi></mstyle></math> applied
+to <!-- l. 62 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>B</mi></mstyle></math>,
+which grow or shrink geometrically, and its rank is ill-determined for systems of
+more than a few dozen states. <span class="ec-lmtt-10x-x-109">nocad </span>computes the dimension of the controllable
+subspace with an orthogonal Krylov iteration instead: the space spanned by
+<!-- l. 62 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>B</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi>B</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mi>…</mi><mspace class="thinspace" width="0.17em"></mspace></mrow></math> is
+built one orthonormal direction at a time, and the iteration stops when
+<!-- l. 62 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>A</mi></mstyle></math> maps
+the current block into the space already found (algorithm <a href="#x4-16003r1">2.1</a>). This is the
+controllability staircase of numerical linear algebra.
+</p>
+<p><img alt="Algorithm" class="algobox" src="main_web2x.svg"/><a id="x4-16003r1"></a><a id="x4-16004r1"></a><a id="x4-16005r1"></a><a id="x4-16006r2"></a><a id="x4-16007r3"></a><a id="x4-16008r4"></a><a id="x4-16009r5"></a><a id="x4-16010r6"></a><a id="x4-16011r7"></a><a id="x4-16012r8"></a>
+</p><!-- l. 81 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">2.2.2   </span> <a id="x4-170002.2.2"></a>Structured systems</h4>
+<!-- l. 83 --><p class="noindent">A <span class="ec-lmri-10x-x-109">structured </span>matrix is a matrix whose entries are either fixed zeros or free
+parameters. A property of a structured system holds <span class="ec-lmri-10x-x-109">generically </span>if it holds for all
+values of the free parameters except those on a proper algebraic variety, a set of
+measure zero. Controllability is generic in this sense: if it holds for one
+numerical realization of the pattern, it holds for almost all of them, and the
+system is then called <span class="ec-lmri-10x-x-109">structurally controllable </span>[<a id="x4-17001"></a><a href="bibliography.html#cite.0@lin:1974">5</a>, <a id="x4-17002"></a><a href="bibliography.html#cite.0@shields:1976">6</a>]. The <span class="ec-lmri-10x-x-109">generic rank</span>
+<!-- l. 83 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext class="qopname">rank</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mi>g</mi></mrow></math> of
+a structured matrix is the rank of almost all its realizations; it equals
+the largest number of non-zero entries no two of which share a row or
+a column, the size of a maximum matching between the rows and the
+columns through the non-zero entries (König–Egerváry; see [<a id="x4-17003"></a><a href="bibliography.html#cite.0@murota:2000">8</a>]). Likewise,
+the dimension of the controllable subspace takes one value for almost
+all realizations, its <span class="ec-lmri-10x-x-109">generic dimension</span>, which Hosoe characterized by a
+graph-theoretic formula [<a id="x4-17004"></a><a href="bibliography.html#cite.0@hosoe:1980">27</a>]. <span class="ec-lmtt-10x-x-109">nocad </span>evaluates it by algorithm <a href="#x4-16003r1">2.1</a> on a
+random realization of the pattern: with probability one the generic value is
+attained.
+</p><!-- l. 85 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">2.2.3   </span> <a id="x4-180002.2.3"></a>The network of the state variables</h4>
+<!-- l. 87 --><p class="noindent">The <span class="ec-lmri-10x-x-109">state network </span><!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="script"><mi>G</mi></mstyle><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>A</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="script"><mi>V</mi> </mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="script"><mi>E</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+has the state variables as nodes and an edge
+<!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">→</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math> for every
+<!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>a</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">≠</mo><mn>0</mn></mrow></math>; a diagonal entry
+<!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>a</mi></mrow><mrow><mi mathvariant="italic">ii</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">≠</mo><mn>0</mn></mrow></math> is a self-loop. Its
+adjacency matrix is <!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>W</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo><msup><mrow> <mstyle mathvariant="bold"><mi>A</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup></mrow></math>.
+The <span class="ec-lmri-10x-x-109">system graph </span><!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="script"><mi>G</mi></mstyle><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>A</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>B</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>C</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+adds the inputs <!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>u</mi></mrow><mrow><mi>l</mi></mrow></msub></math>
+with edges <!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>u</mi></mrow><mrow><mi>l</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">→</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math>
+for <!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>b</mi></mrow><mrow><mi mathvariant="italic">il</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">≠</mo><mn>0</mn></mrow></math> and the
+outputs <!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>y</mi></mrow><mrow><mi>k</mi></mrow></msub></math>
+with edges <!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">→</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow></math>
+for <!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>c</mi></mrow><mrow><mi mathvariant="italic">kj</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">≠</mo><mn>0</mn></mrow></math>.
+A state that receives an edge from an input is a <span class="ec-lmri-10x-x-109">driver node</span>, a state that sends
+                                                                     
+
+                                                                     
+an edge to an output a <span class="ec-lmri-10x-x-109">sensor node</span>. Paths, cycles, and strongly connected
+components are used in their usual sense: a strongly connected component (SCC)
+is a maximal set of nodes that can all be reached from each other, a <span class="ec-lmri-10x-x-109">source </span>SCC
+receives no edge from outside, and a <span class="ec-lmri-10x-x-109">sink </span>SCC sends none. Table <a href="#x4-18001r1">2.1</a> summarizes
+the notation of the book.
+</p>
+<div class="table">
+<!-- l. 89 --><p class="indent"> </p><figure class="float">
+<a id="x4-18001r1"></a>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 2.1. </span></span><span class="content"><span class="ec-lmr-10">Notation of the book, the docstrings, and the code.</span> </span></figcaption><!-- tex4ht:label?: x4-18001r1  -->
+<table class="tabular" id="TBL-3"><colgroup id="TBL-3-1g"><col id="TBL-3-1"/><col id="TBL-3-2"/><col id="TBL-3-3"/></colgroup><tr id="TBL-3-1-"><td class="td01" id="TBL-3-1-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">Symbol                                                                                                                                                                                                                 </span></td><td class="td11" id="TBL-3-1-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">Meaning</span> </p> </td><td class="td10" id="TBL-3-1-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">Code                            </span></td>
+</tr><tr id="TBL-3-2-"><td class="td01" id="TBL-3-2-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>N</mi><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="nbsp" width="0.33em"></mspace><mi>M</mi><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="nbsp" width="0.33em"></mspace><mi>K</mi></mrow></math> </td><td class="td11" id="TBL-3-2-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">numbers
+  of
+  states,
+  inputs,
+  outputs</span> </p> </td><td class="td10" id="TBL-3-2-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">n_states              </span></td>
+</tr><tr id="TBL-3-3-"><td class="td01" id="TBL-3-3-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>B</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>C</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>D</mi></mstyle></mrow></math> </td><td class="td11" id="TBL-3-3-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">state-space
+  matrices;</span>
+<!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>a</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">≠</mo><mn>0</mn></mrow></math>
+<span class="ec-lmr-10">iff</span>
+<!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></math>
+<span class="ec-lmr-10">appears
+  in</span>
+<!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>ẋ</mi></mrow><mrow><mi>i</mi></mrow></msub></math></p></td><td class="td10" id="TBL-3-3-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">A, B, C, D            </span></td>
+</tr><tr id="TBL-3-4-"><td class="td01" id="TBL-3-4-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>W</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo><msup><mrow> <mstyle mathvariant="bold"><mi>A</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup></mrow></math> </td><td class="td11" id="TBL-3-4-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">adjacency
+  matrix
+  of
+  the
+  state
+  network,
+  row</span>
+<!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>j</mi></math><span class="ec-lmr-10">:
+  successors
+  of</span>
+<!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></math> </p></td><td class="td10" id="TBL-3-4-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">adj                   </span></td>
+</tr><tr id="TBL-3-5-"><td class="td01" id="TBL-3-5-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="script"><mi>G</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="script"><mi>V</mi> </mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="script"><mi>E</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow></math><span class="ec-lmr-10">, </span><!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mstyle mathvariant="script"><mi>G</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup></math> </td><td class="td11" id="TBL-3-5-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">state
+  network
+  and
+  the
+  reversed
+  network</span> </p> </td><td class="td10" id="TBL-3-5-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">adj</span><span class="ec-lmr-10">, </span><span class="ec-lmtt-10">adj.T             </span></td>
+</tr><tr id="TBL-3-6-"><td class="td01" id="TBL-3-6-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="script"><mi>M</mi></mstyle></math> </td><td class="td11" id="TBL-3-6-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">matching:
+  edges
+  without
+  common
+  start
+  or
+  end
+  node</span> </p> </td><td class="td10" id="TBL-3-6-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">Matching              </span></td>
+</tr><tr id="TBL-3-7-"><td class="td01" id="TBL-3-7-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow><mrow><mo class="MathClass-bin" stretchy="false">+</mo></mrow></msubsup><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="nbsp" width="0.33em"></mspace><msubsup><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow><mrow><mo class="MathClass-bin" stretchy="false">−</mo></mrow></msubsup></mrow></math> </td><td class="td11" id="TBL-3-7-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">out-copy
+  and
+  in-copy
+  of</span>
+<!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></math>
+<span class="ec-lmr-10">in
+  the
+  bipartite
+  representation</span> </p> </td><td class="td10" id="TBL-3-7-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">—                          </span></td>
+</tr><tr id="TBL-3-8-"><td class="td01" id="TBL-3-8-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="script"><mi>D</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="nbsp" width="0.33em"></mspace><msub><mrow><mi>N</mi></mrow><mrow><mi>D</mi></mrow></msub></mrow></math> </td><td class="td11" id="TBL-3-8-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">driver
+  nodes
+  and
+  their
+  number</span> </p> </td><td class="td10" id="TBL-3-8-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">driver_nodes_         </span></td>
+</tr><tr id="TBL-3-9-"><td class="td01" id="TBL-3-9-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="script"><mi>S</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="nbsp" width="0.33em"></mspace><msub><mrow><mi>N</mi></mrow><mrow><mi>S</mi></mrow></msub></mrow></math> </td><td class="td11" id="TBL-3-9-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">sensor
+  nodes
+  and
+  their
+  number</span> </p> </td><td class="td10" id="TBL-3-9-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">sensor_nodes_         </span></td>
+</tr><tr id="TBL-3-10-"><td class="td01" id="TBL-3-10-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mstyle mathvariant="script"><mi>C</mi></mstyle></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><mi>…</mi><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mstyle mathvariant="script"><mi>C</mi></mstyle></mrow><mrow><mi>p</mi></mrow></msub></mrow></math> </td><td class="td11" id="TBL-3-10-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">strongly
+  connected
+  components</span> </p> </td><td class="td10" id="TBL-3-10-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">condensation          </span></td>
+</tr><tr id="TBL-3-11-"><td class="td01" id="TBL-3-11-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>ℓ</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub></math> </td><td class="td11" id="TBL-3-11-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">length
+  of
+  the
+  shortest
+  path</span>
+<!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">→</mo><mo class="MathClass-rel" stretchy="false">⋯</mo> <mo class="MathClass-rel" stretchy="false">→</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow></math>
+<span class="ec-lmr-10">(</span><!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>∞</mi></math>
+<span class="ec-lmr-10">if
+  none)</span> </p> </td><td class="td10" id="TBL-3-11-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">geodesic_distances    </span></td>
+</tr><tr id="TBL-3-12-"><td class="td01" id="TBL-3-12-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>r</mi></mrow><mrow><mi mathvariant="italic">kl</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>ℓ</mi></mrow><mrow><msub><mrow><mi>d</mi></mrow><mrow><mi>l</mi></mrow></msub><msub><mrow><mi>s</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn></mrow></math> </td><td class="td11" id="TBL-3-12-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">relative
+  degree
+  of</span>
+<!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>y</mi></mrow><mrow><mi>k</mi></mrow></msub></math>
+<span class="ec-lmr-10">with
+  respect
+  to</span>
+<!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>u</mi></mrow><mrow><mi>l</mi></mrow></msub></math> </p></td><td class="td10" id="TBL-3-12-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">relative_degree_matrix</span></td>
+</tr><tr id="TBL-3-13-"><td class="td01" id="TBL-3-13-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mrow><mi>ρ</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>C</mi></mrow></msubsup><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="nbsp" width="0.33em"></mspace><msubsup><mrow><mi>ρ</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>O</mi></mrow></msubsup></mrow></math> </td><td class="td11" id="TBL-3-13-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">control
+  and
+  observation
+  depth
+  of</span>
+<!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></math> </p></td><td class="td10" id="TBL-3-13-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">control_depth         </span></td>
+</tr><tr id="TBL-3-14-"><td class="td01" id="TBL-3-14-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>β</mi></math> </td><td class="td11" id="TBL-3-14-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">weight
+  of
+  the
+  worst
+  case
+  in
+  the
+  placement
+  cost</span> </p> </td><td class="td10" id="TBL-3-14-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">beta                  </span></td>
+</tr></table>
+</figure>
+</div>
+<h4 class="subsectionHead"><span class="titlemark">2.2.4   </span> <a id="x4-190002.2.4"></a>Lin’s theorem</h4>
+<!-- l. 111 --><p class="noindent">Two structural defects make a system uncontrollable for all parameter
+values. A state is <span class="ec-lmri-10x-x-109">inaccessible </span>if no input can reach it in the system
+graph: its value is not influenced by the inputs at all. A set
+<!-- l. 111 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>S</mi></math> of states contains
+a <span class="ec-lmri-10x-x-109">dilation </span>if the set <!-- l. 111 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>S</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+of nodes (states or inputs) with an edge into
+<!-- l. 111 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>S</mi></math> is smaller
+than <!-- l. 111 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>S</mi></math>:
+<!-- l. 111 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-rel" stretchy="false">|</mo><mi>T</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>S</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-rel" stretchy="false">|</mo><mo class="MathClass-rel" stretchy="false">&lt;</mo> <mo class="MathClass-rel" stretchy="false">|</mo><mi>S</mi><mo class="MathClass-rel" stretchy="false">|</mo></mrow></math>. Then the
+<!-- l. 111 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-rel" stretchy="false">|</mo><mi>S</mi><mo class="MathClass-rel" stretchy="false">|</mo></mrow></math> rows of
+<!-- l. 111 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">[</mo><mstyle mathvariant="bold"><mi>A</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>B</mi></mstyle><mo class="MathClass-close" stretchy="false">]</mo></mrow></math> that belong
+to <!-- l. 111 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>S</mi></math> have their
+non-zeros in only <!-- l. 111 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-rel" stretchy="false">|</mo><mi>T</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>S</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-rel" stretchy="false">|</mo></mrow></math>
+columns, the matrix cannot have full rank, and some combination of the states in
+<!-- l. 111 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>S</mi></math>
+cannot be steered independently. The simplest dilation is a star: one node
+<!-- l. 111 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math> feeding
+<!-- l. 111 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub></math> and
+<!-- l. 111 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msub></math>,
+which have no other parents (fig. <a href="#x4-19006r2">2.2</a>).
+</p>
+<div class="newtheorem">
+<!-- l. 113 --><p class="noindent"><span class="head">
+<a id="x4-19001r1"></a>
+<span class="ec-lmbx-10x-x-109">Definition 2.1 </span>(structural controllability [<a id="x4-19002"></a><a href="bibliography.html#cite.0@lin:1974">5</a>, <a id="x4-19003"></a><a href="bibliography.html#cite.0@shields:1976">6</a>])<span class="ec-lmbx-10x-x-109">. </span> </span>The    structured    pair
+<!-- l. 114 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>A</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>B</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+is structurally controllable iff (i) every state is accessible from an input in
+<!-- l. 114 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="script"><mi>G</mi></mstyle><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>A</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>B</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+and (ii) <!-- l. 114 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="script"><mi>G</mi></mstyle><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>A</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>B</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+contains no dilation, equivalently <!-- l. 114 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext class="qopname">rank</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mi>g</mi><mo class="MathClass-open" stretchy="false">[</mo><mstyle mathvariant="bold"><mi>A</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="nbsp" width="0.33em"></mspace><mstyle mathvariant="bold"><mi>B</mi></mstyle><mo class="MathClass-close" stretchy="false">]</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>N</mi></mrow></math>.
+                                                                     
+
+                                                                     
+</p>
+</div>
+<!-- l. 115 --><p class="indent">
+</p><!-- l. 117 --><p class="indent">   Condition (ii) is a matching condition:
+<!-- l. 117 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext class="qopname">rank</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mi>g</mi><mo class="MathClass-open" stretchy="false">[</mo><mstyle mathvariant="bold"><mi>A</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>B</mi></mstyle><mo class="MathClass-close" stretchy="false">]</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>N</mi></mrow></math>
+means that a matching in the bipartite graph between the columns (states and
+inputs) and the rows (states) covers every row, so that every state can be
+assigned a distinct parent. Lin also gave a constructive form of the theorem. A
+<span class="ec-lmri-10x-x-109">stem </span>is a directed path that starts at an input; a <span class="ec-lmri-10x-x-109">bud </span>is a directed cycle together
+with one extra edge, the <span class="ec-lmri-10x-x-109">distinguished edge</span>, that enters it from a node outside the
+cycle; a <span class="ec-lmri-10x-x-109">cactus </span>is a stem with buds attached to it, each bud attached
+through its distinguished edge to a node of the stem or of a bud attached
+earlier.
+</p>
+<div class="newtheorem">
+<!-- l. 119 --><p class="noindent"><span class="head">
+<a id="x4-19004r1"></a>
+<span class="ec-lmbx-10x-x-109">Remark 2.1 </span>(cactus theorem)<span class="ec-lmbx-10x-x-109">. </span>
+</span><!-- l. 120 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>A</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>B</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+is structurally controllable iff the system graph is spanned by a disjoint union
+of cacti [<a id="x4-19005"></a><a href="bibliography.html#cite.0@lin:1974">5</a>]. A design found by maximum matching contains such a spanning
+set: its matched edges form the stems and the cycles, and an unmatched
+edge anchors every cycle (section <a href="04-visualizing-controllability-and-observability.html#x6-440004.2.3">4.2.3</a>).
+</p>
+</div>
+<!-- l. 121 --><p class="indent">
+</p>
+<figure class="figure">
+<!-- l. 124 --><p class="noindent"><img alt="Figure 2.2" src="main_web3x.svg"/>
+<a id="x4-19006r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.2.                                      </span></span><span class="content"><span class="ec-lmr-10">The                                      two
+defects of Lin’s theorem and a cactus. (a) A dilation: two states depend on a single
+parent, so one input cannot steer them independently. (b) An inaccessible state:</span>
+<!-- l. 157 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msub></math>
+<span class="ec-lmr-10">is not reachable from the input. (c) A cactus: a stem (blue) with a bud (a cycle of
+the matching, green) attached by its distinguished edge (orange, dashed); a system
+spanned by cacti is structurally controllable.</span>
+</span></figcaption><!-- tex4ht:label?: x4-19006r2  -->
+</figure>
+<!-- l. 161 --><p class="indent">   Lin’s two conditions are tested in linear time: a breadth-first search from the driver
+nodes decides accessibility, and a maximum bipartite matching between the columns and
+the rows of <!-- l. 161 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">[</mo><mstyle mathvariant="bold"><mi>A</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>B</mi></mstyle><mo class="MathClass-close" stretchy="false">]</mo></mrow></math>
+decides the generic rank (algorithm <a href="#x4-19007r2">2.2</a>). Observability is tested on the reversed
+network with the outputs as inputs.
+</p>
+<p><img alt="Algorithm" class="algobox" src="main_web4x.svg"/><a id="x4-19007r2"></a><a id="x4-19008r2"></a><a id="x4-19009r1"></a><a id="x4-19010r2"></a><a id="x4-19011r3"></a><a id="x4-19012r4"></a><a id="x4-19013r5"></a>
+</p><div class="box summarybox">
+<!-- l. 176 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Structural controllability</span>
+</p>
+<ul class="itemize1">
+<li class="itemize">A   structured   system   is   structurally   controllable   if   almost   all
+     realizations of its pattern are controllable.
+     </li>
+<li class="itemize">Lin’s theorem: every state accessible from an input, and <!-- l. 179 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext class="qopname">rank</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mi>g</mi><mo class="MathClass-open" stretchy="false">[</mo><mstyle mathvariant="bold"><mi>A</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>B</mi></mstyle><mo class="MathClass-close" stretchy="false">]</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>N</mi></mrow></math>
+     (no dilation).
+     </li>
+<li class="itemize">Equivalently, the system graph is spanned by disjoint cacti: stems from
+     the inputs with buds attached.
+     </li>
+<li class="itemize">Both conditions are checked in <!-- l. 181 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mo class="MathClass-open" stretchy="false">(</mo><mo class="MathClass-rel" stretchy="false">|</mo><mstyle mathvariant="script"><mi>E</mi></mstyle><mo class="MathClass-rel" stretchy="false">|</mo><msqrt><mrow><mi>N</mi></mrow></msqrt><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+     time; observability is the same test on the reversed network.
+                                                                     
+
+                                                                     
+     </li>
+<li class="itemize">Special  parameter  values  (identical  subsystems)  can  still  destroy
+     controllability: check numerically when symmetries are expected.</li></ul>
+</div>
+<h3 class="sectionHead"><span class="titlemark">2.3   </span> <a id="x4-200002.3"></a>Using it in nocad</h3>
+<!-- l. 188 --><p class="noindent">The conventions of the package mirror those of the MATLAB toolbox and of the
+book. A network is passed as its adjacency matrix <span class="ec-lmtt-10x-x-109">adj </span>(a NumPy array, a SciPy
+sparse matrix, a NetworkX <span class="ec-lmtt-10x-x-109">DiGraph</span>, or a square pandas <span class="ec-lmtt-10x-x-109">DataFrame</span>);
+<span class="ec-lmtt-10x-x-109">nocad.as_adjacency </span>converts any of these to a boolean sparse matrix.
+Functions of a <span class="ec-lmri-10x-x-109">network </span>take <span class="ec-lmtt-10x-x-109">adj</span>; functions of a <span class="ec-lmri-10x-x-109">system </span>take the state matrix
+<span class="ec-lmtt-10x-x-109">A</span><!-- l. 188 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace> <mo class="MathClass-rel" stretchy="false">=</mo> <mspace class="thinspace" width="0.17em"></mspace></mrow></math><span class="ec-lmtt-10x-x-109">adj.T</span>
+and the input or output matrix: <span class="ec-lmtt-10x-x-109">driver_nodes(adj) </span>but <span class="ec-lmtt-10x-x-109">is_controllable(A,
+B)</span>. Nodes are numbered from zero. Estimators follow the scikit-learn style:
+parameters in the constructor, <span class="ec-lmtt-10x-x-109">fit(adj) </span>returns the estimator, results are
+attributes with a trailing underscore. Plotting functions take an optional <span class="ec-lmtt-10x-x-109">ax </span>and
+return the axes; layout algorithms return node positions that can be reused
+across panels.
+</p>
+<div class="box apibox">
+<!-- l. 190 --><p class="noindent"><span class="ec-lmtk-10x-x-109">nocad.is_controllable(A, B, method="structural") / is_observable(A,
+C, ...)</span>
+</p><!-- l. 191 --><p class="indent"> <span class="ec-lmtt-10x-x-109">method="structural"</span>: Lin’s test on the zero patterns (exact, linear time);
+<span class="ec-lmtt-10x-x-109">"kalman"</span>: dimension of the controllable subspace of the given numerical matrices
+(algorithm <a href="#x4-16003r1">2.1</a>); <span class="ec-lmtt-10x-x-109">"generic"</span>: the same on a random realization of the patterns.
+Related functions: <span class="ec-lmtt-10x-x-109">is_structurally_controllable</span>, <span class="ec-lmtt-10x-x-109">structural_rank</span>,
+<span class="ec-lmtt-10x-x-109">controllable_subspace_dimension</span>, <span class="ec-lmtt-10x-x-109">generic_controllable_dimension</span>,
+<span class="ec-lmtt-10x-x-109">pbh_uncontrollable_modes</span>, <span class="ec-lmtt-10x-x-109">adjacency_to_state_matrix</span>.
+</p>
+</div>
+<!-- l. 194 --><p class="noindent">The water tanks of section <a href="#x4-220002.4">2.4</a> are built and designed as follows:  </p><!-- l. 195 --><pre class="lstinputlisting" id="listing-2"><span class="label"><a id="x4-20002r26"></a></span><span style="color:#000000"><span class="ec-lmtt-9">variants</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span> 
+</span><span class="label"><a id="x4-20003r27"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">physical</span></span><span style="color:#008662"> <span class="ec-lmtt-9">(pipes only)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">make_water_tanks(3,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">branch</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">physical</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x4-20004r28"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">free</span></span><span style="color:#008662"> <span class="ec-lmtt-9">outflow (self-loops)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">make_water_tanks(3,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">branch</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">free_outflow</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x4-20005r29"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">connected</span></span><span style="color:#008662"> <span class="ec-lmtt-9">vessels (loops + pairs)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">make_water_tanks(3,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">branch</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">connected</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x4-20006r30"></a></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
+<span class="label"><a id="x4-20007r31"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, tanks</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">variants.items():</span> 
+</span><span class="label"><a id="x4-20008r32"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">A = nocad.adjacency_to_state_matrix(tanks.adj).toarray().astype(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">int</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">A = W^T</span> 
+</span><span class="label"><a id="x4-20009r33"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">design = nocad.InputOutputDesign().fit(tanks.adj)</span> 
+</span><span class="label"><a id="x4-20010r34"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">name</span></span><span style="color:#008662"><span class="ec-lmtt-9">:34</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"> <span class="ec-lmtt-9">drivers={design.driver_nodes_ + 1} sensors={design.sensor_nodes_ + 1}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+                                                                     
+
+                                                                     
+   </pre>
+<!-- l. 196 --><p class="noindent">and Lin’s test is compared with the numerical test on a star:  </p><!-- l. 197 --><pre class="lstinputlisting" id="listing-3"><span class="label"><a id="x4-20014r33"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, net</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">((</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">star</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">star), (</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">star</span></span><span style="color:#008662"> <span class="ec-lmtt-9">with self-loops"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">loops)):</span> 
+</span><span class="label"><a id="x4-20015r34"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">A = net.T</span>                                     </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">state matrix of the network</span> 
+</span><span class="label"><a id="x4-20016r35"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">name</span></span><span style="color:#008662"><span class="ec-lmtt-9">:22</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"> <span class="ec-lmtt-9">structurally controllable: {is_structurally_controllable(A, b)}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x4-20017r36"></a></span><span style="color:#000000"><span class="ec-lmtt-9">A_same</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= loops.T.copy()</span> 
+</span><span class="label"><a id="x4-20018r37"></a></span><span style="color:#000000"><span class="ec-lmtt-9">A_same</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#000000"><span class="ec-lmtt-9">np</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">arange</span></span><span style="color:#000000"><span class="ec-lmtt-9">(1,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">n_leaves + 1), np.arange(1, n_leaves + 1)] = -1.0</span>   </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">identical leaves</span> 
+</span><span class="label"><a id="x4-20019r38"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">identical</span></span><span style="color:#008662"> <span class="ec-lmtt-9">leaves, Kalman dimension:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">controllable_subspace_dimension(A_same, b))</span> 
+</span><span class="label"><a id="x4-20020r39"></a></span><span style="color:#000000"><span class="ec-lmtt-9">A_diff</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= A_same.copy()</span> 
+</span><span class="label"><a id="x4-20021r40"></a></span><span style="color:#000000"><span class="ec-lmtt-9">A_diff</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#000000"><span class="ec-lmtt-9">np</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">arange</span></span><span style="color:#000000"><span class="ec-lmtt-9">(1,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">n_leaves + 1), np.arange(1, n_leaves + 1)] = [-1.0, -2.0, -3.0]</span> 
+</span><span class="label"><a id="x4-20022r41"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">distinct</span></span><span style="color:#008662"> <span class="ec-lmtt-9">leaves,  Kalman dimension:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">controllable_subspace_dimension(A_diff, b))</span></span>
+   </pre>
+<!-- l. 199 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">2.3.1   </span> <a id="x4-210002.3.1"></a>Import, export and role annotations</h4>
+<!-- l. 201 --><p class="noindent">Networks come from other software and results go back to it, so <span class="ec-lmtt-10x-x-109">nocad </span>keeps the
+names of the nodes and converts in both directions. A NetworkX graph, a
+pandas data frame or an igraph graph can be passed wherever a network is
+expected; its node names become the labels of every table and figure, and
+an estimator stores them as <span class="ec-lmtt-10x-x-109">labels_</span>. Positions may be NetworkX <span class="ec-lmtt-10x-x-109">pos</span>
+dictionaries, and <span class="ec-lmtt-10x-x-109">default_layout </span>offers the NetworkX layouts besides the
+layouts of chapter <a href="04-visualizing-controllability-and-observability.html#x6-390004">4</a>. The function <span class="ec-lmtt-10x-x-109">nocad.annotate </span>collects in two pandas
+tables everything the toolbox knows about a configuration: for every
+node whether it is a driver or sensor node and through which input or
+output, its role across all maximum matchings, its driver or sensor type, its
+strongly connected component and level in the hierarchy, its control and
+observation depth and region, and its part in the cacti; for every edge whether
+it is matched, its class across all maximum matchings, its part in the
+cacti and its connection type. Every export carries these columns as
+attributes, so that other tools can filter and style the network by the same
+roles, and every file written by <span class="ec-lmtt-10x-x-109">nocad </span>is read back with its configuration
+(table <a href="#x4-21001r2">2.2</a>).
+</p>
+<div class="table">
+<!-- l. 203 --><p class="indent"> </p><figure class="float">
+<a id="x4-21001r2"></a>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 2.2. </span></span><span class="content"><span class="ec-lmr-10">File formats of </span><span class="ec-lmtt-10">nocad.io.read </span><span class="ec-lmr-10">and </span><span class="ec-lmtt-10">write</span><span class="ec-lmr-10">, chosen by the extension.</span> </span></figcaption><!-- tex4ht:label?: x4-21001r2  -->
+<table class="tabular" id="TBL-6"><colgroup id="TBL-6-1g"><col id="TBL-6-1"/><col id="TBL-6-2"/><col id="TBL-6-3"/><col id="TBL-6-4"/><col id="TBL-6-5"/></colgroup><tr id="TBL-6-1-"><td class="td01" id="TBL-6-1-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">format              </span></td><td class="td11" id="TBL-6-1-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">extension    </span></td><td class="td11" id="TBL-6-1-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">read  </span></td><td class="td11" id="TBL-6-1-4" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">write  </span></td><td class="td10" id="TBL-6-1-5" style="text-align:left;"> <!-- l. 222 --><p class="noindent"><span class="ec-lmr-10">typical use</span> </p></td>
+</tr><tr id="TBL-6-2-"><td class="td01" id="TBL-6-2-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">GraphML           </span></td><td class="td11" id="TBL-6-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">.graphml  </span></td><td class="td11" id="TBL-6-2-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">yes   </span></td><td class="td11" id="TBL-6-2-4" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">yes   </span></td><td class="td10" id="TBL-6-2-5" style="text-align:left;"> <!-- l. 222 --><p class="noindent"><span class="ec-lmr-10">yEd,        Cytoscape,
+  NetworkX, igraph</span> </p></td>
+</tr><tr id="TBL-6-3-"><td class="td01" id="TBL-6-3-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">GEXF                </span></td><td class="td11" id="TBL-6-3-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">.gexf     </span></td><td class="td11" id="TBL-6-3-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">yes   </span></td><td class="td11" id="TBL-6-3-4" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">yes   </span></td><td class="td10" id="TBL-6-3-5" style="text-align:left;"> <!-- l. 222 --><p class="noindent"><span class="ec-lmr-10">Gephi,     with     role
+  colors and positions</span> </p></td>
+</tr><tr id="TBL-6-4-"><td class="td01" id="TBL-6-4-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">GML                 </span></td><td class="td11" id="TBL-6-4-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">.gml      </span></td><td class="td11" id="TBL-6-4-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">yes   </span></td><td class="td11" id="TBL-6-4-4" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">yes   </span></td><td class="td10" id="TBL-6-4-5" style="text-align:left;"> <!-- l. 222 --><p class="noindent"><span class="ec-lmr-10">igraph    and    other
+  network tools</span> </p></td>
+</tr><tr id="TBL-6-5-"><td class="td01" id="TBL-6-5-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">Cytoscape JSON  </span></td><td class="td11" id="TBL-6-5-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">.cyjs     </span></td><td class="td11" id="TBL-6-5-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">yes   </span></td><td class="td11" id="TBL-6-5-4" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">yes   </span></td><td class="td10" id="TBL-6-5-5" style="text-align:left;"> <!-- l. 222 --><p class="noindent"><span class="ec-lmr-10">Cytoscape          and
+  Cytoscape.js,
+  with  role  classes  and
+  positions</span> </p></td>
+</tr><tr id="TBL-6-6-"><td class="td01" id="TBL-6-6-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">node-link JSON   </span></td><td class="td11" id="TBL-6-6-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">.json     </span></td><td class="td11" id="TBL-6-6-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">yes   </span></td><td class="td11" id="TBL-6-6-4" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">yes   </span></td><td class="td10" id="TBL-6-6-5" style="text-align:left;"> <!-- l. 222 --><p class="noindent"><span class="ec-lmr-10">D3.js      and      web
+  applications</span> </p></td>
+</tr><tr id="TBL-6-7-"><td class="td01" id="TBL-6-7-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">DOT                 </span></td><td class="td11" id="TBL-6-7-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">.dot      </span></td><td class="td11" id="TBL-6-7-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">—   </span></td><td class="td11" id="TBL-6-7-4" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">yes   </span></td><td class="td10" id="TBL-6-7-5" style="text-align:left;"> <!-- l. 222 --><p class="noindent"><span class="ec-lmr-10">Graphviz;
+  components   of   one
+  level share a rank</span> </p></td>
+</tr><tr id="TBL-6-8-"><td class="td01" id="TBL-6-8-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">Pajek                 </span></td><td class="td11" id="TBL-6-8-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">.net      </span></td><td class="td11" id="TBL-6-8-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">yes   </span></td><td class="td11" id="TBL-6-8-4" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">yes   </span></td><td class="td10" id="TBL-6-8-5" style="text-align:left;"> <!-- l. 222 --><p class="noindent"><span class="ec-lmr-10">Pajek</span> </p></td>
+</tr><tr id="TBL-6-9-"><td class="td01" id="TBL-6-9-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">edge list             </span></td><td class="td11" id="TBL-6-9-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">.edgelist </span></td><td class="td11" id="TBL-6-9-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">yes   </span></td><td class="td11" id="TBL-6-9-4" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">yes   </span></td><td class="td10" id="TBL-6-9-5" style="text-align:left;"> <!-- l. 222 --><p class="noindent"><span class="ec-lmr-10">plain  text  with  the
+  node order in a header</span></p></td>
+</tr><tr id="TBL-6-10-"><td class="td01" id="TBL-6-10-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">CSV, TSV          </span></td><td class="td11" id="TBL-6-10-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">.csv</span><span class="ec-lmr-10">, </span><span class="ec-lmtt-10">.tsv </span></td><td class="td11" id="TBL-6-10-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">yes   </span></td><td class="td11" id="TBL-6-10-4" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">yes   </span></td><td class="td10" id="TBL-6-10-5" style="text-align:left;"> <!-- l. 222 --><p class="noindent"><span class="ec-lmr-10">spreadsheets;     node
+  table in </span><span class="ec-lmtt-10">*_nodes.csv</span></p></td>
+</tr><tr id="TBL-6-11-"><td class="td01" id="TBL-6-11-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">Excel                 </span></td><td class="td11" id="TBL-6-11-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">.xlsx     </span></td><td class="td11" id="TBL-6-11-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">yes   </span></td><td class="td11" id="TBL-6-11-4" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">yes   </span></td><td class="td10" id="TBL-6-11-5" style="text-align:left;"> <!-- l. 222 --><p class="noindent"><span class="ec-lmr-10">node,      edge      and
+  summary sheets</span> </p></td>
+</tr><tr id="TBL-6-12-"><td class="td01" id="TBL-6-12-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">MATLAB           </span></td><td class="td11" id="TBL-6-12-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">.mat      </span></td><td class="td11" id="TBL-6-12-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">yes   </span></td><td class="td11" id="TBL-6-12-4" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">yes   </span></td><td class="td10" id="TBL-6-12-5" style="text-align:left;"> <!-- l. 222 --><p class="noindent"><span class="ec-lmr-10">the             NOCAD
+  MATLAB     toolbox:</span>
+<!-- l. 222 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>B</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>C</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>D</mi></mstyle></mrow></math>
+<span class="ec-lmr-10">and labels</span> </p></td>
+</tr><tr id="TBL-6-13-"><td class="td01" id="TBL-6-13-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">NumPy              </span></td><td class="td11" id="TBL-6-13-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">.npz      </span></td><td class="td11" id="TBL-6-13-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">yes   </span></td><td class="td11" id="TBL-6-13-4" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">yes   </span></td><td class="td10" id="TBL-6-13-5" style="text-align:left;"> <!-- l. 222 --><p class="noindent"><span class="ec-lmr-10">compact         binary
+  storage</span> </p></td>
+</tr></table>
+</figure>
+</div>
+<div class="box apibox">
+<!-- l. 225 --><p class="noindent"><span class="ec-lmtk-10x-x-109">nocad.io and nocad.annotation</span>
+</p><!-- l. 226 --><p class="indent"> <span class="ec-lmtt-10x-x-109">read_network(path) </span>and <span class="ec-lmtt-10x-x-109">write_network(obj, path, layout="hierarchy")</span>
+(aliases of <span class="ec-lmtt-10x-x-109">io.read</span>, <span class="ec-lmtt-10x-x-109">io.write</span>); <span class="ec-lmtt-10x-x-109">from_networkx(G, weight)</span>, <span class="ec-lmtt-10x-x-109">to_networkx(adj,
+labels, annotate=True)</span>, <span class="ec-lmtt-10x-x-109">from_igraph</span>, <span class="ec-lmtt-10x-x-109">to_igraph</span>, <span class="ec-lmtt-10x-x-109">from_pandas_edgelist</span>,
+<span class="ec-lmtt-10x-x-109">to_pandas</span>, <span class="ec-lmtt-10x-x-109">from_state_space(A, B, C, D)</span>, <span class="ec-lmtt-10x-x-109">from_control(sys) </span>and
+<span class="ec-lmtt-10x-x-109">to_control(design) </span>for python-control, <span class="ec-lmtt-10x-x-109">read_mat</span>, <span class="ec-lmtt-10x-x-109">write_mat</span>, <span class="ec-lmtt-10x-x-109">to_dot</span>;
+<span class="ec-lmtt-10x-x-109">annotate(adj, design, drivers, sensors, centrality, robustness)</span>
+returns <span class="ec-lmtt-10x-x-109">nodes</span>, <span class="ec-lmtt-10x-x-109">edges </span>and <span class="ec-lmtt-10x-x-109">graph</span>; <span class="ec-lmtt-10x-x-109">InputOutputDesign.annotate()</span>,
+<span class="ec-lmtt-10x-x-109">.to_networkx() </span>and <span class="ec-lmtt-10x-x-109">.write(path) </span>do the same for a fitted design;
+<span class="ec-lmtt-10x-x-109">nocad.viz.plot_annotation(adj, column) </span>colors the nodes by any
+column.
+</p>
+</div>
+<!-- l. 229 --><p class="noindent">A process network built in NetworkX is designed, annotated, exported and read
+back:  </p><!-- l. 230 --><pre class="lstinputlisting" id="listing-4"><span class="label"><a id="x4-21003r40"></a></span><span style="color:#000000"><span class="ec-lmtt-9">design</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= nocad.InputOutputDesign(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">minimum</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">fit</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">G</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">node names are kept</span> 
+</span><span class="label"><a id="x4-21004r41"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">drivers</span></span><span style="color:#008662"><span class="ec-lmtt-9">:</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[design.labels_[v]</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">v</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">design.driver_nodes_],</span> 
+</span><span class="label"><a id="x4-21005r42"></a></span><span style="color:#000000">      </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"> <span class="ec-lmtt-9">sensors:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[design.labels_[v]</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">v</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">design.sensor_nodes_])</span> 
+</span><span class="label"><a id="x4-21006r43"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ann</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= design.annotate()</span>                             </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">node and edge tables (pandas)</span> 
+</span><span class="label"><a id="x4-21007r44"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ann</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">nodes</span></span><span style="color:#000000"><span class="ec-lmtt-9">[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">label</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">io_role</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">control_role</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">scc</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">control_level</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">control_depth</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x4-21008r45"></a></span><span style="color:#000000">                 </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">control_cactus</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]].</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x4-21009r46"></a></span><span style="color:#000000"><span class="ec-lmtt-9">out</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pathlib.Path(tempfile.mkdtemp())</span> 
+</span><span class="label"><a id="x4-21010r47"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ext</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">graphml</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">gexf</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">cyjs</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">dot</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">csv</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">xlsx</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">mat</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x4-21011r48"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">files = design.write(out / f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">process</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">ext</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">    </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">annotations become attributes</span> 
+</span><span class="label"><a id="x4-21012r49"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">ext</span></span><span style="color:#008662"><span class="ec-lmtt-9">:9</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">join</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">p</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">name</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"> <span class="ec-lmtt-9">({p.stat().st_size} B)"</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">p</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">files))</span> 
+</span><span class="label"><a id="x4-21013r50"></a></span><span style="color:#000000"><span class="ec-lmtt-9">net</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= nocad.read_network(out /</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">process</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">graphml</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">   </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">the configuration comes back</span> 
+</span><span class="label"><a id="x4-21014r51"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">read</span></span><span style="color:#008662"> <span class="ec-lmtt-9">back:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">net.labels,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">drivers</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">net.drivers.tolist(),</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sensors</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">net.sensors.tolist())</span></span>
+   </pre>
+<h3 class="sectionHead"><span class="titlemark">2.4   </span> <a id="x4-220002.4"></a>Examples</h3>
+<!-- l. 234 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">2.4.1   </span> <a id="x4-230002.4.1"></a>Pipes are not state equations</h4>
+<!-- l. 236 --><p class="noindent">Three tanks, the first feeding the other two, are read in three ways (fig. <a href="#x4-23001r3">2.3</a>).
+The physical topology has one edge per pipe; it contains a dilation at
+<!-- l. 236 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>h</mi></mrow><mrow><mn>1</mn></mrow></msub></math> and
+two sinks, so two inputs and two outputs are needed. If the outflow of every tank
+depends on its own level, every state has a self-loop. A self-loop lets
+                                                                     
+
+                                                                     
+a state be matched by itself, which removes the dilation: one input at
+<!-- l. 236 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>h</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
+controls all three tanks. The two sinks remain, and with them the two outputs. If
+the tanks are connected vessels, the flow through a pipe depends on
+the levels at both ends, every pipe contributes a pair of edges, and the
+network becomes strongly connected: one input and one output suffice.
+Figure <a href="#x4-23002r4">2.4</a> repeats the comparison for up to ten tanks. The physical
+reading needs an input and an output for nearly every tank, the dynamical
+readings need one input, and only the connected vessels also need just one
+output.
+</p>
+<figure class="figure">
+<!-- l. 238 --><p class="noindent"><img alt="Figure 2.3" class="exfig" src="figures/01_basics/plot_01_state_space_network_1.png"/> <a id="x4-23001r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.3. </span></span><span class="content"><span class="ec-lmr-10">Three readings of the same three tanks. Left: the pipes only; middle:
+free outflow, every level depends on itself; right: connected vessels, flows depend on
+both levels. Blue arrows are inputs, vermilion arrows outputs, computed by path
+finding (chapter </span><a href="03-maximum-matching-and-the-design.html#x5-270003"><span class="ec-lmr-10">3</span></a><span class="ec-lmr-10">).</span> </span></figcaption><!-- tex4ht:label?: x4-23001r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/nocad/blob/gh-pages/notebooks/auto_examples/01_basics/plot_01_state_space_network.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/01_basics/plot_01_state_space_network.html" target="_blank" rel="noopener">Example <code>plot_01_state_space_network.py</code> in the gallery</a></p></figure>
+<figure class="figure">
+<!-- l. 240 --><p class="noindent"><img alt="Figure 2.4" class="exfig" src="figures/01_basics/plot_01_state_space_network_2.png"/> <a id="x4-23002r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.4.  </span></span><span class="content"><span class="ec-lmr-10">Numbers  of  driver  nodes  (solid)  and  sensor  nodes  (dashed)  of
+branching tanks: the physical topology needs an input and an output for nearly
+every tank, self-loops reduce the inputs to one, and connected vessels need a single
+input and a single output.</span> </span></figcaption><!-- tex4ht:label?: x4-23002r4  -->
+</figure>
+<h4 class="subsectionHead"><span class="titlemark">2.4.2   </span> <a id="x4-240002.4.2"></a>Structurally controllable, numerically not always</h4>
+<!-- l. 244 --><p class="noindent">A hub <!-- l. 244 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
+driving three leaves is the textbook dilation (fig. <a href="#x4-24001r5">2.5</a>, left): one input at
+the hub cannot control the leaves independently, and Lin’s test fails.
+Self-loops on the leaves remove the dilation and the pattern becomes
+structurally controllable (right). Whether a particular realization is controllable
+depends on the values: when the three leaves have the same dynamics
+(<!-- l. 244 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>a</mi></mrow><mrow><mi mathvariant="italic">ii</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></math>), the input
+acts on them identically and the controllable subspace has dimension two only, whereas
+distinct values (<!-- l. 244 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-punc" stretchy="false">,</mo><mo class="MathClass-bin" stretchy="false">−</mo><mn>2</mn><mo class="MathClass-punc" stretchy="false">,</mo><mo class="MathClass-bin" stretchy="false">−</mo><mn>3</mn></mrow></math>)
+give the full dimension four. Figure <a href="#x4-24002r6">2.6</a> quantifies the effect. When the leaf
+dynamics are drawn from a small set of values, coincidences are frequent and
+many realizations are uncontrollable. With continuous random values
+every realization is controllable, as the generic nature of the property
+promises.
+</p>
+<figure class="figure">
+<!-- l. 246 --><p class="noindent"><img alt="Figure 2.5" class="exfig" src="figures/01_basics/plot_04_structural_vs_numeric_1.png"/> <a id="x4-24001r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.5. </span></span><span class="content"><span class="ec-lmr-10">A star driven from its hub is not structurally controllable (left: a
+dilation); with self-loops on the leaves it is (right).</span> </span></figcaption><!-- tex4ht:label?: x4-24001r5  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/nocad/blob/gh-pages/notebooks/auto_examples/01_basics/plot_04_structural_vs_numeric.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/01_basics/plot_04_structural_vs_numeric.html" target="_blank" rel="noopener">Example <code>plot_04_structural_vs_numeric.py</code> in the gallery</a></p></figure>
+<figure class="figure">
+<!-- l. 248 --><p class="noindent"><img alt="Figure 2.6" class="exfig" src="figures/01_basics/plot_04_structural_vs_numeric_2.png"/> <a id="x4-24002r6"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.6.                                      </span></span><span class="content"><span class="ec-lmr-10">Share                                      of
+controllable realizations of the self-looped star when the leaf dynamics take one of</span>
+<!-- l. 248 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>
+<span class="ec-lmr-10">values: coincidences make realizations uncontrollable, continuous random values
+never do.</span> </span></figcaption><!-- tex4ht:label?: x4-24002r6  -->
+</figure>
+<h4 class="subsectionHead"><span class="titlemark">2.4.3   </span> <a id="x4-250002.4.3"></a>A named process network, from NetworkX and back</h4>
+<!-- l. 252 --><p class="noindent">The process of the snippet above, a reactor with a cooling jacket and a separator
+whose bottom stream is recycled, has seven states named after the variables they
+stand for. The exact minimum needs one input, at the separator level <span class="ec-lmtt-10x-x-109">hS</span>, and one
+output, at the product concentration <span class="ec-lmtt-10x-x-109">cP</span>. The annotated graph that
+<span class="ec-lmtt-10x-x-109">design.to_networkx() </span>returns carries enough information for NetworkX to
+draw the hierarchy on its own (fig. <a href="#x4-25001r7">2.7</a>): the multipartite layout takes
+the levels of the condensation from the <span class="ec-lmtt-10x-x-109">control_level </span>attribute, the
+colors from <span class="ec-lmtt-10x-x-109">io_role</span>, the thick edges from <span class="ec-lmtt-10x-x-109">control_matched</span>. Every
+node is intermittent, since the self-loops and the recycle leave many
+maximum matchings. Figure <a href="#x4-25002r8">2.8</a> shows two further columns of the table with
+<span class="ec-lmtt-10x-x-109">plot_annotation </span>on a NetworkX layout: the control depth, which reaches four
+at the jacket temperature <span class="ec-lmtt-10x-x-109">TJ</span>, and the part of the control cactus, a stem
+<!-- l. 252 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>u</mi></mrow><mrow><mn>1</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">→</mo></mrow></math><span class="ec-lmtt-10x-x-109">hS</span><!-- l. 252 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-rel" stretchy="false">→</mo></mrow></math><span class="ec-lmtt-10x-x-109">cS</span><!-- l. 252 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-rel" stretchy="false">→</mo></mrow></math><span class="ec-lmtt-10x-x-109">cP</span>
+with the other states on buds hanging from it. For the frontal neurons of <span class="ec-lmri-10x-x-109">C.
+elegans </span>the same tables show at once that the ten critical neurons all start stems,
+and that the two driver nodes which are not source neurons are internal
+dilations.
+</p>
+<figure class="figure">
+<!-- l. 254 --><p class="noindent"><img alt="Figure 2.7" class="exfig" src="figures/01_basics/plot_05_interoperability_1.png"/> <a id="x4-25001r7"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.7. </span></span><span class="content"><span class="ec-lmr-10">The annotated process network drawn by NetworkX alone: layers
+from the </span><span class="ec-lmtt-10">control_level </span><span class="ec-lmr-10">attribute, colors from </span><span class="ec-lmtt-10">io_role</span><span class="ec-lmr-10">, matched edges (green,
+self-loops included) from </span><span class="ec-lmtt-10">control_matched</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x4-25001r7  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/nocad/blob/gh-pages/notebooks/auto_examples/01_basics/plot_05_interoperability.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/01_basics/plot_05_interoperability.html" target="_blank" rel="noopener">Example <code>plot_05_interoperability.py</code> in the gallery</a></p></figure>
+<figure class="figure">
+<!-- l. 256 --><p class="noindent"><img alt="Figure 2.8" class="exfig" src="figures/01_basics/plot_05_interoperability_2.png"/> <a id="x4-25002r8"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.8. </span></span><span class="content"><span class="ec-lmr-10">Two columns of the annotation table drawn with </span><span class="ec-lmtt-10">plot_annotation
+</span><span class="ec-lmr-10">on a NetworkX layout: the control depth of every node (left) and its part in the
+control cactus (right).</span> </span></figcaption><!-- tex4ht:label?: x4-25002r8  -->
+</figure>
+<h3 class="sectionHead"><span class="titlemark">2.5   </span> <a id="x4-260002.5"></a>Further reading</h3>
+<!-- l. 260 --><p class="noindent">Kalman’s paper [<a id="x4-26001"></a><a href="bibliography.html#cite.0@kalman:1963">4</a>] and any textbook of linear systems cover the rank tests. Lin
+[<a id="x4-26002"></a><a href="bibliography.html#cite.0@lin:1974">5</a>] introduced structural controllability for single inputs, Shields and Pearson [<a id="x4-26003"></a><a href="bibliography.html#cite.0@shields:1976">6</a>]
+extended it to several inputs, and Hosoe [<a id="x4-26004"></a><a href="bibliography.html#cite.0@hosoe:1980">27</a>] gave the generic dimension of the
+controllable subspace. Reinschke [<a id="x4-26005"></a><a href="bibliography.html#cite.0@reinschke:1988">7</a>] and Murota [<a id="x4-26006"></a><a href="bibliography.html#cite.0@murota:2000">8</a>] develop the graph and
+matroid theory of structured systems, and the survey of Dion, Commault and
+van der Woude [<a id="x4-26007"></a><a href="bibliography.html#cite.0@dion:2003">9</a>] collects the generic properties of structured systems
+and their graph characterizations. The role of the balance equations in
+the structure of process models is explained by Hangos and Cameron
+[<a id="x4-26008"></a><a href="bibliography.html#cite.0@hangos:2001">26</a>].
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch2.html"></a> </p>
+<nav class='pager'><a class='prev' href='01-introduction.html'><small>Previous</small>Introduction</a><a class='next' href='03-maximum-matching-and-the-design.html'><small>Next</small>Maximum matching and the design of inputs and outputs</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x4-140002.1'>2.1 Problem and idea</a></li><li><a href='#x4-150002.2'>2.2 Theory</a></li><li><a href='#x4-200002.3'>2.3 Using it in nocad</a></li><li><a href='#x4-220002.4'>2.4 Examples</a></li><li><a href='#x4-260002.5'>2.5 Further reading</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Dániel Leitold, Ágnes Vathy-Fogarassy, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../nocad-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/nocad' target="_blank" rel="noopener">nocad</a> (MIT) · <code>pip install nocad</code></footer>
+</body>
+</html>

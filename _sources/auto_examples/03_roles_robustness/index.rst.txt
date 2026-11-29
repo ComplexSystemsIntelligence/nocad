@@ -1,0 +1,103 @@
+
+
+.. _sphx_glr_auto_examples_03_roles_robustness:
+
+Roles, profiles and robustness
+------------------------------
+
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Because maximum matchings are not unique, the question &quot;is this node a driver node?&quot; has three answers (Jia et al. 2013): critical nodes are driver nodes in every minimum driver set (they have no incoming edge), redundant nodes in none, intermittent nodes in some. nocad.node_roles classifies all nodes from one maximum matching by alternating paths, without enumerating the matchings.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_roles_robustness/images/thumb/sphx_glr_plot_01_node_roles_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_roles_robustness/plot_01_node_roles`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Node roles across all maximum matchings</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Ruths and Ruths (2014) explained the driver nodes by three structures: source nodes, external dilations (a surplus of sinks over sources) and internal dilations. The control profile (\eta_s,\eta_e,\eta_i) gives their shares and places a network in a triangle. The bundled networks of the NOCAD study fall into different corners. The state matrices of the dynamical systems of Set III shown here have a perfect matching and no source or sink nodes (their diagonals are non-zero); their single driver node counts as an internal dilation by the convention N_D=\max(N-|\mathcal{M}|,1), so they all sit in the internal-dilation corner.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_roles_robustness/images/thumb/sphx_glr_plot_02_control_profiles_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_roles_robustness/plot_02_control_profiles`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Control profiles of real and model networks</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The MATLAB toolbox classifies every driver node of a design as a source (no incoming edge), external (no outgoing edge), internal (it belongs to an internal dilation: a set of parents with more children than parents) or inaccessible (none of these: it is there for accessibility only); sensor nodes are classified on the reversed network. The classification explains a design node by node, while the control profile summarizes a whole network.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_roles_robustness/images/thumb/sphx_glr_plot_03_driver_types_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_roles_robustness/plot_03_driver_types`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Driver and sensor types of a design</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A configuration is robust if the system stays structurally controllable (observable) when a state variable fails. nocad.node_removal_robustness removes every state in turn, with its edges and its input or output, and tests Lin&#x27;s conditions on what is left; the states whose loss destroys controllability are the critical nodes. Minimal designs are fragile; additional drivers buy robustness.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_roles_robustness/images/thumb/sphx_glr_plot_04_robustness_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_roles_robustness/plot_04_robustness`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Robustness of input and output configurations</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/03_roles_robustness/plot_01_node_roles
+   /auto_examples/03_roles_robustness/plot_02_control_profiles
+   /auto_examples/03_roles_robustness/plot_03_driver_types
+   /auto_examples/03_roles_robustness/plot_04_robustness
+

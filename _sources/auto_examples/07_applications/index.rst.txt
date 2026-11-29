@@ -1,0 +1,85 @@
+
+
+.. _sphx_glr_auto_examples_07_applications:
+
+Applications
+------------
+
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Leitold, Vathy-Fogarassy and Abonyi analysed the controllability and observability of heat exchanger networks (HENs) on the network of their state variables. Every exchanger cell is a lumped unit with two states, the outlet temperatures of its hot and its cold side; both depend on themselves (self-loops) and on each other (heat transfer), and the outlet temperature of a unit is the inlet temperature of the next unit on the same stream. Every unit is therefore a strongly connected component, maximum matching finds no unmatched node at all, and path finding is needed. The network below has the composition of the Sensors 2018 case study: 6 hot and 2 cold streams, 10 exchanger cells and 2 coolers, 22 states and 56 edges.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_applications/images/thumb/sphx_glr_plot_01_heat_exchanger_network_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_applications/plot_01_heat_exchanger_network`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Heat exchanger networks</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The NOCAD software paper analysed the 131 frontal neurons of C. elegans (positions and labels from Kaiser and Hilgetag). The network has 764 connections; its condensation is a bow tie: a few source neurons feed one large strongly connected core, which feeds a few sinks. Maximum matching, path finding and the exact minimum agree on twelve driver neurons; the neurons&#x27; anatomical positions show where control enters and how far it has to travel.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_applications/images/thumb/sphx_glr_plot_02_celegans_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_applications/plot_02_celegans`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The frontal neural network of C. elegans</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Set III of the NOCAD study contains the zero patterns of the state matrices of engineering models from the benchmark collection of Chahlaoui and Van Dooren (beams, buildings, CD player, heat equation, circuits). Their diagonals are full and most of their edges symmetric, so applying the connection types changes nothing: the network of a real dynamical system already contains its self-influence and interactions. One input and one output per connected component usually suffice.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_applications/images/thumb/sphx_glr_plot_03_dynamical_benchmarks_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_applications/plot_03_dynamical_benchmarks`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">State matrices of real dynamical systems</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/07_applications/plot_01_heat_exchanger_network
+   /auto_examples/07_applications/plot_02_celegans
+   /auto_examples/07_applications/plot_03_dynamical_benchmarks
+

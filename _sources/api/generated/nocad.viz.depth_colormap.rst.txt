@@ -1,0 +1,12 @@
+﻿nocad.viz.depth\_colormap
+=========================
+
+.. currentmodule:: nocad.viz
+
+.. autofunction:: depth_colormap
+
+.. include:: nocad.viz.depth_colormap.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

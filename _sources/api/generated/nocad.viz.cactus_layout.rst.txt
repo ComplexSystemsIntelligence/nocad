@@ -1,0 +1,12 @@
+﻿nocad.viz.cactus\_layout
+========================
+
+.. currentmodule:: nocad.viz
+
+.. autofunction:: cactus_layout
+
+.. include:: nocad.viz.cactus_layout.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

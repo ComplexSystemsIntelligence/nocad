@@ -1,0 +1,12 @@
+﻿nocad.measures.reach\_c
+=======================
+
+.. currentmodule:: nocad.measures
+
+.. autofunction:: reach_c
+
+.. include:: nocad.measures.reach_c.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

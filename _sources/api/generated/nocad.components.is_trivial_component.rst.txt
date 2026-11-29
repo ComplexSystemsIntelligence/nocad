@@ -1,0 +1,12 @@
+﻿nocad.components.is\_trivial\_component
+=======================================
+
+.. currentmodule:: nocad.components
+
+.. autofunction:: is_trivial_component
+
+.. include:: nocad.components.is_trivial_component.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

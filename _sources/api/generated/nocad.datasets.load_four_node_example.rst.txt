@@ -1,0 +1,12 @@
+﻿nocad.datasets.load\_four\_node\_example
+========================================
+
+.. currentmodule:: nocad.datasets
+
+.. autofunction:: load_four_node_example
+
+.. include:: nocad.datasets.load_four_node_example.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

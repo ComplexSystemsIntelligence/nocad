@@ -1,0 +1,12 @@
+﻿nocad.io.from\_pandas\_edgelist
+===============================
+
+.. currentmodule:: nocad.io
+
+.. autofunction:: from_pandas_edgelist
+
+.. include:: nocad.io.from_pandas_edgelist.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

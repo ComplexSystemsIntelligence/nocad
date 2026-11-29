@@ -1,0 +1,12 @@
+﻿nocad.placement.reach\_within
+=============================
+
+.. currentmodule:: nocad.placement
+
+.. autofunction:: reach_within
+
+.. include:: nocad.placement.reach_within.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

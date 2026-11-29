@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>nocad.annotation &#8212; nocad</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=a02677d6" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../_static/documentation_options.js?v=292eb321"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/nocad/annotation';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/new-tab.js?v=4c3773f5"></script>
+    <link rel="icon" href="../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0.1" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">nocad</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../interoperability.html">
+    Interoperability
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../migration.html">
+    Migration from the MATLAB toolbox
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/nocad" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../interoperability.html">
+    Interoperability
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../migration.html">
+    Migration from the MATLAB toolbox
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/nocad" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">nocad.annotation</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for nocad.annotation</h1><div class="highlight"><pre>
+<span></span><span class="c1"># SPDX-License-Identifier: MIT</span>
+<span class="c1"># Copyright (c) 2026 János Abonyi, Dániel Leitold, Ágnes Vathy-Fogarassy</span>
+<span class="sa">r</span><span class="sd">"""Label every node and edge of a network by its role in controllability and observability.</span>
+
+<span class="sd">:func:`annotate` collects, in two tables, everything the toolbox knows about a network</span>
+<span class="sd">and an input/output configuration: the role of every state variable (driver or sensor</span>
+<span class="sd">node, critical / intermittent / redundant across all maximum matchings, driver and</span>
+<span class="sd">sensor type), its place in the structure (strongly connected component, source or sink</span>
+<span class="sd">component, level of the hierarchy, stem or bud of a control cactus) and its distances</span>
+<span class="sd">(control and observation depth, nearest driver and sensor); for every edge whether it</span>
+<span class="sd">is matched, its class across all maximum matchings, its part in the cacti and its</span>
+<span class="sd">connection type. The tables are the basis of every export of :mod:`nocad.io`: they</span>
+<span class="sd">become node and edge attributes in GraphML, GEXF, Cytoscape JSON, DOT and CSV files, so</span>
+<span class="sd">that other tools (Gephi, Cytoscape, Graphviz, yEd, spreadsheets) can filter and style</span>
+<span class="sd">the network by the same roles.</span>
+
+<span class="sd">Conventions: unreachable distances are ``-1``; levels count strongly connected</span>
+<span class="sd">components from the source components (``control_level``) or to the sink components</span>
+<span class="sd">(``observation_level``); the ``classes`` column joins the categorical roles into one</span>
+<span class="sd">space-separated string (the CSS-like classes of Cytoscape.js).</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scipy.sparse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">._graph</span><span class="w"> </span><span class="kn">import</span> <span class="n">as_adjacency</span><span class="p">,</span> <span class="n">edge_list</span><span class="p">,</span> <span class="n">node_labels</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bunch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.components</span><span class="w"> </span><span class="kn">import</span> <span class="n">condensation</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.connection</span><span class="w"> </span><span class="kn">import</span> <span class="n">connection_type</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.design</span><span class="w"> </span><span class="kn">import</span> <span class="n">InputOutputDesign</span><span class="p">,</span> <span class="n">input_matrix</span><span class="p">,</span> <span class="n">output_matrix</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.distances</span><span class="w"> </span><span class="kn">import</span> <span class="n">control_depth</span><span class="p">,</span> <span class="n">control_regions</span><span class="p">,</span> <span class="n">observation_depth</span><span class="p">,</span> <span class="n">observation_regions</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.matching</span><span class="w"> </span><span class="kn">import</span> <span class="n">edge_classes</span><span class="p">,</span> <span class="n">node_roles</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.profiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">driver_types</span><span class="p">,</span> <span class="n">sensor_types</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"annotate"</span><span class="p">,</span> <span class="s2">"node_table"</span><span class="p">,</span> <span class="s2">"edge_table"</span><span class="p">,</span> <span class="s2">"component_levels"</span><span class="p">,</span> <span class="s2">"NODE_COLUMNS"</span><span class="p">,</span> <span class="s2">"EDGE_COLUMNS"</span><span class="p">]</span>
+
+<span class="c1">#: Columns of the node table and their meaning.</span>
+<span class="n">NODE_COLUMNS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"node name"</span><span class="p">,</span>
+    <span class="s2">"driver"</span><span class="p">:</span> <span class="s2">"receives an input"</span><span class="p">,</span>
+    <span class="s2">"sensor"</span><span class="p">:</span> <span class="s2">"is measured by an output"</span><span class="p">,</span>
+    <span class="s2">"io_role"</span><span class="p">:</span> <span class="s2">"driver, sensor, driver+sensor or state"</span><span class="p">,</span>
+    <span class="s2">"inputs"</span><span class="p">:</span> <span class="s2">"names of the inputs acting on the node (u1, u2, ...)"</span><span class="p">,</span>
+    <span class="s2">"outputs"</span><span class="p">:</span> <span class="s2">"names of the outputs reading the node (y1, y2, ...)"</span><span class="p">,</span>
+    <span class="s2">"control_role"</span><span class="p">:</span> <span class="s2">"critical, intermittent or redundant across all maximum matchings"</span><span class="p">,</span>
+    <span class="s2">"observation_role"</span><span class="p">:</span> <span class="s2">"the same on the reversed network"</span><span class="p">,</span>
+    <span class="s2">"driver_type"</span><span class="p">:</span> <span class="s2">"source, external, internal or inaccessible (drivers only)"</span><span class="p">,</span>
+    <span class="s2">"sensor_type"</span><span class="p">:</span> <span class="s2">"the same for sensors"</span><span class="p">,</span>
+    <span class="s2">"scc"</span><span class="p">:</span> <span class="s2">"strongly connected component (topological index)"</span><span class="p">,</span>
+    <span class="s2">"scc_size"</span><span class="p">:</span> <span class="s2">"number of nodes of its component"</span><span class="p">,</span>
+    <span class="s2">"source_component"</span><span class="p">:</span> <span class="s2">"its component has no incoming edge"</span><span class="p">,</span>
+    <span class="s2">"sink_component"</span><span class="p">:</span> <span class="s2">"its component has no outgoing edge"</span><span class="p">,</span>
+    <span class="s2">"control_level"</span><span class="p">:</span> <span class="s2">"components on the longest chain from a source component"</span><span class="p">,</span>
+    <span class="s2">"observation_level"</span><span class="p">:</span> <span class="s2">"components on the longest chain to a sink component"</span><span class="p">,</span>
+    <span class="s2">"control_depth"</span><span class="p">:</span> <span class="s2">"distance from the nearest driver node (-1: unreachable)"</span><span class="p">,</span>
+    <span class="s2">"observation_depth"</span><span class="p">:</span> <span class="s2">"distance to the nearest sensor node (-1: none reached)"</span><span class="p">,</span>
+    <span class="s2">"control_region"</span><span class="p">:</span> <span class="s2">"nearest driver node"</span><span class="p">,</span>
+    <span class="s2">"observation_region"</span><span class="p">:</span> <span class="s2">"nearest sensor node"</span><span class="p">,</span>
+    <span class="s2">"control_cactus"</span><span class="p">:</span> <span class="s2">"stem, bud or unattached in the control cacti"</span><span class="p">,</span>
+    <span class="s2">"control_cactus_input"</span><span class="p">:</span> <span class="s2">"input of the cactus the node belongs to"</span><span class="p">,</span>
+    <span class="s2">"observation_cactus"</span><span class="p">:</span> <span class="s2">"stem, bud or unattached in the observation cacti"</span><span class="p">,</span>
+    <span class="s2">"in_degree"</span><span class="p">:</span> <span class="s2">"number of parents (self-loop excluded)"</span><span class="p">,</span>
+    <span class="s2">"out_degree"</span><span class="p">:</span> <span class="s2">"number of children (self-loop excluded)"</span><span class="p">,</span>
+    <span class="s2">"self_loop"</span><span class="p">:</span> <span class="s2">"has a self-loop"</span><span class="p">,</span>
+    <span class="s2">"classes"</span><span class="p">:</span> <span class="s2">"space-separated categorical roles"</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="c1">#: Columns of the edge table and their meaning.</span>
+<span class="n">EDGE_COLUMNS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"source"</span><span class="p">:</span> <span class="s2">"label of the start node"</span><span class="p">,</span>
+    <span class="s2">"target"</span><span class="p">:</span> <span class="s2">"label of the end node"</span><span class="p">,</span>
+    <span class="s2">"control_matched"</span><span class="p">:</span> <span class="s2">"in the control matching of the design"</span><span class="p">,</span>
+    <span class="s2">"observation_matched"</span><span class="p">:</span> <span class="s2">"in the observation matching of the design"</span><span class="p">,</span>
+    <span class="s2">"control_class"</span><span class="p">:</span> <span class="s2">"critical, ordinary or redundant across all maximum matchings"</span><span class="p">,</span>
+    <span class="s2">"observation_class"</span><span class="p">:</span> <span class="s2">"the same on the reversed network"</span><span class="p">,</span>
+    <span class="s2">"control_cactus"</span><span class="p">:</span> <span class="s2">"stem, bud, attach or other"</span><span class="p">,</span>
+    <span class="s2">"observation_cactus"</span><span class="p">:</span> <span class="s2">"stem, bud, attach or other (in the original direction)"</span><span class="p">,</span>
+    <span class="s2">"connection_type"</span><span class="p">:</span> <span class="s2">"a-g, the pattern of the two connected states"</span><span class="p">,</span>
+    <span class="s2">"within_scc"</span><span class="p">:</span> <span class="s2">"both ends in one strongly connected component"</span><span class="p">,</span>
+    <span class="s2">"self_loop"</span><span class="p">:</span> <span class="s2">"start and end coincide"</span><span class="p">,</span>
+    <span class="s2">"classes"</span><span class="p">:</span> <span class="s2">"space-separated categorical roles"</span><span class="p">,</span>
+<span class="p">}</span>
+
+
+<div class="viewcode-block" id="component_levels">
+<a class="viewcode-back" href="../../api/generated/nocad.annotation.component_levels.html#nocad.annotation.component_levels">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">component_levels</span><span class="p">(</span><span class="n">adj</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Longest-path levels of the strongly connected components.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    control_level, observation_level : ndarray of int, one value per node</span>
+<span class="sd">        Number of components on the longest chain from a source component to the node's</span>
+<span class="sd">        component, and from it to a sink component (0 on sources and sinks).</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; component_levels([[0, 1, 0], [0, 0, 1], [0, 0, 0]])</span>
+<span class="sd">    (array([0, 1, 2]), array([2, 1, 0]))</span>
+<span class="sd">    """</span>
+    <span class="n">cond</span> <span class="o">=</span> <span class="n">condensation</span><span class="p">(</span><span class="n">as_adjacency</span><span class="p">(</span><span class="n">adj</span><span class="p">))</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">cond</span><span class="o">.</span><span class="n">n_components</span>
+    <span class="n">dag</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">(</span><span class="n">cond</span><span class="o">.</span><span class="n">dag</span><span class="p">)</span>
+    <span class="n">dagT</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">(</span><span class="n">dag</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+    <span class="n">down</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>  <span class="c1"># labels are topological</span>
+        <span class="n">preds</span> <span class="o">=</span> <span class="n">dagT</span><span class="o">.</span><span class="n">indices</span><span class="p">[</span><span class="n">dagT</span><span class="o">.</span><span class="n">indptr</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="p">:</span> <span class="n">dagT</span><span class="o">.</span><span class="n">indptr</span><span class="p">[</span><span class="n">c</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]]</span>
+        <span class="n">down</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="n">down</span><span class="p">[</span><span class="n">preds</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">+</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">preds</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="mi">0</span>
+    <span class="n">up</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+        <span class="n">succ</span> <span class="o">=</span> <span class="n">dag</span><span class="o">.</span><span class="n">indices</span><span class="p">[</span><span class="n">dag</span><span class="o">.</span><span class="n">indptr</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="p">:</span> <span class="n">dag</span><span class="o">.</span><span class="n">indptr</span><span class="p">[</span><span class="n">c</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]]</span>
+        <span class="n">up</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="n">up</span><span class="p">[</span><span class="n">succ</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">+</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">succ</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="mi">0</span>
+    <span class="k">return</span> <span class="n">down</span><span class="p">[</span><span class="n">cond</span><span class="o">.</span><span class="n">labels</span><span class="p">],</span> <span class="n">up</span><span class="p">[</span><span class="n">cond</span><span class="o">.</span><span class="n">labels</span><span class="p">]</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_names</span><span class="p">(</span><span class="n">prefix</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prefix</span><span class="si">}{</span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">k</span><span class="p">)]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_cactus_parts</span><span class="p">(</span><span class="n">adj</span><span class="p">,</span> <span class="n">matching</span><span class="p">,</span> <span class="n">shared</span><span class="p">,</span> <span class="n">io_matrix_rows</span><span class="p">,</span> <span class="n">input_names</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Node and edge parts of the cacti of one direction (control on ``adj``)."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.viz.layouts</span><span class="w"> </span><span class="kn">import</span> <span class="n">control_cacti</span>
+
+    <span class="n">n</span> <span class="o">=</span> <span class="n">adj</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">cacti</span> <span class="o">=</span> <span class="n">control_cacti</span><span class="p">(</span><span class="n">adj</span><span class="p">,</span> <span class="n">matching</span><span class="o">=</span><span class="n">matching</span><span class="p">,</span> <span class="n">shared</span><span class="o">=</span><span class="n">shared</span><span class="p">)</span>
+    <span class="n">node_part</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
+    <span class="n">node_input</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
+    <span class="n">edge_part</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">stem_input</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">stem</span> <span class="ow">in</span> <span class="n">cacti</span><span class="o">.</span><span class="n">stems</span><span class="p">:</span>
+        <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">input_names</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">io_matrix_rows</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">stem</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="p">[])]</span>
+        <span class="n">stem_input</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">names</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">stem</span><span class="p">:</span>
+            <span class="n">node_part</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"stem"</span>
+            <span class="n">node_input</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">=</span> <span class="n">stem_input</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">stem</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">stem</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+            <span class="n">edge_part</span><span class="p">[(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)]</span> <span class="o">=</span> <span class="s2">"stem"</span>
+    <span class="k">for</span> <span class="n">b</span><span class="p">,</span> <span class="n">cyc</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">cacti</span><span class="o">.</span><span class="n">buds</span><span class="p">):</span>
+        <span class="n">attached</span> <span class="o">=</span> <span class="n">b</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">cacti</span><span class="o">.</span><span class="n">unattached</span>
+        <span class="n">owner</span> <span class="o">=</span> <span class="n">cacti</span><span class="o">.</span><span class="n">owner</span><span class="p">[</span><span class="n">b</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">cyc</span><span class="p">:</span>
+            <span class="n">node_part</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"bud"</span> <span class="k">if</span> <span class="n">attached</span> <span class="k">else</span> <span class="s2">"unattached"</span>
+            <span class="n">node_input</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="p">(</span><span class="n">stem_input</span><span class="p">[</span><span class="n">owner</span><span class="p">]</span> <span class="k">if</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">owner</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">stem_input</span><span class="p">)</span> <span class="k">else</span> <span class="n">input_names</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">if</span> <span class="n">attached</span> <span class="k">else</span> <span class="s2">""</span>
+            <span class="p">)</span>
+        <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">cyc</span><span class="p">):</span>
+            <span class="n">edge_part</span><span class="p">[(</span><span class="n">v</span><span class="p">,</span> <span class="n">cyc</span><span class="p">[(</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="nb">len</span><span class="p">(</span><span class="n">cyc</span><span class="p">)])]</span> <span class="o">=</span> <span class="s2">"bud"</span>
+        <span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="n">cacti</span><span class="o">.</span><span class="n">attach</span><span class="p">[</span><span class="n">b</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">u</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">edge_part</span><span class="p">[(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">)]</span> <span class="o">=</span> <span class="s2">"attach"</span>
+    <span class="k">return</span> <span class="n">node_part</span><span class="p">,</span> <span class="n">node_input</span><span class="p">,</span> <span class="n">edge_part</span>
+
+
+<div class="viewcode-block" id="annotate">
+<a class="viewcode-back" href="../../api/generated/nocad.annotation.annotate.html#nocad.annotation.annotate">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">annotate</span><span class="p">(</span>
+    <span class="n">adj</span><span class="p">,</span>
+    <span class="n">design</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"path_finding"</span><span class="p">,</span>
+    <span class="n">drivers</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">sensors</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">labels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">centrality</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">robustness</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Bunch</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Node and edge tables with the controllability and observability role of every element.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    adj : network</span>
+<span class="sd">        Adjacency matrix, sparse matrix, ``networkx.DiGraph`` or ``pandas.DataFrame``;</span>
+<span class="sd">        node names of graphs and data frames become the labels.</span>
+<span class="sd">    design : InputOutputDesign, optional</span>
+<span class="sd">        A fitted design; designed with ``method`` when omitted.</span>
+<span class="sd">    method : str, default="path_finding"</span>
+<span class="sd">        Design method if ``design`` is None (see :class:`~nocad.InputOutputDesign`).</span>
+<span class="sd">    drivers, sensors : array-like of int, optional</span>
+<span class="sd">        Configuration to annotate instead of the design's nodes (for example the result</span>
+<span class="sd">        of a :class:`~nocad.placement.Placement`); matchings and cacti still come from the</span>
+<span class="sd">        design.</span>
+<span class="sd">    labels : list of str, optional</span>
+<span class="sd">        Node names (default: names of the input graph, else ``x1, x2, ...``).</span>
+<span class="sd">    centrality : bool, default=False</span>
+<span class="sd">        Add ``control_centrality`` and ``observe_centrality`` (generic ranks).</span>
+<span class="sd">    robustness : bool, default=False</span>
+<span class="sd">        Add ``control_critical`` / ``observe_critical``: the loss of the node destroys</span>
+<span class="sd">        structural controllability / observability of the configuration.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    result : Bunch with ``nodes`` and ``edges`` (pandas DataFrames, columns described in</span>
+<span class="sd">        :data:`NODE_COLUMNS` and :data:`EDGE_COLUMNS`), ``graph`` (dict of network-level</span>
+<span class="sd">        values) and ``design``.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from nocad.datasets import load_nocad_example</span>
+<span class="sd">    &gt;&gt;&gt; ann = annotate(load_nocad_example().adj)</span>
+<span class="sd">    &gt;&gt;&gt; ann.nodes.loc[ann.nodes.driver, ["label", "control_role", "driver_type"]].values.tolist()</span>
+<span class="sd">    [['x8', 'critical', 'source']]</span>
+<span class="sd">    &gt;&gt;&gt; ann.edges.query("control_cactus == 'stem'")[["source", "target"]].values.tolist()</span>
+<span class="sd">    [['x6', 'x7'], ['x7', 'x9'], ['x8', 'x6']]</span>
+<span class="sd">    """</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">labels</span><span class="p">]</span> <span class="k">if</span> <span class="n">labels</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">node_labels</span><span class="p">(</span><span class="n">adj</span><span class="p">)</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">as_adjacency</span><span class="p">(</span><span class="n">adj</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">design</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">design</span> <span class="o">=</span> <span class="n">InputOutputDesign</span><span class="p">(</span><span class="n">method</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">drivers</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">drivers</span><span class="p">,</span> <span class="n">B</span> <span class="o">=</span> <span class="n">design</span><span class="o">.</span><span class="n">driver_nodes_</span><span class="p">,</span> <span class="n">design</span><span class="o">.</span><span class="n">B_</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">drivers</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">drivers</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">))</span>
+        <span class="n">B</span> <span class="o">=</span> <span class="n">input_matrix</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">drivers</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">sensors</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">sensors</span><span class="p">,</span> <span class="n">C</span> <span class="o">=</span> <span class="n">design</span><span class="o">.</span><span class="n">sensor_nodes_</span><span class="p">,</span> <span class="n">design</span><span class="o">.</span><span class="n">C_</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">sensors</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">sensors</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">))</span>
+        <span class="n">C</span> <span class="o">=</span> <span class="n">output_matrix</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">sensors</span><span class="p">)</span>
+    <span class="n">B</span><span class="p">,</span> <span class="n">C</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">(</span><span class="n">B</span><span class="p">),</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">(</span><span class="n">C</span><span class="p">)</span>
+    <span class="n">u_names</span><span class="p">,</span> <span class="n">y_names</span> <span class="o">=</span> <span class="n">_names</span><span class="p">(</span><span class="s2">"u"</span><span class="p">,</span> <span class="n">B</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="n">_names</span><span class="p">(</span><span class="s2">"y"</span><span class="p">,</span> <span class="n">C</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">rows_b</span> <span class="o">=</span> <span class="p">{</span><span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">):</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">B</span><span class="o">.</span><span class="n">indices</span><span class="p">[</span><span class="n">B</span><span class="o">.</span><span class="n">indptr</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="p">:</span> <span class="n">B</span><span class="o">.</span><span class="n">indptr</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()))</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)}</span>
+    <span class="n">Ct</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">(</span><span class="n">C</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+    <span class="n">rows_c</span> <span class="o">=</span> <span class="p">{</span><span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">):</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">Ct</span><span class="o">.</span><span class="n">indices</span><span class="p">[</span><span class="n">Ct</span><span class="o">.</span><span class="n">indptr</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="p">:</span> <span class="n">Ct</span><span class="o">.</span><span class="n">indptr</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()))</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)}</span>
+
+    <span class="n">is_d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="n">is_d</span><span class="p">[</span><span class="n">drivers</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">is_s</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="n">is_s</span><span class="p">[</span><span class="n">sensors</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">io_role</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span>
+        <span class="n">is_d</span> <span class="o">&amp;</span> <span class="n">is_s</span><span class="p">,</span> <span class="s2">"driver+sensor"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">is_d</span><span class="p">,</span> <span class="s2">"driver"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">is_s</span><span class="p">,</span> <span class="s2">"sensor"</span><span class="p">,</span> <span class="s2">"state"</span><span class="p">))</span>
+    <span class="p">)</span>
+    <span class="n">AT</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>  <span class="c1"># state matrix structure</span>
+    <span class="n">dt</span> <span class="o">=</span> <span class="n">driver_types</span><span class="p">(</span><span class="n">AT</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span> <span class="k">if</span> <span class="n">drivers</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="p">{}</span>
+    <span class="n">st</span> <span class="o">=</span> <span class="n">sensor_types</span><span class="p">(</span><span class="n">AT</span><span class="p">,</span> <span class="n">C</span><span class="p">)</span> <span class="k">if</span> <span class="n">sensors</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="p">{}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">type_of</span><span class="p">(</span><span class="n">types</span><span class="p">,</span> <span class="n">i</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"source"</span><span class="p">,</span> <span class="s2">"external"</span><span class="p">,</span> <span class="s2">"internal"</span><span class="p">,</span> <span class="s2">"inaccessible"</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">types</span> <span class="ow">and</span> <span class="n">types</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="n">i</span><span class="p">]:</span>
+                <span class="k">return</span> <span class="n">name</span>
+        <span class="k">return</span> <span class="s2">""</span>
+
+    <span class="n">cond</span> <span class="o">=</span> <span class="n">condensation</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+    <span class="n">lv_c</span><span class="p">,</span> <span class="n">lv_o</span> <span class="o">=</span> <span class="n">component_levels</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+    <span class="n">rc</span><span class="p">,</span> <span class="n">ro</span> <span class="o">=</span> <span class="n">control_depth</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">drivers</span><span class="p">),</span> <span class="n">observation_depth</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">sensors</span><span class="p">)</span>
+    <span class="n">rgc</span><span class="p">,</span> <span class="n">rgo</span> <span class="o">=</span> <span class="n">control_regions</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">drivers</span><span class="p">),</span> <span class="n">observation_regions</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">sensors</span><span class="p">)</span>
+    <span class="n">off</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span><span class="o">.</span><span class="n">tolil</span><span class="p">()</span>
+    <span class="n">off</span><span class="o">.</span><span class="n">setdiag</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">off</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">(</span><span class="n">off</span><span class="p">)</span>
+    <span class="n">loops</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">diagonal</span><span class="p">())</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">bool</span><span class="p">)</span>
+
+    <span class="n">c_part</span><span class="p">,</span> <span class="n">c_input</span><span class="p">,</span> <span class="n">c_edges</span> <span class="o">=</span> <span class="n">_cactus_parts</span><span class="p">(</span>
+        <span class="n">A</span><span class="p">,</span> <span class="n">design</span><span class="o">.</span><span class="n">control_matching_</span><span class="p">,</span> <span class="n">design</span><span class="o">.</span><span class="n">shared_driver_nodes_</span><span class="p">,</span> <span class="n">rows_b</span><span class="p">,</span> <span class="n">u_names</span>
+    <span class="p">)</span>
+    <span class="n">o_part</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">o_edges_rev</span> <span class="o">=</span> <span class="n">_cactus_parts</span><span class="p">(</span>
+        <span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">T</span><span class="p">),</span> <span class="n">design</span><span class="o">.</span><span class="n">observation_matching_</span><span class="p">,</span> <span class="n">design</span><span class="o">.</span><span class="n">shared_sensor_nodes_</span><span class="p">,</span> <span class="n">rows_c</span><span class="p">,</span> <span class="n">y_names</span>
+    <span class="p">)</span>
+    <span class="n">nodes</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="s2">"label"</span><span class="p">:</span> <span class="n">labels</span><span class="p">,</span>
+            <span class="s2">"driver"</span><span class="p">:</span> <span class="n">is_d</span><span class="p">,</span>
+            <span class="s2">"sensor"</span><span class="p">:</span> <span class="n">is_s</span><span class="p">,</span>
+            <span class="s2">"io_role"</span><span class="p">:</span> <span class="n">io_role</span><span class="p">,</span>
+            <span class="s2">"inputs"</span><span class="p">:</span> <span class="p">[</span><span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">u_names</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">rows_b</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)],</span>
+            <span class="s2">"outputs"</span><span class="p">:</span> <span class="p">[</span><span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">y_names</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">rows_c</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)],</span>
+            <span class="s2">"control_role"</span><span class="p">:</span> <span class="n">node_roles</span><span class="p">(</span><span class="n">A</span><span class="p">),</span>
+            <span class="s2">"observation_role"</span><span class="p">:</span> <span class="n">node_roles</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">T</span><span class="p">)),</span>
+            <span class="s2">"driver_type"</span><span class="p">:</span> <span class="p">[</span><span class="n">type_of</span><span class="p">(</span><span class="n">dt</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)],</span>
+            <span class="s2">"sensor_type"</span><span class="p">:</span> <span class="p">[</span><span class="n">type_of</span><span class="p">(</span><span class="n">st</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)],</span>
+            <span class="s2">"scc"</span><span class="p">:</span> <span class="n">cond</span><span class="o">.</span><span class="n">labels</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">),</span>
+            <span class="s2">"scc_size"</span><span class="p">:</span> <span class="n">cond</span><span class="o">.</span><span class="n">sizes</span><span class="p">[</span><span class="n">cond</span><span class="o">.</span><span class="n">labels</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">),</span>
+            <span class="s2">"source_component"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">cond</span><span class="o">.</span><span class="n">labels</span><span class="p">,</span> <span class="n">cond</span><span class="o">.</span><span class="n">sources</span><span class="p">),</span>
+            <span class="s2">"sink_component"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">cond</span><span class="o">.</span><span class="n">labels</span><span class="p">,</span> <span class="n">cond</span><span class="o">.</span><span class="n">sinks</span><span class="p">),</span>
+            <span class="s2">"control_level"</span><span class="p">:</span> <span class="n">lv_c</span><span class="p">,</span>
+            <span class="s2">"observation_level"</span><span class="p">:</span> <span class="n">lv_o</span><span class="p">,</span>
+            <span class="s2">"control_depth"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">rc</span><span class="p">),</span> <span class="n">rc</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">),</span>
+            <span class="s2">"observation_depth"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">ro</span><span class="p">),</span> <span class="n">ro</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">),</span>
+            <span class="s2">"control_region"</span><span class="p">:</span> <span class="p">[</span><span class="n">labels</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="k">if</span> <span class="n">r</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">""</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rgc</span><span class="p">],</span>
+            <span class="s2">"observation_region"</span><span class="p">:</span> <span class="p">[</span><span class="n">labels</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="k">if</span> <span class="n">r</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">""</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rgo</span><span class="p">],</span>
+            <span class="s2">"control_cactus"</span><span class="p">:</span> <span class="n">c_part</span><span class="p">,</span>
+            <span class="s2">"control_cactus_input"</span><span class="p">:</span> <span class="n">c_input</span><span class="p">,</span>
+            <span class="s2">"observation_cactus"</span><span class="p">:</span> <span class="n">o_part</span><span class="p">,</span>
+            <span class="s2">"in_degree"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">off</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">),</span>
+            <span class="s2">"out_degree"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">off</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">),</span>
+            <span class="s2">"self_loop"</span><span class="p">:</span> <span class="n">loops</span><span class="p">,</span>
+        <span class="p">}</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">centrality</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.structural</span><span class="w"> </span><span class="kn">import</span> <span class="n">control_centrality</span><span class="p">,</span> <span class="n">observe_centrality</span>
+
+        <span class="n">nodes</span><span class="p">[</span><span class="s2">"control_centrality"</span><span class="p">]</span> <span class="o">=</span> <span class="n">control_centrality</span><span class="p">(</span><span class="n">AT</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+        <span class="n">nodes</span><span class="p">[</span><span class="s2">"observe_centrality"</span><span class="p">]</span> <span class="o">=</span> <span class="n">observe_centrality</span><span class="p">(</span><span class="n">AT</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">robustness</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.robustness</span><span class="w"> </span><span class="kn">import</span> <span class="n">node_removal_robustness</span>
+
+        <span class="n">r</span> <span class="o">=</span> <span class="n">node_removal_robustness</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">drivers</span><span class="o">=</span><span class="n">drivers</span><span class="p">,</span> <span class="n">sensors</span><span class="o">=</span><span class="n">sensors</span><span class="p">)</span>
+        <span class="n">nodes</span><span class="p">[</span><span class="s2">"control_critical"</span><span class="p">]</span> <span class="o">=</span> <span class="o">~</span><span class="n">r</span><span class="o">.</span><span class="n">controllable</span>
+        <span class="n">nodes</span><span class="p">[</span><span class="s2">"observe_critical"</span><span class="p">]</span> <span class="o">=</span> <span class="o">~</span><span class="n">r</span><span class="o">.</span><span class="n">observable</span>
+    <span class="n">tags</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">nodes</span><span class="o">.</span><span class="n">itertuples</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="p">[</span><span class="n">row</span><span class="o">.</span><span class="n">io_role</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"+"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">)]</span> <span class="k">if</span> <span class="n">row</span><span class="o">.</span><span class="n">io_role</span> <span class="o">!=</span> <span class="s2">"state"</span> <span class="k">else</span> <span class="p">[</span><span class="s2">"state"</span><span class="p">]</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"control-</span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">control_role</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"observation-</span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">observation_role</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">row</span><span class="o">.</span><span class="n">driver_type</span><span class="p">:</span>
+            <span class="n">t</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"driver-</span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">driver_type</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">row</span><span class="o">.</span><span class="n">sensor_type</span><span class="p">:</span>
+            <span class="n">t</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"sensor-</span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">sensor_type</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">row</span><span class="o">.</span><span class="n">source_component</span><span class="p">:</span>
+            <span class="n">t</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"source-component"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">row</span><span class="o">.</span><span class="n">sink_component</span><span class="p">:</span>
+            <span class="n">t</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"sink-component"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">row</span><span class="o">.</span><span class="n">control_cactus</span><span class="p">:</span>
+            <span class="n">t</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"cactus-</span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">control_cactus</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">tags</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">t</span><span class="p">)))</span>
+    <span class="n">nodes</span><span class="p">[</span><span class="s2">"classes"</span><span class="p">]</span> <span class="o">=</span> <span class="n">tags</span>
+
+    <span class="n">E</span> <span class="o">=</span> <span class="n">edge_list</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+    <span class="n">cm</span><span class="p">,</span> <span class="n">om</span> <span class="o">=</span> <span class="n">design</span><span class="o">.</span><span class="n">control_matching_</span><span class="p">,</span> <span class="n">design</span><span class="o">.</span><span class="n">observation_matching_</span>
+    <span class="n">ec_c</span> <span class="o">=</span> <span class="n">edge_classes</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">cm</span><span class="p">)</span>
+    <span class="n">ec_o_rev</span> <span class="o">=</span> <span class="n">edge_classes</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">T</span><span class="p">),</span> <span class="n">om</span><span class="p">)</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">E</span><span class="p">:</span>
+        <span class="n">j</span><span class="p">,</span> <span class="n">i</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">j</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+        <span class="n">c_match</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">cm</span><span class="o">.</span><span class="n">matched_by</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="n">j</span><span class="p">)</span>
+        <span class="n">o_match</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">om</span><span class="o">.</span><span class="n">matched_by</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">==</span> <span class="n">i</span><span class="p">)</span>
+        <span class="n">rec</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"source"</span><span class="p">:</span> <span class="n">labels</span><span class="p">[</span><span class="n">j</span><span class="p">],</span>
+            <span class="s2">"target"</span><span class="p">:</span> <span class="n">labels</span><span class="p">[</span><span class="n">i</span><span class="p">],</span>
+            <span class="s2">"control_matched"</span><span class="p">:</span> <span class="n">c_match</span><span class="p">,</span>
+            <span class="s2">"observation_matched"</span><span class="p">:</span> <span class="n">o_match</span><span class="p">,</span>
+            <span class="s2">"control_class"</span><span class="p">:</span> <span class="n">ec_c</span><span class="o">.</span><span class="n">get</span><span class="p">((</span><span class="n">j</span><span class="p">,</span> <span class="n">i</span><span class="p">),</span> <span class="s2">""</span><span class="p">),</span>
+            <span class="s2">"observation_class"</span><span class="p">:</span> <span class="n">ec_o_rev</span><span class="o">.</span><span class="n">get</span><span class="p">((</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">),</span> <span class="s2">""</span><span class="p">),</span>
+            <span class="s2">"control_cactus"</span><span class="p">:</span> <span class="n">c_edges</span><span class="o">.</span><span class="n">get</span><span class="p">((</span><span class="n">j</span><span class="p">,</span> <span class="n">i</span><span class="p">),</span> <span class="s2">"other"</span><span class="p">),</span>
+            <span class="s2">"observation_cactus"</span><span class="p">:</span> <span class="n">o_edges_rev</span><span class="o">.</span><span class="n">get</span><span class="p">((</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">),</span> <span class="s2">"other"</span><span class="p">),</span>
+            <span class="s2">"connection_type"</span><span class="p">:</span> <span class="n">connection_type</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span> <span class="k">if</span> <span class="n">j</span> <span class="o">!=</span> <span class="n">i</span> <span class="k">else</span> <span class="s2">"loop"</span><span class="p">,</span>
+            <span class="s2">"within_scc"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">cond</span><span class="o">.</span><span class="n">labels</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">==</span> <span class="n">cond</span><span class="o">.</span><span class="n">labels</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span>
+            <span class="s2">"self_loop"</span><span class="p">:</span> <span class="n">j</span> <span class="o">==</span> <span class="n">i</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"control-</span><span class="si">{</span><span class="n">rec</span><span class="p">[</span><span class="s1">'control_class'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"observation-</span><span class="si">{</span><span class="n">rec</span><span class="p">[</span><span class="s1">'observation_class'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">rec</span><span class="p">[</span><span class="s2">"control_matched"</span><span class="p">]:</span>
+            <span class="n">t</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"control-matched"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">rec</span><span class="p">[</span><span class="s2">"observation_matched"</span><span class="p">]:</span>
+            <span class="n">t</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"observation-matched"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">rec</span><span class="p">[</span><span class="s2">"control_cactus"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"other"</span><span class="p">:</span>
+            <span class="n">t</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"cactus-</span><span class="si">{</span><span class="n">rec</span><span class="p">[</span><span class="s1">'control_cactus'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"within-scc"</span> <span class="k">if</span> <span class="n">rec</span><span class="p">[</span><span class="s2">"within_scc"</span><span class="p">]</span> <span class="k">else</span> <span class="s2">"between-scc"</span><span class="p">)</span>
+        <span class="n">rec</span><span class="p">[</span><span class="s2">"classes"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">rec</span><span class="p">)</span>
+    <span class="n">edges</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">EDGE_COLUMNS</span><span class="p">))</span>
+    <span class="n">edges</span><span class="p">[</span><span class="s2">"source_index"</span><span class="p">]</span> <span class="o">=</span> <span class="n">E</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">E</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span>
+    <span class="n">edges</span><span class="p">[</span><span class="s2">"target_index"</span><span class="p">]</span> <span class="o">=</span> <span class="n">E</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">E</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">__version__</span>
+
+    <span class="n">graph</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"generator"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"nocad </span><span class="si">{</span><span class="n">__version__</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="s2">"method"</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">design</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">,</span> <span class="n">method</span><span class="p">),</span>
+        <span class="s2">"n_states"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="p">),</span>
+        <span class="s2">"n_edges"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">nnz</span><span class="p">),</span>
+        <span class="s2">"n_inputs"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">B</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span>
+        <span class="s2">"n_outputs"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">C</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
+        <span class="s2">"n_drivers"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">is_d</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span>
+        <span class="s2">"n_sensors"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">is_s</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span>
+        <span class="s2">"n_components"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">cond</span><span class="o">.</span><span class="n">n_components</span><span class="p">),</span>
+        <span class="s2">"max_control_depth"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">nodes</span><span class="o">.</span><span class="n">control_depth</span><span class="o">.</span><span class="n">max</span><span class="p">())</span> <span class="k">if</span> <span class="n">n</span> <span class="k">else</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="s2">"max_observation_depth"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">nodes</span><span class="o">.</span><span class="n">observation_depth</span><span class="o">.</span><span class="n">max</span><span class="p">())</span> <span class="k">if</span> <span class="n">n</span> <span class="k">else</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="n">Bunch</span><span class="p">(</span><span class="n">nodes</span><span class="o">=</span><span class="n">nodes</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="n">edges</span><span class="p">,</span> <span class="n">graph</span><span class="o">=</span><span class="n">graph</span><span class="p">,</span> <span class="n">design</span><span class="o">=</span><span class="n">design</span><span class="p">,</span> <span class="n">B</span><span class="o">=</span><span class="n">B</span><span class="p">,</span> <span class="n">C</span><span class="o">=</span><span class="n">C</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="node_table">
+<a class="viewcode-back" href="../../api/generated/nocad.annotation.node_table.html#nocad.annotation.node_table">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">node_table</span><span class="p">(</span><span class="n">adj</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Node table of :func:`annotate`."""</span>
+    <span class="k">return</span> <span class="n">annotate</span><span class="p">(</span><span class="n">adj</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span><span class="o">.</span><span class="n">nodes</span></div>
+
+
+
+<div class="viewcode-block" id="edge_table">
+<a class="viewcode-back" href="../../api/generated/nocad.annotation.edge_table.html#nocad.annotation.edge_table">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">edge_table</span><span class="p">(</span><span class="n">adj</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Edge table of :func:`annotate`."""</span>
+    <span class="k">return</span> <span class="n">annotate</span><span class="p">(</span><span class="n">adj</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span><span class="o">.</span><span class="n">edges</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, János Abonyi, Dániel Leitold, Ágnes Vathy-Fogarassy.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

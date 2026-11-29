@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Visualization &#8212; nocad</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a02677d6" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=292eb321"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"tex": {"macros": {"bm": ["\\boldsymbol{#1}", 1]}}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/viz';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/new-tab.js?v=4c3773f5"></script>
+    <link rel="icon" href="../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="nocad.viz.hierarchy_layout" href="generated/nocad.viz.hierarchy_layout.html" />
+    <link rel="prev" title="nocad.io.FORMATS" href="generated/nocad.io.FORMATS.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0.1" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">nocad</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../interoperability.html">
+    Interoperability
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../migration.html">
+    Migration from the MATLAB toolbox
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/nocad" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../interoperability.html">
+    Interoperability
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../migration.html">
+    Migration from the MATLAB toolbox
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/nocad" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="design.html">Input and output design</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.design.InputOutputDesign.html">nocad.design.InputOutputDesign</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.design.maximum_matching_pf.html">nocad.design.maximum_matching_pf</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.design.maximum_matching_ss.html">nocad.design.maximum_matching_ss</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.design.maximum_matching_min.html">nocad.design.maximum_matching_min</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.design.control_matching.html">nocad.design.control_matching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.design.driver_nodes.html">nocad.design.driver_nodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.design.sensor_nodes.html">nocad.design.sensor_nodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.design.n_driver_nodes.html">nocad.design.n_driver_nodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.design.generate_matrices.html">nocad.design.generate_matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.design.generate_matrices_pf.html">nocad.design.generate_matrices_pf</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.design.generate_matrices_ss.html">nocad.design.generate_matrices_ss</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.design.input_matrix.html">nocad.design.input_matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.design.output_matrix.html">nocad.design.output_matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.design.METHODS.html">nocad.design.METHODS</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="matching.html">Matchings, node roles and edge classes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.matching.Matching.html">nocad.matching.Matching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.matching.maximum_matching.html">nocad.matching.maximum_matching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.matching.matching_size.html">nocad.matching.matching_size</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.matching.node_roles.html">nocad.matching.node_roles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.matching.edge_classes.html">nocad.matching.edge_classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.matching.all_maximum_matchings.html">nocad.matching.all_maximum_matchings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.matching.NODE_ROLES.html">nocad.matching.NODE_ROLES</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.matching.EDGE_CLASSES.html">nocad.matching.EDGE_CLASSES</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="components.html">Strongly connected components</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.components.Condensation.html">nocad.components.Condensation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.components.strongly_connected_components.html">nocad.components.strongly_connected_components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.components.components.html">nocad.components.components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.components.condensation.html">nocad.components.condensation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.components.source_components.html">nocad.components.source_components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.components.sink_components.html">nocad.components.sink_components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.components.topological_order.html">nocad.components.topological_order</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.components.is_trivial_component.html">nocad.components.is_trivial_component</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="structural.html">Controllability and observability tests</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.structural.structural_rank.html">nocad.structural.structural_rank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.structural.is_structurally_controllable.html">nocad.structural.is_structurally_controllable</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.structural.is_structurally_observable.html">nocad.structural.is_structurally_observable</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.structural.accessible_states.html">nocad.structural.accessible_states</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.structural.controllability_matrix.html">nocad.structural.controllability_matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.structural.observability_matrix.html">nocad.structural.observability_matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.structural.controllable_subspace_dimension.html">nocad.structural.controllable_subspace_dimension</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.structural.generic_controllable_dimension.html">nocad.structural.generic_controllable_dimension</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.structural.is_controllable.html">nocad.structural.is_controllable</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.structural.is_observable.html">nocad.structural.is_observable</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.structural.pbh_uncontrollable_modes.html">nocad.structural.pbh_uncontrollable_modes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.structural.control_centrality.html">nocad.structural.control_centrality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.structural.observe_centrality.html">nocad.structural.observe_centrality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.structural.random_realization.html">nocad.structural.random_realization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="profiles.html">Driver types and control profiles</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.profiles.driver_types.html">nocad.profiles.driver_types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.profiles.sensor_types.html">nocad.profiles.sensor_types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.profiles.control_profile.html">nocad.profiles.control_profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.profiles.observation_profile.html">nocad.profiles.observation_profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.profiles.DRIVER_TYPES.html">nocad.profiles.DRIVER_TYPES</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="distances.html">Distances and relative degree</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.distances.geodesic_distances.html">nocad.distances.geodesic_distances</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.distances.all_shortest_paths.html">nocad.distances.all_shortest_paths</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.distances.diameter.html">nocad.distances.diameter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.distances.relative_degree.html">nocad.distances.relative_degree</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.distances.relative_degree_matrix.html">nocad.distances.relative_degree_matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.distances.control_depth.html">nocad.distances.control_depth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.distances.observation_depth.html">nocad.distances.observation_depth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.distances.control_regions.html">nocad.distances.control_regions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.distances.observation_regions.html">nocad.distances.observation_regions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.distances.placement_cost.html">nocad.distances.placement_cost</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.distances.control_distance_matrix.html">nocad.distances.control_distance_matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.distances.observation_distance_matrix.html">nocad.distances.observation_distance_matrix</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="connection.html">Connection types</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.connection.connection_type.html">nocad.connection.connection_type</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.connection.connection_type_counts.html">nocad.connection.connection_type_counts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.connection.add_node_dynamics.html">nocad.connection.add_node_dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.connection.add_edge_dynamics.html">nocad.connection.add_edge_dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.connection.apply_connection_type.html">nocad.connection.apply_connection_type</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.connection.free_loops.html">nocad.connection.free_loops</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.connection.free_symmetric.html">nocad.connection.free_symmetric</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.connection.add_edges.html">nocad.connection.add_edges</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.connection.dynamics_heatmap.html">nocad.connection.dynamics_heatmap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.connection.connection_type_study.html">nocad.connection.connection_type_study</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.connection.CONNECTION_TYPES.html">nocad.connection.CONNECTION_TYPES</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="measures.html">System characterisation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.measures.closeness_centrality.html">nocad.measures.closeness_centrality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.measures.degree.html">nocad.measures.degree</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.measures.degree_correlation.html">nocad.measures.degree_correlation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.measures.degree_freeman.html">nocad.measures.degree_freeman</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.measures.degree_in.html">nocad.measures.degree_in</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.measures.degree_out.html">nocad.measures.degree_out</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.measures.degree_scott.html">nocad.measures.degree_scott</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.measures.degree_variance.html">nocad.measures.degree_variance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.measures.density.html">nocad.measures.density</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.measures.edge_betweenness.html">nocad.measures.edge_betweenness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.measures.node_betweenness.html">nocad.measures.node_betweenness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.measures.num_edges.html">nocad.measures.num_edges</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.measures.num_nodes.html">nocad.measures.num_nodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.measures.pagerank.html">nocad.measures.pagerank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.measures.pearson_dir.html">nocad.measures.pearson_dir</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.measures.percent_loop_sym.html">nocad.measures.percent_loop_sym</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.measures.driver_similarity.html">nocad.measures.driver_similarity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.measures.edge_similarity.html">nocad.measures.edge_similarity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.measures.endpoint_similarity.html">nocad.measures.endpoint_similarity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.measures.jaccard.html">nocad.measures.jaccard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.measures.reach_c.html">nocad.measures.reach_c</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.measures.reach_o.html">nocad.measures.reach_o</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.measures.reachability.html">nocad.measures.reachability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.measures.sensor_similarity.html">nocad.measures.sensor_similarity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.measures.sim_weighting.html">nocad.measures.sim_weighting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.measures.get_config.html">nocad.measures.get_config</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.measures.measures_tables.html">nocad.measures.measures_tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.measures.system_measures.html">nocad.measures.system_measures</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="placement.html">Placement of additional inputs and outputs</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.placement.Placement.html">nocad.placement.Placement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.placement.improve_configuration.html">nocad.placement.improve_configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.placement.anneal.html">nocad.placement.anneal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.placement.annealing_placement.html">nocad.placement.annealing_placement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.placement.centrality_retrofit.html">nocad.placement.centrality_retrofit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.placement.greedy_set_cover.html">nocad.placement.greedy_set_cover</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.placement.reach_within.html">nocad.placement.reach_within</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.placement.set_cover.html">nocad.placement.set_cover</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.placement.set_cover_except.html">nocad.placement.set_cover_except</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.placement.configuration_cost.html">nocad.placement.configuration_cost</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.placement.PLACEMENT_METHODS.html">nocad.placement.PLACEMENT_METHODS</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="robustness.html">Robustness</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.robustness.node_removal_robustness.html">nocad.robustness.node_removal_robustness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.robustness.robustness_table.html">nocad.robustness.robustness_table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.robustness.edge_removal_robustness.html">nocad.robustness.edge_removal_robustness</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="annotation.html">Role annotations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.annotation.annotate.html">nocad.annotation.annotate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.annotation.node_table.html">nocad.annotation.node_table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.annotation.edge_table.html">nocad.annotation.edge_table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.annotation.component_levels.html">nocad.annotation.component_levels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.annotation.NODE_COLUMNS.html">nocad.annotation.NODE_COLUMNS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.annotation.EDGE_COLUMNS.html">nocad.annotation.EDGE_COLUMNS</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="io.html">Import and export</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.io.from_networkx.html">nocad.io.from_networkx</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.io.to_networkx.html">nocad.io.to_networkx</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.io.from_igraph.html">nocad.io.from_igraph</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.io.to_igraph.html">nocad.io.to_igraph</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.io.from_pandas_edgelist.html">nocad.io.from_pandas_edgelist</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.io.to_pandas.html">nocad.io.to_pandas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.io.from_state_space.html">nocad.io.from_state_space</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.io.from_control.html">nocad.io.from_control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.io.to_control.html">nocad.io.to_control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.io.read.html">nocad.io.read</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.io.write.html">nocad.io.write</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.io.read_mat.html">nocad.io.read_mat</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.io.write_mat.html">nocad.io.write_mat</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.io.to_dot.html">nocad.io.to_dot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.io.FORMATS.html">nocad.io.FORMATS</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">Visualization</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.viz.hierarchy_layout.html">nocad.viz.hierarchy_layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.viz.control_cacti.html">nocad.viz.control_cacti</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.viz.cactus_layout.html">nocad.viz.cactus_layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.viz.bipartite_layout.html">nocad.viz.bipartite_layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.viz.cycle_order.html">nocad.viz.cycle_order</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.viz.plot_scc_hierarchy.html">nocad.viz.plot_scc_hierarchy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.viz.plot_bipartite_matching.html">nocad.viz.plot_bipartite_matching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.viz.plot_control_cacti.html">nocad.viz.plot_control_cacti</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.viz.plot_structure_matrix.html">nocad.viz.plot_structure_matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.viz.depth_colormap.html">nocad.viz.depth_colormap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.viz.plot_depth_map.html">nocad.viz.plot_depth_map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.viz.plot_distance_matrix.html">nocad.viz.plot_distance_matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.viz.plot_operability_plane.html">nocad.viz.plot_operability_plane</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.viz.plot_node_roles.html">nocad.viz.plot_node_roles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.viz.plot_edge_classes.html">nocad.viz.plot_edge_classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.viz.plot_robustness_map.html">nocad.viz.plot_robustness_map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.viz.plot_annotation.html">nocad.viz.plot_annotation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.viz.plot_control_profiles.html">nocad.viz.plot_control_profiles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.viz.plot_dynamics_heatmap.html">nocad.viz.plot_dynamics_heatmap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.viz.plot_placement_history.html">nocad.viz.plot_placement_history</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.viz.plot_operability_summary.html">nocad.viz.plot_operability_summary</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="plotting.html">Plotting primitives</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.plotting.default_layout.html">nocad.plotting.default_layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.plotting.as_pos_dict.html">nocad.plotting.as_pos_dict</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.plotting.draw_network.html">nocad.plotting.draw_network</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.plotting.plot_network.html">nocad.plotting.plot_network</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.plotting.role_colors.html">nocad.plotting.role_colors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.plotting.legend_handles.html">nocad.plotting.legend_handles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.plotting.PALETTE.html">nocad.plotting.PALETTE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.plotting.ROLE_COLORS.html">nocad.plotting.ROLE_COLORS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.plotting.LAYOUTS.html">nocad.plotting.LAYOUTS</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="datasets.html">Data sets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.datasets.list_networks.html">nocad.datasets.list_networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.datasets.load_network.html">nocad.datasets.load_network</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.datasets.load_nocad_example.html">nocad.datasets.load_nocad_example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.datasets.load_four_node_example.html">nocad.datasets.load_four_node_example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.datasets.make_random_network.html">nocad.datasets.make_random_network</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.datasets.make_water_tanks.html">nocad.datasets.make_water_tanks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.datasets.make_heat_exchanger_network.html">nocad.datasets.make_heat_exchanger_network</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.datasets.make_hen_case_study.html">nocad.datasets.make_hen_case_study</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.datasets.make_cycle_example.html">nocad.datasets.make_cycle_example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.datasets.make_competing_cycles.html">nocad.datasets.make_competing_cycles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/nocad.datasets.NETWORKS.html">nocad.datasets.NETWORKS</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">API reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Visualization</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-nocad.viz">
+<span id="visualization"></span><h1>Visualization<a class="headerlink" href="#module-nocad.viz" title="Link to this heading">#</a></h1>
+<p>Visualization of controllability and observability analysis.</p>
+<p>Layout algorithms (<code class="xref py py-mod docutils literal notranslate"><span class="pre">nocad.viz.layouts</span></code>) and the views built on them:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="generated/nocad.viz.plot_scc_hierarchy.html#nocad.viz.plot_scc_hierarchy" title="nocad.viz.plot_scc_hierarchy"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_scc_hierarchy()</span></code></a> – the condensation level by level, source and sink
+components shaded (accessibility);</p></li>
+<li><p><a class="reference internal" href="generated/nocad.viz.plot_bipartite_matching.html#nocad.viz.plot_bipartite_matching" title="nocad.viz.plot_bipartite_matching"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_bipartite_matching()</span></code></a> – the bipartite representation with matched edges
+horizontal and edge classes (no-dilation condition, non-uniqueness);</p></li>
+<li><p><a class="reference internal" href="generated/nocad.viz.plot_control_cacti.html#nocad.viz.plot_control_cacti" title="nocad.viz.plot_control_cacti"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_control_cacti()</span></code></a> – stems and buds of a design (Lin’s cactus certificate);</p></li>
+<li><p><a class="reference internal" href="generated/nocad.viz.plot_structure_matrix.html#nocad.viz.plot_structure_matrix" title="nocad.viz.plot_structure_matrix"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_structure_matrix()</span></code></a> – the zero pattern of the system matrix in
+block-triangular order with the transversal of the matching;</p></li>
+<li><p><a class="reference internal" href="generated/nocad.viz.plot_depth_map.html#nocad.viz.plot_depth_map" title="nocad.viz.plot_depth_map"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_depth_map()</span></code></a>, <a class="reference internal" href="generated/nocad.viz.plot_distance_matrix.html#nocad.viz.plot_distance_matrix" title="nocad.viz.plot_distance_matrix"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_distance_matrix()</span></code></a> – control and observation depth,
+regions of the drivers and sensors (relative order);</p></li>
+<li><p><a class="reference internal" href="generated/nocad.viz.plot_operability_plane.html#nocad.viz.plot_operability_plane" title="nocad.viz.plot_operability_plane"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_operability_plane()</span></code></a> – every state by its control and observation depth;</p></li>
+<li><p><a class="reference internal" href="generated/nocad.viz.plot_node_roles.html#nocad.viz.plot_node_roles" title="nocad.viz.plot_node_roles"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_node_roles()</span></code></a>, <a class="reference internal" href="generated/nocad.viz.plot_edge_classes.html#nocad.viz.plot_edge_classes" title="nocad.viz.plot_edge_classes"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_edge_classes()</span></code></a>, <a class="reference internal" href="generated/nocad.viz.plot_robustness_map.html#nocad.viz.plot_robustness_map" title="nocad.viz.plot_robustness_map"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_robustness_map()</span></code></a>;</p></li>
+<li><p><a class="reference internal" href="generated/nocad.viz.plot_control_profiles.html#nocad.viz.plot_control_profiles" title="nocad.viz.plot_control_profiles"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_control_profiles()</span></code></a>, <a class="reference internal" href="generated/nocad.viz.plot_dynamics_heatmap.html#nocad.viz.plot_dynamics_heatmap" title="nocad.viz.plot_dynamics_heatmap"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_dynamics_heatmap()</span></code></a>,
+<a class="reference internal" href="generated/nocad.viz.plot_placement_history.html#nocad.viz.plot_placement_history" title="nocad.viz.plot_placement_history"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_placement_history()</span></code></a>, <a class="reference internal" href="generated/nocad.viz.plot_operability_summary.html#nocad.viz.plot_operability_summary" title="nocad.viz.plot_operability_summary"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_operability_summary()</span></code></a>.</p></li>
+</ul>
+<p>Layout algorithms and views of controllability and observability.</p>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/nocad.viz.hierarchy_layout.html#nocad.viz.hierarchy_layout" title="nocad.viz.hierarchy_layout"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hierarchy_layout</span></code></a>(adj[, direction, ...])</p></td>
+<td><p>Layered layout of the condensation of a network.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/nocad.viz.control_cacti.html#nocad.viz.control_cacti" title="nocad.viz.control_cacti"><code class="xref py py-obj docutils literal notranslate"><span class="pre">control_cacti</span></code></a>(adj[, method, matching, shared])</p></td>
+<td><p>Decompose a controllability certificate into stems and buds (Lin's cacti).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/nocad.viz.cactus_layout.html#nocad.viz.cactus_layout" title="nocad.viz.cactus_layout"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cactus_layout</span></code></a>(cacti, n_states[, node_gap, ...])</p></td>
+<td><p>Positions for drawing control cacti (see <a class="reference internal" href="generated/nocad.viz.control_cacti.html#nocad.viz.control_cacti" title="nocad.viz.control_cacti"><code class="xref py py-func docutils literal notranslate"><span class="pre">control_cacti()</span></code></a>).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/nocad.viz.bipartite_layout.html#nocad.viz.bipartite_layout" title="nocad.viz.bipartite_layout"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bipartite_layout</span></code></a>(adj[, matching, gap])</p></td>
+<td><p>Two-column layout of the bipartite representation with matched edges horizontal.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/nocad.viz.cycle_order.html#nocad.viz.cycle_order" title="nocad.viz.cycle_order"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cycle_order</span></code></a>(adj, members)</p></td>
+<td><p>Order the nodes of a strongly connected component along a greedy walk over its edges, so that consecutive nodes on the circle are mostly joined by edges.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/nocad.viz.plot_scc_hierarchy.html#nocad.viz.plot_scc_hierarchy" title="nocad.viz.plot_scc_hierarchy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_scc_hierarchy</span></code></a>(adj[, drivers, sensors, ...])</p></td>
+<td><p>Draw the network level by level on its condensation (see <a class="reference internal" href="generated/nocad.viz.hierarchy_layout.html#nocad.viz.hierarchy_layout" title="nocad.viz.hierarchy_layout"><code class="xref py py-func docutils literal notranslate"><span class="pre">hierarchy_layout()</span></code></a>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/nocad.viz.plot_bipartite_matching.html#nocad.viz.plot_bipartite_matching" title="nocad.viz.plot_bipartite_matching"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_bipartite_matching</span></code></a>(adj[, matching, ...])</p></td>
+<td><p>Bipartite representation with a maximum matching and the edge classes.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/nocad.viz.plot_control_cacti.html#nocad.viz.plot_control_cacti" title="nocad.viz.plot_control_cacti"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_control_cacti</span></code></a>(adj[, method, kind, ax, ...])</p></td>
+<td><p>Draw the control (observation) cacti of a design (see <a class="reference internal" href="generated/nocad.viz.control_cacti.html#nocad.viz.control_cacti" title="nocad.viz.control_cacti"><code class="xref py py-func docutils literal notranslate"><span class="pre">control_cacti()</span></code></a>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/nocad.viz.plot_structure_matrix.html#nocad.viz.plot_structure_matrix" title="nocad.viz.plot_structure_matrix"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_structure_matrix</span></code></a>(adj[, B, C, matching, ...])</p></td>
+<td><p>Zero pattern of the system matrix <span class="math notranslate nohighlight">\(\left[\begin{smallmatrix}\mathbf{A}&amp;\mathbf{B}\\ \mathbf{C}&amp;\mathbf{0}\end{smallmatrix}\right]\)</span> in block-triangular order.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/nocad.viz.depth_colormap.html#nocad.viz.depth_colormap" title="nocad.viz.depth_colormap"><code class="xref py py-obj docutils literal notranslate"><span class="pre">depth_colormap</span></code></a>(max_depth[, kind])</p></td>
+<td><p>Discrete sequential colormap for depths 0..max_depth (blues for control, oranges for observation).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/nocad.viz.plot_depth_map.html#nocad.viz.plot_depth_map" title="nocad.viz.plot_depth_map"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_depth_map</span></code></a>(adj, nodes[, kind, pos, ax, ...])</p></td>
+<td><p>Network colored by control depth <span class="math notranslate nohighlight">\(\rho^C_i\)</span> (or observation depth <span class="math notranslate nohighlight">\(\rho^O_i\)</span>).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/nocad.viz.plot_distance_matrix.html#nocad.viz.plot_distance_matrix" title="nocad.viz.plot_distance_matrix"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_distance_matrix</span></code></a>(adj, nodes[, kind, ax, ...])</p></td>
+<td><p>Distances between the configured nodes (columns) and the states (rows).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/nocad.viz.plot_operability_plane.html#nocad.viz.plot_operability_plane" title="nocad.viz.plot_operability_plane"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_operability_plane</span></code></a>(adj, drivers, sensors)</p></td>
+<td><p>Every state in the plane of its control depth and observation depth.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/nocad.viz.plot_node_roles.html#nocad.viz.plot_node_roles" title="nocad.viz.plot_node_roles"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_node_roles</span></code></a>(adj[, pos, ax, labels, ...])</p></td>
+<td><p>Network colored by the role of every node across all maximum matchings.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/nocad.viz.plot_edge_classes.html#nocad.viz.plot_edge_classes" title="nocad.viz.plot_edge_classes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_edge_classes</span></code></a>(adj[, pos, ax, labels, ...])</p></td>
+<td><p>Network with every edge colored by its class across all maximum matchings.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/nocad.viz.plot_robustness_map.html#nocad.viz.plot_robustness_map" title="nocad.viz.plot_robustness_map"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_robustness_map</span></code></a>(adj, result[, kind, ...])</p></td>
+<td><p>Network with the critical nodes of a configuration (from <code class="xref py py-func docutils literal notranslate"><span class="pre">nocad.node_removal_robustness()</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/nocad.viz.plot_annotation.html#nocad.viz.plot_annotation" title="nocad.viz.plot_annotation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_annotation</span></code></a>(adj, column[, annotation, ...])</p></td>
+<td><p>Network with every node colored by a column of the annotation table.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/nocad.viz.plot_control_profiles.html#nocad.viz.plot_control_profiles" title="nocad.viz.plot_control_profiles"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_control_profiles</span></code></a>(profiles[, groups, ...])</p></td>
+<td><p>Control profiles <span class="math notranslate nohighlight">\((\eta_s,\eta_e,\eta_i)\)</span> in a ternary diagram (Ruths and Ruths 2014).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/nocad.viz.plot_dynamics_heatmap.html#nocad.viz.plot_dynamics_heatmap" title="nocad.viz.plot_dynamics_heatmap"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_dynamics_heatmap</span></code></a>(result[, axes, title])</p></td>
+<td><p>Heat maps of the driver and sensor counts of <code class="xref py py-func docutils literal notranslate"><span class="pre">nocad.dynamics_heatmap()</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/nocad.viz.plot_placement_history.html#nocad.viz.plot_placement_history" title="nocad.viz.plot_placement_history"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_placement_history</span></code></a>(histories[, ax, ...])</p></td>
+<td><p>Relative order (or cost) against the number of added nodes for several methods.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/nocad.viz.plot_operability_summary.html#nocad.viz.plot_operability_summary" title="nocad.viz.plot_operability_summary"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_operability_summary</span></code></a>(adj[, method, pos, ...])</p></td>
+<td><p>Four panels that summarize the operability of a network.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="generated/nocad.io.FORMATS.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">nocad.io.FORMATS</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="generated/nocad.viz.hierarchy_layout.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">nocad.viz.hierarchy_layout</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/api/viz.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, János Abonyi, Dániel Leitold, Ágnes Vathy-Fogarassy.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

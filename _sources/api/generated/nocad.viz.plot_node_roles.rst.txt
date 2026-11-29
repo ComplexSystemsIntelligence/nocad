@@ -1,0 +1,12 @@
+﻿nocad.viz.plot\_node\_roles
+===========================
+
+.. currentmodule:: nocad.viz
+
+.. autofunction:: plot_node_roles
+
+.. include:: nocad.viz.plot_node_roles.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

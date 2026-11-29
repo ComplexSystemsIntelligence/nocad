@@ -1,0 +1,6 @@
+﻿nocad.design.METHODS
+====================
+
+.. currentmodule:: nocad.design
+
+.. autodata:: METHODS

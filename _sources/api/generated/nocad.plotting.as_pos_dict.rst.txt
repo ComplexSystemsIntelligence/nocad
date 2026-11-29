@@ -1,0 +1,12 @@
+﻿nocad.plotting.as\_pos\_dict
+============================
+
+.. currentmodule:: nocad.plotting
+
+.. autofunction:: as_pos_dict
+
+.. include:: nocad.plotting.as_pos_dict.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

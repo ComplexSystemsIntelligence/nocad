@@ -1,0 +1,12 @@
+﻿nocad.design.input\_matrix
+==========================
+
+.. currentmodule:: nocad.design
+
+.. autofunction:: input_matrix
+
+.. include:: nocad.design.input_matrix.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

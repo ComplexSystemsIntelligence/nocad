@@ -1,0 +1,12 @@
+﻿nocad.io.write
+==============
+
+.. currentmodule:: nocad.io
+
+.. autofunction:: write
+
+.. include:: nocad.io.write.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿nocad.matching.node\_roles
+==========================
+
+.. currentmodule:: nocad.matching
+
+.. autofunction:: node_roles
+
+.. include:: nocad.matching.node_roles.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

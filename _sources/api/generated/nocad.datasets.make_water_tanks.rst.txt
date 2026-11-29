@@ -1,0 +1,12 @@
+﻿nocad.datasets.make\_water\_tanks
+=================================
+
+.. currentmodule:: nocad.datasets
+
+.. autofunction:: make_water_tanks
+
+.. include:: nocad.datasets.make_water_tanks.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

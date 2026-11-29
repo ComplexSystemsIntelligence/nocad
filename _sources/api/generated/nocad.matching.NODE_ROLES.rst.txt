@@ -1,0 +1,6 @@
+﻿nocad.matching.NODE\_ROLES
+==========================
+
+.. currentmodule:: nocad.matching
+
+.. autodata:: NODE_ROLES

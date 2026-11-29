@@ -1,0 +1,12 @@
+﻿nocad.structural.pbh\_uncontrollable\_modes
+===========================================
+
+.. currentmodule:: nocad.structural
+
+.. autofunction:: pbh_uncontrollable_modes
+
+.. include:: nocad.structural.pbh_uncontrollable_modes.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

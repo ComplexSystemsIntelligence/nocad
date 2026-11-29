@@ -1,0 +1,12 @@
+﻿nocad.connection.free\_loops
+============================
+
+.. currentmodule:: nocad.connection
+
+.. autofunction:: free_loops
+
+.. include:: nocad.connection.free_loops.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

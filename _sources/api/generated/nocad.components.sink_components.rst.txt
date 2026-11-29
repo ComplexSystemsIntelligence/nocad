@@ -1,0 +1,12 @@
+﻿nocad.components.sink\_components
+=================================
+
+.. currentmodule:: nocad.components
+
+.. autofunction:: sink_components
+
+.. include:: nocad.components.sink_components.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

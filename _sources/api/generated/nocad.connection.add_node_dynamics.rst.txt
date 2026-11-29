@@ -1,0 +1,12 @@
+﻿nocad.connection.add\_node\_dynamics
+====================================
+
+.. currentmodule:: nocad.connection
+
+.. autofunction:: add_node_dynamics
+
+.. include:: nocad.connection.add_node_dynamics.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

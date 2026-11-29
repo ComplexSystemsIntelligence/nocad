@@ -1,0 +1,12 @@
+﻿nocad.design.maximum\_matching\_min
+===================================
+
+.. currentmodule:: nocad.design
+
+.. autofunction:: maximum_matching_min
+
+.. include:: nocad.design.maximum_matching_min.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿nocad.datasets.make\_cycle\_example
+===================================
+
+.. currentmodule:: nocad.datasets
+
+.. autofunction:: make_cycle_example
+
+.. include:: nocad.datasets.make_cycle_example.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

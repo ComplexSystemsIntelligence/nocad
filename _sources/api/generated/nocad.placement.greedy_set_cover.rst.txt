@@ -1,0 +1,12 @@
+﻿nocad.placement.greedy\_set\_cover
+==================================
+
+.. currentmodule:: nocad.placement
+
+.. autofunction:: greedy_set_cover
+
+.. include:: nocad.placement.greedy_set_cover.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

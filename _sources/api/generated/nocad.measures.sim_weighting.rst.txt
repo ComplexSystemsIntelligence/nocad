@@ -1,0 +1,12 @@
+﻿nocad.measures.sim\_weighting
+=============================
+
+.. currentmodule:: nocad.measures
+
+.. autofunction:: sim_weighting
+
+.. include:: nocad.measures.sim_weighting.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

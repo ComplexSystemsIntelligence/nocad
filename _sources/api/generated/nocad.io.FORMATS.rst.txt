@@ -1,0 +1,6 @@
+﻿nocad.io.FORMATS
+================
+
+.. currentmodule:: nocad.io
+
+.. autodata:: FORMATS

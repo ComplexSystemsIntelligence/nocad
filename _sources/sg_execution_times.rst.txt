@@ -1,0 +1,121 @@
+
+:orphan:
+
+.. _sphx_glr_sg_execution_times:
+
+
+Computation times
+=================
+**00:23.206** total execution time for 29 files **from all galleries**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_auto_examples_01_basics_plot_02_maximum_matching.py` (``../examples/01_basics/plot_02_maximum_matching.py``)
+     - 00:02.829
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_placement_plot_03_annealing.py` (``../examples/06_placement/plot_03_annealing.py``)
+     - 00:02.359
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_connection_types_plot_03_dynamics_heatmap.py` (``../examples/04_connection_types/plot_03_dynamics_heatmap.py``)
+     - 00:02.314
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_07_applications_plot_02_celegans.py` (``../examples/07_applications/plot_02_celegans.py``)
+     - 00:01.896
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_placement_plot_04_method_comparison.py` (``../examples/06_placement/plot_04_method_comparison.py``)
+     - 00:01.389
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_connection_types_plot_02_network_sets.py` (``../examples/04_connection_types/plot_02_network_sets.py``)
+     - 00:01.019
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_01_basics_plot_03_path_finding_signal_sharing.py` (``../examples/01_basics/plot_03_path_finding_signal_sharing.py``)
+     - 00:01.007
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_visualization_plot_05_depth_maps.py` (``../examples/02_visualization/plot_05_depth_maps.py``)
+     - 00:00.987
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_01_basics_plot_05_interoperability.py` (``../examples/01_basics/plot_05_interoperability.py``)
+     - 00:00.863
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_visualization_plot_07_dashboard.py` (``../examples/02_visualization/plot_07_dashboard.py``)
+     - 00:00.844
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_placement_plot_02_heuristics.py` (``../examples/06_placement/plot_02_heuristics.py``)
+     - 00:00.739
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_07_applications_plot_01_heat_exchanger_network.py` (``../examples/07_applications/plot_01_heat_exchanger_network.py``)
+     - 00:00.670
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_connection_types_plot_01_connection_types.py` (``../examples/04_connection_types/plot_01_connection_types.py``)
+     - 00:00.633
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_visualization_plot_01_scc_hierarchy.py` (``../examples/02_visualization/plot_01_scc_hierarchy.py``)
+     - 00:00.628
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_01_basics_plot_04_structural_vs_numeric.py` (``../examples/01_basics/plot_04_structural_vs_numeric.py``)
+     - 00:00.552
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_roles_robustness_plot_04_robustness.py` (``../examples/03_roles_robustness/plot_04_robustness.py``)
+     - 00:00.513
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_visualization_plot_06_operability_plane.py` (``../examples/02_visualization/plot_06_operability_plane.py``)
+     - 00:00.450
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_07_applications_plot_03_dynamical_benchmarks.py` (``../examples/07_applications/plot_03_dynamical_benchmarks.py``)
+     - 00:00.421
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_visualization_plot_02_bipartite_view.py` (``../examples/02_visualization/plot_02_bipartite_view.py``)
+     - 00:00.405
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_roles_robustness_plot_01_node_roles.py` (``../examples/03_roles_robustness/plot_01_node_roles.py``)
+     - 00:00.379
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_01_basics_plot_01_state_space_network.py` (``../examples/01_basics/plot_01_state_space_network.py``)
+     - 00:00.361
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_roles_robustness_plot_02_control_profiles.py` (``../examples/03_roles_robustness/plot_02_control_profiles.py``)
+     - 00:00.316
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_visualization_plot_04_structure_matrix.py` (``../examples/02_visualization/plot_04_structure_matrix.py``)
+     - 00:00.303
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_roles_robustness_plot_03_driver_types.py` (``../examples/03_roles_robustness/plot_03_driver_types.py``)
+     - 00:00.298
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_visualization_plot_03_control_cacti.py` (``../examples/02_visualization/plot_03_control_cacti.py``)
+     - 00:00.280
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_05_measures_plot_01_network_measures.py` (``../examples/05_measures/plot_01_network_measures.py``)
+     - 00:00.237
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_05_measures_plot_03_similarity.py` (``../examples/05_measures/plot_03_similarity.py``)
+     - 00:00.210
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_05_measures_plot_02_control_centrality.py` (``../examples/05_measures/plot_02_control_centrality.py``)
+     - 00:00.156
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_placement_plot_01_relative_degree.py` (``../examples/06_placement/plot_01_relative_degree.py``)
+     - 00:00.150
+     - 0.0

@@ -1,0 +1,12 @@
+﻿nocad.datasets.make\_competing\_cycles
+======================================
+
+.. currentmodule:: nocad.datasets
+
+.. autofunction:: make_competing_cycles
+
+.. include:: nocad.datasets.make_competing_cycles.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

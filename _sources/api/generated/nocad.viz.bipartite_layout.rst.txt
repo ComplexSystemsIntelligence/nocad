@@ -1,0 +1,12 @@
+﻿nocad.viz.bipartite\_layout
+===========================
+
+.. currentmodule:: nocad.viz
+
+.. autofunction:: bipartite_layout
+
+.. include:: nocad.viz.bipartite_layout.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

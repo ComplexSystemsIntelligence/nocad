@@ -1,0 +1,12 @@
+﻿nocad.structural.structural\_rank
+=================================
+
+.. currentmodule:: nocad.structural
+
+.. autofunction:: structural_rank
+
+.. include:: nocad.structural.structural_rank.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿nocad.measures.percent\_loop\_sym
+=================================
+
+.. currentmodule:: nocad.measures
+
+.. autofunction:: percent_loop_sym
+
+.. include:: nocad.measures.percent_loop_sym.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿nocad.plotting.role\_colors
+===========================
+
+.. currentmodule:: nocad.plotting
+
+.. autofunction:: role_colors
+
+.. include:: nocad.plotting.role_colors.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

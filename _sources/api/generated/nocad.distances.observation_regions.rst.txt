@@ -1,0 +1,12 @@
+﻿nocad.distances.observation\_regions
+====================================
+
+.. currentmodule:: nocad.distances
+
+.. autofunction:: observation_regions
+
+.. include:: nocad.distances.observation_regions.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

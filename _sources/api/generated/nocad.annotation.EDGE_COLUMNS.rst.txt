@@ -1,0 +1,6 @@
+﻿nocad.annotation.EDGE\_COLUMNS
+==============================
+
+.. currentmodule:: nocad.annotation
+
+.. autodata:: EDGE_COLUMNS

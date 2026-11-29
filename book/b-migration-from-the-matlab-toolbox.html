@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>B Migration from the MATLAB toolbox · Network-Based Controllability and Observability Analysis in Python</title>
+<meta name="description" content="Open-access book on network-based controllability and observability analysis of dynamical systems in Python with the nocad toolbox: structural controllability, maximum matching, input and output design, visualization of controllability, node roles, connection types, measures, sensor placement and applications, with runnable Colab examples." />
+<meta name="author" content="János Abonyi, Dániel Leitold, Ágnes Vathy-Fogarassy" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/nocad/book/b-migration-from-the-matlab-toolbox.html" />
+<meta property="og:title" content="B Migration from the MATLAB toolbox · Network-Based Controllability and Observability Analysis in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/nocad/book/b-migration-from-the-matlab-toolbox.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/nocad/book/cover.png" />
+<meta property="og:description" content="Open-access book on network-based controllability and observability analysis of dynamical systems in Python with the nocad toolbox: structural controllability, maximum matching, input and output design, visualization of controllability, node roles, connection types, measures, sensor placement and applications, with runnable Colab examples." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Network-Based Controllability and Observability Analysis in Python</b><small>The nocad toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../nocad-book.pdf'>PDF</a><a href='../nocad-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/nocad' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations-controllability-and-observability-of.html'><span class='num'>2</span>Foundations: controllability and observability of structured
+systems</a></li><li><a href='03-maximum-matching-and-the-design.html'><span class='num'>3</span>Maximum matching and the design of inputs and outputs</a></li><li><a href='04-visualizing-controllability-and-observability.html'><span class='num'>4</span>Visualizing controllability and observability</a></li><li><a href='05-node-roles-control-profiles-and.html'><span class='num'>5</span>Node roles, control profiles and robustness</a></li><li><a href='06-connection-types-and-system-dynamics.html'><span class='num'>6</span>Connection types and system dynamics</a></li><li><a href='07-measures-for-system-characterization.html'><span class='num'>7</span>Measures for system characterization</a></li><li><a href='08-placement-of-additional-drivers-and.html'><span class='num'>8</span>Placement of additional drivers and sensors</a></li><li><a href='09-applications.html'><span class='num'>9</span>Applications</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li class='current'><a href='b-migration-from-the-matlab-toolbox.html'><span class='num'>B</span>Migration from the MATLAB toolbox</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="appendixHead"><span class="titlemark">Appendix B</span><br/><a id="x13-135000B"></a>Migration from the MATLAB toolbox</h2>
+<!-- l. 2 --><p class="noindent">The MATLAB/Octave NOCAD toolbox [<a id="x13-135001"></a><a href="bibliography.html#cite.0@nocad:matlab">19</a>] is organized in three
+modules. Every function maps onto <span class="ec-lmtt-10x-x-109">nocad </span>as listed below. Node
+indices are 0-based in Python; <span class="ec-lmtt-10x-x-109">matchedBy </span>becomes <span class="ec-lmtt-10x-x-109">matched_by </span>with
+<!-- l. 2 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></math>
+for unmatched nodes. As in MATLAB, functions of a <span class="ec-lmri-10x-x-109">network </span>take
+the adjacency matrix and functions of a <span class="ec-lmri-10x-x-109">system </span>the state matrix
+<!-- l. 2 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo><msup><mrow> <mstyle mathvariant="bold"><mi>W</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup></mrow></math>.
+</p>
+<h3 class="likesectionHead"><a id="x13-136000"></a>Module 1: network mapping</h3>
+<p><a id="Q1-13-241"></a>
+</p><!-- l. 5 --><p class="noindent">
+<a id="x13-136001r1"></a></p> <!-- l. 6 --><div class="longtable"> <table class="longtable" id="TBL-22"><colgroup id="TBL-22-1g"><col id="TBL-22-1"/><col id="TBL-22-2"/></colgroup>
+<tr id="TBL-22-1-"><td class="td01" colspan="2" id="TBL-22-1-1" style="text-align:left;"></td></tr><tr id="TBL-22-2-"><td class="td01" id="TBL-22-2-1" style="text-align:left;">
+<!-- l. 6 --><p class="noindent">MATLAB                        </p></td><td class="td10" id="TBL-22-2-2" style="text-align:left;">
+<!-- l. 6 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad</span> </p></td>
+</tr><tr id="TBL-22-3-"><td class="td01" colspan="2" id="TBL-22-3-1" style="text-align:left;"></td></tr><tr id="TBL-22-4-"><td class="td01" id="TBL-22-4-1" style="text-align:left;">
+<!-- l. 6 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-22-5-"><td class="td01" id="TBL-22-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-22-5-2" style="text-align:left;"></td></tr>
+<tr id="TBL-22-6-"><td class="td01" id="TBL-22-6-1" style="text-align:left;">
+<!-- l. 7 --><p class="noindent"><span class="ec-lmtt-10x-x-109">components</span> </p></td><td class="td10" id="TBL-22-6-2" style="text-align:left;">
+<!-- l. 7 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.components.components</span>,
+  <span class="ec-lmtt-10x-x-109">condensation</span> </p></td>
+</tr><tr id="TBL-22-7-"><td class="td01" id="TBL-22-7-1" style="text-align:left;">
+<!-- l. 8 --><p class="noindent"><span class="ec-lmtt-10x-x-109">maximumMatching</span> </p></td><td class="td10" id="TBL-22-7-2" style="text-align:left;">
+<!-- l. 8 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.maximum_matching</span> </p></td>
+</tr><tr id="TBL-22-8-"><td class="td01" id="TBL-22-8-1" style="text-align:left;">
+<!-- l. 9 --><p class="noindent"><span class="ec-lmtt-10x-x-109">maximumMatchingPF</span> </p></td><td class="td10" id="TBL-22-8-2" style="text-align:left;">
+<!-- l. 9 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.maximum_matching_pf</span> </p></td>
+</tr><tr id="TBL-22-9-"><td class="td01" id="TBL-22-9-1" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmtt-10x-x-109">maximumMatchingSS</span> </p></td><td class="td10" id="TBL-22-9-2" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.maximum_matching_ss</span> </p></td>
+</tr><tr id="TBL-22-10-"><td class="td01" id="TBL-22-10-1" style="text-align:left;">
+<!-- l. 11 --><p class="noindent">—                                  </p></td><td class="td10" id="TBL-22-10-2" style="text-align:left;">
+<!-- l. 11 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.maximum_matching_min</span>
+ (exact
+  minimum,
+  new)                                                     </p></td>
+</tr><tr id="TBL-22-11-"><td class="td01" id="TBL-22-11-1" style="text-align:left;">
+<!-- l. 12 --><p class="noindent"><span class="ec-lmtt-10x-x-109">generateMatricesPF</span> </p></td><td class="td10" id="TBL-22-11-2" style="text-align:left;">
+<!-- l. 12 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.generate_matrices_pf</span>
+ /
+  <span class="ec-lmtt-10x-x-109">generate_matrices(adj,
+ "path_finding")</span> </p></td>
+</tr><tr id="TBL-22-12-"><td class="td01" id="TBL-22-12-1" style="text-align:left;">
+<!-- l. 13 --><p class="noindent"><span class="ec-lmtt-10x-x-109">generateMatricesSS</span> </p></td><td class="td10" id="TBL-22-12-2" style="text-align:left;">
+<!-- l. 13 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.generate_matrices_ss</span>
+ /
+  <span class="ec-lmtt-10x-x-109">generate_matrices(adj,
+ "signal_sharing")</span> </p></td>
+</tr><tr id="TBL-22-13-"><td class="td01" colspan="2" id="TBL-22-13-1" style="text-align:left;"></td></tr><tr id="TBL-22-16-"><td class="td01" id="TBL-22-16-1" style="text-align:left;">
+<!-- l. 14 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-22-17-"><td class="td01" id="TBL-22-17-1" style="text-align:left;">
+<!-- l. 14 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-22-18-"><td class="td01" id="TBL-22-18-1" style="text-align:left;">
+<!-- l. 14 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 15 --><p class="noindent">
+</p>
+<h3 class="likesectionHead"><a id="x13-137000"></a>Module 2: system characterization</h3>
+<p><a id="Q1-13-243"></a>
+</p><!-- l. 17 --><p class="noindent">
+<a id="x13-137001r2"></a></p> <!-- l. 18 --><div class="longtable"> <table class="longtable" id="TBL-23"><colgroup id="TBL-23-1g"><col id="TBL-23-1"/><col id="TBL-23-2"/></colgroup>
+<tr id="TBL-23-1-"><td class="td01" colspan="2" id="TBL-23-1-1" style="text-align:left;"></td></tr><tr id="TBL-23-2-"><td class="td01" id="TBL-23-2-1" style="text-align:left;">
+<!-- l. 18 --><p class="noindent">MATLAB                        </p></td><td class="td10" id="TBL-23-2-2" style="text-align:left;">
+<!-- l. 18 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad</span> </p></td>
+</tr><tr id="TBL-23-3-"><td class="td01" colspan="2" id="TBL-23-3-1" style="text-align:left;"></td></tr><tr id="TBL-23-4-"><td class="td01" id="TBL-23-4-1" style="text-align:left;">
+<!-- l. 18 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-23-5-"><td class="td01" id="TBL-23-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-23-5-2" style="text-align:left;"></td></tr>
+<tr id="TBL-23-6-"><td class="td01" id="TBL-23-6-1" style="text-align:left;">
+<!-- l. 19 --><p class="noindent"><span class="ec-lmtt-10x-x-109">numOfNodes</span>,
+<span class="ec-lmtt-10x-x-109">numOfEdges</span>,
+<span class="ec-lmtt-10x-x-109">density</span> </p></td><td class="td10" id="TBL-23-6-2" style="text-align:left;">
+<!-- l. 19 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.measures.num_nodes</span>,
+  <span class="ec-lmtt-10x-x-109">num_edges</span>,
+  <span class="ec-lmtt-10x-x-109">density</span> </p></td>
+</tr><tr id="TBL-23-7-"><td class="td01" id="TBL-23-7-1" style="text-align:left;">
+<!-- l. 20 --><p class="noindent"><span class="ec-lmtt-10x-x-109">allShortestPaths</span>,
+<span class="ec-lmtt-10x-x-109">diam</span> </p></td><td class="td10" id="TBL-23-7-2" style="text-align:left;">
+<!-- l. 20 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.distances.all_shortest_paths</span>,
+  <span class="ec-lmtt-10x-x-109">diameter</span> </p></td>
+</tr><tr id="TBL-23-8-"><td class="td01" id="TBL-23-8-1" style="text-align:left;">
+<!-- l. 21 --><p class="noindent"><span class="ec-lmtt-10x-x-109">degreeIn</span>,
+<span class="ec-lmtt-10x-x-109">degreeOut</span>,
+<span class="ec-lmtt-10x-x-109">degree</span> </p></td><td class="td10" id="TBL-23-8-2" style="text-align:left;">
+<!-- l. 21 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.measures.degree_in</span>,
+  <span class="ec-lmtt-10x-x-109">degree_out</span>,
+  <span class="ec-lmtt-10x-x-109">degree</span> </p></td>
+</tr><tr id="TBL-23-9-"><td class="td01" id="TBL-23-9-1" style="text-align:left;">
+<!-- l. 22 --><p class="noindent"><span class="ec-lmtt-10x-x-109">degreeScott</span>,
+<span class="ec-lmtt-10x-x-109">degreeVariance</span> </p></td><td class="td10" id="TBL-23-9-2" style="text-align:left;">
+<!-- l. 22 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.measures.degree_scott</span>,
+  <span class="ec-lmtt-10x-x-109">degree_variance</span> </p></td>
+</tr><tr id="TBL-23-10-"><td class="td01" id="TBL-23-10-1" style="text-align:left;">
+<!-- l. 23 --><p class="noindent"><span class="ec-lmtt-10x-x-109">degreeFreeman</span> </p></td><td class="td10" id="TBL-23-10-2" style="text-align:left;">
+<!-- l. 23 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.measures.degree_freeman</span> </p></td>
+</tr><tr id="TBL-23-11-"><td class="td01" id="TBL-23-11-1" style="text-align:left;">
+<!-- l. 24 --><p class="noindent"><span class="ec-lmtt-10x-x-109">pearsonDir</span>,
+<span class="ec-lmtt-10x-x-109">sumSq</span> </p></td><td class="td10" id="TBL-23-11-2" style="text-align:left;">
+<!-- l. 24 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.measures.pearson_dir</span> </p></td>
+</tr><tr id="TBL-23-12-"><td class="td01" id="TBL-23-12-1" style="text-align:left;">
+<!-- l. 25 --><p class="noindent"><span class="ec-lmtt-10x-x-109">degreeCorrel</span> </p></td><td class="td10" id="TBL-23-12-2" style="text-align:left;">
+<!-- l. 25 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.measures.degree_correlation</span> </p></td>
+</tr><tr id="TBL-23-13-"><td class="td01" id="TBL-23-13-1" style="text-align:left;">
+<!-- l. 26 --><p class="noindent"><span class="ec-lmtt-10x-x-109">percentLoopSym</span> </p></td><td class="td10" id="TBL-23-13-2" style="text-align:left;">
+<!-- l. 26 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.measures.percent_loop_sym</span> </p></td>
+</tr><tr id="TBL-23-14-"><td class="td01" id="TBL-23-14-1" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><span class="ec-lmtt-10x-x-109">closenessCentrality</span> </p></td><td class="td10" id="TBL-23-14-2" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.measures.closeness_centrality</span> </p></td>
+</tr><tr id="TBL-23-15-"><td class="td01" id="TBL-23-15-1" style="text-align:left;">
+<!-- l. 28 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nBetweenness</span>,
+<span class="ec-lmtt-10x-x-109">betweenness</span> </p></td><td class="td10" id="TBL-23-15-2" style="text-align:left;">
+<!-- l. 28 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.measures.node_betweenness</span>,
+  <span class="ec-lmtt-10x-x-109">edge_betweenness</span> </p></td>
+</tr><tr id="TBL-23-16-"><td class="td01" id="TBL-23-16-1" style="text-align:left;">
+<!-- l. 29 --><p class="noindent"><span class="ec-lmtt-10x-x-109">pageRank</span> </p></td><td class="td10" id="TBL-23-16-2" style="text-align:left;">
+<!-- l. 29 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.measures.pagerank</span> </p></td>
+</tr><tr id="TBL-23-17-"><td class="td01" id="TBL-23-17-1" style="text-align:left;">
+<!-- l. 30 --><p class="noindent"><span class="ec-lmtt-10x-x-109">isControllable</span>,
+<span class="ec-lmtt-10x-x-109">isObservable</span> </p></td><td class="td10" id="TBL-23-17-2" style="text-align:left;">
+<!-- l. 30 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.is_controllable</span>,
+  <span class="ec-lmtt-10x-x-109">nocad.is_observable</span> </p></td>
+</tr><tr id="TBL-23-18-"><td class="td01" id="TBL-23-18-1" style="text-align:left;">
+<!-- l. 31 --><p class="noindent"><span class="ec-lmtt-10x-x-109">degreeRel</span> </p></td><td class="td10" id="TBL-23-18-2" style="text-align:left;">
+<!-- l. 31 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.relative_degree</span> </p></td>
+</tr><tr id="TBL-23-19-"><td class="td01" id="TBL-23-19-1" style="text-align:left;">
+<!-- l. 32 --><p class="noindent"><span class="ec-lmtt-10x-x-109">controlCentrality</span>,
+<span class="ec-lmtt-10x-x-109">observeCentrality</span> </p></td><td class="td10" id="TBL-23-19-2" style="text-align:left;">
+<!-- l. 32 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.control_centrality</span>,
+  <span class="ec-lmtt-10x-x-109">observe_centrality</span> </p></td>
+</tr><tr id="TBL-23-20-"><td class="td01" id="TBL-23-20-1" style="text-align:left;">
+<!-- l. 33 --><p class="noindent"><span class="ec-lmtt-10x-x-109">driverNodes</span>,
+<span class="ec-lmtt-10x-x-109">sensorNodes</span> </p></td><td class="td10" id="TBL-23-20-2" style="text-align:left;">
+<!-- l. 33 --><p class="noindent">non-zero
+  rows
+  of
+  <span class="ec-lmtt-10x-x-109">B</span>
+ /
+  columns
+  of
+  <span class="ec-lmtt-10x-x-109">C</span> </p></td>
+</tr><tr id="TBL-23-21-"><td class="td01" id="TBL-23-21-1" style="text-align:left;">
+<!-- l. 34 --><p class="noindent"><span class="ec-lmtt-10x-x-109">driverType</span>,
+<span class="ec-lmtt-10x-x-109">sensorType</span> </p></td><td class="td10" id="TBL-23-21-2" style="text-align:left;">
+<!-- l. 34 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.driver_types</span>,
+  <span class="ec-lmtt-10x-x-109">sensor_types</span> </p></td>
+</tr><tr id="TBL-23-22-"><td class="td01" id="TBL-23-22-1" style="text-align:left;">
+<!-- l. 35 --><p class="noindent"><span class="ec-lmtt-10x-x-109">clusterControl</span>,
+<span class="ec-lmtt-10x-x-109">clusterObserve</span> </p></td><td class="td10" id="TBL-23-22-2" style="text-align:left;">
+<!-- l. 35 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.distances.control_distance_matrix</span>,
+  <span class="ec-lmtt-10x-x-109">observation_distance_matrix</span> </p></td>
+</tr><tr id="TBL-23-23-"><td class="td01" id="TBL-23-23-1" style="text-align:left;">
+<!-- l. 36 --><p class="noindent"><span class="ec-lmtt-10x-x-109">driverSimilarity</span>,
+<span class="ec-lmtt-10x-x-109">sensorSimilarity</span> </p></td><td class="td10" id="TBL-23-23-2" style="text-align:left;">
+<!-- l. 36 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.measures.driver_similarity</span>,
+  <span class="ec-lmtt-10x-x-109">sensor_similarity</span> </p></td>
+</tr><tr id="TBL-23-24-"><td class="td01" id="TBL-23-24-1" style="text-align:left;">
+<!-- l. 37 --><p class="noindent"><span class="ec-lmtt-10x-x-109">jaccard</span>,
+<span class="ec-lmtt-10x-x-109">simWeighting</span> </p></td><td class="td10" id="TBL-23-24-2" style="text-align:left;">
+<!-- l. 37 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.measures.jaccard</span>,
+  <span class="ec-lmtt-10x-x-109">sim_weighting</span> </p></td>
+</tr><tr id="TBL-23-25-"><td class="td01" id="TBL-23-25-1" style="text-align:left;">
+<!-- l. 38 --><p class="noindent"><span class="ec-lmtt-10x-x-109">reachC</span>,
+<span class="ec-lmtt-10x-x-109">reachO</span>,
+<span class="ec-lmtt-10x-x-109">reachability</span> </p></td><td class="td10" id="TBL-23-25-2" style="text-align:left;">
+<!-- l. 38 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.measures.reach_c</span>,
+  <span class="ec-lmtt-10x-x-109">reach_o</span>,
+  <span class="ec-lmtt-10x-x-109">reachability</span> </p></td>
+</tr><tr id="TBL-23-26-"><td class="td01" id="TBL-23-26-1" style="text-align:left;">
+<!-- l. 39 --><p class="noindent"><span class="ec-lmtt-10x-x-109">endpointSim</span>,
+<span class="ec-lmtt-10x-x-109">similarity</span> </p></td><td class="td10" id="TBL-23-26-2" style="text-align:left;">
+<!-- l. 39 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.measures.endpoint_similarity</span>,
+  <span class="ec-lmtt-10x-x-109">edge_similarity</span> </p></td>
+</tr><tr id="TBL-23-27-"><td class="td01" id="TBL-23-27-1" style="text-align:left;">
+<!-- l. 40 --><p class="noindent"><span class="ec-lmtt-10x-x-109">getNumNodes</span> </p></td><td class="td10" id="TBL-23-27-2" style="text-align:left;">
+<!-- l. 40 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.n_driver_nodes</span>,
+  <span class="ec-lmtt-10x-x-109">nocad.sensor_nodes</span> </p></td>
+</tr><tr id="TBL-23-28-"><td class="td01" id="TBL-23-28-1" style="text-align:left;">
+<!-- l. 41 --><p class="noindent"><span class="ec-lmtt-10x-x-109">addEdges</span> </p></td><td class="td10" id="TBL-23-28-2" style="text-align:left;">
+<!-- l. 41 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.connection.add_edges</span> </p></td>
+</tr><tr id="TBL-23-29-"><td class="td01" id="TBL-23-29-1" style="text-align:left;">
+<!-- l. 42 --><p class="noindent"><span class="ec-lmtt-10x-x-109">heatmaps</span> </p></td><td class="td10" id="TBL-23-29-2" style="text-align:left;">
+<!-- l. 42 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.dynamics_heatmap</span>
+ +
+  <span class="ec-lmtt-10x-x-109">nocad.viz.plot_dynamics_heatmap</span> </p></td>
+</tr><tr id="TBL-23-30-"><td class="td01" id="TBL-23-30-1" style="text-align:left;">
+<!-- l. 43 --><p class="noindent"><span class="ec-lmtt-10x-x-109">getConfig</span>,
+<span class="ec-lmtt-10x-x-109">matricesToStruct</span> </p></td><td class="td10" id="TBL-23-30-2" style="text-align:left;">
+<!-- l. 43 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.measures.get_config</span>,
+  <span class="ec-lmtt-10x-x-109">system_measures</span>
+ /
+  <span class="ec-lmtt-10x-x-109">measures_tables</span> </p></td>
+</tr><tr id="TBL-23-31-"><td class="td01" colspan="2" id="TBL-23-31-1" style="text-align:left;"></td></tr><tr id="TBL-23-34-"><td class="td01" id="TBL-23-34-1" style="text-align:left;">
+<!-- l. 44 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-23-35-"><td class="td01" id="TBL-23-35-1" style="text-align:left;">
+<!-- l. 44 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-23-36-"><td class="td01" id="TBL-23-36-1" style="text-align:left;">
+<!-- l. 44 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 45 --><p class="noindent">
+</p>
+<h3 class="likesectionHead"><a id="x13-138000"></a>Module 3: improvement and robustness</h3>
+<p><a id="Q1-13-245"></a>
+</p><!-- l. 47 --><p class="noindent">
+<a id="x13-138001r3"></a></p> <!-- l. 48 --><div class="longtable"> <table class="longtable" id="TBL-24"><colgroup id="TBL-24-1g"><col id="TBL-24-1"/><col id="TBL-24-2"/></colgroup>
+<tr id="TBL-24-1-"><td class="td01" colspan="2" id="TBL-24-1-1" style="text-align:left;"></td></tr><tr id="TBL-24-2-"><td class="td01" id="TBL-24-2-1" style="text-align:left;">
+<!-- l. 48 --><p class="noindent">MATLAB                        </p></td><td class="td10" id="TBL-24-2-2" style="text-align:left;">
+<!-- l. 48 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad</span> </p></td>
+</tr><tr id="TBL-24-3-"><td class="td01" colspan="2" id="TBL-24-3-1" style="text-align:left;"></td></tr><tr id="TBL-24-4-"><td class="td01" id="TBL-24-4-1" style="text-align:left;">
+<!-- l. 48 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-24-5-"><td class="td01" id="TBL-24-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-24-5-2" style="text-align:left;"></td></tr>
+<tr id="TBL-24-6-"><td class="td01" id="TBL-24-6-1" style="text-align:left;">
+<!-- l. 49 --><p class="noindent"><span class="ec-lmtt-10x-x-109">setCover</span>,
+<span class="ec-lmtt-10x-x-109">setCoverExcept</span> </p></td><td class="td10" id="TBL-24-6-2" style="text-align:left;">
+<!-- l. 49 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.placement.set_cover</span>,
+  <span class="ec-lmtt-10x-x-109">set_cover_except</span> </p></td>
+</tr><tr id="TBL-24-7-"><td class="td01" id="TBL-24-7-1" style="text-align:left;">
+<!-- l. 50 --><p class="noindent"><span class="ec-lmtt-10x-x-109">greedyscp</span> </p></td><td class="td10" id="TBL-24-7-2" style="text-align:left;">
+<!-- l. 50 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.placement.greedy_set_cover</span> </p></td>
+</tr><tr id="TBL-24-8-"><td class="td01" id="TBL-24-8-1" style="text-align:left;">
+<!-- l. 51 --><p class="noindent"><span class="ec-lmtt-10x-x-109">analyseComponents</span>,
+<span class="ec-lmtt-10x-x-109">measures</span> </p></td><td class="td10" id="TBL-24-8-2" style="text-align:left;">
+<!-- l. 51 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.placement.centrality_retrofit</span> </p></td>
+</tr><tr id="TBL-24-9-"><td class="td01" id="TBL-24-9-1" style="text-align:left;">
+<!-- l. 52 --><p class="noindent"><span class="ec-lmtt-10x-x-109">mCLASArMax</span>,
+<span class="ec-lmtt-10x-x-109">mCLASAaddMax</span> </p></td><td class="td10" id="TBL-24-9-2" style="text-align:left;">
+<!-- l. 52 --><p class="noindent"><span class="ec-lmtt-10x-x-109">Placement(method="mclasa",
+ r_max=...)</span>
+ /
+  <span class="ec-lmtt-10x-x-109">n_add=...</span> </p></td>
+</tr><tr id="TBL-24-10-"><td class="td01" id="TBL-24-10-1" style="text-align:left;">
+<!-- l. 53 --><p class="noindent"><span class="ec-lmtt-10x-x-109">GDFCMSArMax</span>,
+<span class="ec-lmtt-10x-x-109">GDFCMSAaddMax</span> </p></td><td class="td10" id="TBL-24-10-2" style="text-align:left;">
+<!-- l. 53 --><p class="noindent"><span class="ec-lmtt-10x-x-109">Placement(method="gdfcmsa",
+ r_max=...)</span>
+ /
+  <span class="ec-lmtt-10x-x-109">n_add=...</span> </p></td>
+</tr><tr id="TBL-24-11-"><td class="td01" id="TBL-24-11-1" style="text-align:left;">
+<!-- l. 54 --><p class="noindent"><span class="ec-lmtt-10x-x-109">getCost</span> </p></td><td class="td10" id="TBL-24-11-2" style="text-align:left;">
+<!-- l. 54 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.placement_cost</span> </p></td>
+</tr><tr id="TBL-24-12-"><td class="td01" id="TBL-24-12-1" style="text-align:left;">
+<!-- l. 55 --><p class="noindent"><span class="ec-lmtt-10x-x-109">getSensors</span> </p></td><td class="td10" id="TBL-24-12-2" style="text-align:left;">
+<!-- l. 55 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.driver_nodes</span>
+ /
+  <span class="ec-lmtt-10x-x-109">nocad.sensor_nodes</span> </p></td>
+</tr><tr id="TBL-24-13-"><td class="td01" id="TBL-24-13-1" style="text-align:left;">
+<!-- l. 56 --><p class="noindent"><span class="ec-lmtt-10x-x-109">isCont</span>,
+<span class="ec-lmtt-10x-x-109">isObs</span> </p></td><td class="td10" id="TBL-24-13-2" style="text-align:left;">
+<!-- l. 56 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.is_structurally_controllable</span>
+ with
+  a
+  dedicated
+  <span class="ec-lmtt-10x-x-109">B</span> </p></td>
+</tr><tr id="TBL-24-14-"><td class="td01" id="TBL-24-14-1" style="text-align:left;">
+<!-- l. 57 --><p class="noindent"><span class="ec-lmtt-10x-x-109">evolveOperability</span>,
+<span class="ec-lmtt-10x-x-109">extendData</span> </p></td><td class="td10" id="TBL-24-14-2" style="text-align:left;">
+<!-- l. 57 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.placement.improve_configuration</span> </p></td>
+</tr><tr id="TBL-24-15-"><td class="td01" id="TBL-24-15-1" style="text-align:left;">
+<!-- l. 58 --><p class="noindent"><span class="ec-lmtt-10x-x-109">robust</span> </p></td><td class="td10" id="TBL-24-15-2" style="text-align:left;">
+<!-- l. 58 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.node_removal_robustness</span>,
+  <span class="ec-lmtt-10x-x-109">robustness_table</span> </p></td>
+</tr><tr id="TBL-24-16-"><td class="td01" colspan="2" id="TBL-24-16-1" style="text-align:left;"></td></tr><tr id="TBL-24-19-"><td class="td01" id="TBL-24-19-1" style="text-align:left;">
+<!-- l. 59 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-24-20-"><td class="td01" id="TBL-24-20-1" style="text-align:left;">
+<!-- l. 59 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-24-21-"><td class="td01" id="TBL-24-21-1" style="text-align:left;">
+<!-- l. 59 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 60 --><p class="noindent">
+</p>
+<h3 class="likesectionHead"><a id="x13-139000"></a>Exchanging data with the MATLAB toolbox</h3>
+<p><a id="Q1-13-247"></a>
+</p><!-- l. 62 --><p class="noindent">The function <span class="ec-lmtt-10x-x-109">nocad.io.write_mat</span>, also called by <span class="ec-lmtt-10x-x-109">write_network </span>for a file name ending in
+<span class="ec-lmtt-10x-x-109">.mat</span>, stores <!-- l. 62 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>A</mi></mstyle></math>,
+<!-- l. 62 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>B</mi></mstyle></math>,
+<!-- l. 62 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>C</mi></mstyle></math>,
+<!-- l. 62 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>D</mi></mstyle></math>, the
+adjacency matrix <span class="ec-lmtt-10x-x-109">adj</span>, the node <span class="ec-lmtt-10x-x-109">labels </span>and the 1-based <span class="ec-lmtt-10x-x-109">drivers </span>and
+<span class="ec-lmtt-10x-x-109">sensors </span>for MATLAB; <span class="ec-lmtt-10x-x-109">nocad.io.read_mat </span>reads a file with <span class="ec-lmtt-10x-x-109">A </span>(and
+optionally <span class="ec-lmtt-10x-x-109">B</span>, <span class="ec-lmtt-10x-x-109">C</span>, <span class="ec-lmtt-10x-x-109">D</span>) as a state-space model, or any square matrix as a
+network.
+                                                                     
+
+                                                                     
+</p>
+<h3 class="likesectionHead"><a id="x13-140000"></a>Differences</h3>
+<p><a id="Q1-13-249"></a>
+</p><ul class="itemize1">
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Controllability  tests. </span><span class="ec-lmtt-10x-x-109">isControllable </span>took  the  structural  rank
+     of the numerically formed Kalman matrix. That value is an upper
+     bound of the generic rank, so it can report a dilation-ridden system as
+     controllable. <span class="ec-lmtt-10x-x-109">nocad </span>uses Lin’s exact graph test (<span class="ec-lmtt-10x-x-109">method="structural"</span>),
+     a  numerical  test  on  the  given  values  (<span class="ec-lmtt-10x-x-109">"kalman"</span>)  or  on  a  random
+     realization (<span class="ec-lmtt-10x-x-109">"generic"</span>). On the example of the manual this changes
+     the robustness of the improved configuration: removing <!-- l. 66 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mstyle class="text"><mtext>_</mtext></mstyle><mn>8</mn></mrow></math>
+     leaves <!-- l. 66 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mstyle class="text"><mtext>_</mtext></mstyle><mn>4</mn></mrow></math>
+     as the only driver with two children that have no other parent, a
+     dilation, so <!-- l. 66 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mstyle class="text"><mtext>_</mtext></mstyle><mn>8</mn></mrow></math>
+     is a critical node too (robustness 5/9, not 6/9).
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Control       centrality      </span>is       the       generic       dimension
+     of the controllable subspace (random realization, orthogonal Krylov
+     iteration); <span class="ec-lmtt-10x-x-109">method="sprank" </span>reproduces the MATLAB value.
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Percentage of symmetric edges. </span>The manual defines it per edge
+     (40 % in its example); the MATLAB code counted node pairs (25 %).
+     <span class="ec-lmtt-10x-x-109">nocad </span>follows the manual.
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Annealing.  </span>The  replacement  node  is  never  one  that  is  already
+     configured; the run keeps the best configuration it visited.
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Driver types. </span>Besides the MATLAB closure test, a driver node is
+     internal if some maximum matching leaves it unmatched (Kőnig’s
+     theorem); the closure test alone misses dilations inside large balanced
+     components.
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">New  in  nocad</span>:  the  exact  minimum  of  dedicated  inputs,  node
+     roles and edge classes, control profiles, edge-removal robustness, the
+     visualization module, import and export with role annotations, and
+     the bundled networks.</li></ul>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webap2.html"></a> </p>
+<nav class='pager'><a class='prev' href='a-api-reference.html'><small>Previous</small>API reference</a><a class='next' href='c-the-example-gallery.html'><small>Next</small>The example gallery</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x13-136000'>Module 1: network mapping</a></li><li><a href='#x13-137000'>Module 2: system characterization</a></li><li><a href='#x13-138000'>Module 3: improvement and robustness</a></li><li><a href='#x13-139000'>Exchanging data with the MATLAB toolbox</a></li><li><a href='#x13-140000'>Differences</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Dániel Leitold, Ágnes Vathy-Fogarassy, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../nocad-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/nocad' target="_blank" rel="noopener">nocad</a> (MIT) · <code>pip install nocad</code></footer>
+</body>
+</html>

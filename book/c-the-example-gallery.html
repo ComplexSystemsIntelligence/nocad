@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>C The example gallery · Network-Based Controllability and Observability Analysis in Python</title>
+<meta name="description" content="Open-access book on network-based controllability and observability analysis of dynamical systems in Python with the nocad toolbox: structural controllability, maximum matching, input and output design, visualization of controllability, node roles, connection types, measures, sensor placement and applications, with runnable Colab examples." />
+<meta name="author" content="János Abonyi, Dániel Leitold, Ágnes Vathy-Fogarassy" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/nocad/book/c-the-example-gallery.html" />
+<meta property="og:title" content="C The example gallery · Network-Based Controllability and Observability Analysis in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/nocad/book/c-the-example-gallery.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/nocad/book/cover.png" />
+<meta property="og:description" content="Open-access book on network-based controllability and observability analysis of dynamical systems in Python with the nocad toolbox: structural controllability, maximum matching, input and output design, visualization of controllability, node roles, connection types, measures, sensor placement and applications, with runnable Colab examples." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Network-Based Controllability and Observability Analysis in Python</b><small>The nocad toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../nocad-book.pdf'>PDF</a><a href='../nocad-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/nocad' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations-controllability-and-observability-of.html'><span class='num'>2</span>Foundations: controllability and observability of structured
+systems</a></li><li><a href='03-maximum-matching-and-the-design.html'><span class='num'>3</span>Maximum matching and the design of inputs and outputs</a></li><li><a href='04-visualizing-controllability-and-observability.html'><span class='num'>4</span>Visualizing controllability and observability</a></li><li><a href='05-node-roles-control-profiles-and.html'><span class='num'>5</span>Node roles, control profiles and robustness</a></li><li><a href='06-connection-types-and-system-dynamics.html'><span class='num'>6</span>Connection types and system dynamics</a></li><li><a href='07-measures-for-system-characterization.html'><span class='num'>7</span>Measures for system characterization</a></li><li><a href='08-placement-of-additional-drivers-and.html'><span class='num'>8</span>Placement of additional drivers and sensors</a></li><li><a href='09-applications.html'><span class='num'>9</span>Applications</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-migration-from-the-matlab-toolbox.html'><span class='num'>B</span>Migration from the MATLAB toolbox</a></li><li class='current'><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="appendixHead"><span class="titlemark">Appendix C</span><br/><a id="x14-141000C"></a>The example gallery</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   Every method of the toolbox has at least one runnable example script. The
+scripts generate or load their own networks, explain the method in their
+comments, and end with a study of the main parameters. The same scripts
+produce the gallery of the online documentation, the Jupyter notebooks, and
+every computed figure and code listing of this book. The tables below list them
+by folder of <span class="ec-lmtt-10x-x-109">examples/</span>, with the first figure of the book that each script
+produced.
+</p>
+</div>
+<h3 class="sectionHead"><span class="titlemark">C.1   </span> <a id="x14-142000C.1"></a>Networks, matchings, and input/output design</h3>
+<!-- l. 7 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/01_basics/</span>. The methods are described in chapter <a href="03-maximum-matching-and-the-design.html#x5-270003">3</a>.
+</p><!-- l. 9 --><p class="indent">
+<a id="x14-142001r1"></a></p> <!-- l. 10 --><div class="longtable"> <table class="longtable" id="TBL-25"><colgroup id="TBL-25-1g"><col id="TBL-25-1"/><col id="TBL-25-2"/><col id="TBL-25-3"/></colgroup>
+<tr id="TBL-25-1-"><td class="td01" colspan="3" id="TBL-25-1-1" style="text-align:left;"></td></tr><tr id="TBL-25-2-"><td class="td01" id="TBL-25-2-1" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-25-2-2" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-25-2-3" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-25-3-"><td class="td01" colspan="3" id="TBL-25-3-1" style="text-align:left;"></td></tr><tr id="TBL-25-4-"><td class="td01" id="TBL-25-4-1" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-25-5-"><td class="td01" id="TBL-25-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-25-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-25-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-25-14-"><td class="td01" id="TBL-25-14-1" style="text-align:left;">
+<!-- l. 13 --><p class="noindent"><span class="ec-lmtt-10">plot_01_state_space_network.py</span> </p> </td><td class="td11" id="TBL-25-14-2" style="text-align:left;">
+<!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">From
+  a
+  state-space
+  model
+  to
+  the
+  network
+  of
+  its
+  state
+  variables</span> </p></td><td class="td10" id="TBL-25-14-3" style="text-align:left;">
+<!-- l. 13 --><p class="noindent"><a href="02-foundations-controllability-and-observability-of.html#x4-23001r3"><span class="ec-lmr-10">2.3</span><!-- tex4ht:ref: fig:found:ex1a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-25-15-"><td class="td01" id="TBL-25-15-1" style="text-align:left;">
+<!-- l. 14 --><p class="noindent"><span class="ec-lmtt-10">plot_02_maximum_matching.py</span> </p></td><td class="td11" id="TBL-25-15-2" style="text-align:left;">
+<!-- l. 14 --><p class="noindent"><span class="ec-lmr-10">Maximum
+  matching
+  and
+  the
+  minimum
+  number
+  of
+  driver
+  nodes</span> </p></td><td class="td10" id="TBL-25-15-3" style="text-align:left;">
+<!-- l. 14 --><p class="noindent"><a href="03-maximum-matching-and-the-design.html#x5-36001r2"><span class="ec-lmr-10">3.2</span><!-- tex4ht:ref: fig:matching:ex1a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-25-16-"><td class="td01" id="TBL-25-16-1" style="text-align:left;">
+<!-- l. 15 --><p class="noindent"><span class="ec-lmtt-10">plot_03_path_finding_signal_sharing.py</span> </p> </td><td class="td11" id="TBL-25-16-2" style="text-align:left;">
+<!-- l. 15 --><p class="noindent"><span class="ec-lmr-10">Source
+  components:
+  signal
+  sharing,
+  path
+  finding
+  and
+  the
+  exact
+  minimum</span> </p></td><td class="td10" id="TBL-25-16-3" style="text-align:left;">
+<!-- l. 15 --><p class="noindent"><a href="03-maximum-matching-and-the-design.html#x5-37001r5"><span class="ec-lmr-10">3.5</span><!-- tex4ht:ref: fig:matching:ex2a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-25-17-"><td class="td01" id="TBL-25-17-1" style="text-align:left;">
+<!-- l. 16 --><p class="noindent"><span class="ec-lmtt-10">plot_04_structural_vs_numeric.py</span> </p> </td><td class="td11" id="TBL-25-17-2" style="text-align:left;">
+<!-- l. 16 --><p class="noindent"><span class="ec-lmr-10">Structural
+  and
+  numerical
+  controllability</span> </p></td><td class="td10" id="TBL-25-17-3" style="text-align:left;">
+<!-- l. 16 --><p class="noindent"><a href="02-foundations-controllability-and-observability-of.html#x4-24001r5"><span class="ec-lmr-10">2.5</span><!-- tex4ht:ref: fig:found:ex2a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-25-18-"><td class="td01" id="TBL-25-18-1" style="text-align:left;">
+<!-- l. 17 --><p class="noindent"><span class="ec-lmtt-10">plot_05_interoperability.py</span> </p></td><td class="td11" id="TBL-25-18-2" style="text-align:left;">
+<!-- l. 17 --><p class="noindent"><span class="ec-lmr-10">Interoperability:
+  NetworkX,
+  files
+  and
+  role
+  annotations</span> </p></td><td class="td10" id="TBL-25-18-3" style="text-align:left;">
+<!-- l. 17 --><p class="noindent"><a href="02-foundations-controllability-and-observability-of.html#x4-25001r7"><span class="ec-lmr-10">2.7</span><!-- tex4ht:ref: fig:found:ex3a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-25-21-"><td class="td01" id="TBL-25-21-1" style="text-align:left;">
+<!-- l. 18 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-25-22-"><td class="td01" id="TBL-25-22-1" style="text-align:left;">
+<!-- l. 18 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-25-23-"><td class="td01" id="TBL-25-23-1" style="text-align:left;">
+<!-- l. 18 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-25-11-"><td class="td01" colspan="3" id="TBL-25-11-1" style="text-align:left;"></td></tr><tr id="TBL-25-12-"><td class="td01" id="TBL-25-12-1" style="text-align:left;">
+<!-- l. 12 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-25-13-"><td class="td01" id="TBL-25-13-1" style="text-align:left;">
+<!-- l. 12 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 20 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">C.2   </span> <a id="x14-143000C.2"></a>Visualization of controllability and observability</h3>
+<!-- l. 21 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/02_visualization/</span>. The methods are described in
+chapter <a href="04-visualizing-controllability-and-observability.html#x6-390004">4</a>.
+</p><!-- l. 23 --><p class="indent">
+<a id="x14-143001r2"></a></p> <!-- l. 24 --><div class="longtable"> <table class="longtable" id="TBL-26"><colgroup id="TBL-26-1g"><col id="TBL-26-1"/><col id="TBL-26-2"/><col id="TBL-26-3"/></colgroup>
+<tr id="TBL-26-1-"><td class="td01" colspan="3" id="TBL-26-1-1" style="text-align:left;"></td></tr><tr id="TBL-26-2-"><td class="td01" id="TBL-26-2-1" style="text-align:left;">
+<!-- l. 24 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-26-2-2" style="text-align:left;">
+<!-- l. 24 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-26-2-3" style="text-align:left;">
+<!-- l. 24 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-26-3-"><td class="td01" colspan="3" id="TBL-26-3-1" style="text-align:left;"></td></tr><tr id="TBL-26-4-"><td class="td01" id="TBL-26-4-1" style="text-align:left;">
+<!-- l. 24 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-26-5-"><td class="td01" id="TBL-26-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-26-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-26-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-26-14-"><td class="td01" id="TBL-26-14-1" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><span class="ec-lmtt-10">plot_01_scc_hierarchy.py</span> </p></td><td class="td11" id="TBL-26-14-2" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><span class="ec-lmr-10">The
+  SCC
+  hierarchy:
+  where
+  inputs
+  and
+  outputs
+  must
+  go</span> </p></td><td class="td10" id="TBL-26-14-3" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><a href="04-visualizing-controllability-and-observability.html#x6-51001r3"><span class="ec-lmr-10">4.3</span><!-- tex4ht:ref: fig:viz:ex1a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-26-15-"><td class="td01" id="TBL-26-15-1" style="text-align:left;">
+<!-- l. 28 --><p class="noindent"><span class="ec-lmtt-10">plot_02_bipartite_view.py</span> </p></td><td class="td11" id="TBL-26-15-2" style="text-align:left;">
+<!-- l. 28 --><p class="noindent"><span class="ec-lmr-10">The
+  bipartite
+  view:
+  matchings,
+  dilations
+  and
+  edge
+  classes</span> </p></td><td class="td10" id="TBL-26-15-3" style="text-align:left;">
+<!-- l. 28 --><p class="noindent"><a href="04-visualizing-controllability-and-observability.html#x6-52001r7"><span class="ec-lmr-10">4.7</span><!-- tex4ht:ref: fig:viz:ex2a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-26-16-"><td class="td01" id="TBL-26-16-1" style="text-align:left;">
+<!-- l. 29 --><p class="noindent"><span class="ec-lmtt-10">plot_03_control_cacti.py</span> </p></td><td class="td11" id="TBL-26-16-2" style="text-align:left;">
+<!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">Control
+  cacti:
+  a
+  picture
+  of
+  why
+  a
+  system
+  is
+  controllable</span> </p></td><td class="td10" id="TBL-26-16-3" style="text-align:left;">
+<!-- l. 29 --><p class="noindent"><a href="04-visualizing-controllability-and-observability.html#x6-53001r10"><span class="ec-lmr-10">4.10</span><!-- tex4ht:ref: fig:viz:ex3a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-26-17-"><td class="td01" id="TBL-26-17-1" style="text-align:left;">
+<!-- l. 30 --><p class="noindent"><span class="ec-lmtt-10">plot_04_structure_matrix.py</span> </p></td><td class="td11" id="TBL-26-17-2" style="text-align:left;">
+<!-- l. 30 --><p class="noindent"><span class="ec-lmr-10">The
+  system
+  matrix
+  in
+  block-triangular
+  order</span> </p></td><td class="td10" id="TBL-26-17-3" style="text-align:left;">
+<!-- l. 30 --><p class="noindent"><a href="04-visualizing-controllability-and-observability.html#x6-54001r14"><span class="ec-lmr-10">4.14</span><!-- tex4ht:ref: fig:viz:ex4a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-26-18-"><td class="td01" id="TBL-26-18-1" style="text-align:left;">
+<!-- l. 31 --><p class="noindent"><span class="ec-lmtt-10">plot_05_depth_maps.py</span> </p></td><td class="td11" id="TBL-26-18-2" style="text-align:left;">
+<!-- l. 31 --><p class="noindent"><span class="ec-lmr-10">Control
+  and
+  observation
+  depth
+  maps</span> </p></td><td class="td10" id="TBL-26-18-3" style="text-align:left;">
+<!-- l. 31 --><p class="noindent"><a href="04-visualizing-controllability-and-observability.html#x6-55001r16"><span class="ec-lmr-10">4.16</span><!-- tex4ht:ref: fig:viz:ex5a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-26-19-"><td class="td01" id="TBL-26-19-1" style="text-align:left;">
+<!-- l. 32 --><p class="noindent"><span class="ec-lmtt-10">plot_06_operability_plane.py</span> </p></td><td class="td11" id="TBL-26-19-2" style="text-align:left;">
+<!-- l. 32 --><p class="noindent"><span class="ec-lmr-10">The
+  operability
+  plane</span> </p></td><td class="td10" id="TBL-26-19-3" style="text-align:left;">
+<!-- l. 32 --><p class="noindent"><a href="04-visualizing-controllability-and-observability.html#x6-56001r19"><span class="ec-lmr-10">4.19</span><!-- tex4ht:ref: fig:viz:ex6a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-26-20-"><td class="td01" id="TBL-26-20-1" style="text-align:left;">
+<!-- l. 33 --><p class="noindent"><span class="ec-lmtt-10">plot_07_dashboard.py</span> </p></td><td class="td11" id="TBL-26-20-2" style="text-align:left;">
+<!-- l. 33 --><p class="noindent"><span class="ec-lmr-10">An
+  operability
+  dashboard</span> </p></td><td class="td10" id="TBL-26-20-3" style="text-align:left;">
+<!-- l. 33 --><p class="noindent"><a href="04-visualizing-controllability-and-observability.html#x6-56003r21"><span class="ec-lmr-10">4.21</span><!-- tex4ht:ref: fig:viz:ex7  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-26-23-"><td class="td01" id="TBL-26-23-1" style="text-align:left;">
+<!-- l. 34 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-26-24-"><td class="td01" id="TBL-26-24-1" style="text-align:left;">
+<!-- l. 34 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-26-25-"><td class="td01" id="TBL-26-25-1" style="text-align:left;">
+<!-- l. 34 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-26-11-"><td class="td01" colspan="3" id="TBL-26-11-1" style="text-align:left;"></td></tr><tr id="TBL-26-12-"><td class="td01" id="TBL-26-12-1" style="text-align:left;">
+<!-- l. 26 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-26-13-"><td class="td01" id="TBL-26-13-1" style="text-align:left;">
+<!-- l. 26 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 36 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">C.3   </span> <a id="x14-144000C.3"></a>Roles, profiles, and robustness</h3>
+<!-- l. 37 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/03_roles_robustness/</span>. The methods are described in
+chapter <a href="05-node-roles-control-profiles-and.html#x7-580005">5</a>.
+</p><!-- l. 39 --><p class="indent">
+<a id="x14-144001r3"></a></p> <!-- l. 40 --><div class="longtable"> <table class="longtable" id="TBL-27"><colgroup id="TBL-27-1g"><col id="TBL-27-1"/><col id="TBL-27-2"/><col id="TBL-27-3"/></colgroup>
+<tr id="TBL-27-1-"><td class="td01" colspan="3" id="TBL-27-1-1" style="text-align:left;"></td></tr><tr id="TBL-27-2-"><td class="td01" id="TBL-27-2-1" style="text-align:left;">
+<!-- l. 40 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-27-2-2" style="text-align:left;">
+<!-- l. 40 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-27-2-3" style="text-align:left;">
+<!-- l. 40 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-27-3-"><td class="td01" colspan="3" id="TBL-27-3-1" style="text-align:left;"></td></tr><tr id="TBL-27-4-"><td class="td01" id="TBL-27-4-1" style="text-align:left;">
+<!-- l. 40 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-27-5-"><td class="td01" id="TBL-27-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-27-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-27-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-27-14-"><td class="td01" id="TBL-27-14-1" style="text-align:left;">
+<!-- l. 43 --><p class="noindent"><span class="ec-lmtt-10">plot_01_node_roles.py</span> </p></td><td class="td11" id="TBL-27-14-2" style="text-align:left;">
+<!-- l. 43 --><p class="noindent"><span class="ec-lmr-10">Node
+  roles
+  across
+  all
+  maximum
+  matchings</span> </p></td><td class="td10" id="TBL-27-14-3" style="text-align:left;">
+<!-- l. 43 --><p class="noindent"><a href="05-node-roles-control-profiles-and.html#x7-67001r2"><span class="ec-lmr-10">5.2</span><!-- tex4ht:ref: fig:roles:ex1a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-27-15-"><td class="td01" id="TBL-27-15-1" style="text-align:left;">
+<!-- l. 44 --><p class="noindent"><span class="ec-lmtt-10">plot_02_control_profiles.py</span> </p></td><td class="td11" id="TBL-27-15-2" style="text-align:left;">
+<!-- l. 44 --><p class="noindent"><span class="ec-lmr-10">Control
+  profiles
+  of
+  real
+  and
+  model
+  networks</span> </p></td><td class="td10" id="TBL-27-15-3" style="text-align:left;">
+<!-- l. 44 --><p class="noindent"><a href="05-node-roles-control-profiles-and.html#x7-68001r4"><span class="ec-lmr-10">5.4</span><!-- tex4ht:ref: fig:roles:ex2a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-27-16-"><td class="td01" id="TBL-27-16-1" style="text-align:left;">
+<!-- l. 45 --><p class="noindent"><span class="ec-lmtt-10">plot_03_driver_types.py</span> </p></td><td class="td11" id="TBL-27-16-2" style="text-align:left;">
+<!-- l. 45 --><p class="noindent"><span class="ec-lmr-10">Driver
+  and
+  sensor
+  types
+  of
+  a
+  design</span> </p></td><td class="td10" id="TBL-27-16-3" style="text-align:left;">
+<!-- l. 45 --><p class="noindent"><a href="05-node-roles-control-profiles-and.html#x7-69001r6"><span class="ec-lmr-10">5.6</span><!-- tex4ht:ref: fig:roles:ex3  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-27-17-"><td class="td01" id="TBL-27-17-1" style="text-align:left;">
+<!-- l. 46 --><p class="noindent"><span class="ec-lmtt-10">plot_04_robustness.py</span> </p></td><td class="td11" id="TBL-27-17-2" style="text-align:left;">
+<!-- l. 46 --><p class="noindent"><span class="ec-lmr-10">Robustness
+  of
+  input
+  and
+  output
+  configurations</span> </p></td><td class="td10" id="TBL-27-17-3" style="text-align:left;">
+<!-- l. 46 --><p class="noindent"><a href="05-node-roles-control-profiles-and.html#x7-70001r7"><span class="ec-lmr-10">5.7</span><!-- tex4ht:ref: fig:roles:ex4a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-27-20-"><td class="td01" id="TBL-27-20-1" style="text-align:left;">
+<!-- l. 47 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-27-21-"><td class="td01" id="TBL-27-21-1" style="text-align:left;">
+<!-- l. 47 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-27-22-"><td class="td01" id="TBL-27-22-1" style="text-align:left;">
+<!-- l. 47 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-27-11-"><td class="td01" colspan="3" id="TBL-27-11-1" style="text-align:left;"></td></tr><tr id="TBL-27-12-"><td class="td01" id="TBL-27-12-1" style="text-align:left;">
+<!-- l. 42 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-27-13-"><td class="td01" id="TBL-27-13-1" style="text-align:left;">
+<!-- l. 42 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 49 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">C.4   </span> <a id="x14-145000C.4"></a>Connection types and system dynamics</h3>
+<!-- l. 50 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/04_connection_types/</span>. The methods are described in
+chapter <a href="06-connection-types-and-system-dynamics.html#x8-720006">6</a>.
+</p><!-- l. 52 --><p class="indent">
+<a id="x14-145001r4"></a></p> <!-- l. 53 --><div class="longtable"> <table class="longtable" id="TBL-28"><colgroup id="TBL-28-1g"><col id="TBL-28-1"/><col id="TBL-28-2"/><col id="TBL-28-3"/></colgroup>
+<tr id="TBL-28-1-"><td class="td01" colspan="3" id="TBL-28-1-1" style="text-align:left;"></td></tr><tr id="TBL-28-2-"><td class="td01" id="TBL-28-2-1" style="text-align:left;">
+<!-- l. 53 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-28-2-2" style="text-align:left;">
+<!-- l. 53 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-28-2-3" style="text-align:left;">
+<!-- l. 53 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-28-3-"><td class="td01" colspan="3" id="TBL-28-3-1" style="text-align:left;"></td></tr><tr id="TBL-28-4-"><td class="td01" id="TBL-28-4-1" style="text-align:left;">
+<!-- l. 53 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-28-5-"><td class="td01" id="TBL-28-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-28-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-28-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-28-14-"><td class="td01" id="TBL-28-14-1" style="text-align:left;">
+<!-- l. 56 --><p class="noindent"><span class="ec-lmtt-10">plot_01_connection_types.py</span> </p></td><td class="td11" id="TBL-28-14-2" style="text-align:left;">
+<!-- l. 56 --><p class="noindent"><span class="ec-lmr-10">The
+  seven
+  connection
+  types</span> </p></td><td class="td10" id="TBL-28-14-3" style="text-align:left;">
+<!-- l. 56 --><p class="noindent"><a href="06-connection-types-and-system-dynamics.html#x8-81001r2"><span class="ec-lmr-10">6.2</span><!-- tex4ht:ref: fig:connection:ex1a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-28-15-"><td class="td01" id="TBL-28-15-1" style="text-align:left;">
+<!-- l. 57 --><p class="noindent"><span class="ec-lmtt-10">plot_02_network_sets.py</span> </p></td><td class="td11" id="TBL-28-15-2" style="text-align:left;">
+<!-- l. 57 --><p class="noindent"><span class="ec-lmr-10">Networks
+  with
+  and
+  without
+  system
+  dynamics</span> </p></td><td class="td10" id="TBL-28-15-3" style="text-align:left;">
+<!-- l. 57 --><p class="noindent"><a href="06-connection-types-and-system-dynamics.html#x8-82001r4"><span class="ec-lmr-10">6.4</span><!-- tex4ht:ref: fig:connection:ex2a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-28-16-"><td class="td01" id="TBL-28-16-1" style="text-align:left;">
+<!-- l. 58 --><p class="noindent"><span class="ec-lmtt-10">plot_03_dynamics_heatmap.py</span> </p></td><td class="td11" id="TBL-28-16-2" style="text-align:left;">
+<!-- l. 58 --><p class="noindent"><span class="ec-lmr-10">Heat
+  maps
+  of
+  node
+  and
+  edge
+  dynamics</span> </p></td><td class="td10" id="TBL-28-16-3" style="text-align:left;">
+<!-- l. 58 --><p class="noindent"><a href="06-connection-types-and-system-dynamics.html#x8-83001r6"><span class="ec-lmr-10">6.6</span><!-- tex4ht:ref: fig:connection:ex3a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-28-19-"><td class="td01" id="TBL-28-19-1" style="text-align:left;">
+<!-- l. 59 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-28-20-"><td class="td01" id="TBL-28-20-1" style="text-align:left;">
+<!-- l. 59 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-28-21-"><td class="td01" id="TBL-28-21-1" style="text-align:left;">
+<!-- l. 59 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-28-11-"><td class="td01" colspan="3" id="TBL-28-11-1" style="text-align:left;"></td></tr><tr id="TBL-28-12-"><td class="td01" id="TBL-28-12-1" style="text-align:left;">
+<!-- l. 55 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-28-13-"><td class="td01" id="TBL-28-13-1" style="text-align:left;">
+<!-- l. 55 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 61 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">C.5   </span> <a id="x14-146000C.5"></a>System characterisation</h3>
+<!-- l. 62 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/05_measures/</span>. The methods are described in chapter <a href="07-measures-for-system-characterization.html#x9-850007">7</a>.
+</p><!-- l. 64 --><p class="indent">
+<a id="x14-146001r5"></a></p> <!-- l. 65 --><div class="longtable"> <table class="longtable" id="TBL-29"><colgroup id="TBL-29-1g"><col id="TBL-29-1"/><col id="TBL-29-2"/><col id="TBL-29-3"/></colgroup>
+<tr id="TBL-29-1-"><td class="td01" colspan="3" id="TBL-29-1-1" style="text-align:left;"></td></tr><tr id="TBL-29-2-"><td class="td01" id="TBL-29-2-1" style="text-align:left;">
+<!-- l. 65 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-29-2-2" style="text-align:left;">
+<!-- l. 65 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-29-2-3" style="text-align:left;">
+<!-- l. 65 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-29-3-"><td class="td01" colspan="3" id="TBL-29-3-1" style="text-align:left;"></td></tr><tr id="TBL-29-4-"><td class="td01" id="TBL-29-4-1" style="text-align:left;">
+<!-- l. 65 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-29-5-"><td class="td01" id="TBL-29-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-29-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-29-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-29-14-"><td class="td01" id="TBL-29-14-1" style="text-align:left;">
+<!-- l. 68 --><p class="noindent"><span class="ec-lmtt-10">plot_01_network_measures.py</span> </p></td><td class="td11" id="TBL-29-14-2" style="text-align:left;">
+<!-- l. 68 --><p class="noindent"><span class="ec-lmr-10">System
+  characterisation:
+  network
+  and
+  node
+  measures</span> </p></td><td class="td10" id="TBL-29-14-3" style="text-align:left;">
+<!-- l. 68 --><p class="noindent"><a href="07-measures-for-system-characterization.html#x9-94001r2"><span class="ec-lmr-10">7.2</span><!-- tex4ht:ref: fig:measures:ex1a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-29-15-"><td class="td01" id="TBL-29-15-1" style="text-align:left;">
+<!-- l. 69 --><p class="noindent"><span class="ec-lmtt-10">plot_02_control_centrality.py</span> </p> </td><td class="td11" id="TBL-29-15-2" style="text-align:left;">
+<!-- l. 69 --><p class="noindent"><span class="ec-lmr-10">Control
+  centrality</span> </p></td><td class="td10" id="TBL-29-15-3" style="text-align:left;">
+<!-- l. 69 --><p class="noindent"><a href="07-measures-for-system-characterization.html#x9-95001r4"><span class="ec-lmr-10">7.4</span><!-- tex4ht:ref: fig:measures:ex2  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-29-16-"><td class="td01" id="TBL-29-16-1" style="text-align:left;">
+<!-- l. 70 --><p class="noindent"><span class="ec-lmtt-10">plot_03_similarity.py</span> </p></td><td class="td11" id="TBL-29-16-2" style="text-align:left;">
+<!-- l. 70 --><p class="noindent"><span class="ec-lmr-10">Similarity
+  of
+  drivers,
+  sensors
+  and
+  edges</span> </p></td><td class="td10" id="TBL-29-16-3" style="text-align:left;">
+<!-- l. 70 --><p class="noindent"><a href="07-measures-for-system-characterization.html#x9-96001r5"><span class="ec-lmr-10">7.5</span><!-- tex4ht:ref: fig:measures:ex3a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-29-19-"><td class="td01" id="TBL-29-19-1" style="text-align:left;">
+<!-- l. 71 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-29-20-"><td class="td01" id="TBL-29-20-1" style="text-align:left;">
+<!-- l. 71 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-29-21-"><td class="td01" id="TBL-29-21-1" style="text-align:left;">
+<!-- l. 71 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-29-11-"><td class="td01" colspan="3" id="TBL-29-11-1" style="text-align:left;"></td></tr><tr id="TBL-29-12-"><td class="td01" id="TBL-29-12-1" style="text-align:left;">
+<!-- l. 67 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-29-13-"><td class="td01" id="TBL-29-13-1" style="text-align:left;">
+<!-- l. 67 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 73 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">C.6   </span> <a id="x14-147000C.6"></a>Relative degree and placement</h3>
+<!-- l. 74 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/06_placement/</span>. The methods are described in chapter <a href="08-placement-of-additional-drivers-and.html#x10-980008">8</a>.
+                                                                     
+
+                                                                     
+</p><!-- l. 76 --><p class="indent">
+<a id="x14-147001r6"></a></p> <!-- l. 77 --><div class="longtable"> <table class="longtable" id="TBL-30"><colgroup id="TBL-30-1g"><col id="TBL-30-1"/><col id="TBL-30-2"/><col id="TBL-30-3"/></colgroup>
+<tr id="TBL-30-1-"><td class="td01" colspan="3" id="TBL-30-1-1" style="text-align:left;"></td></tr><tr id="TBL-30-2-"><td class="td01" id="TBL-30-2-1" style="text-align:left;">
+<!-- l. 77 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-30-2-2" style="text-align:left;">
+<!-- l. 77 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-30-2-3" style="text-align:left;">
+<!-- l. 77 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-30-3-"><td class="td01" colspan="3" id="TBL-30-3-1" style="text-align:left;"></td></tr><tr id="TBL-30-4-"><td class="td01" id="TBL-30-4-1" style="text-align:left;">
+<!-- l. 77 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-30-5-"><td class="td01" id="TBL-30-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-30-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-30-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-30-14-"><td class="td01" id="TBL-30-14-1" style="text-align:left;">
+<!-- l. 80 --><p class="noindent"><span class="ec-lmtt-10">plot_01_relative_degree.py</span> </p></td><td class="td11" id="TBL-30-14-2" style="text-align:left;">
+<!-- l. 80 --><p class="noindent"><span class="ec-lmr-10">Relative
+  degree
+  in
+  the
+  network</span> </p></td><td class="td10" id="TBL-30-14-3" style="text-align:left;">
+<!-- l. 80 --><p class="noindent"><a href="08-placement-of-additional-drivers-and.html#x10-107001r2"><span class="ec-lmr-10">8.2</span><!-- tex4ht:ref: fig:placement:ex1a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-30-15-"><td class="td01" id="TBL-30-15-1" style="text-align:left;">
+<!-- l. 81 --><p class="noindent"><span class="ec-lmtt-10">plot_02_heuristics.py</span> </p></td><td class="td11" id="TBL-30-15-2" style="text-align:left;">
+<!-- l. 81 --><p class="noindent"><span class="ec-lmr-10">Set
+  covering
+  and
+  centrality-based
+  placement</span> </p></td><td class="td10" id="TBL-30-15-3" style="text-align:left;">
+<!-- l. 81 --><p class="noindent"><a href="08-placement-of-additional-drivers-and.html#x10-108001r4"><span class="ec-lmr-10">8.4</span><!-- tex4ht:ref: fig:placement:ex2a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-30-16-"><td class="td01" id="TBL-30-16-1" style="text-align:left;">
+<!-- l. 82 --><p class="noindent"><span class="ec-lmtt-10">plot_03_annealing.py</span> </p></td><td class="td11" id="TBL-30-16-2" style="text-align:left;">
+<!-- l. 82 --><p class="noindent"><span class="ec-lmr-10">Simulated
+  annealing:
+  mCLASA
+  and
+  GDFCMSA</span> </p></td><td class="td10" id="TBL-30-16-3" style="text-align:left;">
+<!-- l. 82 --><p class="noindent"><a href="08-placement-of-additional-drivers-and.html#x10-109001r6"><span class="ec-lmr-10">8.6</span><!-- tex4ht:ref: fig:placement:ex3a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-30-17-"><td class="td01" id="TBL-30-17-1" style="text-align:left;">
+<!-- l. 83 --><p class="noindent"><span class="ec-lmtt-10">plot_04_method_comparison.py</span> </p></td><td class="td11" id="TBL-30-17-2" style="text-align:left;">
+<!-- l. 83 --><p class="noindent"><span class="ec-lmr-10">Comparing
+  the
+  five
+  placement
+  methods</span> </p></td><td class="td10" id="TBL-30-17-3" style="text-align:left;">
+<!-- l. 83 --><p class="noindent"><a href="08-placement-of-additional-drivers-and.html#x10-110001r8"><span class="ec-lmr-10">8.8</span><!-- tex4ht:ref: fig:placement:ex4  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-30-20-"><td class="td01" id="TBL-30-20-1" style="text-align:left;">
+<!-- l. 84 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-30-21-"><td class="td01" id="TBL-30-21-1" style="text-align:left;">
+<!-- l. 84 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-30-22-"><td class="td01" id="TBL-30-22-1" style="text-align:left;">
+<!-- l. 84 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-30-11-"><td class="td01" colspan="3" id="TBL-30-11-1" style="text-align:left;"></td></tr><tr id="TBL-30-12-"><td class="td01" id="TBL-30-12-1" style="text-align:left;">
+<!-- l. 79 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-30-13-"><td class="td01" id="TBL-30-13-1" style="text-align:left;">
+<!-- l. 79 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 86 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">C.7   </span> <a id="x14-148000C.7"></a>Applications</h3>
+<!-- l. 87 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/07_applications/</span>. The methods are described in chapter <a href="09-applications.html#x11-1120009">9</a>.
+</p><!-- l. 89 --><p class="indent">
+<a id="x14-148001r7"></a></p> <!-- l. 90 --><div class="longtable"> <table class="longtable" id="TBL-31"><colgroup id="TBL-31-1g"><col id="TBL-31-1"/><col id="TBL-31-2"/><col id="TBL-31-3"/></colgroup>
+<tr id="TBL-31-1-"><td class="td01" colspan="3" id="TBL-31-1-1" style="text-align:left;"></td></tr><tr id="TBL-31-2-"><td class="td01" id="TBL-31-2-1" style="text-align:left;">
+<!-- l. 90 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-31-2-2" style="text-align:left;">
+<!-- l. 90 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-31-2-3" style="text-align:left;">
+<!-- l. 90 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-31-3-"><td class="td01" colspan="3" id="TBL-31-3-1" style="text-align:left;"></td></tr><tr id="TBL-31-4-"><td class="td01" id="TBL-31-4-1" style="text-align:left;">
+<!-- l. 90 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-31-5-"><td class="td01" id="TBL-31-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-31-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-31-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-31-14-"><td class="td01" id="TBL-31-14-1" style="text-align:left;">
+<!-- l. 93 --><p class="noindent"><span class="ec-lmtt-10">plot_01_heat_exchanger_network.py</span> </p> </td><td class="td11" id="TBL-31-14-2" style="text-align:left;">
+<!-- l. 93 --><p class="noindent"><span class="ec-lmr-10">Heat
+  exchanger
+  networks</span> </p></td><td class="td10" id="TBL-31-14-3" style="text-align:left;">
+<!-- l. 93 --><p class="noindent"><a href="09-applications.html#x11-114018r3"><span class="ec-lmr-10">9.3</span><!-- tex4ht:ref: fig:applications:ex1a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-31-15-"><td class="td01" id="TBL-31-15-1" style="text-align:left;">
+<!-- l. 94 --><p class="noindent"><span class="ec-lmtt-10">plot_02_celegans.py</span> </p></td><td class="td11" id="TBL-31-15-2" style="text-align:left;">
+<!-- l. 94 --><p class="noindent"><span class="ec-lmr-10">The
+  frontal
+  neural
+  network
+  of
+  C.
+  elegans</span> </p></td><td class="td10" id="TBL-31-15-3" style="text-align:left;">
+<!-- l. 94 --><p class="noindent"><a href="09-applications.html#x11-115012r5"><span class="ec-lmr-10">9.5</span><!-- tex4ht:ref: fig:applications:ex2a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-31-16-"><td class="td01" id="TBL-31-16-1" style="text-align:left;">
+<!-- l. 95 --><p class="noindent"><span class="ec-lmtt-10">plot_03_dynamical_benchmarks.py</span> </p> </td><td class="td11" id="TBL-31-16-2" style="text-align:left;">
+<!-- l. 95 --><p class="noindent"><span class="ec-lmr-10">State
+  matrices
+  of
+  real
+  dynamical
+  systems</span> </p></td><td class="td10" id="TBL-31-16-3" style="text-align:left;">
+<!-- l. 95 --><p class="noindent"><a href="09-applications.html#x11-116017r7"><span class="ec-lmr-10">9.7</span><!-- tex4ht:ref: fig:applications:ex3  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-31-19-"><td class="td01" id="TBL-31-19-1" style="text-align:left;">
+<!-- l. 96 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-31-20-"><td class="td01" id="TBL-31-20-1" style="text-align:left;">
+<!-- l. 96 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-31-21-"><td class="td01" id="TBL-31-21-1" style="text-align:left;">
+<!-- l. 96 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-31-11-"><td class="td01" colspan="3" id="TBL-31-11-1" style="text-align:left;"></td></tr><tr id="TBL-31-12-"><td class="td01" id="TBL-31-12-1" style="text-align:left;">
+<!-- l. 92 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-31-13-"><td class="td01" id="TBL-31-13-1" style="text-align:left;">
+<!-- l. 92 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 39 -->
+<!-- l. 39 --><p class="indent"> <a id="tailmain_webap3.html"></a> </p>
+<nav class='pager'><a class='prev' href='b-migration-from-the-matlab-toolbox.html'><small>Previous</small>Migration from the MATLAB toolbox</a><a class='next' href='bibliography.html'><small>Next</small>Bibliography</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x14-142000C.1'>C.1 Networks, matchings, and input/output design</a></li><li><a href='#x14-143000C.2'>C.2 Visualization of controllability and observability</a></li><li><a href='#x14-144000C.3'>C.3 Roles, profiles, and robustness</a></li><li><a href='#x14-145000C.4'>C.4 Connection types and system dynamics</a></li><li><a href='#x14-146000C.5'>C.5 System characterisation</a></li><li><a href='#x14-147000C.6'>C.6 Relative degree and placement</a></li><li><a href='#x14-148000C.7'>C.7 Applications</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Dániel Leitold, Ágnes Vathy-Fogarassy, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../nocad-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/nocad' target="_blank" rel="noopener">nocad</a> (MIT) · <code>pip install nocad</code></footer>
+</body>
+</html>

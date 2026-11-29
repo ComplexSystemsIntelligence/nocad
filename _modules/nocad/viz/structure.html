@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>nocad.viz.structure &#8212; nocad</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=a02677d6" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../_static/documentation_options.js?v=292eb321"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/nocad/viz/structure';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../_static/new-tab.js?v=4c3773f5"></script>
+    <link rel="icon" href="../../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0.1" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">nocad</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../interoperability.html">
+    Interoperability
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../migration.html">
+    Migration from the MATLAB toolbox
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/nocad" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../interoperability.html">
+    Interoperability
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../migration.html">
+    Migration from the MATLAB toolbox
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/nocad" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">nocad.viz.structure</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for nocad.viz.structure</h1><div class="highlight"><pre>
+<span></span><span class="c1"># SPDX-License-Identifier: MIT</span>
+<span class="c1"># Copyright (c) 2026 János Abonyi, Dániel Leitold, Ágnes Vathy-Fogarassy</span>
+<span class="sa">r</span><span class="sd">"""Structure views: SCC hierarchy, bipartite matching, control cacti and the system matrix."""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scipy.sparse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.lines</span><span class="w"> </span><span class="kn">import</span> <span class="n">Line2D</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">Circle</span><span class="p">,</span> <span class="n">FancyArrowPatch</span><span class="p">,</span> <span class="n">FancyBboxPatch</span><span class="p">,</span> <span class="n">Rectangle</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._graph</span><span class="w"> </span><span class="kn">import</span> <span class="n">as_adjacency</span><span class="p">,</span> <span class="n">edge_list</span><span class="p">,</span> <span class="n">resolve_labels</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..components</span><span class="w"> </span><span class="kn">import</span> <span class="n">condensation</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..design</span><span class="w"> </span><span class="kn">import</span> <span class="n">InputOutputDesign</span><span class="p">,</span> <span class="n">control_matching</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..matching</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matching</span><span class="p">,</span> <span class="n">edge_classes</span><span class="p">,</span> <span class="n">maximum_matching</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..plotting</span><span class="w"> </span><span class="kn">import</span> <span class="n">ROLE_COLORS</span><span class="p">,</span> <span class="n">_ax</span><span class="p">,</span> <span class="n">_clean</span><span class="p">,</span> <span class="n">draw_network</span><span class="p">,</span> <span class="n">legend_handles</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.layouts</span><span class="w"> </span><span class="kn">import</span> <span class="n">bipartite_layout</span><span class="p">,</span> <span class="n">cactus_layout</span><span class="p">,</span> <span class="n">control_cacti</span><span class="p">,</span> <span class="n">hierarchy_layout</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"plot_scc_hierarchy"</span><span class="p">,</span> <span class="s2">"plot_bipartite_matching"</span><span class="p">,</span> <span class="s2">"plot_control_cacti"</span><span class="p">,</span> <span class="s2">"plot_structure_matrix"</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_tex</span><span class="p">(</span><span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">sup</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``x12`` -&gt; ``$x_{12}^{+}$``; other labels get the superscript appended."""</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+    <span class="n">m</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s2">"([A-Za-z]+)(\d+)"</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">m</span><span class="p">:</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"$</span><span class="si">{</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="si">}</span><span class="s2">_</span><span class="se">{{</span><span class="si">{</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="se">}}</span><span class="s2">^</span><span class="se">{{</span><span class="si">{</span><span class="n">sup</span><span class="si">}</span><span class="se">}}</span><span class="s2">$"</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">$^</span><span class="se">{{</span><span class="si">{</span><span class="n">sup</span><span class="si">}</span><span class="se">}}</span><span class="s2">$"</span>
+
+
+<span class="n">_TINT</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"source"</span><span class="p">:</span> <span class="n">ROLE_COLORS</span><span class="p">[</span><span class="s2">"driver"</span><span class="p">],</span>
+    <span class="s2">"sink"</span><span class="p">:</span> <span class="n">ROLE_COLORS</span><span class="p">[</span><span class="s2">"sensor"</span><span class="p">],</span>
+    <span class="s2">"both"</span><span class="p">:</span> <span class="n">ROLE_COLORS</span><span class="p">[</span><span class="s2">"both"</span><span class="p">],</span>
+    <span class="s2">"inner"</span><span class="p">:</span> <span class="s2">"#8A96A3"</span><span class="p">,</span>
+<span class="p">}</span>
+
+
+<div class="viewcode-block" id="plot_scc_hierarchy">
+<a class="viewcode-back" href="../../../api/generated/nocad.viz.plot_scc_hierarchy.html#nocad.viz.plot_scc_hierarchy">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_scc_hierarchy</span><span class="p">(</span>
+    <span class="n">adj</span><span class="p">,</span>
+    <span class="n">drivers</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">sensors</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">direction</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"control"</span><span class="p">,</span>
+    <span class="n">matching</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">labels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">node_size</span><span class="o">=</span><span class="mi">230</span><span class="p">,</span>
+    <span class="n">title</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">level_labels</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Draw the network level by level on its condensation (see :func:`hierarchy_layout`).</span>
+
+<span class="sd">    Strongly connected components are shaded: source components (they need a driver</span>
+<span class="sd">    node) blue, sink components (they need a sensor node) vermilion, components that</span>
+<span class="sd">    are both (isolated parts) purple. Driver and sensor nodes are computed with path</span>
+<span class="sd">    finding when not given; ``drivers=()`` draws none.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    ax : matplotlib Axes</span>
+<span class="sd">    """</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">as_adjacency</span><span class="p">(</span><span class="n">adj</span><span class="p">)</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="n">resolve_labels</span><span class="p">(</span><span class="n">adj</span><span class="p">,</span> <span class="n">labels</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">drivers</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">sensors</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="n">InputOutputDesign</span><span class="p">()</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+        <span class="n">drivers</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">driver_nodes_</span> <span class="k">if</span> <span class="n">drivers</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">drivers</span>
+        <span class="n">sensors</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">sensor_nodes_</span> <span class="k">if</span> <span class="n">sensors</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">sensors</span>
+    <span class="n">lay</span> <span class="o">=</span> <span class="n">hierarchy_layout</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="n">direction</span><span class="p">)</span>
+    <span class="n">cond</span> <span class="o">=</span> <span class="n">lay</span><span class="o">.</span><span class="n">condensation</span>
+    <span class="n">ax</span> <span class="o">=</span> <span class="n">_ax</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">6.2</span><span class="p">,</span> <span class="mf">4.6</span><span class="p">))</span>
+    <span class="n">is_src</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">cond</span><span class="o">.</span><span class="n">n_components</span><span class="p">),</span> <span class="n">cond</span><span class="o">.</span><span class="n">sources</span><span class="p">)</span>
+    <span class="n">is_snk</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">cond</span><span class="o">.</span><span class="n">n_components</span><span class="p">),</span> <span class="n">cond</span><span class="o">.</span><span class="n">sinks</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">cond</span><span class="o">.</span><span class="n">n_components</span><span class="p">):</span>
+        <span class="n">kind</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="s2">"both"</span> <span class="k">if</span> <span class="n">is_src</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="ow">and</span> <span class="n">is_snk</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="k">else</span> <span class="s2">"source"</span> <span class="k">if</span> <span class="n">is_src</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="k">else</span> <span class="s2">"sink"</span> <span class="k">if</span> <span class="n">is_snk</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="k">else</span> <span class="s2">"inner"</span>
+        <span class="p">)</span>
+        <span class="n">col</span> <span class="o">=</span> <span class="n">_TINT</span><span class="p">[</span><span class="n">kind</span><span class="p">]</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="n">lay</span><span class="o">.</span><span class="n">halo</span><span class="p">[</span><span class="n">c</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">cond</span><span class="o">.</span><span class="n">sizes</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">kind</span> <span class="o">!=</span> <span class="s2">"inner"</span><span class="p">:</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span>
+                <span class="n">Circle</span><span class="p">(</span>
+                    <span class="n">lay</span><span class="o">.</span><span class="n">center</span><span class="p">[</span><span class="n">c</span><span class="p">],</span>
+                    <span class="n">r</span><span class="p">,</span>
+                    <span class="n">fc</span><span class="o">=</span><span class="n">col</span><span class="p">,</span>
+                    <span class="n">ec</span><span class="o">=</span><span class="n">col</span><span class="p">,</span>
+                    <span class="n">alpha</span><span class="o">=</span><span class="mf">0.10</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">!=</span> <span class="s2">"inner"</span> <span class="k">else</span> <span class="mf">0.07</span><span class="p">,</span>
+                    <span class="n">lw</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                    <span class="n">zorder</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span>
+                <span class="n">Circle</span><span class="p">(</span>
+                    <span class="n">lay</span><span class="o">.</span><span class="n">center</span><span class="p">[</span><span class="n">c</span><span class="p">],</span>
+                    <span class="n">r</span><span class="p">,</span>
+                    <span class="n">fill</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                    <span class="n">ec</span><span class="o">=</span><span class="n">col</span><span class="p">,</span>
+                    <span class="n">lw</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span>
+                    <span class="n">alpha</span><span class="o">=</span><span class="mf">0.55</span><span class="p">,</span>
+                    <span class="n">ls</span><span class="o">=</span><span class="s2">"-"</span> <span class="k">if</span> <span class="n">cond</span><span class="o">.</span><span class="n">nontrivial</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="k">else</span> <span class="s2">":"</span><span class="p">,</span>
+                    <span class="n">zorder</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+    <span class="n">hl</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">if</span> <span class="n">matching</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">matching</span><span class="o">.</span><span class="n">edges</span><span class="p">:</span>
+            <span class="n">hl</span><span class="p">[(</span><span class="nb">int</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">b</span><span class="p">))]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="n">ROLE_COLORS</span><span class="p">[</span><span class="s2">"matched"</span><span class="p">],</span> <span class="s2">"lw"</span><span class="p">:</span> <span class="mf">2.2</span><span class="p">,</span> <span class="s2">"alpha"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">}</span>
+    <span class="n">lab</span> <span class="o">=</span> <span class="n">cond</span><span class="o">.</span><span class="n">labels</span>
+    <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">edge_list</span><span class="p">(</span><span class="n">A</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">lab</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">!=</span> <span class="n">lab</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="ow">and</span> <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">b</span><span class="p">))</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">hl</span><span class="p">:</span>
+            <span class="n">hl</span><span class="p">[(</span><span class="nb">int</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">b</span><span class="p">))]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#5D6B79"</span><span class="p">,</span> <span class="s2">"lw"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">}</span>
+    <span class="n">n_inner</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">edge_list</span><span class="p">(</span><span class="n">A</span><span class="p">)</span> <span class="k">if</span> <span class="n">lab</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">==</span> <span class="n">lab</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="ow">and</span> <span class="n">a</span> <span class="o">!=</span> <span class="n">b</span><span class="p">)</span>
+    <span class="n">inner_alpha</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="mf">0.9</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.12</span><span class="p">,</span> <span class="mf">40.0</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="n">n_inner</span><span class="p">,</span> <span class="mi">1</span><span class="p">))))</span>
+    <span class="n">draw_network</span><span class="p">(</span>
+        <span class="n">A</span><span class="p">,</span>
+        <span class="n">lay</span><span class="o">.</span><span class="n">pos</span><span class="p">,</span>
+        <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
+        <span class="n">drivers</span><span class="o">=</span><span class="n">drivers</span><span class="p">,</span>
+        <span class="n">sensors</span><span class="o">=</span><span class="n">sensors</span><span class="p">,</span>
+        <span class="n">highlight</span><span class="o">=</span><span class="n">hl</span><span class="p">,</span>
+        <span class="n">labels</span><span class="o">=</span><span class="n">labels</span><span class="p">,</span>
+        <span class="n">node_size</span><span class="o">=</span><span class="n">node_size</span><span class="p">,</span>
+        <span class="n">edge_color</span><span class="o">=</span><span class="s2">"#B7C0C9"</span><span class="p">,</span>
+        <span class="n">edge_alpha</span><span class="o">=</span><span class="n">inner_alpha</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">pad</span> <span class="o">=</span> <span class="mf">0.6</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">lay</span><span class="o">.</span><span class="n">pos</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">-</span> <span class="n">pad</span> <span class="o">-</span> <span class="p">(</span><span class="mf">0.9</span> <span class="k">if</span> <span class="n">level_labels</span> <span class="k">else</span> <span class="mi">0</span><span class="p">),</span> <span class="n">lay</span><span class="o">.</span><span class="n">pos</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">+</span> <span class="n">pad</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">lay</span><span class="o">.</span><span class="n">pos</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">-</span> <span class="n">pad</span><span class="p">,</span> <span class="n">lay</span><span class="o">.</span><span class="n">pos</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">+</span> <span class="n">pad</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">level_labels</span> <span class="ow">and</span> <span class="n">lay</span><span class="o">.</span><span class="n">levels</span><span class="p">:</span>
+        <span class="n">x0</span> <span class="o">=</span> <span class="n">lay</span><span class="o">.</span><span class="n">pos</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">-</span> <span class="n">pad</span> <span class="o">-</span> <span class="mf">0.5</span>
+        <span class="k">for</span> <span class="n">lv</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">lay</span><span class="o">.</span><span class="n">levels</span><span class="p">)):</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">lay</span><span class="o">.</span><span class="n">level_y</span><span class="p">[</span><span class="n">lv</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"level </span><span class="si">{</span><span class="n">lv</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"0.45"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">title</span><span class="p">:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">legend</span><span class="p">:</span>
+        <span class="n">handles</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">Line2D</span><span class="p">(</span>
+                <span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+                <span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+                <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">,</span>
+                <span class="n">ls</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+                <span class="n">ms</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span>
+                <span class="n">mfc</span><span class="o">=</span><span class="n">_TINT</span><span class="p">[</span><span class="s2">"source"</span><span class="p">],</span>
+                <span class="n">alpha</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span>
+                <span class="n">mec</span><span class="o">=</span><span class="n">_TINT</span><span class="p">[</span><span class="s2">"source"</span><span class="p">],</span>
+                <span class="n">label</span><span class="o">=</span><span class="s2">"source SCC"</span><span class="p">,</span>
+            <span class="p">),</span>
+            <span class="n">Line2D</span><span class="p">(</span>
+                <span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+                <span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+                <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">,</span>
+                <span class="n">ls</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+                <span class="n">ms</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span>
+                <span class="n">mfc</span><span class="o">=</span><span class="n">_TINT</span><span class="p">[</span><span class="s2">"sink"</span><span class="p">],</span>
+                <span class="n">alpha</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span>
+                <span class="n">mec</span><span class="o">=</span><span class="n">_TINT</span><span class="p">[</span><span class="s2">"sink"</span><span class="p">],</span>
+                <span class="n">label</span><span class="o">=</span><span class="s2">"sink SCC"</span><span class="p">,</span>
+            <span class="p">),</span>
+        <span class="p">]</span>
+        <span class="n">handles</span> <span class="o">+=</span> <span class="n">legend_handles</span><span class="p">(</span>
+            <span class="p">[</span><span class="s2">"driver"</span><span class="p">,</span> <span class="s2">"sensor"</span><span class="p">,</span> <span class="s2">"state"</span><span class="p">]</span> <span class="o">+</span> <span class="p">([</span><span class="s2">"matched"</span><span class="p">]</span> <span class="k">if</span> <span class="n">matching</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">[])</span>
+        <span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">handles</span><span class="o">=</span><span class="n">handles</span><span class="p">,</span> <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"upper left"</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">ax</span></div>
+
+
+
+<div class="viewcode-block" id="plot_bipartite_matching">
+<a class="viewcode-back" href="../../../api/generated/nocad.viz.plot_bipartite_matching.html#nocad.viz.plot_bipartite_matching">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_bipartite_matching</span><span class="p">(</span>
+    <span class="n">adj</span><span class="p">,</span> <span class="n">matching</span><span class="p">:</span> <span class="n">Matching</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">classes</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Bipartite representation with a maximum matching and the edge classes.</span>
+
+<span class="sd">    Out-copies :math:`x_j^+` on the left, in-copies :math:`x_i^-` on the right (see</span>
+<span class="sd">    :func:`bipartite_layout`). Matched edges are thick; with ``classes`` the color tells</span>
+<span class="sd">    whether an edge is in every maximum matching (critical, green), in some</span>
+<span class="sd">    (ordinary, orange) or in none (redundant, light gray, dotted). Unmatched in-copies</span>
+<span class="sd">    receive an input arrow: they are the driver nodes of this matching.</span>
+<span class="sd">    """</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">as_adjacency</span><span class="p">(</span><span class="n">adj</span><span class="p">)</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="n">resolve_labels</span><span class="p">(</span><span class="n">adj</span><span class="p">,</span> <span class="n">labels</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">matching</span> <span class="k">if</span> <span class="n">matching</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">maximum_matching</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+    <span class="n">lay</span> <span class="o">=</span> <span class="n">bipartite_layout</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
+    <span class="bp">cls</span> <span class="o">=</span> <span class="n">edge_classes</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span> <span class="k">if</span> <span class="n">classes</span> <span class="k">else</span> <span class="p">{}</span>
+    <span class="n">ax</span> <span class="o">=</span> <span class="n">_ax</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">3.6</span><span class="p">,</span> <span class="mf">0.42</span> <span class="o">*</span> <span class="n">n</span> <span class="o">+</span> <span class="mf">1.0</span><span class="p">))</span>
+    <span class="n">_clean</span><span class="p">(</span><span class="n">ax</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">"auto"</span><span class="p">)</span>
+    <span class="n">colors</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"critical"</span><span class="p">:</span> <span class="n">ROLE_COLORS</span><span class="p">[</span><span class="s2">"matched"</span><span class="p">],</span> <span class="s2">"ordinary"</span><span class="p">:</span> <span class="n">ROLE_COLORS</span><span class="p">[</span><span class="s2">"attach"</span><span class="p">],</span> <span class="s2">"redundant"</span><span class="p">:</span> <span class="s2">"#C3CAD2"</span><span class="p">}</span>
+    <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">edge_list</span><span class="p">(</span><span class="n">A</span><span class="p">):</span>
+        <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+        <span class="n">matched</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">matched_by</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="o">==</span> <span class="n">a</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">colors</span><span class="p">[</span><span class="bp">cls</span><span class="p">[(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)]]</span> <span class="k">if</span> <span class="n">classes</span> <span class="k">else</span> <span class="p">(</span><span class="n">ROLE_COLORS</span><span class="p">[</span><span class="s2">"matched"</span><span class="p">]</span> <span class="k">if</span> <span class="n">matched</span> <span class="k">else</span> <span class="s2">"#9AA5B1"</span><span class="p">)</span>
+        <span class="n">ls</span> <span class="o">=</span> <span class="s2">":"</span> <span class="k">if</span> <span class="n">classes</span> <span class="ow">and</span> <span class="bp">cls</span><span class="p">[(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)]</span> <span class="o">==</span> <span class="s2">"redundant"</span> <span class="k">else</span> <span class="s2">"-"</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">add_line</span><span class="p">(</span>
+            <span class="n">Line2D</span><span class="p">(</span>
+                <span class="p">[</span><span class="n">lay</span><span class="o">.</span><span class="n">out_pos</span><span class="p">[</span><span class="n">a</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">lay</span><span class="o">.</span><span class="n">in_pos</span><span class="p">[</span><span class="n">b</span><span class="p">,</span> <span class="mi">0</span><span class="p">]],</span>
+                <span class="p">[</span><span class="n">lay</span><span class="o">.</span><span class="n">out_pos</span><span class="p">[</span><span class="n">a</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">lay</span><span class="o">.</span><span class="n">in_pos</span><span class="p">[</span><span class="n">b</span><span class="p">,</span> <span class="mi">1</span><span class="p">]],</span>
+                <span class="n">color</span><span class="o">=</span><span class="n">c</span><span class="p">,</span>
+                <span class="n">lw</span><span class="o">=</span><span class="mf">2.6</span> <span class="k">if</span> <span class="n">matched</span> <span class="k">else</span> <span class="mf">1.0</span><span class="p">,</span>
+                <span class="n">ls</span><span class="o">=</span><span class="n">ls</span><span class="p">,</span>
+                <span class="n">zorder</span><span class="o">=</span><span class="mi">1</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">matched</span> <span class="k">else</span> <span class="mi">2</span><span class="p">,</span>
+                <span class="n">solid_capstyle</span><span class="o">=</span><span class="s2">"round"</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="n">unmatched</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">m</span><span class="o">.</span><span class="n">unmatched</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="o">*</span><span class="n">lay</span><span class="o">.</span><span class="n">out_pos</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">s</span><span class="o">=</span><span class="mi">150</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s2">"#5D6B79"</span><span class="p">,</span> <span class="n">edgecolors</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+        <span class="n">col</span> <span class="o">=</span> <span class="n">ROLE_COLORS</span><span class="p">[</span><span class="s2">"driver"</span><span class="p">]</span> <span class="k">if</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">unmatched</span> <span class="k">else</span> <span class="s2">"#5D6B79"</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="o">*</span><span class="n">lay</span><span class="o">.</span><span class="n">in_pos</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">s</span><span class="o">=</span><span class="mi">150</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="n">col</span><span class="p">,</span> <span class="n">edgecolors</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span>
+            <span class="n">lay</span><span class="o">.</span><span class="n">out_pos</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="mf">0.12</span><span class="p">,</span>
+            <span class="n">lay</span><span class="o">.</span><span class="n">out_pos</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+            <span class="n">_tex</span><span class="p">(</span><span class="n">labels</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="s2">"+"</span><span class="p">),</span>
+            <span class="n">ha</span><span class="o">=</span><span class="s2">"right"</span><span class="p">,</span>
+            <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span>
+            <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span>
+            <span class="n">lay</span><span class="o">.</span><span class="n">in_pos</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.12</span><span class="p">,</span>
+            <span class="n">lay</span><span class="o">.</span><span class="n">in_pos</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+            <span class="n">_tex</span><span class="p">(</span><span class="n">labels</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="s2">"-"</span><span class="p">),</span>
+            <span class="n">ha</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span>
+            <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span>
+            <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+            <span class="n">color</span><span class="o">=</span><span class="n">col</span> <span class="k">if</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">unmatched</span> <span class="k">else</span> <span class="s2">"black"</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">unmatched</span><span class="p">:</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span>
+                <span class="n">FancyArrowPatch</span><span class="p">(</span>
+                    <span class="n">lay</span><span class="o">.</span><span class="n">in_pos</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.18</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.62</span><span class="p">]),</span>
+                    <span class="n">lay</span><span class="o">.</span><span class="n">in_pos</span><span class="p">[</span><span class="n">i</span><span class="p">],</span>
+                    <span class="n">arrowstyle</span><span class="o">=</span><span class="s2">"-|&gt;"</span><span class="p">,</span>
+                    <span class="n">mutation_scale</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span>
+                    <span class="n">shrinkB</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span>
+                    <span class="n">color</span><span class="o">=</span><span class="n">ROLE_COLORS</span><span class="p">[</span><span class="s2">"driver"</span><span class="p">],</span>
+                    <span class="n">lw</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="s2">"out-copies"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"0.35"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="s2">"in-copies"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"0.35"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.75</span><span class="p">,</span> <span class="mf">1.95</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="n">n</span> <span class="o">+</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">title</span><span class="p">:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">legend</span> <span class="ow">and</span> <span class="n">classes</span><span class="p">:</span>
+        <span class="n">h</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">Line2D</span><span class="p">([</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="p">[</span><span class="s2">"critical"</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mf">2.2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"critical"</span><span class="p">),</span>
+            <span class="n">Line2D</span><span class="p">([</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="p">[</span><span class="s2">"ordinary"</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mf">2.2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"ordinary"</span><span class="p">),</span>
+            <span class="n">Line2D</span><span class="p">([</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="p">[</span><span class="s2">"redundant"</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">":"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"redundant"</span><span class="p">),</span>
+            <span class="n">Line2D</span><span class="p">([</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"0.3"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">2.6</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"matched (thick)"</span><span class="p">),</span>
+        <span class="p">]</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">handles</span><span class="o">=</span><span class="n">h</span><span class="p">,</span> <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"upper center"</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="n">ncol</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">ax</span></div>
+
+
+
+<div class="viewcode-block" id="plot_control_cacti">
+<a class="viewcode-back" href="../../../api/generated/nocad.viz.plot_control_cacti.html#nocad.viz.plot_control_cacti">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_control_cacti</span><span class="p">(</span>
+    <span class="n">adj</span><span class="p">,</span>
+    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"path_finding"</span><span class="p">,</span>
+    <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"control"</span><span class="p">,</span>
+    <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">labels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">show_other_edges</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">node_size</span><span class="o">=</span><span class="mi">230</span><span class="p">,</span>
+    <span class="n">title</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">cacti</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Draw the control (observation) cacti of a design (see :func:`control_cacti`).</span>
+
+<span class="sd">    Every input :math:`u_l` starts a lane with its stem; buds hang from the node whose</span>
+<span class="sd">    edge (orange, dashed) attaches them; edges outside the cacti are faint. For</span>
+<span class="sd">    ``kind="observation"`` the cacti of the reversed network are drawn mirrored, so the</span>
+<span class="sd">    stems run into the outputs :math:`y_k` on the right and all arrows keep their</span>
+<span class="sd">    original direction.</span>
+<span class="sd">    """</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">as_adjacency</span><span class="p">(</span><span class="n">adj</span><span class="p">)</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="n">resolve_labels</span><span class="p">(</span><span class="n">adj</span><span class="p">,</span> <span class="n">labels</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">G</span> <span class="o">=</span> <span class="n">A</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"control"</span> <span class="k">else</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">cacti</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">m</span><span class="p">,</span> <span class="n">shared</span> <span class="o">=</span> <span class="n">control_matching</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">method</span><span class="p">)</span>
+        <span class="n">cacti</span> <span class="o">=</span> <span class="n">control_cacti</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">matching</span><span class="o">=</span><span class="n">m</span><span class="p">,</span> <span class="n">shared</span><span class="o">=</span><span class="n">shared</span><span class="p">)</span>
+    <span class="n">lay</span> <span class="o">=</span> <span class="n">cactus_layout</span><span class="p">(</span><span class="n">cacti</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+    <span class="n">pos</span> <span class="o">=</span> <span class="n">lay</span><span class="o">.</span><span class="n">pos</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">inputs</span> <span class="o">=</span> <span class="n">lay</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">sign</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"control"</span> <span class="k">else</span> <span class="o">-</span><span class="mf">1.0</span>
+    <span class="n">pos</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">*=</span> <span class="n">sign</span>
+    <span class="n">inputs</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">*=</span> <span class="n">sign</span>
+    <span class="n">ax</span> <span class="o">=</span> <span class="n">_ax</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">6.0</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">))</span>
+    <span class="n">flip</span> <span class="o">=</span> <span class="p">(</span><span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"control"</span> <span class="k">else</span> <span class="p">(</span><span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="p">))</span>
+    <span class="n">hl</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">stem</span> <span class="ow">in</span> <span class="n">cacti</span><span class="o">.</span><span class="n">stems</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">stem</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">stem</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+            <span class="n">hl</span><span class="p">[</span><span class="n">flip</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)]</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="s2">"color"</span><span class="p">:</span> <span class="n">ROLE_COLORS</span><span class="p">[</span><span class="s2">"driver"</span><span class="p">]</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"control"</span> <span class="k">else</span> <span class="n">ROLE_COLORS</span><span class="p">[</span><span class="s2">"sensor"</span><span class="p">],</span>
+                <span class="s2">"lw"</span><span class="p">:</span> <span class="mf">2.4</span><span class="p">,</span>
+                <span class="s2">"alpha"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
+            <span class="p">}</span>
+    <span class="k">for</span> <span class="n">cyc</span> <span class="ow">in</span> <span class="n">cacti</span><span class="o">.</span><span class="n">buds</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">cyc</span><span class="p">,</span> <span class="n">cyc</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">+</span> <span class="n">cyc</span><span class="p">[:</span><span class="mi">1</span><span class="p">],</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+            <span class="n">hl</span><span class="p">[</span><span class="n">flip</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="n">ROLE_COLORS</span><span class="p">[</span><span class="s2">"matched"</span><span class="p">],</span> <span class="s2">"lw"</span><span class="p">:</span> <span class="mf">2.2</span><span class="p">,</span> <span class="s2">"alpha"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">}</span>
+    <span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">cacti</span><span class="o">.</span><span class="n">attach</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">u</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">hl</span><span class="p">[</span><span class="n">flip</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">)]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="n">ROLE_COLORS</span><span class="p">[</span><span class="s2">"attach"</span><span class="p">],</span> <span class="s2">"lw"</span><span class="p">:</span> <span class="mf">1.8</span><span class="p">,</span> <span class="s2">"ls"</span><span class="p">:</span> <span class="s2">"--"</span><span class="p">,</span> <span class="s2">"alpha"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">}</span>
+    <span class="n">keep</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">show_other_edges</span><span class="p">:</span>
+        <span class="n">M</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">lil_array</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">hl</span><span class="p">:</span>
+            <span class="n">M</span><span class="p">[</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="n">keep</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">(</span><span class="n">M</span><span class="p">)</span>
+    <span class="n">unattached_nodes</span> <span class="o">=</span> <span class="p">[</span><span class="n">v</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">cacti</span><span class="o">.</span><span class="n">unattached</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">cacti</span><span class="o">.</span><span class="n">buds</span><span class="p">[</span><span class="n">b</span><span class="p">]]</span>
+    <span class="n">colors</span> <span class="o">=</span> <span class="p">[</span><span class="n">ROLE_COLORS</span><span class="p">[</span><span class="s2">"state"</span><span class="p">]]</span> <span class="o">*</span> <span class="n">n</span>
+    <span class="k">for</span> <span class="n">stem</span> <span class="ow">in</span> <span class="n">cacti</span><span class="o">.</span><span class="n">stems</span><span class="p">:</span>
+        <span class="n">colors</span><span class="p">[</span><span class="n">stem</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="o">=</span> <span class="n">ROLE_COLORS</span><span class="p">[</span><span class="s2">"driver"</span><span class="p">]</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"control"</span> <span class="k">else</span> <span class="n">ROLE_COLORS</span><span class="p">[</span><span class="s2">"sensor"</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">cacti</span><span class="o">.</span><span class="n">shared</span><span class="p">:</span>
+        <span class="n">colors</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">=</span> <span class="n">ROLE_COLORS</span><span class="p">[</span><span class="s2">"driver"</span><span class="p">]</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"control"</span> <span class="k">else</span> <span class="n">ROLE_COLORS</span><span class="p">[</span><span class="s2">"sensor"</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">unattached_nodes</span><span class="p">:</span>
+        <span class="n">colors</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"#F2C8B6"</span>
+    <span class="n">draw_network</span><span class="p">(</span>
+        <span class="n">keep</span><span class="p">,</span>
+        <span class="n">pos</span><span class="p">,</span>
+        <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
+        <span class="n">node_color</span><span class="o">=</span><span class="n">colors</span><span class="p">,</span>
+        <span class="n">highlight</span><span class="o">=</span><span class="n">hl</span><span class="p">,</span>
+        <span class="n">labels</span><span class="o">=</span><span class="n">labels</span><span class="p">,</span>
+        <span class="n">node_size</span><span class="o">=</span><span class="n">node_size</span><span class="p">,</span>
+        <span class="n">edge_color</span><span class="o">=</span><span class="s2">"#D3D9DF"</span><span class="p">,</span>
+        <span class="n">edge_alpha</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span>
+        <span class="n">io_stubs</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">curved_symmetric</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">io_col</span> <span class="o">=</span> <span class="n">ROLE_COLORS</span><span class="p">[</span><span class="s2">"driver"</span><span class="p">]</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"control"</span> <span class="k">else</span> <span class="n">ROLE_COLORS</span><span class="p">[</span><span class="s2">"sensor"</span><span class="p">]</span>
+    <span class="n">sym</span> <span class="o">=</span> <span class="s2">"u"</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"control"</span> <span class="k">else</span> <span class="s2">"y"</span>
+    <span class="n">r_node</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">node_size</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
+    <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="p">(</span><span class="n">stem</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">cacti</span><span class="o">.</span><span class="n">stems</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)):</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span>
+            <span class="n">FancyBboxPatch</span><span class="p">(</span>
+                <span class="n">p</span> <span class="o">-</span> <span class="mf">0.13</span><span class="p">,</span> <span class="mf">0.26</span><span class="p">,</span> <span class="mf">0.26</span><span class="p">,</span> <span class="n">boxstyle</span><span class="o">=</span><span class="s2">"round,pad=0.02"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="n">io_col</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">3</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="o">*</span><span class="n">p</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"$</span><span class="si">{</span><span class="n">sym</span><span class="si">}</span><span class="s2">_</span><span class="se">{{</span><span class="si">{</span><span class="n">k</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="se">}}</span><span class="s2">$"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">io_col</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+        <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">pos</span><span class="p">[</span><span class="n">stem</span><span class="p">[</span><span class="mi">0</span><span class="p">]])</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"control"</span> <span class="k">else</span> <span class="p">(</span><span class="n">pos</span><span class="p">[</span><span class="n">stem</span><span class="p">[</span><span class="mi">0</span><span class="p">]],</span> <span class="n">p</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span>
+            <span class="n">FancyArrowPatch</span><span class="p">(</span>
+                <span class="n">a</span><span class="p">,</span>
+                <span class="n">b</span><span class="p">,</span>
+                <span class="n">arrowstyle</span><span class="o">=</span><span class="s2">"-|&gt;"</span><span class="p">,</span>
+                <span class="n">mutation_scale</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span>
+                <span class="n">color</span><span class="o">=</span><span class="n">io_col</span><span class="p">,</span>
+                <span class="n">lw</span><span class="o">=</span><span class="mf">1.6</span><span class="p">,</span>
+                <span class="n">shrinkA</span><span class="o">=</span><span class="mi">9</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"control"</span> <span class="k">else</span> <span class="n">r_node</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span>
+                <span class="n">shrinkB</span><span class="o">=</span><span class="n">r_node</span> <span class="o">+</span> <span class="mf">1.5</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"control"</span> <span class="k">else</span> <span class="mi">9</span><span class="p">,</span>
+                <span class="n">zorder</span><span class="o">=</span><span class="mf">2.5</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">cacti</span><span class="o">.</span><span class="n">shared</span><span class="p">:</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">pos</span><span class="p">[</span><span class="n">v</span><span class="p">])</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"control"</span> <span class="k">else</span> <span class="p">(</span><span class="n">pos</span><span class="p">[</span><span class="n">v</span><span class="p">],</span> <span class="n">p</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span>
+            <span class="n">FancyArrowPatch</span><span class="p">(</span>
+                <span class="n">a</span><span class="p">,</span>
+                <span class="n">b</span><span class="p">,</span>
+                <span class="n">arrowstyle</span><span class="o">=</span><span class="s2">"-|&gt;"</span><span class="p">,</span>
+                <span class="n">mutation_scale</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span>
+                <span class="n">color</span><span class="o">=</span><span class="n">io_col</span><span class="p">,</span>
+                <span class="n">lw</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span>
+                <span class="n">ls</span><span class="o">=</span><span class="s2">":"</span><span class="p">,</span>
+                <span class="n">shrinkA</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span>
+                <span class="n">shrinkB</span><span class="o">=</span><span class="n">r_node</span> <span class="o">+</span> <span class="mf">1.5</span><span class="p">,</span>
+                <span class="n">connectionstyle</span><span class="o">=</span><span class="s2">"arc3,rad=-0.2"</span><span class="p">,</span>
+                <span class="n">zorder</span><span class="o">=</span><span class="mf">2.5</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">cacti</span><span class="o">.</span><span class="n">unattached</span><span class="p">:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span>
+            <span class="n">Circle</span><span class="p">(</span>
+                <span class="n">lay</span><span class="o">.</span><span class="n">bud_center</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">sign</span><span class="p">,</span> <span class="mi">1</span><span class="p">]),</span>
+                <span class="n">lay</span><span class="o">.</span><span class="n">bud_radius</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.25</span><span class="p">,</span>
+                <span class="n">fill</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                <span class="n">ec</span><span class="o">=</span><span class="n">ROLE_COLORS</span><span class="p">[</span><span class="s2">"critical"</span><span class="p">],</span>
+                <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span>
+                <span class="n">lw</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="n">allp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span><span class="n">pos</span><span class="p">,</span> <span class="n">inputs</span><span class="p">])</span> <span class="k">if</span> <span class="n">inputs</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="n">pos</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nanmin</span><span class="p">(</span><span class="n">allp</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmax</span><span class="p">(</span><span class="n">allp</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nanmin</span><span class="p">(</span><span class="n">allp</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">])</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmax</span><span class="p">(</span><span class="n">allp</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">])</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">title</span><span class="p">:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">legend</span><span class="p">:</span>
+        <span class="n">word</span> <span class="o">=</span> <span class="s2">"stem"</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"control"</span> <span class="k">else</span> <span class="s2">"stem (to output)"</span>
+        <span class="n">h</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">Line2D</span><span class="p">([</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">io_col</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">2.4</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">word</span><span class="p">),</span>
+            <span class="n">Line2D</span><span class="p">([</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">ROLE_COLORS</span><span class="p">[</span><span class="s2">"matched"</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mf">2.2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"bud (cycle)"</span><span class="p">),</span>
+            <span class="n">Line2D</span><span class="p">([</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">ROLE_COLORS</span><span class="p">[</span><span class="s2">"attach"</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.8</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"attaching edge"</span><span class="p">),</span>
+            <span class="n">Line2D</span><span class="p">([</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#D3D9DF"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"other edge"</span><span class="p">),</span>
+        <span class="p">]</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">handles</span><span class="o">=</span><span class="n">h</span><span class="p">,</span> <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"upper left"</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">ax</span></div>
+
+
+
+<div class="viewcode-block" id="plot_structure_matrix">
+<a class="viewcode-back" href="../../../api/generated/nocad.viz.plot_structure_matrix.html#nocad.viz.plot_structure_matrix">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_structure_matrix</span><span class="p">(</span>
+    <span class="n">adj</span><span class="p">,</span>
+    <span class="n">B</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">C</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">matching</span><span class="p">:</span> <span class="n">Matching</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">order</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"scc"</span><span class="p">,</span>
+    <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">labels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">title</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">design</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"path_finding"</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Zero pattern of the system matrix :math:`\left[\begin{smallmatrix}\mathbf{A}&amp;\mathbf{B}\\</span>
+<span class="sd">    \mathbf{C}&amp;\mathbf{0}\end{smallmatrix}\right]` in block-triangular order.</span>
+
+<span class="sd">    Rows are the equations :math:`\dot x_i`, columns the states :math:`x_j`. With</span>
+<span class="sd">    ``order="scc"`` states are sorted by a topological order of the strongly connected</span>
+<span class="sd">    components (source components first), so :math:`\mathbf{A}` becomes block lower</span>
+<span class="sd">    triangular and the diagonal blocks are the components; the entries of the control</span>
+<span class="sd">    matching (green rings) form a transversal that, completed by the entries of</span>
+<span class="sd">    :math:`\mathbf{B}`, covers every row: the generic-rank condition of Lin's theorem.</span>
+<span class="sd">    Source blocks are outlined blue (they need a non-zero in :math:`\mathbf{B}`), sink</span>
+<span class="sd">    blocks vermilion (they need a non-zero in :math:`\mathbf{C}`).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    B, C : array-like, optional</span>
+<span class="sd">        Input and output matrices; designed by ``design`` when omitted.</span>
+<span class="sd">    order : {"scc", "natural"}</span>
+<span class="sd">    """</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">as_adjacency</span><span class="p">(</span><span class="n">adj</span><span class="p">)</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="n">resolve_labels</span><span class="p">(</span><span class="n">adj</span><span class="p">,</span> <span class="n">labels</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">B</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">C</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="n">InputOutputDesign</span><span class="p">(</span><span class="n">design</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+        <span class="n">B</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">B_</span> <span class="k">if</span> <span class="n">B</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">B</span>
+        <span class="n">C</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">C_</span> <span class="k">if</span> <span class="n">C</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">C</span>
+        <span class="n">matching</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">control_matching_</span> <span class="k">if</span> <span class="n">matching</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">matching</span>
+    <span class="k">if</span> <span class="n">matching</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">matching</span> <span class="o">=</span> <span class="n">control_matching</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">design</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">B</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">(</span><span class="n">B</span><span class="p">)</span> <span class="k">if</span> <span class="n">sp</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">B</span><span class="p">)</span> <span class="k">else</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">atleast_2d</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)))</span>
+    <span class="n">C</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">(</span><span class="n">C</span><span class="p">)</span> <span class="k">if</span> <span class="n">sp</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">C</span><span class="p">)</span> <span class="k">else</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">atleast_2d</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)))</span>
+    <span class="n">cond</span> <span class="o">=</span> <span class="n">condensation</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+    <span class="n">perm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">lexsort</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">cond</span><span class="o">.</span><span class="n">labels</span><span class="p">))</span> <span class="k">if</span> <span class="n">order</span> <span class="o">==</span> <span class="s2">"scc"</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="n">inv</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+    <span class="n">inv</span><span class="p">[</span><span class="n">perm</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="n">M</span><span class="p">,</span> <span class="n">K</span> <span class="o">=</span> <span class="n">B</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">C</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">ax</span> <span class="o">=</span> <span class="n">_ax</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">0.32</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="n">M</span><span class="p">)</span> <span class="o">+</span> <span class="mf">1.6</span><span class="p">,</span> <span class="mf">0.32</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="n">K</span><span class="p">)</span> <span class="o">+</span> <span class="mf">1.4</span><span class="p">))</span>
+    <span class="n">_clean</span><span class="p">(</span><span class="n">ax</span><span class="p">)</span>
+    <span class="n">gap</span> <span class="o">=</span> <span class="mf">0.6</span>
+    <span class="n">matched</span> <span class="o">=</span> <span class="p">{(</span><span class="nb">int</span><span class="p">(</span><span class="n">j</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">))</span> <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">matching</span><span class="o">.</span><span class="n">edges</span><span class="p">}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">cell</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">fc</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">ring</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">Rectangle</span><span class="p">((</span><span class="n">c</span> <span class="o">+</span> <span class="mf">0.12</span><span class="p">,</span> <span class="o">-</span><span class="n">r</span> <span class="o">-</span> <span class="mf">0.88</span><span class="p">),</span> <span class="mf">0.76</span><span class="p">,</span> <span class="mf">0.76</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="n">fc</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="n">ec</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">ring</span><span class="p">:</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span>
+                <span class="n">Circle</span><span class="p">((</span><span class="n">c</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">,</span> <span class="o">-</span><span class="n">r</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">),</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="n">ROLE_COLORS</span><span class="p">[</span><span class="s2">"matched"</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.6</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+            <span class="p">)</span>
+
+    <span class="c1"># diagonal blocks</span>
+    <span class="k">for</span> <span class="n">comp</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">cond</span><span class="o">.</span><span class="n">n_components</span><span class="p">):</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">inv</span><span class="p">[</span><span class="n">cond</span><span class="o">.</span><span class="n">members</span><span class="p">[</span><span class="n">comp</span><span class="p">]])</span>
+        <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">rows</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">rows</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="n">src</span><span class="p">,</span> <span class="n">snk</span> <span class="o">=</span> <span class="n">comp</span> <span class="ow">in</span> <span class="nb">set</span><span class="p">(</span><span class="n">cond</span><span class="o">.</span><span class="n">sources</span><span class="p">),</span> <span class="n">comp</span> <span class="ow">in</span> <span class="nb">set</span><span class="p">(</span><span class="n">cond</span><span class="o">.</span><span class="n">sinks</span><span class="p">)</span>
+        <span class="n">ec</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">ROLE_COLORS</span><span class="p">[</span><span class="s2">"both"</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">src</span> <span class="ow">and</span> <span class="n">snk</span>
+            <span class="k">else</span> <span class="n">ROLE_COLORS</span><span class="p">[</span><span class="s2">"driver"</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">src</span>
+            <span class="k">else</span> <span class="n">ROLE_COLORS</span><span class="p">[</span><span class="s2">"sensor"</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">snk</span>
+            <span class="k">else</span> <span class="s2">"#9AA5B1"</span>
+        <span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span>
+            <span class="n">Rectangle</span><span class="p">(</span>
+                <span class="p">(</span><span class="n">lo</span><span class="p">,</span> <span class="o">-</span><span class="n">hi</span><span class="p">),</span>
+                <span class="n">hi</span> <span class="o">-</span> <span class="n">lo</span><span class="p">,</span>
+                <span class="n">hi</span> <span class="o">-</span> <span class="n">lo</span><span class="p">,</span>
+                <span class="n">fc</span><span class="o">=</span><span class="s2">"#EEF1F4"</span> <span class="k">if</span> <span class="n">cond</span><span class="o">.</span><span class="n">nontrivial</span><span class="p">[</span><span class="n">comp</span><span class="p">]</span> <span class="k">else</span> <span class="s2">"none"</span><span class="p">,</span>
+                <span class="n">ec</span><span class="o">=</span><span class="n">ec</span><span class="p">,</span>
+                <span class="n">lw</span><span class="o">=</span><span class="mf">1.3</span> <span class="k">if</span> <span class="p">(</span><span class="n">src</span> <span class="ow">or</span> <span class="n">snk</span><span class="p">)</span> <span class="k">else</span> <span class="mf">0.6</span><span class="p">,</span>
+                <span class="n">zorder</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">edge_list</span><span class="p">(</span><span class="n">A</span><span class="p">):</span>  <span class="c1"># a_ij != 0 : row i, column j</span>
+        <span class="n">cell</span><span class="p">(</span><span class="n">inv</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">inv</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="s2">"#5D6B79"</span><span class="p">,</span> <span class="n">ring</span><span class="o">=</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">j</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">))</span> <span class="ow">in</span> <span class="n">matched</span><span class="p">)</span>
+    <span class="n">Bc</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">coo_array</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">l</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">Bc</span><span class="o">.</span><span class="n">row</span><span class="p">,</span> <span class="n">Bc</span><span class="o">.</span><span class="n">col</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="n">cell</span><span class="p">(</span><span class="n">inv</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">n</span> <span class="o">+</span> <span class="n">gap</span> <span class="o">+</span> <span class="n">l</span><span class="p">,</span> <span class="n">ROLE_COLORS</span><span class="p">[</span><span class="s2">"driver"</span><span class="p">])</span>
+    <span class="n">Cc</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">coo_array</span><span class="p">(</span><span class="n">C</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">Cc</span><span class="o">.</span><span class="n">row</span><span class="p">,</span> <span class="n">Cc</span><span class="o">.</span><span class="n">col</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="n">cell</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="n">gap</span> <span class="o">+</span> <span class="n">k</span><span class="p">,</span> <span class="n">inv</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">ROLE_COLORS</span><span class="p">[</span><span class="s2">"sensor"</span><span class="p">])</span>
+    <span class="c1"># frame and labels</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">Rectangle</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">n</span><span class="p">),</span> <span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"0.3"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">M</span><span class="p">:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">Rectangle</span><span class="p">((</span><span class="n">n</span> <span class="o">+</span> <span class="n">gap</span><span class="p">,</span> <span class="o">-</span><span class="n">n</span><span class="p">),</span> <span class="n">M</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="n">ROLE_COLORS</span><span class="p">[</span><span class="s2">"driver"</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">K</span><span class="p">:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">Rectangle</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">n</span> <span class="o">-</span> <span class="n">gap</span> <span class="o">-</span> <span class="n">K</span><span class="p">),</span> <span class="n">n</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="n">ROLE_COLORS</span><span class="p">[</span><span class="s2">"sensor"</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="n">lab</span> <span class="o">=</span> <span class="n">labels</span><span class="p">[</span><span class="n">perm</span><span class="p">[</span><span class="n">r</span><span class="p">]]</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="o">-</span><span class="mf">0.25</span><span class="p">,</span> <span class="o">-</span><span class="n">r</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">lab</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"right"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">6.5</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">r</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="n">lab</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"bottom"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">6.5</span><span class="p">,</span> <span class="n">rotation</span><span class="o">=</span><span class="mi">90</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">M</span><span class="p">):</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span>
+            <span class="n">n</span> <span class="o">+</span> <span class="n">gap</span> <span class="o">+</span> <span class="n">l</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">,</span>
+            <span class="mf">0.25</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"$u_</span><span class="se">{{</span><span class="si">{</span><span class="n">l</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="se">}}</span><span class="s2">$"</span><span class="p">,</span>
+            <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span>
+            <span class="n">va</span><span class="o">=</span><span class="s2">"bottom"</span><span class="p">,</span>
+            <span class="n">fontsize</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span>
+            <span class="n">color</span><span class="o">=</span><span class="n">ROLE_COLORS</span><span class="p">[</span><span class="s2">"driver"</span><span class="p">],</span>
+        <span class="p">)</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">K</span><span class="p">):</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span>
+            <span class="o">-</span><span class="mf">0.25</span><span class="p">,</span>
+            <span class="o">-</span><span class="n">n</span> <span class="o">-</span> <span class="n">gap</span> <span class="o">-</span> <span class="n">k</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"$y_</span><span class="se">{{</span><span class="si">{</span><span class="n">k</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="se">}}</span><span class="s2">$"</span><span class="p">,</span>
+            <span class="n">ha</span><span class="o">=</span><span class="s2">"right"</span><span class="p">,</span>
+            <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span>
+            <span class="n">fontsize</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span>
+            <span class="n">color</span><span class="o">=</span><span class="n">ROLE_COLORS</span><span class="p">[</span><span class="s2">"sensor"</span><span class="p">],</span>
+        <span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">1.4</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="n">gap</span> <span class="o">+</span> <span class="n">M</span> <span class="o">+</span> <span class="mf">0.3</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="n">n</span> <span class="o">-</span> <span class="n">gap</span> <span class="o">-</span> <span class="n">K</span> <span class="o">-</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">1.6</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">title</span><span class="p">:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mi">18</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">ax</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, János Abonyi, Dániel Leitold, Ágnes Vathy-Fogarassy.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

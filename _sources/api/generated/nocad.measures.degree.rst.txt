@@ -1,0 +1,12 @@
+﻿nocad.measures.degree
+=====================
+
+.. currentmodule:: nocad.measures
+
+.. autofunction:: degree
+
+.. include:: nocad.measures.degree.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

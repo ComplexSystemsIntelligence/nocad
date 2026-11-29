@@ -1,0 +1,12 @@
+﻿nocad.connection.connection\_type\_study
+========================================
+
+.. currentmodule:: nocad.connection
+
+.. autofunction:: connection_type_study
+
+.. include:: nocad.connection.connection_type_study.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

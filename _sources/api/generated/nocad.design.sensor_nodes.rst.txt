@@ -1,0 +1,12 @@
+﻿nocad.design.sensor\_nodes
+==========================
+
+.. currentmodule:: nocad.design
+
+.. autofunction:: sensor_nodes
+
+.. include:: nocad.design.sensor_nodes.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

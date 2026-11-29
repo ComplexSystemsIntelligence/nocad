@@ -1,0 +1,12 @@
+﻿nocad.design.control\_matching
+==============================
+
+.. currentmodule:: nocad.design
+
+.. autofunction:: control_matching
+
+.. include:: nocad.design.control_matching.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

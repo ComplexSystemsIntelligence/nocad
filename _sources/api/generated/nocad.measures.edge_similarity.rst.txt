@@ -1,0 +1,12 @@
+﻿nocad.measures.edge\_similarity
+===============================
+
+.. currentmodule:: nocad.measures
+
+.. autofunction:: edge_similarity
+
+.. include:: nocad.measures.edge_similarity.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

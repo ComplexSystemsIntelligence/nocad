@@ -1,0 +1,12 @@
+﻿nocad.io.from\_state\_space
+===========================
+
+.. currentmodule:: nocad.io
+
+.. autofunction:: from_state_space
+
+.. include:: nocad.io.from_state_space.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

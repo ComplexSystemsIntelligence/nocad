@@ -1,0 +1,12 @@
+﻿nocad.placement.set\_cover\_except
+==================================
+
+.. currentmodule:: nocad.placement
+
+.. autofunction:: set_cover_except
+
+.. include:: nocad.placement.set_cover_except.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

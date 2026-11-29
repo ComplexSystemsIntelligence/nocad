@@ -1,0 +1,12 @@
+﻿nocad.distances.placement\_cost
+===============================
+
+.. currentmodule:: nocad.distances
+
+.. autofunction:: placement_cost
+
+.. include:: nocad.distances.placement_cost.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

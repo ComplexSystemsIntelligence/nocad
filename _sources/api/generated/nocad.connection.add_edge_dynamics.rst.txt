@@ -1,0 +1,12 @@
+﻿nocad.connection.add\_edge\_dynamics
+====================================
+
+.. currentmodule:: nocad.connection
+
+.. autofunction:: add_edge_dynamics
+
+.. include:: nocad.connection.add_edge_dynamics.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

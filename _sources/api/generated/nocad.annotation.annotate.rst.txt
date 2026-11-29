@@ -1,0 +1,12 @@
+﻿nocad.annotation.annotate
+=========================
+
+.. currentmodule:: nocad.annotation
+
+.. autofunction:: annotate
+
+.. include:: nocad.annotation.annotate.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

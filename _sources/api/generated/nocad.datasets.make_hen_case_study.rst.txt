@@ -1,0 +1,12 @@
+﻿nocad.datasets.make\_hen\_case\_study
+=====================================
+
+.. currentmodule:: nocad.datasets
+
+.. autofunction:: make_hen_case_study
+
+.. include:: nocad.datasets.make_hen_case_study.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

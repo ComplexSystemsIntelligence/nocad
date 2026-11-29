@@ -1,0 +1,157 @@
+
+
+.. _sphx_glr_auto_examples_02_visualization:
+
+Visualization of controllability and observability
+--------------------------------------------------
+
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Lin&#x27;s accessibility condition says that every state must be reachable from an input; in network terms, every source strongly connected component (one without incoming edges) needs a driver node, and, dually, every sink component needs a sensor node. nocad.viz.hierarchy_layout draws the condensation level by level: source components on top, every other component one level below its deepest predecessor, the nodes of a component on a circle in the order of a cycle through it. The nine-state example of the NOCAD manual and a random network with many components show the view; the observation direction counts the levels upward from the sinks.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_visualization/images/thumb/sphx_glr_plot_01_scc_hierarchy_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_visualization/plot_01_scc_hierarchy`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The SCC hierarchy: where inputs and outputs must go</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In the bipartite representation every node appears twice, as an out-copy x_j^+ and an in-copy x_i^-. nocad.viz.plot_bipartite_matching puts the in-copy of every matched node level with the out-copy of its partner, so the matched edges are horizontal and the unmatched in-copies, the driver nodes, are the ones left without a partner. Coloring the edges by class shows what all maximum matchings share: critical edges are in all of them (removing one adds a driver), redundant edges in none, ordinary edges in some.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_visualization/images/thumb/sphx_glr_plot_02_bipartite_view_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_visualization/plot_02_bipartite_view`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The bipartite view: matchings, dilations and edge classes</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Lin&#x27;s theorem states that a structured system is controllable iff its graph is spanned by cacti: a stem (a path starting at an input) with buds (cycles, each entered by one extra edge) hanging from it. A design found by maximum matching contains such a certificate: its matched edges form the stems and the cycles, and an edge from an already attached node anchors every cycle. nocad.viz.control_cacti extracts the decomposition and nocad.viz.plot_control_cacti draws every input on its own lane with the buds hanging free of the stems; the observation cacti are drawn mirrored, the stems running into the outputs.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_visualization/images/thumb/sphx_glr_plot_03_control_cacti_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_visualization/plot_03_control_cacti`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Control cacti: a picture of why a system is controllable</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Structural controllability is also a statement about the zero pattern of [\mathbf{A},\mathbf{B}]: its generic rank must be full and every row must be connected to a column of \mathbf{B}. Sorting the states by a topological order of the strongly connected components makes \mathbf{A} block lower triangular; the diagonal blocks are the components, source blocks need an entry in \mathbf{B}, sink blocks an entry in \mathbf{C}. The entries of the control matching (rings) are a transversal: together with the input entries they cover every row.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_visualization/images/thumb/sphx_glr_plot_04_structure_matrix_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_visualization/plot_04_structure_matrix`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The system matrix in block-triangular order</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="How many integrations separate a state from the nearest input? The control depth \rho^C_i is the network distance of state x_i from the nearest driver node, the observation depth \rho^O_i its distance to the nearest sensor node. nocad.viz.plot_depth_map colors the network by depth and outlines the regions of the drivers (sensors): the states that share their nearest configured node, the network Voronoi cells. The largest depth is the relative order that the placement methods of NOCAD reduce.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_visualization/images/thumb/sphx_glr_plot_05_depth_maps_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_visualization/plot_05_depth_maps`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Control and observation depth maps</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Placing every state at the point (\rho^C_i,\rho^O_i), its control and its observation depth, gives a compact picture of a whole input--output configuration. The sum \rho^C_i+\rho^O_i is the length of the shortest input-to-output path through the state (dotted level lines); the largest coordinates are the relative orders of the input and output configurations; states in the upper right corner are slow both to steer and to see. Marginal bars count the states at every depth.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_visualization/images/thumb/sphx_glr_plot_06_operability_plane_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_visualization/plot_06_operability_plane`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The operability plane</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="nocad.viz.plot_operability_summary combines four views of one network: the SCC hierarchy with the designed inputs and outputs, the control and observation depth maps and the operability plane. Here it is applied to a random scale-free network with self-loops on a share of its nodes.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_visualization/images/thumb/sphx_glr_plot_07_dashboard_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_visualization/plot_07_dashboard`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">An operability dashboard</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/02_visualization/plot_01_scc_hierarchy
+   /auto_examples/02_visualization/plot_02_bipartite_view
+   /auto_examples/02_visualization/plot_03_control_cacti
+   /auto_examples/02_visualization/plot_04_structure_matrix
+   /auto_examples/02_visualization/plot_05_depth_maps
+   /auto_examples/02_visualization/plot_06_operability_plane
+   /auto_examples/02_visualization/plot_07_dashboard
+

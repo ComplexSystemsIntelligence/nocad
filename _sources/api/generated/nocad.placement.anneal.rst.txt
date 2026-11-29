@@ -1,0 +1,12 @@
+﻿nocad.placement.anneal
+======================
+
+.. currentmodule:: nocad.placement
+
+.. autofunction:: anneal
+
+.. include:: nocad.placement.anneal.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

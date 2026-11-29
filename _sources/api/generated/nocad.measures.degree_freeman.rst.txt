@@ -1,0 +1,12 @@
+﻿nocad.measures.degree\_freeman
+==============================
+
+.. currentmodule:: nocad.measures
+
+.. autofunction:: degree_freeman
+
+.. include:: nocad.measures.degree_freeman.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

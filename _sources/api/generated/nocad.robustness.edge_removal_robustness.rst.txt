@@ -1,0 +1,12 @@
+﻿nocad.robustness.edge\_removal\_robustness
+==========================================
+
+.. currentmodule:: nocad.robustness
+
+.. autofunction:: edge_removal_robustness
+
+.. include:: nocad.robustness.edge_removal_robustness.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

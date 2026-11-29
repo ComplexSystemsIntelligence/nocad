@@ -1,0 +1,6 @@
+﻿nocad.plotting.ROLE\_COLORS
+===========================
+
+.. currentmodule:: nocad.plotting
+
+.. autodata:: ROLE_COLORS

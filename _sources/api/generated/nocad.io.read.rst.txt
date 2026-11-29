@@ -1,0 +1,12 @@
+﻿nocad.io.read
+=============
+
+.. currentmodule:: nocad.io
+
+.. autofunction:: read
+
+.. include:: nocad.io.read.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

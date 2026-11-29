@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>1 Introduction · Network-Based Controllability and Observability Analysis in Python</title>
+<meta name="description" content="Open-access book on network-based controllability and observability analysis of dynamical systems in Python with the nocad toolbox: structural controllability, maximum matching, input and output design, visualization of controllability, node roles, connection types, measures, sensor placement and applications, with runnable Colab examples." />
+<meta name="author" content="János Abonyi, Dániel Leitold, Ágnes Vathy-Fogarassy" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/nocad/book/01-introduction.html" />
+<meta property="og:title" content="1 Introduction · Network-Based Controllability and Observability Analysis in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/nocad/book/01-introduction.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/nocad/book/cover.png" />
+<meta property="og:description" content="Open-access book on network-based controllability and observability analysis of dynamical systems in Python with the nocad toolbox: structural controllability, maximum matching, input and output design, visualization of controllability, node roles, connection types, measures, sensor placement and applications, with runnable Colab examples." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Network-Based Controllability and Observability Analysis in Python</b><small>The nocad toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../nocad-book.pdf'>PDF</a><a href='../nocad-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/nocad' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li class='current'><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations-controllability-and-observability-of.html'><span class='num'>2</span>Foundations: controllability and observability of structured
+systems</a></li><li><a href='03-maximum-matching-and-the-design.html'><span class='num'>3</span>Maximum matching and the design of inputs and outputs</a></li><li><a href='04-visualizing-controllability-and-observability.html'><span class='num'>4</span>Visualizing controllability and observability</a></li><li><a href='05-node-roles-control-profiles-and.html'><span class='num'>5</span>Node roles, control profiles and robustness</a></li><li><a href='06-connection-types-and-system-dynamics.html'><span class='num'>6</span>Connection types and system dynamics</a></li><li><a href='07-measures-for-system-characterization.html'><span class='num'>7</span>Measures for system characterization</a></li><li><a href='08-placement-of-additional-drivers-and.html'><span class='num'>8</span>Placement of additional drivers and sensors</a></li><li><a href='09-applications.html'><span class='num'>9</span>Applications</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-migration-from-the-matlab-toolbox.html'><span class='num'>B</span>Migration from the MATLAB toolbox</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 1</span><br/><a id="x3-60001"></a>Introduction</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   This chapter explains why the controllability and observability of a dynamical
+system can be studied on the network of its state variables, what the network
+view can and cannot tell, and how the analysis proceeds from the state
+equations to a configuration of inputs and outputs. It introduces the
+workflow that the rest of the book follows, the NOCAD toolbox and its
+Python successor, and a first session with the package. The theory starts in
+chapter <a href="02-foundations-controllability-and-observability-of.html#x4-130002">2</a>.
+</p>
+</div>
+<h3 class="sectionHead"><span class="titlemark">1.1   </span> <a id="x3-70001.1"></a>Problem and idea</h3>
+<!-- l. 8 --><p class="noindent">A process plant, a power grid, or a neural circuit is described by state variables
+that change in time and influence each other. Two questions come before any
+controller or estimator can be designed. Can the system be driven from any
+initial state to any desired state by the available inputs? This is <span class="ec-lmri-10x-x-109">controllability</span>.
+Can the state be reconstructed from the measured outputs? This is <span class="ec-lmri-10x-x-109">observability</span>.
+For a linear time-invariant system both questions have exact answers in
+the rank conditions of Kalman [<a id="x3-7001"></a><a href="bibliography.html#cite.0@kalman:1963">4</a>]. The answers, however, presuppose
+that the inputs and outputs are already given. When they are to be
+designed, the number of candidate configurations explodes: a system with
+<!-- l. 8 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>N</mi></math> state
+variables has <!-- l. 8 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mn>2</mn></mrow><mrow><mi>N</mi></mrow></msup> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></math>
+non-empty sets of driven states, and every set requires a rank test of an
+<!-- l. 8 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>N</mi> <mo class="MathClass-bin" stretchy="false">×</mo><mi mathvariant="italic">NM</mi></mrow></math>
+matrix whose entries grow or decay with the powers of the state matrix. For
+systems with more than a few dozen states the enumeration is impossible, and
+the rank tests themselves are numerically fragile.
+</p><!-- l. 10 --><p class="indent">   Structural systems theory, founded by Lin [<a id="x3-7002"></a><a href="bibliography.html#cite.0@lin:1974">5</a>] and developed by Shields and
+Pearson, Reinschke, Murota, and Dion, Commault and van der Woude [<a id="x3-7003"></a><a href="bibliography.html#cite.0@shields:1976">6</a>, <a id="x3-7004"></a><a href="bibliography.html#cite.0@reinschke:1988">7</a>, <a id="x3-7005"></a><a href="bibliography.html#cite.0@murota:2000">8</a>,
+<a id="x3-7006"></a><a href="bibliography.html#cite.0@dion:2003">9</a>], takes a different view: it ignores the numerical values of the system matrices
+and asks which properties follow from their <span class="ec-lmri-10x-x-109">zero pattern </span>alone. A pattern is
+structurally controllable if almost all numerical systems with this pattern are
+controllable, and Lin’s theorem characterizes this property by two conditions on
+                                                                     
+
+                                                                     
+a graph. In 2011 Liu, Slotine and Barabási turned the idea into a tool of
+network science [<a id="x3-7007"></a><a href="bibliography.html#cite.0@liu:2011:nature">10</a>]: the minimum number of inputs that make a network of
+<!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>N</mi></math> nodes
+structurally controllable is the number of nodes left unmatched by a maximum matching,
+computable in <!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mo class="MathClass-open" stretchy="false">(</mo><mo class="MathClass-rel" stretchy="false">|</mo><mstyle mathvariant="script"><mi>E</mi></mstyle><mo class="MathClass-rel" stretchy="false">|</mo><msqrt><mrow><mi>N</mi></mrow></msqrt><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+time even for networks with millions of edges. The dual result for observability
+followed two years later [<a id="x3-7008"></a><a href="bibliography.html#cite.0@liu:2013:pnas">11</a>], and a large literature on the controllability of
+complex networks has grown since [<a id="x3-7009"></a><a href="bibliography.html#cite.0@liu:2016:rmp">12</a>].
+</p><!-- l. 12 --><p class="indent">   The network view is powerful, but it is only as good as the network it is
+applied to. Most networks studied in the early literature were physical or logical
+topologies (who is connected to whom), not the networks of the state
+variables of a dynamical system, and the number of inputs computed from
+them can be far too large [<a id="x3-7010"></a><a href="bibliography.html#cite.0@muller:2011">13</a>, <a id="x3-7011"></a><a href="bibliography.html#cite.0@gates:2016">14</a>]. Leitold, Vathy-Fogarassy and Abonyi
+showed that the balance equations of mass, energy and momentum add two
+kinds of edges to the topology: self-loops, because the change of a state
+variable depends on the variable itself, and reverse edges, because the
+flow between two variables depends on both of them [<a id="x3-7012"></a><a href="bibliography.html#cite.0@leitold:2017:connection">1</a>]. With these
+edges the networks of real dynamical systems need very few inputs and
+outputs, while the networks without system dynamics lose more than 95% of
+their driver and sensor nodes. The lesson is the starting point of this
+book: the network must be the network of the <span class="ec-lmri-10x-x-109">state variables</span>, and the
+analysis must follow a workflow that starts from the state equations
+(fig. <a href="#x3-7013r1">1.1</a>).
+</p>
+<figure class="figure">
+<!-- l. 15 --><p class="noindent"><img alt="Figure 1.1" src="main_web0x.svg"/>
+<a id="x3-7013r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 1.1.  </span></span><span class="content"><span class="ec-lmr-10">The  workflow  of  network-based  controllability  and  observability
+analysis.  The  network  is  built  from  the  state  equations  and  completed  by  the
+connection types that the balance equations imply; maximum matching and the
+strongly connected components give the inputs and outputs; the configuration is
+characterized, improved for a small relative degree, and tested for robustness. The
+three modules of the NOCAD toolbox follow the same order.</span>
+</span></figcaption><!-- tex4ht:label?: x3-7013r1  -->
+</figure>
+<h3 class="sectionHead"><span class="titlemark">1.2   </span> <a id="x3-80001.2"></a>What the network view can and cannot tell</h3>
+<!-- l. 45 --><p class="noindent">The structural approach answers questions about <span class="ec-lmri-10x-x-109">almost all </span>parameter values of
+a pattern. Its answers are therefore robust to uncertain parameters, cheap to
+compute, and independent of numerical conditioning. They are also limited in
+three ways that the reader should keep in mind.
+</p><!-- l. 47 --><p class="indent">   First, a structurally controllable system can be uncontrollable for special
+values of its parameters, for example when two identical subsystems are driven
+by the same input; section <a href="02-foundations-controllability-and-observability-of.html#x4-220002.4">2.4</a> shows such a case. Structural results describe the
+generic case, and symmetries of real systems must be checked numerically.
+Second, controllability says nothing about the effort needed to steer the system.
+The energy of the control signal can be astronomically large when a few inputs
+have to drive many states through long chains [<a id="x3-8001"></a><a href="bibliography.html#cite.0@yan:2012:energy">15</a>, <a id="x3-8002"></a><a href="bibliography.html#cite.0@pasqualetti:2014">16</a>]. The relative degree,
+the number of integrations between an input and an output, measures
+this effect in network terms, and chapter <a href="08-placement-of-additional-drivers-and.html#x10-980008">8</a> places additional inputs and
+outputs to keep it small. Third, the theory is linear. For nonlinear systems
+the network of the linearization gives local information only, and the
+counts of driver nodes computed for nonlinear dynamics can mislead [<a id="x3-8003"></a><a href="bibliography.html#cite.0@gates:2016">14</a>].
+The relative degree of nonlinear systems [<a id="x3-8004"></a><a href="bibliography.html#cite.0@isidori:1995">17</a>, <a id="x3-8005"></a><a href="bibliography.html#cite.0@daoutidis:1992">18</a>] has the same network
+interpretation, which is why the placement methods are useful beyond the linear
+case.
+</p><!-- l. 49 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">1.3   </span> <a id="x3-90001.3"></a>The toolbox</h3>
+<!-- l. 51 --><p class="noindent">The NOCAD toolbox for MATLAB and Octave [<a id="x3-9001"></a><a href="bibliography.html#cite.0@nocad:matlab">19</a>] was published with the
+study of the connection types [<a id="x3-9002"></a><a href="bibliography.html#cite.0@leitold:2017:connection">1</a>] and described in a software paper [<a id="x3-9003"></a><a href="bibliography.html#cite.0@leitold:2019:nocad">2</a>]; the sensor
+placement methods appeared in [<a id="x3-9004"></a><a href="bibliography.html#cite.0@leitold:2018:sensors">20</a>], the analysis of heat exchanger networks in
+[<a id="x3-9005"></a><a href="bibliography.html#cite.0@leitold:2018:cet">21</a>, <a id="x3-9006"></a><a href="bibliography.html#cite.0@leitold:2019:energies">22</a>], and the whole methodology in a SpringerBriefs monograph [<a id="x3-9007"></a><a href="bibliography.html#cite.0@leitold:2020:book">3</a>]. Its three
+modules are reproduced by <span class="ec-lmtt-10x-x-109">nocad</span>:
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmri-10x-x-109">network mapping</span>: maximum matching corrected by the path-finding or
+     the signal-sharing method, and the state-space matrices <!-- l. 54 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>A</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>B</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>C</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>D</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+     of a controllable and observable system (<span class="ec-lmtt-10x-x-109">nocad.design</span>);
+     </li>
+<li class="itemize"><span class="ec-lmri-10x-x-109">system characterisation</span>: about fifty network, node, and edge measures,
+     among them the control and observe centralities and the driver, sensor,
+     endpoint, and edge similarities (<span class="ec-lmtt-10x-x-109">nocad.measures</span>, <span class="ec-lmtt-10x-x-109">nocad.structural</span>,
+     <span class="ec-lmtt-10x-x-109">nocad.profiles</span>);
+     </li>
+<li class="itemize"><span class="ec-lmri-10x-x-109">improvement and robustness</span>: set covering, centrality-based, mCLASA
+     and  GDFCMSA  placement  of  additional  nodes,  and  node-removal
+     robustness (<span class="ec-lmtt-10x-x-109">nocad.placement</span>, <span class="ec-lmtt-10x-x-109">nocad.robustness</span>).</li></ul>
+<!-- l. 59 --><p class="indent">   The package adds an exact minimum of dedicated inputs, node roles and edge
+classes across all maximum matchings, control profiles, the study of connection
+types and their heat maps, bundled benchmark networks, the visualization
+module <span class="ec-lmtt-10x-x-109">nocad.viz</span>, whose layout algorithms are the subject of chapter <a href="04-visualizing-controllability-and-observability.html#x6-390004">4</a>, and a
+data-exchange layer (<span class="ec-lmtt-10x-x-109">nocad.io</span>, <span class="ec-lmtt-10x-x-109">nocad.annotation</span>) that reads networks and
+systems from NetworkX, igraph, pandas, python-control and a dozen file
+formats and writes them back with every node and edge labelled by its role
+(section <a href="02-foundations-controllability-and-observability-of.html#x4-210002.3.1">2.3.1</a>). It is built on NumPy, SciPy (sparse matrices, Hopcroft–Karp
+matching, strongly connected components, shortest paths), NetworkX, pandas,
+and matplotlib [<a id="x3-9008"></a><a href="bibliography.html#cite.0@virtanen:2020">23</a>, <a id="x3-9009"></a><a href="bibliography.html#cite.0@hagberg:2008">24</a>, <a id="x3-9010"></a><a href="bibliography.html#cite.0@hunter:2007">25</a>].
+</p><!-- l. 61 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">1.4   </span> <a id="x3-100001.4"></a>A first session</h3>
+<!-- l. 63 --><p class="noindent">The nine-state network of the NOCAD manual serves as the running example of
+the book. Three lines design a controllable and observable system on it, and two
+more show why it is controllable and how deep the influence of its single input
+has to travel:
+</p>
+<!-- l. 65 -->
+<pre class="lstlisting" id="listing-1"><span class="label"><a id="x3-10001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">nocad</span> 
+</span><span class="label"><a id="x3-10002r2"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">from</span></span><span style="color:#000000"> <span class="ec-lmtt-9">nocad.datasets</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">load_nocad_example</span> 
+</span><span class="label"><a id="x3-10003r3"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">from</span></span><span style="color:#000000"> <span class="ec-lmtt-9">nocad.viz</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">plot_control_cacti, plot_operability_plane</span> 
+</span><span class="label"><a id="x3-10004r4"></a></span> 
+<span class="label"><a id="x3-10005r5"></a></span><span style="color:#000000"><span class="ec-lmtt-9">adj</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= load_nocad_example().adj</span>                  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">network of the state variables</span> 
+</span><span class="label"><a id="x3-10006r6"></a></span><span style="color:#000000"><span class="ec-lmtt-9">design</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= nocad.InputOutputDesign(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">path_finding</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">fit</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">adj</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x3-10007r7"></a></span><span style="color:#000000"><span class="ec-lmtt-9">design</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">driver_nodes_</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">design.sensor_nodes_</span>      </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">(array([7]), array([0, 8]))</span> 
+</span><span class="label"><a id="x3-10008r8"></a></span><span style="color:#000000"><span class="ec-lmtt-9">A</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">B, C, D = design.matrices()</span>                  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">controllable and observable</span> 
+</span><span class="label"><a id="x3-10009r9"></a></span><span style="color:#000000"><span class="ec-lmtt-9">plot_control_cacti</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">adj</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">                         </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">why: one stem and two buds</span> 
+</span><span class="label"><a id="x3-10010r10"></a></span><span style="color:#000000"><span class="ec-lmtt-9">plot_operability_plane</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">adj</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">design.driver_nodes_, design.sensor_nodes_)</span></span></pre>
+<!-- l. 78 --><p class="noindent">The code numbers the nodes from zero; the book prints them as
+<!-- l. 78 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><mi>…</mi><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>N</mi></mrow></msub></mrow></math>, so the driver
+node <span class="ec-lmtt-10x-x-109">7 </span>is <!-- l. 78 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub></math> and the
+sensor nodes are <!-- l. 78 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
+and <!-- l. 78 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>9</mn></mrow></msub></math>.
+A network is passed as its adjacency matrix <span class="ec-lmtt-10x-x-109">adj</span>, whose row
+<!-- l. 78 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>j</mi></math> lists the
+successors of <!-- l. 78 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></math>;
+this matrix is the transpose of the state matrix
+<!-- l. 78 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>A</mi></mstyle></math>
+(section <a href="02-foundations-controllability-and-observability-of.html#x4-180002.2.3">2.2.3</a>).
+</p><!-- l. 80 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">1.5   </span> <a id="x3-110001.5"></a>How the book is organized</h3>
+<!-- l. 82 --><p class="noindent">Chapter <a href="02-foundations-controllability-and-observability-of.html#x4-130002">2</a> introduces state-space models, controllability and observability,
+structured systems, and Lin’s theorem. Chapter <a href="03-maximum-matching-and-the-design.html#x5-270003">3</a> develops maximum matching
+and the design of inputs and outputs: the minimum input theorem, the
+problem of perfectly matched source components, signal sharing, path
+finding, and the exact minimum. Chapter <a href="04-visualizing-controllability-and-observability.html#x6-390004">4</a> presents the visualization
+algorithms: the hierarchy of strongly connected components, the bipartite
+view, control cacti, the block-triangular system matrix, depth maps, and
+the operability plane. Chapter <a href="05-node-roles-control-profiles-and.html#x7-580005">5</a> studies what all maximum matchings
+share (node roles, edge classes, control profiles) and the robustness of
+configurations. Chapter <a href="06-connection-types-and-system-dynamics.html#x8-720006">6</a> treats the connection types and their effect on
+networks with and without system dynamics. Chapter <a href="07-measures-for-system-characterization.html#x9-850007">7</a> collects the
+measures of the system characterisation module, chapter <a href="08-placement-of-additional-drivers-and.html#x10-980008">8</a> the relative
+degree and the placement methods, and chapter <a href="09-applications.html#x11-1120009">9</a> applies the toolbox
+to heat exchanger networks, the neural network of <span class="ec-lmri-10x-x-109">C. elegans</span>, and the
+state matrices of engineering benchmark systems. Every chapter follows
+the same plan: the problem and the idea, the theory with algorithm
+and summary boxes, the use of the package, the examples, and further
+reading.
+</p><!-- l. 84 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">1.6   </span> <a id="x3-120001.6"></a>Further reading</h3>
+<!-- l. 86 --><p class="noindent">The review of Liu and Barabási [<a id="x3-12001"></a><a href="bibliography.html#cite.0@liu:2016:rmp">12</a>] covers the network-science literature on
+controllability up to 2016; the survey of Dion, Commault and van der Woude [<a id="x3-12002"></a><a href="bibliography.html#cite.0@dion:2003">9</a>]
+and the books of Reinschke and Murota [<a id="x3-12003"></a><a href="bibliography.html#cite.0@reinschke:1988">7</a>, <a id="x3-12004"></a><a href="bibliography.html#cite.0@murota:2000">8</a>] cover structured systems from the
+control-theoretic side. The monograph of Leitold, Vathy-Fogarassy and Abonyi
+[<a id="x3-12005"></a><a href="bibliography.html#cite.0@leitold:2020:book">3</a>] is the most complete account of the methods implemented in NOCAD, and
+Hangos and Cameron [<a id="x3-12006"></a><a href="bibliography.html#cite.0@hangos:2001">26</a>] explain how the structure of process models follows
+from their balance equations.
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch1.html"></a> </p>
+<nav class='pager'><a class='prev' href='preface.html'><small>Previous</small>Preface</a><a class='next' href='02-foundations-controllability-and-observability-of.html'><small>Next</small>Foundations: controllability and observability of structured
+systems</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x3-70001.1'>1.1 Problem and idea</a></li><li><a href='#x3-80001.2'>1.2 What the network view can and cannot tell</a></li><li><a href='#x3-90001.3'>1.3 The toolbox</a></li><li><a href='#x3-100001.4'>1.4 A first session</a></li><li><a href='#x3-110001.5'>1.5 How the book is organized</a></li><li><a href='#x3-120001.6'>1.6 Further reading</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Dániel Leitold, Ágnes Vathy-Fogarassy, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../nocad-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/nocad' target="_blank" rel="noopener">nocad</a> (MIT) · <code>pip install nocad</code></footer>
+</body>
+</html>

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>8 Placement of additional drivers and sensors · Network-Based Controllability and Observability Analysis in Python</title>
+<meta name="description" content="Open-access book on network-based controllability and observability analysis of dynamical systems in Python with the nocad toolbox: structural controllability, maximum matching, input and output design, visualization of controllability, node roles, connection types, measures, sensor placement and applications, with runnable Colab examples." />
+<meta name="author" content="János Abonyi, Dániel Leitold, Ágnes Vathy-Fogarassy" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/nocad/book/08-placement-of-additional-drivers-and.html" />
+<meta property="og:title" content="8 Placement of additional drivers and sensors · Network-Based Controllability and Observability Analysis in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/nocad/book/08-placement-of-additional-drivers-and.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/nocad/book/cover.png" />
+<meta property="og:description" content="Open-access book on network-based controllability and observability analysis of dynamical systems in Python with the nocad toolbox: structural controllability, maximum matching, input and output design, visualization of controllability, node roles, connection types, measures, sensor placement and applications, with runnable Colab examples." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Network-Based Controllability and Observability Analysis in Python</b><small>The nocad toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../nocad-book.pdf'>PDF</a><a href='../nocad-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/nocad' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations-controllability-and-observability-of.html'><span class='num'>2</span>Foundations: controllability and observability of structured
+systems</a></li><li><a href='03-maximum-matching-and-the-design.html'><span class='num'>3</span>Maximum matching and the design of inputs and outputs</a></li><li><a href='04-visualizing-controllability-and-observability.html'><span class='num'>4</span>Visualizing controllability and observability</a></li><li><a href='05-node-roles-control-profiles-and.html'><span class='num'>5</span>Node roles, control profiles and robustness</a></li><li><a href='06-connection-types-and-system-dynamics.html'><span class='num'>6</span>Connection types and system dynamics</a></li><li><a href='07-measures-for-system-characterization.html'><span class='num'>7</span>Measures for system characterization</a></li><li class='current'><a href='08-placement-of-additional-drivers-and.html'><span class='num'>8</span>Placement of additional drivers and sensors</a></li><li><a href='09-applications.html'><span class='num'>9</span>Applications</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-migration-from-the-matlab-toolbox.html'><span class='num'>B</span>Migration from the MATLAB toolbox</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 8</span><br/><a id="x10-980008"></a>Placement of additional drivers and sensors</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   A configuration with the minimum number of inputs and outputs is rarely a
+good one: the states are far from the inputs and outputs, so the effect of
+an input arrives after many integrations and a disturbance is seen late.
+In the network this distance is the relative degree. This chapter shows
+that the relative degree equals the network distance plus one, defines the
+cost of a configuration used in the NOCAD papers, and presents the
+methods of the third NOCAD module that add driver and sensor nodes:
+grassroot and retrofit set covering, centrality-based retrofit, and two
+simulated annealing methods, mCLASA and the fuzzy-clustering-based
+GDFCMSA.
+</p>
+</div>
+<h3 class="sectionHead"><span class="titlemark">8.1   </span> <a id="x10-990008.1"></a>Problem and idea</h3>
+<!-- l. 8 --><p class="noindent">The relative degree of an output with respect to an input counts the integrations
+between them, and it matters for control design: it fixes the delay with
+which an input acts on an output, it is the order of the derivative that
+input–output linearization needs, and a large relative degree makes a loop
+sluggish and sensitive to uncertainty [<a id="x10-99001"></a><a href="bibliography.html#cite.0@isidori:1995">17</a>, <a id="x10-99002"></a><a href="bibliography.html#cite.0@daoutidis:1992">18</a>]. Daoutidis and Kravaris [<a href="bibliography.html#cite.0@daoutidis:1992">18</a>]
+showed that, for generic parameters, it can be read from the structure
+of the system as a path length. A minimal configuration of a chain of
+<!-- l. 8 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>N</mi></math>
+states needs one input and one output and has relative degree
+<!-- l. 8 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>N</mi></math>; an
+additional driver in the middle halves the largest distance (fig. <a href="#x10-99005r1">8.1</a>). The
+placement problem is to add as few driver or sensor nodes as possible
+so that every state lies within a required distance, or to place a given
+number of them so that the distances are as small as possible. Leitold,
+Vathy-Fogarassy and Abonyi formulated both problems on the network
+and solved them by set covering, centrality and simulated annealing [<a id="x10-99003"></a><a href="bibliography.html#cite.0@leitold:2019:nocad">2</a>,
+<a id="x10-99004"></a><a href="bibliography.html#cite.0@leitold:2018:sensors">20</a>].
+</p>
+<figure class="figure">
+<!-- l. 11 --><p class="noindent"><img alt="Figure 8.1" src="main_web17x.svg"/>
+<a id="x10-99005r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.1.       </span></span><span class="content"><span class="ec-lmr-10">An       additional       driver       halves       the       largest
+distance.     Numbers     below     the     nodes     are     the     control     depths</span>
+<!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>ρ</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>C</mi></mrow></msubsup></math><span class="ec-lmr-10">;
+the relative degree of an output at </span><!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></math>
+<span class="ec-lmr-10">with respect to the nearest input is </span><!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mrow><mi>ρ</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>C</mi></mrow></msubsup> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn></mrow></math><span class="ec-lmr-10">.</span>
+</span></figcaption><!-- tex4ht:label?: x10-99005r1  -->
+</figure>
+<h3 class="sectionHead"><span class="titlemark">8.2   </span> <a id="x10-1000008.2"></a>Theory</h3>
+<!-- l. 36 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">8.2.1   </span> <a id="x10-1010008.2.1"></a>Relative degree and network distance</h4>
+<!-- l. 38 --><p class="noindent">The relative degree <!-- l. 38 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>r</mi></mrow><mrow><mi mathvariant="italic">kl</mi></mrow></msub></math>
+of output <!-- l. 38 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>y</mi></mrow><mrow><mi>k</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow> <mstyle mathvariant="bold"><mi>c</mi></mstyle></mrow><mrow><mi>k</mi></mrow></msub><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow></math> with
+respect to input <!-- l. 38 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>u</mi></mrow><mrow><mi>l</mi></mrow></msub></math>
+(acting through <!-- l. 38 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mstyle mathvariant="bold"><mi>b</mi></mstyle></mrow><mrow><mi>l</mi></mrow></msub></math>)
+is the smallest <!-- l. 38 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>r</mi></math>
+with <!-- l. 38 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mstyle mathvariant="bold"><mi>c</mi></mstyle></mrow><mrow><mi>k</mi></mrow></msub><msup><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle></mrow><mrow><mi>r</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msup><msub><mrow><mstyle mathvariant="bold"><mi>b</mi></mstyle></mrow><mrow><mi>l</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">≠</mo><mn>0</mn></mrow></math>: the input
+appears in the <!-- l. 38 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>r</mi></math>-th
+derivative of the output and not earlier.
+</p>
+<div class="newtheorem">
+<!-- l. 40 --><p class="noindent"><span class="head">
+<a id="x10-101001r1"></a>
+<span class="ec-lmbx-10x-x-109">Proposition 8.1 </span>(Daoutidis and Kravaris [<a id="x10-101002"></a><a href="bibliography.html#cite.0@daoutidis:1992">18</a>])<span class="ec-lmbx-10x-x-109">. </span> </span> Let <!-- l. 41 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>u</mi></mrow><mrow><mi>l</mi></mrow></msub></math>
+act on the driver node <!-- l. 41 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>d</mi></math>
+and <!-- l. 41 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>y</mi></mrow><mrow><mi>k</mi></mrow></msub></math>
+read the sensor node <!-- l. 41 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>.
+For generic values of the free parameters, <!-- l. 41 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>r</mi></mrow><mrow><mi mathvariant="italic">kl</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>ℓ</mi></mrow><mrow><mi mathvariant="italic">ds</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn></mrow></math>,
+where <!-- l. 41 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>ℓ</mi></mrow><mrow><mi mathvariant="italic">ds</mi></mrow></msub></math>
+is the length of the shortest path from <!-- l. 41 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>d</mi></math>
+to <!-- l. 41 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>
+(<!-- l. 41 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>r</mi></mrow><mrow><mi mathvariant="italic">kl</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>∞</mi></mrow></math>
+if there is none).
+</p>
+</div>
+<!-- l. 42 --><p class="indent">
+</p>
+<div class="proof">
+<!-- l. 44 --><p class="indent"> <span class="head">
+<span class="ec-lmri-10x-x-109">Proof.</span> </span>The entry <!-- l. 44 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mo class="MathClass-open" stretchy="false">(</mo><msup><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle></mrow><mrow><mi>t</mi></mrow></msup><mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow><mi mathvariant="italic">sd</mi></mrow></msub></math>
+is the sum, over all walks of length <!-- l. 44 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi></math>
+from <!-- l. 44 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>d</mi></math>
+to <!-- l. 44 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>,
+of the products of the edge weights along the walk. It vanishes identically for
+<!-- l. 44 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>t</mi> <mo class="MathClass-rel" stretchy="false">&lt;</mo> <msub><mrow><mi>ℓ</mi></mrow><mrow><mi mathvariant="italic">ds</mi></mrow></msub></mrow></math>.
+For <!-- l. 44 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>t</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>ℓ</mi></mrow><mrow><mi mathvariant="italic">ds</mi></mrow></msub></mrow></math>
+the walks are the shortest paths; distinct shortest paths use distinct sets
+of edges, so their products are distinct monomials in the free parameters
+and their sum is a non-zero polynomial, which is non-zero for almost all
+parameter values.                                                                          □
+</p>
+</div>
+<!-- l. 47 --><p class="noindent">When disturbances may act on every state, the worst case over the states matters. With
+<!-- l. 47 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>ρ</mi></mrow><mrow><mi>i</mi></mrow></msub></math> the control
+depth <!-- l. 47 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>ρ</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>C</mi></mrow></msubsup></math>
+(distance from the nearest driver node) or the observation depth
+<!-- l. 47 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>ρ</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>O</mi></mrow></msubsup></math> (distance
+to the nearest sensor node) of section <a href="04-visualizing-controllability-and-observability.html#x6-470004.2.5">4.2.5</a>, the <span class="ec-lmri-10x-x-109">relative order </span>of a configuration
+is <!-- l. 47 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mtext class="qopname">max</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo> </mrow><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>ρ</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math>,
+and the NOCAD papers measure its quality by </p><table class="equation"><tr><td>
+<!-- l. 48 --><p class="indent">
+</p><!-- l. 48 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x10-101003r1"></mstyle><!-- endlabel --><mstyle mathvariant="normal"><mi>cost</mi></mstyle><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="script"><mi>S</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mi>β</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>β</mi><msub><mrow><mtext class="qopname">max</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo> </mrow><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>ρ</mi></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo> <mo class="MathClass-open" stretchy="false">(</mo><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><mi>β</mi><mo class="MathClass-close" stretchy="false">)</mo> <mfrac><mrow><mn>1</mn></mrow>
+<mrow><mi>N</mi></mrow></mfrac><munderover accent="false" accentunder="false"><mrow><mo>∑</mo>
+</mrow><mrow><mi>i</mi><mo class="MathClass-rel" stretchy="false">=</mo><mn>1</mn></mrow><mrow><mi>N</mi></mrow></munderover><msub><mrow><mi>ρ</mi></mrow><mrow>
+<mi>i</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(8.1)</td></tr></table>
+<!-- l. 52 --><p class="indent">   which weighs the worst state against the average [<a id="x10-101004"></a><a href="bibliography.html#cite.0@leitold:2018:sensors">20</a>].
+States that no configured node reaches are given the distance
+<!-- l. 52 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>N</mi></math>, as in
+the MATLAB code.
+</p><!-- l. 54 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">8.2.2   </span> <a id="x10-1020008.2.2"></a>Set covering</h4>
+<!-- l. 56 --><p class="noindent">Let <!-- l. 56 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>R</mi></mrow><mrow><mi>v</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>r</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> be the set of states
+that node <!-- l. 56 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>v</mi></math> reaches
+within <!-- l. 56 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>r</mi></math> steps. Every state
+lies within distance <!-- l. 56 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>r</mi></mrow><mrow><mstyle mathvariant="normal"><mi>max</mi></mstyle></mrow></msub></math>
+of a configuration <!-- l. 56 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="script"><mi>S</mi></mstyle></math>
+iff the sets <!-- l. 56 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>R</mi></mrow><mrow><mi>v</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>r</mi></mrow><mrow><mstyle mathvariant="normal"><mi>max</mi></mstyle></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>,
+<!-- l. 56 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>v</mi> <mo class="MathClass-rel" stretchy="false">∈</mo><mstyle mathvariant="script"><mi>S</mi></mstyle></mrow></math>,
+cover all states: the smallest such configuration is a minimum set cover.
+Set cover is NP-hard, and the greedy algorithm, which repeatedly
+takes the set that covers most uncovered states, is within a factor
+<!-- l. 56 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>H</mi><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mtext class="qopname">max</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo> </mrow><mrow><mi>v</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">|</mo><msub><mrow><mi>R</mi></mrow><mrow><mi>v</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">|</mo><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">≤</mo><mn>1</mn> <mo class="MathClass-bin" stretchy="false">+</mo><mtext class="qopname"> ln</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mi>N</mi></mrow></math> of
+the optimum [<a id="x10-102001"></a><a href="bibliography.html#cite.0@chvatal:1979">64</a>]. <span class="ec-lmri-10x-x-109">Grassroot </span>set covering applies it to the whole network. It
+ignores the matching condition and can lose controllability: in a star
+<!-- l. 56 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">→</mo><mo class="MathClass-open" stretchy="false">{</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub><mo class="MathClass-close" stretchy="false">}</mo></mrow></math> the single
+node <!-- l. 56 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
+covers every state within one step, but two leaves remain unmatched. <span class="ec-lmri-10x-x-109">Retrofit </span>set
+covering keeps the nodes of a matching-based design and covers only what they
+leave uncovered. Since adding dedicated inputs to a structurally controllable
+system keeps it controllable, every configuration that contains a valid design is
+valid; this holds for retrofit, for the centrality-based method and for the
+annealing methods below.
+                                                                     
+
+                                                                     
+</p><!-- l. 58 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">8.2.3   </span> <a id="x10-1030008.2.3"></a>Centrality-based retrofit</h4>
+<!-- l. 60 --><p class="noindent">The MATLAB function <span class="ec-lmtt-10x-x-109">analyseComponents </span>assigns the states to their nearest configured
+node (the control regions of section <a href="04-visualizing-controllability-and-observability.html#x6-470004.2.5">4.2.5</a>) and, in every region whose largest depth
+exceeds <!-- l. 60 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>r</mi></mrow><mrow><mstyle mathvariant="normal"><mi>max</mi></mstyle></mrow></msub></math>,
+adds the node with the largest product of normalized betweenness and
+out-closeness in the subnetwork of the region: a node through which many
+shortest paths pass and from which the region is reached quickly. <span class="ec-lmtt-10x-x-109">nocad </span>repeats
+the rounds on the re-partitioned network until the bound holds, which always
+terminates and agrees with the recursive MATLAB version when regions do not
+interact.
+</p><!-- l. 62 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">8.2.4   </span> <a id="x10-1040008.2.4"></a>Simulated annealing: mCLASA and GDFCMSA</h4>
+<!-- l. 64 --><p class="noindent">With a fixed number <!-- l. 64 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mi>K</mi></mrow><mrow><mo class="MathClass-bin" stretchy="false">+</mo></mrow></msup></math>
+of additional nodes, eq. (<a href="#x10-101003r1">8.1</a>) is a medoid problem on the network: the configured
+nodes are medoids and every state belongs to its closest one [<a id="x10-104001"></a><a href="bibliography.html#cite.0@kaufman:1990">65</a>]. The
+<!-- l. 64 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>K</mi></math> nodes of
+the matching-based design stay fixed; the additional ones move. Simulated annealing
+[<a id="x10-104002"></a><a href="bibliography.html#cite.0@kirkpatrick:1983">66</a>] proposes to replace a randomly chosen additional node by another state,
+accepts the move if it does not increase the cost, and otherwise with probability
+<!-- l. 64 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext class="qopname">exp</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><mo class="MathClass-bin" stretchy="false">−</mo><mi mathvariant="normal">Δ</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>T</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>,
+while the temperature decreases geometrically from
+<!-- l. 64 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>T</mi></mrow><mrow><mstyle mathvariant="normal"><mi>max</mi></mstyle></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>10</mn></mrow></math> to
+<!-- l. 64 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>T</mi></mrow><mrow><mstyle mathvariant="normal"><mi>min</mi></mstyle></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0.01</mn></mrow></math>. The
+two methods differ in the proposal [<a id="x10-104003"></a><a href="bibliography.html#cite.0@leitold:2018:sensors">20</a>]: </p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmri-10x-x-109">mCLASA</span>, a modified clustering-large-applications method based on
+     simulated  annealing  [<a id="x10-104004"></a><a href="bibliography.html#cite.0@chu:2001:kmedoids">67</a>],  draws  the  new  node  uniformly  from  the
+     states;
+     </li>
+<li class="itemize">
+<!-- l. 67 --><p class="noindent"><span class="ec-lmri-10x-x-109">GDFCMSA</span>, geodesic-distance-based fuzzy
+     <!-- l. 67 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>c</mi></math>-medoid
+                                                                     
+
+                                                                     
+     clustering with simulated annealing [<a id="x10-104005"></a><a href="bibliography.html#cite.0@kiraly:2016:gdfcm">68</a>, <a id="x10-104006"></a><a href="bibliography.html#cite.0@feil:2007:geodesic">69</a>], draws it by roulette wheel
+     from the fuzzy memberships of the states in the removed medoid,
+     </p><table class="equation"><tr><td>
+<!-- l. 68 --><p class="noindent">
+</p><!-- l. 68 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x10-104007r2"></mstyle><!-- endlabel --><msub><mrow><mi>μ</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo><msup><mrow><mrow><mo class="MathClass-open" fence="true" mathsize="1.61em">[</mo><mrow><msub><mrow><mo>∑</mo>
+</mrow><mrow><mi>k</mi></mrow></msub><msup><mrow><mrow><mo class="MathClass-open" fence="true" mathsize="1.19em">(</mo><mrow><msub><mrow><mi>d</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub><mo class="MathClass-bin" stretchy="false">∕</mo><msub><mrow><mi>d</mi></mrow><mrow><mi mathvariant="italic">kj</mi></mrow></msub></mrow><mo class="MathClass-close" fence="true" mathsize="1.19em">)</mo></mrow></mrow><mrow><mn>2</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mo class="MathClass-open" stretchy="false">(</mo><mi>m</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow></msup></mrow><mo class="MathClass-close" fence="true" mathsize="1.61em">]</mo></mrow></mrow><mrow><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msup><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(8.2)</td></tr></table>
+<!-- l. 72 --><p class="noindent">computed from symmetrized geodesic distances, with a fuzziness exponent
+     <!-- l. 72 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>m</mi></math>
+     that falls from 10 to 2 along the run: early moves explore widely, late moves
+     stay close to the hard assignment.</p></li></ul>
+<!-- l. 74 --><p class="noindent">To meet a bound <!-- l. 74 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>r</mi></mrow><mrow><mstyle mathvariant="normal"><mi>max</mi></mstyle></mrow></msub></math>,
+the number of additional nodes is increased one at a time, with several
+independent runs for each, until the best configuration found satisfies it
+(algorithm <a href="#x10-104008r1">8.1</a>).
+</p>
+<p><img alt="Algorithm" class="algobox" src="main_web18x.svg"/><a id="x10-104008r1"></a><a id="x10-104009r9"></a><a id="x10-104010r1"></a><a id="x10-104011r2"></a><a id="x10-104012r3"></a><a id="x10-104013r4"></a><a id="x10-104014r5"></a><a id="x10-104015r6"></a><a id="x10-104016r7"></a><a id="x10-104017r8"></a><a id="x10-104018r9"></a>
+</p><div class="box summarybox">
+<!-- l. 96 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Placement</span>
+</p>
+<ul class="itemize1">
+<li class="itemize">Generically, relative degree <!-- l. 98 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-rel" stretchy="false">=</mo></mrow></math>
+     network distance <!-- l. 98 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn></mrow></math>;
+     the relative order of a configuration is the largest depth of a state.
+     </li>
+<li class="itemize">Cost: <!-- l. 99 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>β</mi><msub><mrow><mtext class="qopname">max</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo> </mrow><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>ρ</mi></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo> <mo class="MathClass-open" stretchy="false">(</mo><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><mi>β</mi><mo class="MathClass-close" stretchy="false">)</mo><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mstyle mathvariant="normal"><mi>mean</mi></mstyle></mrow><mrow><mi>i</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>ρ</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math>.
+     </li>
+<li class="itemize">Grassroot  set  covering  bounds  the  relative  order  with  few  nodes
+     but  may  lose  controllability;  retrofit  set  covering,  centrality-based
+     retrofit and annealing keep the matching-based nodes and therefore
+     controllability.
+                                                                     
+
+                                                                     
+     </li>
+<li class="itemize">mCLASA  and  GDFCMSA  solve  the  medoid  problem  for  a  given
+     number of additional nodes; GDFCMSA guides its moves by geodesic
+     fuzzy memberships.</li></ul>
+</div>
+<!-- l. 105 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">8.3   </span> <a id="x10-1050008.3"></a>Using it in nocad</h3>
+<div class="box apibox">
+<!-- l. 107 --><p class="noindent"><span class="ec-lmtk-10x-x-109">nocad.placement.Placement(kind="drivers", method="gdfcmsa",
+r_max=None, n_add=None, beta=0.5, n_iter=500, n_runs=10,
+base="path_finding", random_state=None)</span>
+</p><!-- l. 108 --><p class="indent"> <span class="ec-lmtt-10x-x-109">kind</span>: <span class="ec-lmtt-10x-x-109">"drivers" </span>or <span class="ec-lmtt-10x-x-109">"sensors"</span>; <span class="ec-lmtt-10x-x-109">method</span>: <span class="ec-lmtt-10x-x-109">"set_cover" </span>(grassroot),
+<span class="ec-lmtt-10x-x-109">"retrofit"</span>, <span class="ec-lmtt-10x-x-109">"centrality"</span>, <span class="ec-lmtt-10x-x-109">"mclasa"</span>, <span class="ec-lmtt-10x-x-109">"gdfcmsa"</span>; give <span class="ec-lmtt-10x-x-109">r_max </span>(bound) or
+<span class="ec-lmtt-10x-x-109">n_add </span>(number of nodes). <span class="ec-lmtt-10x-x-109">fit(adj) </span>sets <span class="ec-lmtt-10x-x-109">base_nodes_</span>, <span class="ec-lmtt-10x-x-109">nodes_</span>, <span class="ec-lmtt-10x-x-109">n_added_</span>,
+<span class="ec-lmtt-10x-x-109">cost_</span>, <span class="ec-lmtt-10x-x-109">max_order_</span>, <span class="ec-lmtt-10x-x-109">mean_order_</span>, <span class="ec-lmtt-10x-x-109">depth_ </span>and, for the annealing methods,
+<span class="ec-lmtt-10x-x-109">history_</span>.
+</p>
+</div>
+<div class="box apibox">
+<!-- l. 111 --><p class="noindent"><span class="ec-lmtk-10x-x-109">functions</span>
+</p><!-- l. 112 --><p class="indent"> <span class="ec-lmtt-10x-x-109">relative_degree_matrix(adj, drivers, sensors, classical)</span>,
+<span class="ec-lmtt-10x-x-109">relative_degree</span>, <span class="ec-lmtt-10x-x-109">placement_cost(dist, nodes, beta)</span>;
+<span class="ec-lmtt-10x-x-109">nocad.placement.configuration_cost(adj, nodes, kind, beta)</span>,
+<span class="ec-lmtt-10x-x-109">improve_configuration(adj, r_max) </span>(all five methods for drivers and
+sensors, MATLAB <span class="ec-lmtt-10x-x-109">extendData</span>), <span class="ec-lmtt-10x-x-109">set_cover</span>, <span class="ec-lmtt-10x-x-109">set_cover_except</span>,
+<span class="ec-lmtt-10x-x-109">centrality_retrofit</span>, <span class="ec-lmtt-10x-x-109">anneal</span>, <span class="ec-lmtt-10x-x-109">annealing_placement</span>, <span class="ec-lmtt-10x-x-109">reach_within</span>;
+<span class="ec-lmtt-10x-x-109">nocad.viz.plot_placement_history</span>.
+</p>
+</div>
+<!-- l. 115 --><p class="noindent">Relative degrees and costs of the NOCAD example:  </p><!-- l. 116 --><pre class="lstinputlisting" id="listing-23"><span class="label"><a id="x10-105002r28"></a></span><span style="color:#000000"><span class="ec-lmtt-9">R</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= nocad.relative_degree_matrix(adj, design.driver_nodes_, design.sensor_nodes_)</span> 
+</span><span class="label"><a id="x10-105003r29"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">classical</span></span><span style="color:#008662"> <span class="ec-lmtt-9">relative degrees (rows: sensors, columns: drivers):\n"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">R)</span> 
+</span><span class="label"><a id="x10-105004r30"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">relative</span></span><span style="color:#008662"> <span class="ec-lmtt-9">order of the configuration:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">nocad.relative_degree(adj, design.driver_nodes_, design.sensor_nodes_))</span> 
+</span><span class="label"><a id="x10-105005r31"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">drivers</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">([7], [3, 7]):</span> 
+</span><span class="label"><a id="x10-105006r32"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">cost, mx, mean = configuration_cost(adj, drivers, kind=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">drivers</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">beta=0.5)</span> 
+</span><span class="label"><a id="x10-105007r33"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">drivers</span></span><span style="color:#008662"> <span class="ec-lmtt-9">{np.add(drivers, 1)}: cost {cost:.4f}, max {mx:.0f}, mean {mean:.4f}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 117 --><p class="noindent">The three heuristics with bound two:  </p><!-- l. 118 --><pre class="lstinputlisting" id="listing-24"><span class="label"><a id="x10-105011r29"></a></span><span style="color:#000000"><span class="ec-lmtt-9">results</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {}</span> 
+</span><span class="label"><a id="x10-105012r30"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">method</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">set_cover</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">retrofit</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">centrality</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x10-105013r31"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">p = Placement(kind=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sensors</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">method=method, r_max=2).fit(hen.adj)</span> 
+</span><span class="label"><a id="x10-105014r32"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">results[method] = p</span> 
+</span><span class="label"><a id="x10-105015r33"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">method</span></span><span style="color:#008662"><span class="ec-lmtt-9">:10</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"> <span class="ec-lmtt-9">sensors={len(p.nodes_):2d} added={p.n_added_:2d} max={p.max_order_:.0f} "</span> 
+</span><span class="label"><a id="x10-105016r34"></a></span><span style="color:#000000">          <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean</span></span><span style="color:#008662"><span class="ec-lmtt-9">={</span></span><span style="color:#008662"><span class="ec-lmtt-9">p</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean_order_</span></span><span style="color:#008662"><span class="ec-lmtt-9">:.2</span></span><span style="color:#008662"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"> <span class="ec-lmtt-9">cost={p.cost_:.3f}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 119 --><p class="noindent">The annealing methods for an increasing number of sensors:  </p><!-- l. 120 --><pre class="lstinputlisting" id="listing-25"><span class="label"><a id="x10-105020r29"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">method</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mclasa</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">gdfcmsa</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x10-105021r30"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">p = Placement(kind=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sensors</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">method=method, r_max=0, n_iter=400, n_runs=5, random_state=0).fit(hen.adj)</span> 
+</span><span class="label"><a id="x10-105022r31"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">hist[method] = p.history_</span> 
+</span><span class="label"><a id="x10-105023r32"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">method</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">p.history_[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">n_added</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">cost</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">max_order</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean_order</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 121 --><p class="noindent">All five methods at once, with their robustness:  </p><!-- l. 122 --><pre class="lstinputlisting" id="listing-26"><span class="label"><a id="x10-105027r26"></a></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= improve_configuration(adj, r_max=2, beta=0.5, n_iter=300, n_runs=5, random_state=0)</span> 
+</span><span class="label"><a id="x10-105028r27"></a></span><span style="color:#000000"><span class="ec-lmtt-9">shown</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= table.assign(nodes=table.nodes.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">apply</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">lambda</span></span><span style="color:#000000"> <span class="ec-lmtt-9">v:</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"> <span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">join</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">x</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">i</span></span><span style="color:#008662"> <span class="ec-lmtt-9">+ 1}"</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">i</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">v)))</span> 
+</span><span class="label"><a id="x10-105029r28"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">shown</span></span><span style="color:#000000"><span class="ec-lmtt-9">[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">kind</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">method</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">nodes</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">cost</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">max_order</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean_order</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">structural</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(4)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x10-105030r29"></a></span><span style="color:#000000"><span class="ec-lmtt-9">configs</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {m: (table.query(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">kind</span></span><span style="color:#008662"> <span class="ec-lmtt-9">== ’drivers’ and method == @m"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">nodes</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">iloc</span></span><span style="color:#000000"><span class="ec-lmtt-9">[0],</span></span> 
+<span class="label"><a id="x10-105031r30"></a></span><span style="color:#000000">               <span class="ec-lmtt-9">table.query(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">kind</span></span><span style="color:#008662"> <span class="ec-lmtt-9">== ’sensors’ and method == @m"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">nodes</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">iloc</span></span><span style="color:#000000"><span class="ec-lmtt-9">[0])</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">m</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">table.method.unique()}</span> 
+</span><span class="label"><a id="x10-105032r31"></a></span><span style="color:#000000"><span class="ec-lmtt-9">labels</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">x</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">i</span></span><span style="color:#008662"> <span class="ec-lmtt-9">+ 1}"</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">i</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">range</span></span><span style="color:#000000"><span class="ec-lmtt-9">(9)</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x10-105033r32"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">nocad</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">robustness_table</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">adj</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">configs, labels=labels).</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 124 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">8.4   </span> <a id="x10-1060008.4"></a>Examples</h3>
+<!-- l. 126 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">8.4.1   </span> <a id="x10-1070008.4.1"></a>Relative degrees and the cost</h4>
+<!-- l. 128 --><p class="noindent">With the input at <!-- l. 128 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub></math>, the
+relative degrees of outputs at <!-- l. 128 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><mi>…</mi><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>9</mn></mrow></msub></mrow></math>
+are 5, 4, 5, 3, 4, 2, 3, 1 and 4; the first non-zero Markov parameter of a
+random realization gives the same numbers (fig. <a href="#x10-107001r2">8.2</a>). The sensors
+<!-- l. 128 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math> and
+<!-- l. 128 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>9</mn></mrow></msub></math>
+                                                                     
+
+                                                                     
+of the minimal design have relative degrees five and four; the
+relative order of the configuration is four. With the single driver
+<!-- l. 128 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub></math> the cost
+with <!-- l. 128 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>β</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0.5</mn></mrow></math>
+is 3.22 (largest depth four, mean 2.44); a second driver at
+<!-- l. 128 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub></math>
+lowers it to 1.56 (largest depth two, mean 1.11), the improvement suggested in
+the NOCAD manual. Ranking all second drivers (fig. <a href="#x10-107002r3">8.3</a>) shows that
+<!-- l. 128 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub></math> and
+<!-- l. 128 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>5</mn></mrow></msub></math> tie as the best
+choice for every <!-- l. 128 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>β</mi></math>,
+whereas the order of the others depends on the weight: with
+<!-- l. 128 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>β</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn></mrow></math> the
+drivers <!-- l. 128 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math>,
+<!-- l. 128 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub></math>,
+<!-- l. 128 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msub></math> and
+<!-- l. 128 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>6</mn></mrow></msub></math> tie, with
+<!-- l. 128 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>β</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0</mn></mrow></math> the mean
+distance prefers <!-- l. 128 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub></math>.
+</p>
+<figure class="figure">
+<!-- l. 130 --><p class="noindent"><img alt="Figure 8.2" class="exfig" src="figures/06_placement/plot_01_relative_degree_1.png"/> <a id="x10-107001r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.2. </span></span><span class="content"><span class="ec-lmr-10">Relative degree of an output at every state with respect to the input at</span>
+<!-- l. 130 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub></math><span class="ec-lmr-10">:
+network distance plus one (blue) and the first non-zero Markov parameter of a
+random realization (green).</span> </span></figcaption><!-- tex4ht:label?: x10-107001r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/nocad/blob/gh-pages/notebooks/auto_examples/06_placement/plot_01_relative_degree.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_placement/plot_01_relative_degree.html" target="_blank" rel="noopener">Example <code>plot_01_relative_degree.py</code> in the gallery</a></p></figure>
+<figure class="figure">
+<!-- l. 132 --><p class="noindent"><img alt="Figure 8.3" class="exfig" src="figures/06_placement/plot_01_relative_degree_2.png"/> <a id="x10-107002r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.3. </span></span><span class="content"><span class="ec-lmr-10">Cost of the configurations </span><!-- l. 132 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">{</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>k</mi></mrow></msub><mo class="MathClass-close" stretchy="false">}</mo></mrow></math>
+<span class="ec-lmr-10">for three values of </span><!-- l. 132 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>β</mi></math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x10-107002r3  -->
+</figure>
+<h4 class="subsectionHead"><span class="titlemark">8.4.2   </span> <a id="x10-1080008.4.2"></a>Heuristics</h4>
+<!-- l. 136 --><p class="noindent">The minimal design of the heat exchanger network has three
+sensors and observation depths up to six. With the bound
+<!-- l. 136 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>r</mi></mrow><mrow><mstyle mathvariant="normal"><mi>max</mi></mstyle></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>2</mn></mrow></math>
+(fig. <a href="#x10-108001r4">8.4</a>), grassroot set covering needs seven sensors (mean depth 0.95), retrofit
+set covering adds four to the three of the minimal design (mean depth 1.00), and
+the centrality-based retrofit adds five (mean depth 0.86, the lowest cost). As the
+bound is relaxed from zero, where every state needs a sensor, to six, the number
+of sensors falls from 22 to three for every heuristic (fig. <a href="#x10-108002r5">8.5</a>); on this network all
+configurations remain observable. The star of section <a href="#x10-1020008.2.2">8.2.2</a> shows the
+failure that grassroot set covering can cause: it returns the single driver
+<!-- l. 136 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math>,
+which leaves two leaves uncontrollable, while retrofit returns
+<!-- l. 136 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math>,
+<!-- l. 136 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msub></math> and
+<!-- l. 136 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub></math>.
+</p>
+<figure class="figure">
+<!-- l. 138 --><p class="noindent"><img alt="Figure 8.4" class="exfig" src="figures/06_placement/plot_02_heuristics_1.png"/> <a id="x10-108001r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.4.     </span></span><span class="content"><span class="ec-lmr-10">Observation     depth     maps     of     the     heat     exchanger
+network     for     the     sensors     placed     by     grassroot     set     covering,
+retrofit       set       covering       and       centrality-based       retrofit       with</span>
+<!-- l. 138 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>r</mi></mrow><mrow><mstyle mathvariant="normal"><mi>max</mi></mstyle></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>2</mn></mrow></math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x10-108001r4  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/nocad/blob/gh-pages/notebooks/auto_examples/06_placement/plot_02_heuristics.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_placement/plot_02_heuristics.html" target="_blank" rel="noopener">Example <code>plot_02_heuristics.py</code> in the gallery</a></p></figure>
+<figure class="figure">
+<!-- l. 140 --><p class="noindent"><img alt="Figure 8.5" class="exfig" src="figures/06_placement/plot_02_heuristics_2.png"/> <a id="x10-108002r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.5.      </span></span><span class="content"><span class="ec-lmr-10">Number      of      sensors      needed      by      the      three
+heuristics     on     the     heat     exchanger     network     against     the     bound</span>
+<!-- l. 140 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>r</mi></mrow><mrow><mstyle mathvariant="normal"><mi>max</mi></mstyle></mrow></msub></math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x10-108002r5  -->
+</figure>
+<h4 class="subsectionHead"><span class="titlemark">8.4.3   </span> <a id="x10-1090008.4.3"></a>Simulated annealing</h4>
+<!-- l. 144 --><p class="noindent">For the sensors of the heat exchanger network both annealing methods find the
+same best configurations for every number of additional sensors (fig. <a href="#x10-109001r6">8.6</a>): the
+cost falls from 4.32 with the minimal design (largest depth six) to 1.46 with four
+additional sensors (largest depth two) and 0.77 with seven (largest depth
+one). The difference is in the effort (fig. <a href="#x10-109002r7">8.7</a>): for four additional sensors,
+the mean final cost of twenty runs of GDFCMSA is lower than that of
+mCLASA for 50 to 200 iterations, and both reach the same value with 400
+iterations.
+</p>
+<figure class="figure">
+<!-- l. 146 --><p class="noindent"><img alt="Figure 8.6" class="exfig" src="figures/06_placement/plot_03_annealing_1.png"/> <a id="x10-109001r6"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.6.                                     </span></span><span class="content"><span class="ec-lmr-10">Best                                     cost
+(left) and largest relative order (right) of five annealing runs against the number</span>
+<!-- l. 146 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mi>K</mi></mrow><mrow><mo class="MathClass-bin" stretchy="false">+</mo></mrow></msup></math>
+<span class="ec-lmr-10">of additional sensors of the heat exchanger network; the curves of the two methods
+coincide.</span> </span></figcaption><!-- tex4ht:label?: x10-109001r6  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/nocad/blob/gh-pages/notebooks/auto_examples/06_placement/plot_03_annealing.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_placement/plot_03_annealing.html" target="_blank" rel="noopener">Example <code>plot_03_annealing.py</code> in the gallery</a></p></figure>
+<figure class="figure">
+<!-- l. 148 --><p class="noindent"><img alt="Figure 8.7" class="exfig" src="figures/06_placement/plot_03_annealing_2.png"/> <a id="x10-109002r7"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.7.         </span></span><span class="content"><span class="ec-lmr-10">Final         cost         of         twenty         runs         with</span>
+<!-- l. 148 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mi>K</mi></mrow><mrow><mo class="MathClass-bin" stretchy="false">+</mo></mrow></msup> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>4</mn></mrow></math>
+<span class="ec-lmr-10">against the number of iterations: mean and the 10–90% range.</span> </span></figcaption><!-- tex4ht:label?: x10-109002r7  -->
+</figure>
+<h4 class="subsectionHead"><span class="titlemark">8.4.4   </span> <a id="x10-1100008.4.4"></a>Comparison of the five methods</h4>
+<!-- l. 152 --><p class="noindent">On the NOCAD example with <!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>r</mi></mrow><mrow><mstyle mathvariant="normal"><mi>max</mi></mstyle></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>2</mn></mrow></math>, all
+five methods add one driver to <!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub></math>,
+at <!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub></math> (four
+methods) or <!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>5</mn></mrow></msub></math>
+(mCLASA), with the same cost 1.56. The two choices differ in robustness: with
+<!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>5</mn></mrow></msub></math>
+the configuration tolerates seven of nine node removals, with
+<!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub></math> five.
+For the sensors, grassroot set covering replaces the matching-based sensor
+<!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math> by
+<!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub></math> and
+<!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>7</mn></mrow></msub></math> (cost 1.44); the
+other methods keep <!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
+and <!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>9</mn></mrow></msub></math> and
+add <!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub></math> or
+<!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>7</mn></mrow></msub></math> (cost 1.39).
+On the heat exchanger network (fig. <a href="#x10-110001r8">8.8</a>) the methods need between nine and twelve nodes
+for <!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>r</mi></mrow><mrow><mstyle mathvariant="normal"><mi>max</mi></mstyle></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn></mrow></math> and five
+to seven for <!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>r</mi></mrow><mrow><mstyle mathvariant="normal"><mi>max</mi></mstyle></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>3</mn></mrow></math>;
+the centrality-based retrofit needs the most in three of the four cases, the
+annealing methods always need the fewest, and no configuration loses
+controllability or observability.
+</p>
+<figure class="figure">
+<!-- l. 154 --><p class="noindent"><img alt="Figure 8.8" class="exfig" src="figures/06_placement/plot_04_method_comparison_1.png"/> <a id="x10-110001r8"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.8. </span></span><span class="content"><span class="ec-lmr-10">Number of driver and sensor nodes found by the five methods on the
+heat                         exchanger                         network                         for</span>
+<!-- l. 154 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>r</mi></mrow><mrow><mstyle mathvariant="normal"><mi>max</mi></mstyle></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn></mrow></math>
+<span class="ec-lmr-10">(left)                                                                                                 and</span>
+<!-- l. 154 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>r</mi></mrow><mrow><mstyle mathvariant="normal"><mi>max</mi></mstyle></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>3</mn></mrow></math>
+<span class="ec-lmr-10">(right).</span> </span></figcaption><!-- tex4ht:label?: x10-110001r8  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/nocad/blob/gh-pages/notebooks/auto_examples/06_placement/plot_04_method_comparison.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_placement/plot_04_method_comparison.html" target="_blank" rel="noopener">Example <code>plot_04_method_comparison.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead"><span class="titlemark">8.5   </span> <a id="x10-1110008.5"></a>Further reading</h3>
+<!-- l. 158 --><p class="noindent">The structural characterization of the relative degree is due to Daoutidis and
+Kravaris [<a id="x10-111001"></a><a href="bibliography.html#cite.0@daoutidis:1992">18</a>]; Isidori [<a id="x10-111002"></a><a href="bibliography.html#cite.0@isidori:1995">17</a>] explains its role in nonlinear control. The placement
+methods are from Leitold, Vathy-Fogarassy and Abonyi [<a id="x10-111003"></a><a href="bibliography.html#cite.0@leitold:2019:nocad">2</a>, <a id="x10-111004"></a><a href="bibliography.html#cite.0@leitold:2018:sensors">20</a>], and their application
+to heat exchanger networks from [<a id="x10-111005"></a><a href="bibliography.html#cite.0@leitold:2018:cet">21</a>, <a id="x10-111006"></a><a href="bibliography.html#cite.0@leitold:2019:energies">22</a>]. Greedy set cover is analyzed by Chvátal
+[<a id="x10-111007"></a><a href="bibliography.html#cite.0@chvatal:1979">64</a>], simulated annealing introduced by Kirkpatrick, Gelatt and Vecchi [<a id="x10-111008"></a><a href="bibliography.html#cite.0@kirkpatrick:1983">66</a>],
+medoid clustering described by Kaufman and Rousseeuw [<a id="x10-111009"></a><a href="bibliography.html#cite.0@kaufman:1990">65</a>], and geodesic fuzzy
+<!-- l. 158 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>c</mi></math>-medoid
+clustering by Király, Vathy-Fogarassy and Abonyi [<a id="x10-111010"></a><a href="bibliography.html#cite.0@kiraly:2016:gdfcm">68</a>]. Summers, Cortesi
+and Lygeros [<a id="x10-111011"></a><a href="bibliography.html#cite.0@summers:2016">70</a>] and Pasqualetti, Zampieri and Bullo [<a id="x10-111012"></a><a href="bibliography.html#cite.0@pasqualetti:2014">16</a>] study input
+placement from the energy point of view, a complementary, numerical
+criterion.
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch8.html"></a> </p>
+<nav class='pager'><a class='prev' href='07-measures-for-system-characterization.html'><small>Previous</small>Measures for system characterization</a><a class='next' href='09-applications.html'><small>Next</small>Applications</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x10-990008.1'>8.1 Problem and idea</a></li><li><a href='#x10-1000008.2'>8.2 Theory</a></li><li><a href='#x10-1050008.3'>8.3 Using it in nocad</a></li><li><a href='#x10-1060008.4'>8.4 Examples</a></li><li><a href='#x10-1110008.5'>8.5 Further reading</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Dániel Leitold, Ágnes Vathy-Fogarassy, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../nocad-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/nocad' target="_blank" rel="noopener">nocad</a> (MIT) · <code>pip install nocad</code></footer>
+</body>
+</html>

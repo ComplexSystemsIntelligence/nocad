@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>nocad.datasets &#8212; nocad</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=a02677d6" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../_static/documentation_options.js?v=292eb321"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/nocad/datasets';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/new-tab.js?v=4c3773f5"></script>
+    <link rel="icon" href="../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0.1" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">nocad</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../interoperability.html">
+    Interoperability
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../migration.html">
+    Migration from the MATLAB toolbox
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/nocad" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../interoperability.html">
+    Interoperability
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../migration.html">
+    Migration from the MATLAB toolbox
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/nocad" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">nocad.datasets</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for nocad.datasets</h1><div class="highlight"><pre>
+<span></span><span class="c1"># SPDX-License-Identifier: MIT</span>
+<span class="c1"># Copyright (c) 2026 János Abonyi, Dániel Leitold, Ágnes Vathy-Fogarassy</span>
+<span class="sa">r</span><span class="sd">"""Benchmark networks and generators of networks of state variables.</span>
+
+<span class="sd">Bundled networks (from the MATLAB NOCAD toolbox and the study of Leitold,</span>
+<span class="sd">Vathy-Fogarassy and Abonyi 2017):</span>
+
+<span class="sd">* **Set I** -- networks used in controllability studies whose dynamics can be</span>
+<span class="sd">  interpreted (neural, regulatory, power-grid networks): ``celegans``, ``ecoli``,</span>
+<span class="sd">  ``mac71``, ``mac95``, ``s208``, ``s420``, ``s838``, ``yeast``;</span>
+<span class="sd">* **Set II** (small members only) -- networks without system dynamics: ``dolphins``,</span>
+<span class="sd">  ``freeman2``, ``grass``, ``ythan``;</span>
+<span class="sd">* **Set III** -- zero patterns of the state-transition matrices of real dynamical</span>
+<span class="sd">  systems from the model-reduction benchmark collection of Chahlaoui and Van Dooren:</span>
+<span class="sd">  ``beam``, ``build``, ``cdplayer``, ``eady``, ``fom``, ``heatcont``, ``heatdisc``, ``iss``,</span>
+<span class="sd">  ``mna_1`` ... ``mna_5``, ``orrsom``, ``pde``, ``peec``, ``random``, ``tline``;</span>
+<span class="sd">* ``celegans131`` -- the 131 frontal neurons of *C. elegans* with positions and labels</span>
+<span class="sd">  (Kaiser and Hilgetag 2006), used in the NOCAD software paper.</span>
+
+<span class="sd">For sets I and II the stored matrix is the adjacency matrix of the network; for set III</span>
+<span class="sd">it is the state-transition matrix :math:`\mathbf{A}`, so the network is its transpose</span>
+<span class="sd">(``Bunch.adj``), in line with the convention of the package.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">importlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">resources</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scipy.sparse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">._graph</span><span class="w"> </span><span class="kn">import</span> <span class="n">as_adjacency</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bunch</span><span class="p">,</span> <span class="n">check_random_state</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"NETWORKS"</span><span class="p">,</span>
+    <span class="s2">"list_networks"</span><span class="p">,</span>
+    <span class="s2">"load_network"</span><span class="p">,</span>
+    <span class="s2">"load_nocad_example"</span><span class="p">,</span>
+    <span class="s2">"load_four_node_example"</span><span class="p">,</span>
+    <span class="s2">"make_random_network"</span><span class="p">,</span>
+    <span class="s2">"make_water_tanks"</span><span class="p">,</span>
+    <span class="s2">"make_heat_exchanger_network"</span><span class="p">,</span>
+    <span class="s2">"make_hen_case_study"</span><span class="p">,</span>
+    <span class="s2">"make_cycle_example"</span><span class="p">,</span>
+    <span class="s2">"make_competing_cycles"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="n">_SET</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"I"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"celegans"</span><span class="p">,</span> <span class="s2">"ecoli"</span><span class="p">,</span> <span class="s2">"mac71"</span><span class="p">,</span> <span class="s2">"mac95"</span><span class="p">,</span> <span class="s2">"s208"</span><span class="p">,</span> <span class="s2">"s420"</span><span class="p">,</span> <span class="s2">"s838"</span><span class="p">,</span> <span class="s2">"yeast"</span><span class="p">],</span>
+    <span class="s2">"II"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"dolphins"</span><span class="p">,</span> <span class="s2">"freeman2"</span><span class="p">,</span> <span class="s2">"grass"</span><span class="p">,</span> <span class="s2">"ythan"</span><span class="p">],</span>
+    <span class="s2">"III"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s2">"beam"</span><span class="p">,</span>
+        <span class="s2">"build"</span><span class="p">,</span>
+        <span class="s2">"cdplayer"</span><span class="p">,</span>
+        <span class="s2">"eady"</span><span class="p">,</span>
+        <span class="s2">"fom"</span><span class="p">,</span>
+        <span class="s2">"heatcont"</span><span class="p">,</span>
+        <span class="s2">"heatdisc"</span><span class="p">,</span>
+        <span class="s2">"iss"</span><span class="p">,</span>
+        <span class="s2">"mna_1"</span><span class="p">,</span>
+        <span class="s2">"mna_2"</span><span class="p">,</span>
+        <span class="s2">"mna_3"</span><span class="p">,</span>
+        <span class="s2">"mna_4"</span><span class="p">,</span>
+        <span class="s2">"mna_5"</span><span class="p">,</span>
+        <span class="s2">"orrsom"</span><span class="p">,</span>
+        <span class="s2">"pde"</span><span class="p">,</span>
+        <span class="s2">"peec"</span><span class="p">,</span>
+        <span class="s2">"random"</span><span class="p">,</span>
+        <span class="s2">"tline"</span><span class="p">,</span>
+    <span class="p">],</span>
+    <span class="s2">"celegans131"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"celegans131"</span><span class="p">],</span>
+<span class="p">}</span>
+
+<span class="n">_DESCR</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"celegans"</span><span class="p">:</span> <span class="s2">"C. elegans neural network (Watts and Strogatz 1998)."</span><span class="p">,</span>
+    <span class="s2">"ecoli"</span><span class="p">:</span> <span class="s2">"Transcriptional regulation network of E. coli (Shen-Orr et al. 2002)."</span><span class="p">,</span>
+    <span class="s2">"mac71"</span><span class="p">:</span> <span class="s2">"Macaque monkey visual cortex, 71 areas (Young 1993)."</span><span class="p">,</span>
+    <span class="s2">"mac95"</span><span class="p">:</span> <span class="s2">"Macaque monkey visual cortex, 94 areas (Kaiser and Hilgetag 2006)."</span><span class="p">,</span>
+    <span class="s2">"s208"</span><span class="p">:</span> <span class="s2">"Electronic circuit s208 of the ISCAS'89 benchmark (Milo et al. 2004)."</span><span class="p">,</span>
+    <span class="s2">"s420"</span><span class="p">:</span> <span class="s2">"Electronic circuit s420 of the ISCAS'89 benchmark (Milo et al. 2004)."</span><span class="p">,</span>
+    <span class="s2">"s838"</span><span class="p">:</span> <span class="s2">"Electronic circuit s838 of the ISCAS'89 benchmark (Milo et al. 2004)."</span><span class="p">,</span>
+    <span class="s2">"yeast"</span><span class="p">:</span> <span class="s2">"Transcriptional/protein interaction network of yeast (Milo et al. 2002)."</span><span class="p">,</span>
+    <span class="s2">"dolphins"</span><span class="p">:</span> <span class="s2">"Social network of bottlenose dolphins (Lusseau et al. 2003)."</span><span class="p">,</span>
+    <span class="s2">"freeman2"</span><span class="p">:</span> <span class="s2">"Intra-organization network of EIES researchers (Freeman and Freeman 1979)."</span><span class="p">,</span>
+    <span class="s2">"grass"</span><span class="p">:</span> <span class="s2">"Food web of a grassland (Dunne et al. 2002)."</span><span class="p">,</span>
+    <span class="s2">"ythan"</span><span class="p">:</span> <span class="s2">"Food web of the Ythan estuary (Dunne et al. 2002)."</span><span class="p">,</span>
+    <span class="s2">"beam"</span><span class="p">:</span> <span class="s2">"Clamped beam model (Chahlaoui and Van Dooren 2002)."</span><span class="p">,</span>
+    <span class="s2">"build"</span><span class="p">:</span> <span class="s2">"Motion problem of a building (Chahlaoui and Van Dooren 2002)."</span><span class="p">,</span>
+    <span class="s2">"cdplayer"</span><span class="p">:</span> <span class="s2">"Classical CD player model (Chahlaoui and Van Dooren 2002)."</span><span class="p">,</span>
+    <span class="s2">"eady"</span><span class="p">:</span> <span class="s2">"Model of an atmospheric storm track (Chahlaoui and Van Dooren 2002)."</span><span class="p">,</span>
+    <span class="s2">"fom"</span><span class="p">:</span> <span class="s2">"Example of Penzl (2006)."</span><span class="p">,</span>
+    <span class="s2">"heatcont"</span><span class="p">:</span> <span class="s2">"Heat equation in a thin rod, continuous time (Chahlaoui and Van Dooren 2002)."</span><span class="p">,</span>
+    <span class="s2">"heatdisc"</span><span class="p">:</span> <span class="s2">"Heat equation in a thin rod, discretized (Chahlaoui and Van Dooren 2002)."</span><span class="p">,</span>
+    <span class="s2">"iss"</span><span class="p">:</span> <span class="s2">"Component 1r of the International Space Station (Chahlaoui and Van Dooren 2002)."</span><span class="p">,</span>
+    <span class="s2">"mna_1"</span><span class="p">:</span> <span class="s2">"Modified nodal analysis model 1 (Chahlaoui and Van Dooren 2002)."</span><span class="p">,</span>
+    <span class="s2">"mna_2"</span><span class="p">:</span> <span class="s2">"Modified nodal analysis model 2 (Chahlaoui and Van Dooren 2002)."</span><span class="p">,</span>
+    <span class="s2">"mna_3"</span><span class="p">:</span> <span class="s2">"Modified nodal analysis model 3 (Chahlaoui and Van Dooren 2002)."</span><span class="p">,</span>
+    <span class="s2">"mna_4"</span><span class="p">:</span> <span class="s2">"Modified nodal analysis model 4 (Chahlaoui and Van Dooren 2002)."</span><span class="p">,</span>
+    <span class="s2">"mna_5"</span><span class="p">:</span> <span class="s2">"Modified nodal analysis model 5 (Chahlaoui and Van Dooren 2002)."</span><span class="p">,</span>
+    <span class="s2">"orrsom"</span><span class="p">:</span> <span class="s2">"Orr-Sommerfeld operator for Couette flow (Chahlaoui and Van Dooren 2002)."</span><span class="p">,</span>
+    <span class="s2">"pde"</span><span class="p">:</span> <span class="s2">"Discretized partial differential equation (Chahlaoui and Van Dooren 2002)."</span><span class="p">,</span>
+    <span class="s2">"peec"</span><span class="p">:</span> <span class="s2">"Partial element equivalent circuit model (Chahlaoui and Van Dooren 2002)."</span><span class="p">,</span>
+    <span class="s2">"random"</span><span class="p">:</span> <span class="s2">"Random example of the benchmark collection (Chahlaoui and Van Dooren 2002)."</span><span class="p">,</span>
+    <span class="s2">"tline"</span><span class="p">:</span> <span class="s2">"Transmission line model (Chahlaoui and Van Dooren 2002)."</span><span class="p">,</span>
+    <span class="s2">"celegans131"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"Frontal neural network of C. elegans, 131 neurons with 2-D positions (Kaiser and Hilgetag 2006)."</span>
+    <span class="p">),</span>
+<span class="p">}</span>
+
+<span class="n">NETWORKS</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">group</span> <span class="k">for</span> <span class="n">group</span><span class="p">,</span> <span class="n">names</span> <span class="ow">in</span> <span class="n">_SET</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">}</span>
+<span class="n">_CACHE</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="p">{}</span>
+
+
+<div class="viewcode-block" id="list_networks">
+<a class="viewcode-back" href="../../api/generated/nocad.datasets.list_networks.html#nocad.datasets.list_networks">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">list_networks</span><span class="p">(</span><span class="n">group</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Names of the bundled networks, optionally of one group (``"I"``, ``"II"``, ``"III"``).</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; list_networks("I")[:3]</span>
+<span class="sd">    ['celegans', 'ecoli', 'mac71']</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">group</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">NETWORKS</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">_SET</span><span class="p">[</span><span class="n">group</span><span class="p">])</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_archive</span><span class="p">():</span>
+    <span class="k">if</span> <span class="s2">"npz"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_CACHE</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">resources</span><span class="o">.</span><span class="n">files</span><span class="p">(</span><span class="s2">"nocad.data"</span><span class="p">)</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">"networks.npz"</span><span class="p">)</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">fh</span><span class="p">,</span> <span class="n">allow_pickle</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+            <span class="n">_CACHE</span><span class="p">[</span><span class="s2">"npz"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">data</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">files</span><span class="p">}</span>
+    <span class="k">return</span> <span class="n">_CACHE</span><span class="p">[</span><span class="s2">"npz"</span><span class="p">]</span>
+
+
+<div class="viewcode-block" id="load_network">
+<a class="viewcode-back" href="../../api/generated/nocad.datasets.load_network.html#nocad.datasets.load_network">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_network</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Bunch</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Load a bundled network.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    data : Bunch with ``adj`` (boolean CSR adjacency matrix of the state variables),</span>
+<span class="sd">        ``name``, ``group``, ``n_states``, ``n_edges``, ``DESCR`` and, for ``celegans131``,</span>
+<span class="sd">        ``positions`` (131, 2) and ``labels``.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; net = load_network("celegans131")</span>
+<span class="sd">    &gt;&gt;&gt; net.adj.shape, net.n_edges</span>
+<span class="sd">    ((131, 131), 764)</span>
+<span class="sd">    """</span>
+    <span class="n">key</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">NETWORKS</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown network </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">; available: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">NETWORKS</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">_archive</span><span class="p">()</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">__n"</span><span class="p">])</span>
+    <span class="n">M</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">(</span>
+        <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">__row"</span><span class="p">]</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">),</span> <span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">__row"</span><span class="p">],</span> <span class="n">d</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">__col"</span><span class="p">])),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">group</span> <span class="o">=</span> <span class="n">NETWORKS</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+    <span class="n">adj</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">csr_array</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">T</span><span class="p">)</span> <span class="k">if</span> <span class="n">group</span> <span class="o">==</span> <span class="s2">"III"</span> <span class="k">else</span> <span class="n">M</span>
+    <span class="n">adj</span> <span class="o">=</span> <span class="n">as_adjacency</span><span class="p">(</span><span class="n">adj</span><span class="p">)</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">Bunch</span><span class="p">(</span><span class="n">adj</span><span class="o">=</span><span class="n">adj</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">key</span><span class="p">,</span> <span class="n">group</span><span class="o">=</span><span class="n">group</span><span class="p">,</span> <span class="n">n_states</span><span class="o">=</span><span class="n">n</span><span class="p">,</span> <span class="n">n_edges</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">adj</span><span class="o">.</span><span class="n">nnz</span><span class="p">),</span> <span class="n">DESCR</span><span class="o">=</span><span class="n">_DESCR</span><span class="p">[</span><span class="n">key</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">key</span> <span class="o">==</span> <span class="s2">"celegans131"</span><span class="p">:</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">positions</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s2">"celegans131__positions"</span><span class="p">]</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">d</span><span class="p">[</span><span class="s2">"celegans131__labels"</span><span class="p">]]</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<div class="viewcode-block" id="load_nocad_example">
+<a class="viewcode-back" href="../../api/generated/nocad.datasets.load_nocad_example.html#nocad.datasets.load_nocad_example">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_nocad_example</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Bunch</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""The nine-state example network of the NOCAD manual (``toolboxExample.m``).</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; load_nocad_example().adj.nnz</span>
+<span class="sd">    15</span>
+<span class="sd">    """</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+        <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+        <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+        <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+        <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+        <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+        <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+        <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+        <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+    <span class="p">]</span>
+    <span class="n">adj</span> <span class="o">=</span> <span class="n">as_adjacency</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Bunch</span><span class="p">(</span>
+        <span class="n">adj</span><span class="o">=</span><span class="n">adj</span><span class="p">,</span>
+        <span class="n">n_states</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span>
+        <span class="n">labels</span><span class="o">=</span><span class="p">[</span><span class="sa">f</span><span class="s2">"x</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">)],</span>
+        <span class="n">DESCR</span><span class="o">=</span><span class="s2">"Example network of the MATLAB NOCAD manual: 9 state variables, 15 edges."</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="load_four_node_example">
+<a class="viewcode-back" href="../../api/generated/nocad.datasets.load_four_node_example.html#nocad.datasets.load_four_node_example">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_four_node_example</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Bunch</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Four-node example of the NOCAD manual (a 3-cycle with a tail): ``x1-&gt;x2-&gt;x3-&gt;x1``, ``x3-&gt;x4``."""</span>
+    <span class="n">adj</span> <span class="o">=</span> <span class="n">as_adjacency</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span>
+    <span class="k">return</span> <span class="n">Bunch</span><span class="p">(</span>
+        <span class="n">adj</span><span class="o">=</span><span class="n">adj</span><span class="p">,</span> <span class="n">n_states</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="p">[</span><span class="s2">"x1"</span><span class="p">,</span> <span class="s2">"x2"</span><span class="p">,</span> <span class="s2">"x3"</span><span class="p">,</span> <span class="s2">"x4"</span><span class="p">],</span> <span class="n">DESCR</span><span class="o">=</span><span class="s2">"Four-node example of the NOCAD manual."</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="make_random_network">
+<a class="viewcode-back" href="../../api/generated/nocad.datasets.make_random_network.html#nocad.datasets.make_random_network">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">make_random_network</span><span class="p">(</span>
+    <span class="n">n_states</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span>
+    <span class="n">mean_degree</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.0</span><span class="p">,</span>
+    <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"erdos_renyi"</span><span class="p">,</span>
+    <span class="n">exponent</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.5</span><span class="p">,</span>
+    <span class="n">self_loops</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+    <span class="n">random_state</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Bunch</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Random directed network.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    n_states : int</span>
+<span class="sd">    mean_degree : float</span>
+<span class="sd">        Expected number of outgoing (and incoming) edges per node.</span>
+<span class="sd">    kind : {"erdos_renyi", "scale_free"}</span>
+<span class="sd">        Erdős--Rényi graph, or a static-model scale-free graph with in- and out-degree</span>
+<span class="sd">        exponent ``exponent`` (Goh et al. 2001 weights :math:`w_i\propto i^{-1/(\gamma-1)}`).</span>
+<span class="sd">    self_loops : float</span>
+<span class="sd">        Probability of a self-loop on every node.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; make_random_network(20, 2.0, random_state=0).adj.shape</span>
+<span class="sd">    (20, 20)</span>
+<span class="sd">    """</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">check_random_state</span><span class="p">(</span><span class="n">random_state</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">n_states</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">mean_degree</span> <span class="o">*</span> <span class="n">n</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"erdos_renyi"</span><span class="p">:</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">mean_degree</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+        <span class="n">M</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span> <span class="o">&lt;</span> <span class="n">p</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">fill_diagonal</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"scale_free"</span><span class="p">:</span>
+        <span class="n">alpha</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="n">exponent</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="o">-</span><span class="n">alpha</span><span class="p">)</span>
+        <span class="n">w_out</span><span class="p">,</span> <span class="n">w_in</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span><span class="n">w</span><span class="p">),</span> <span class="n">rng</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
+        <span class="n">w_out</span> <span class="o">/=</span> <span class="n">w_out</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+        <span class="n">w_in</span> <span class="o">/=</span> <span class="n">w_in</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+        <span class="n">M</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+        <span class="n">tries</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">while</span> <span class="n">M</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">m</span> <span class="ow">and</span> <span class="n">tries</span> <span class="o">&lt;</span> <span class="mi">50</span> <span class="o">*</span> <span class="n">m</span><span class="p">:</span>
+            <span class="n">i</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="n">w_out</span><span class="p">)</span>
+            <span class="n">j</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="n">w_in</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">i</span> <span class="o">!=</span> <span class="n">j</span><span class="p">:</span>
+                <span class="n">M</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="n">tries</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"kind must be 'erdos_renyi' or 'scale_free'"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">self_loops</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">M</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">diag_indices</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">self_loops</span>
+    <span class="k">return</span> <span class="n">Bunch</span><span class="p">(</span><span class="n">adj</span><span class="o">=</span><span class="n">as_adjacency</span><span class="p">(</span><span class="n">M</span><span class="p">),</span> <span class="n">n_states</span><span class="o">=</span><span class="n">n</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="n">kind</span><span class="p">,</span> <span class="n">DESCR</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Random </span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s2"> network"</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="make_water_tanks">
+<a class="viewcode-back" href="../../api/generated/nocad.datasets.make_water_tanks.html#nocad.datasets.make_water_tanks">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">make_water_tanks</span><span class="p">(</span><span class="n">n_tanks</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span> <span class="n">topology</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"branch"</span><span class="p">,</span> <span class="n">connection</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"physical"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Bunch</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Networks of water tanks with different connection types.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    n_tanks : int, default=3</span>
+<span class="sd">    topology : {"branch", "cascade"}</span>
+<span class="sd">        ``"branch"``: tank 1 feeds all the others (the example of Leitold et al. 2017);</span>
+<span class="sd">        ``"cascade"``: tank :math:`i` feeds tank :math:`i+1`.</span>
+<span class="sd">    connection : {"physical", "free_outflow", "connected"}</span>
+<span class="sd">        ``"physical"``: one edge per pipe (type a); ``"free_outflow"``: the outflow of every</span>
+<span class="sd">        tank depends on its own level, so every state has a self-loop (type d);</span>
+<span class="sd">        ``"connected"``: connected vessels, the flow depends on the level difference,</span>
+<span class="sd">        so every pipe gives a symmetric pair of edges and every tank a self-loop (type g).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    data : Bunch with ``adj``, ``labels`` (``h1``, ``h2``, ...) and ``pipes`` (edge list).</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; make_water_tanks(3, "branch", "physical").adj.toarray().astype(int)</span>
+<span class="sd">    array([[0, 1, 1],</span>
+<span class="sd">           [0, 0, 0],</span>
+<span class="sd">           [0, 0, 0]])</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">topology</span> <span class="o">==</span> <span class="s2">"branch"</span><span class="p">:</span>
+        <span class="n">pipes</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n_tanks</span><span class="p">)]</span>
+    <span class="k">elif</span> <span class="n">topology</span> <span class="o">==</span> <span class="s2">"cascade"</span><span class="p">:</span>
+        <span class="n">pipes</span> <span class="o">=</span> <span class="p">[(</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_tanks</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"topology must be 'branch' or 'cascade'"</span><span class="p">)</span>
+    <span class="n">M</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n_tanks</span><span class="p">,</span> <span class="n">n_tanks</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">pipes</span><span class="p">:</span>
+        <span class="n">M</span><span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">if</span> <span class="n">connection</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"free_outflow"</span><span class="p">,</span> <span class="s2">"connected"</span><span class="p">):</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">fill_diagonal</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">connection</span> <span class="o">==</span> <span class="s2">"connected"</span><span class="p">:</span>
+        <span class="n">M</span> <span class="o">=</span> <span class="n">M</span> <span class="o">|</span> <span class="n">M</span><span class="o">.</span><span class="n">T</span>
+    <span class="k">elif</span> <span class="n">connection</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"physical"</span><span class="p">,</span> <span class="s2">"free_outflow"</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"connection must be 'physical', 'free_outflow' or 'connected'"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Bunch</span><span class="p">(</span>
+        <span class="n">adj</span><span class="o">=</span><span class="n">as_adjacency</span><span class="p">(</span><span class="n">M</span><span class="p">),</span>
+        <span class="n">labels</span><span class="o">=</span><span class="p">[</span><span class="sa">f</span><span class="s2">"h</span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_tanks</span><span class="p">)],</span>
+        <span class="n">pipes</span><span class="o">=</span><span class="n">pipes</span><span class="p">,</span>
+        <span class="n">topology</span><span class="o">=</span><span class="n">topology</span><span class="p">,</span>
+        <span class="n">connection</span><span class="o">=</span><span class="n">connection</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="make_heat_exchanger_network">
+<a class="viewcode-back" href="../../api/generated/nocad.datasets.make_heat_exchanger_network.html#nocad.datasets.make_heat_exchanger_network">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">make_heat_exchanger_network</span><span class="p">(</span><span class="n">hot_streams</span><span class="p">,</span> <span class="n">cold_streams</span><span class="p">,</span> <span class="n">coolers</span><span class="o">=</span><span class="p">(),</span> <span class="n">heaters</span><span class="o">=</span><span class="p">(),</span> <span class="n">names</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Bunch</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Network of the state variables of a heat exchanger network (HEN).</span>
+
+<span class="sd">    Every heat exchanger cell is a lumped unit with two state variables, the hot and the</span>
+<span class="sd">    cold outlet temperatures,</span>
+
+<span class="sd">    .. math::</span>
+<span class="sd">        \dot T_{ho}=\frac{v_h}{V_h}(T_{hi}-T_{ho})+\frac{UA}{c_{ph}\rho_hV_h}(T_{co}-T_{ho}),\qquad</span>
+<span class="sd">        \dot T_{co}=\frac{v_c}{V_c}(T_{ci}-T_{co})+\frac{UA}{c_{pc}\rho_cV_c}(T_{ho}-T_{co}),</span>
+
+<span class="sd">    so both states have a self-loop and influence each other (connection type g). A</span>
+<span class="sd">    utility cooler (heater) has one state, the outlet temperature of its process stream.</span>
+<span class="sd">    Along every stream the outlet temperature of a unit is the inlet temperature of the</span>
+<span class="sd">    next unit on that stream: an edge from the upstream state to the downstream state</span>
+<span class="sd">    of the same side.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    hot_streams, cold_streams : list of list of str</span>
+<span class="sd">        For every stream the units it passes, in flow order. A unit name used in a hot</span>
+<span class="sd">        and a cold stream is a heat exchanger cell; a name used only in a hot stream must</span>
+<span class="sd">        be listed in ``coolers`` and only in a cold stream in ``heaters``.</span>
+<span class="sd">    coolers, heaters : iterable of str</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    data : Bunch with ``adj``, ``labels`` (e.g. ``"E1.h"``, ``"E1.c"``, ``"C1"``), ``units``,</span>
+<span class="sd">        ``side`` (``"hot"``/``"cold"`` per state) and ``n_exchangers``.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; hen = make_heat_exchanger_network([["E1", "C1"]], [["E1"]], coolers=["C1"])</span>
+<span class="sd">    &gt;&gt;&gt; hen.labels, int(hen.adj.nnz)</span>
+<span class="sd">    (['E1.h', 'E1.c', 'C1'], 6)</span>
+<span class="sd">    """</span>
+    <span class="n">coolers</span><span class="p">,</span> <span class="n">heaters</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">coolers</span><span class="p">),</span> <span class="nb">set</span><span class="p">(</span><span class="n">heaters</span><span class="p">)</span>
+    <span class="n">hot_units</span> <span class="o">=</span> <span class="p">[</span><span class="n">u</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">hot_streams</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">s</span><span class="p">]</span>
+    <span class="n">cold_units</span> <span class="o">=</span> <span class="p">[</span><span class="n">u</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">cold_streams</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">s</span><span class="p">]</span>
+    <span class="n">exchangers</span> <span class="o">=</span> <span class="p">[</span><span class="n">u</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">hot_units</span><span class="p">)</span> <span class="k">if</span> <span class="n">u</span> <span class="ow">in</span> <span class="nb">set</span><span class="p">(</span><span class="n">cold_units</span><span class="p">)]</span>
+    <span class="n">labels</span><span class="p">,</span> <span class="n">side</span><span class="p">,</span> <span class="n">index</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">exchangers</span><span class="p">:</span>
+        <span class="n">index</span><span class="p">[(</span><span class="n">u</span><span class="p">,</span> <span class="s2">"hot"</span><span class="p">)]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">labels</span><span class="p">)</span>
+        <span class="n">labels</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">u</span><span class="si">}</span><span class="s2">.h"</span><span class="p">)</span>
+        <span class="n">side</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"hot"</span><span class="p">)</span>
+        <span class="n">index</span><span class="p">[(</span><span class="n">u</span><span class="p">,</span> <span class="s2">"cold"</span><span class="p">)]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">labels</span><span class="p">)</span>
+        <span class="n">labels</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">u</span><span class="si">}</span><span class="s2">.c"</span><span class="p">)</span>
+        <span class="n">side</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"cold"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">hot_units</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">u</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">exchangers</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">u</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">coolers</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unit </span><span class="si">{</span><span class="n">u</span><span class="si">!r}</span><span class="s2"> is only on hot streams but is not a cooler"</span><span class="p">)</span>
+            <span class="n">index</span><span class="p">[(</span><span class="n">u</span><span class="p">,</span> <span class="s2">"hot"</span><span class="p">)]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">labels</span><span class="p">)</span>
+            <span class="n">labels</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+            <span class="n">side</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"hot"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">cold_units</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">u</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">exchangers</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">u</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">heaters</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unit </span><span class="si">{</span><span class="n">u</span><span class="si">!r}</span><span class="s2"> is only on cold streams but is not a heater"</span><span class="p">)</span>
+            <span class="n">index</span><span class="p">[(</span><span class="n">u</span><span class="p">,</span> <span class="s2">"cold"</span><span class="p">)]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">labels</span><span class="p">)</span>
+            <span class="n">labels</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+            <span class="n">side</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"cold"</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">labels</span><span class="p">)</span>
+    <span class="n">M</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">fill_diagonal</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">exchangers</span><span class="p">:</span>
+        <span class="n">h</span><span class="p">,</span> <span class="n">c</span> <span class="o">=</span> <span class="n">index</span><span class="p">[(</span><span class="n">u</span><span class="p">,</span> <span class="s2">"hot"</span><span class="p">)],</span> <span class="n">index</span><span class="p">[(</span><span class="n">u</span><span class="p">,</span> <span class="s2">"cold"</span><span class="p">)]</span>
+        <span class="n">M</span><span class="p">[</span><span class="n">h</span><span class="p">,</span> <span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="n">M</span><span class="p">[</span><span class="n">c</span><span class="p">,</span> <span class="n">h</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">for</span> <span class="n">streams</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">((</span><span class="n">hot_streams</span><span class="p">,</span> <span class="s2">"hot"</span><span class="p">),</span> <span class="p">(</span><span class="n">cold_streams</span><span class="p">,</span> <span class="s2">"cold"</span><span class="p">)):</span>
+        <span class="k">for</span> <span class="n">stream</span> <span class="ow">in</span> <span class="n">streams</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">stream</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">stream</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+                <span class="n">M</span><span class="p">[</span><span class="n">index</span><span class="p">[(</span><span class="n">a</span><span class="p">,</span> <span class="n">s</span><span class="p">)],</span> <span class="n">index</span><span class="p">[(</span><span class="n">b</span><span class="p">,</span> <span class="n">s</span><span class="p">)]]</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">units</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">hot_units</span> <span class="o">+</span> <span class="n">cold_units</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">Bunch</span><span class="p">(</span>
+        <span class="n">adj</span><span class="o">=</span><span class="n">as_adjacency</span><span class="p">(</span><span class="n">M</span><span class="p">),</span>
+        <span class="n">labels</span><span class="o">=</span><span class="n">labels</span><span class="p">,</span>
+        <span class="n">side</span><span class="o">=</span><span class="n">side</span><span class="p">,</span>
+        <span class="n">units</span><span class="o">=</span><span class="n">units</span><span class="p">,</span>
+        <span class="n">n_exchangers</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">exchangers</span><span class="p">),</span>
+        <span class="n">hot_streams</span><span class="o">=</span><span class="n">hot_streams</span><span class="p">,</span>
+        <span class="n">cold_streams</span><span class="o">=</span><span class="n">cold_streams</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="make_hen_case_study">
+<a class="viewcode-back" href="../../api/generated/nocad.datasets.make_hen_case_study.html#nocad.datasets.make_hen_case_study">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">make_hen_case_study</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Bunch</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""A heat exchanger network with 6 hot and 2 cold streams, 10 exchanger cells and 2 coolers.</span>
+
+<span class="sd">    The composition (22 state variables, 56 edges) equals that of the case study of</span>
+<span class="sd">    Leitold, Vathy-Fogarassy and Abonyi (Sensors, 2018); the match structure is a</span>
+<span class="sd">    plausible design written for this package, not the published one.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; hen = make_hen_case_study()</span>
+<span class="sd">    &gt;&gt;&gt; hen.adj.shape, int(hen.adj.nnz)</span>
+<span class="sd">    ((22, 22), 56)</span>
+<span class="sd">    """</span>
+    <span class="n">hot</span> <span class="o">=</span> <span class="p">[[</span><span class="s2">"E1"</span><span class="p">,</span> <span class="s2">"E2"</span><span class="p">],</span> <span class="p">[</span><span class="s2">"E3"</span><span class="p">,</span> <span class="s2">"C1"</span><span class="p">],</span> <span class="p">[</span><span class="s2">"E4"</span><span class="p">,</span> <span class="s2">"E5"</span><span class="p">],</span> <span class="p">[</span><span class="s2">"E6"</span><span class="p">,</span> <span class="s2">"E7"</span><span class="p">,</span> <span class="s2">"C2"</span><span class="p">],</span> <span class="p">[</span><span class="s2">"E8"</span><span class="p">],</span> <span class="p">[</span><span class="s2">"E9"</span><span class="p">,</span> <span class="s2">"E10"</span><span class="p">]]</span>
+    <span class="n">cold</span> <span class="o">=</span> <span class="p">[[</span><span class="s2">"E10"</span><span class="p">,</span> <span class="s2">"E8"</span><span class="p">,</span> <span class="s2">"E5"</span><span class="p">,</span> <span class="s2">"E2"</span><span class="p">,</span> <span class="s2">"E1"</span><span class="p">],</span> <span class="p">[</span><span class="s2">"E9"</span><span class="p">,</span> <span class="s2">"E7"</span><span class="p">,</span> <span class="s2">"E6"</span><span class="p">,</span> <span class="s2">"E4"</span><span class="p">,</span> <span class="s2">"E3"</span><span class="p">]]</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">make_heat_exchanger_network</span><span class="p">(</span><span class="n">hot</span><span class="p">,</span> <span class="n">cold</span><span class="p">,</span> <span class="n">coolers</span><span class="o">=</span><span class="p">[</span><span class="s2">"C1"</span><span class="p">,</span> <span class="s2">"C2"</span><span class="p">])</span>
+    <span class="n">out</span><span class="o">.</span><span class="n">DESCR</span> <span class="o">=</span> <span class="s2">"Synthetic HEN: 6 hot and 2 cold streams, 10 exchanger cells, 2 utility coolers."</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<div class="viewcode-block" id="make_cycle_example">
+<a class="viewcode-back" href="../../api/generated/nocad.datasets.make_cycle_example.html#nocad.datasets.make_cycle_example">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">make_cycle_example</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Bunch</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Two-node cycle :math:`x_1\leftrightarrow x_2` feeding a chain: the path-finding example.</span>
+
+<span class="sd">    The signal sharing method needs two driver nodes, path finding only one</span>
+<span class="sd">    (Figure S1 of Leitold et al. 2017).</span>
+<span class="sd">    """</span>
+    <span class="n">adj</span> <span class="o">=</span> <span class="n">as_adjacency</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span>
+    <span class="k">return</span> <span class="n">Bunch</span><span class="p">(</span><span class="n">adj</span><span class="o">=</span><span class="n">adj</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="p">[</span><span class="s2">"x1"</span><span class="p">,</span> <span class="s2">"x2"</span><span class="p">,</span> <span class="s2">"x3"</span><span class="p">,</span> <span class="s2">"x4"</span><span class="p">],</span> <span class="n">n_states</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="make_competing_cycles">
+<a class="viewcode-back" href="../../api/generated/nocad.datasets.make_competing_cycles.html#nocad.datasets.make_competing_cycles">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">make_competing_cycles</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Bunch</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Two source cycles competing for the same unmatched node.</span>
+
+<span class="sd">    Cycle :math:`\{x_1,x_2\}` points to :math:`x_5` and :math:`x_6`, cycle</span>
+<span class="sd">    :math:`\{x_3,x_4\}` only to :math:`x_5`. Greedy path finding may open both cycles</span>
+<span class="sd">    towards :math:`x_5`; the exact minimum uses two dedicated inputs.</span>
+<span class="sd">    """</span>
+    <span class="n">M</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">i</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">)]:</span>
+        <span class="n">M</span><span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">return</span> <span class="n">Bunch</span><span class="p">(</span><span class="n">adj</span><span class="o">=</span><span class="n">as_adjacency</span><span class="p">(</span><span class="n">M</span><span class="p">),</span> <span class="n">labels</span><span class="o">=</span><span class="p">[</span><span class="sa">f</span><span class="s2">"x</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">)],</span> <span class="n">n_states</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, János Abonyi, Dániel Leitold, Ágnes Vathy-Fogarassy.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

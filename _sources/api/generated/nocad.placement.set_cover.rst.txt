@@ -1,0 +1,12 @@
+﻿nocad.placement.set\_cover
+==========================
+
+.. currentmodule:: nocad.placement
+
+.. autofunction:: set_cover
+
+.. include:: nocad.placement.set_cover.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>
