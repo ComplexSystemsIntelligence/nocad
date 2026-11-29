@@ -4,6 +4,7 @@
 
 [![tests](https://github.com/ComplexSystemsIntelligence/nocad/actions/workflows/ci.yml/badge.svg)](https://github.com/ComplexSystemsIntelligence/nocad/actions/workflows/ci.yml)
 [![docs](https://img.shields.io/badge/docs-gallery%20%2B%20API-285780)](https://complexsystemsintelligence.github.io/nocad)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24646320.svg)](https://doi.org/10.5281/zenodo.24646320)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/ComplexSystemsIntelligence/nocad/blob/main/LICENSE)
 
 **nocad** analyses the controllability and observability of dynamical systems on
@@ -103,10 +104,11 @@ book (notation, API contract, layout, templates).
 
 ## Citing
 
-Please cite the software through `CITATION.cff` (a Zenodo DOI is assigned with the
-first release) and the original publications of the methods you use, in
-particular
+Please cite the software and the original publications of the methods you use:
 
+* J. Abonyi, D. Leitold, Á. Vathy-Fogarassy: *nocad: network-based observability and
+  controllability analysis of dynamical systems in Python*, version 1.0.1 (2026),
+  doi:[10.5281/zenodo.24646321](https://doi.org/10.5281/zenodo.24646321);
 * D. Leitold, Á. Vathy-Fogarassy, J. Abonyi: Controllability and observability in
   complex networks – the effect of connection types. *Scientific Reports* 7, 151
   (2017), doi:10.1038/s41598-017-00160-5;
