@@ -24,25 +24,24 @@ systems</a></li><li><a href='03-maximum-matching-and-the-design.html'><span clas
 <main class="content">
 
 <!-- l. 1 -->
-<h2 class="appendixHead"><span class="titlemark">Appendix A</span><br/><a id="x12-119000A"></a>API reference</h2>
+<h2 class="appendixHead" id="api-reference"><span class="titlemark">Appendix A</span><br/> <a id="x12-119000A"></a>API reference</h2>
 <!-- l. 3 --><p class="noindent">This appendix lists every public class and function of <span class="ec-lmtt-10x-x-109">nocad</span>, module by module,
 with the first sentence of its docstring. The lists are generated from the <span class="ec-lmtt-10x-x-109">__all__</span>
 attribute of each module by <span class="ec-lmtt-10x-x-109">book/build_api_appendix.py</span>, so they are complete
 by construction; the full signatures, parameters, and attributes are in the online
 documentation and in the docstrings (<span class="ec-lmtt-10x-x-109">help(nocad.InputOutputDesign)</span>). The
-conventions of the API are described in section <a href="02-foundations-controllability-and-observability-of.html#x4-200002.3">2.3</a>, the notation of the
-docstrings in table <a href="02-foundations-controllability-and-observability-of.html#x4-18001r1">2.1</a>.
+conventions of the API are described in section <a href="02-foundations-controllability-and-observability-of.html#using-it-in-nocad">2.3</a>, the notation of the
+docstrings in table <a href="02-foundations-controllability-and-observability-of.html#notation-of-the-book-the-docstrings-and-the-code">2.1</a>.
+   
 </p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.1   </span></span> <a id="x12-120000A.1"></a><span class="ec-lmtt-9">nocad.design</span><span class="ec-lmr-9">: Input and output design</span></h3>
+<h3 class="sectionHead" id="nocaddesign"><span class="titlemark"><span class="ec-lmr-9">A.1   </span></span> <a id="x12-120000A.1"></a><span class="ec-lmtt-9">nocad.design</span><span class="ec-lmr-9">: Input and output design</span></h3>
 <!-- l. 9 --><p class="noindent">
 <a id="x12-120001r1"></a></p>
 <!-- l. 10 --><div class="longtable"> <table class="longtable" id="TBL-7"><colgroup id="TBL-7-1g"><col id="TBL-7-1"/><col id="TBL-7-2"/><col id="TBL-7-3"/></colgroup>
 <tr id="TBL-7-1-"><td class="td01" colspan="3" id="TBL-7-1-1" style="text-align:left;"></td></tr><tr id="TBL-7-2-"><td class="td01" id="TBL-7-2-1" style="text-align:left;">
 <!-- l. 10 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-7-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-7-2-3" style="text-align:left;">
 <!-- l. 10 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
-</tr><tr id="TBL-7-3-"><td class="td01" colspan="3" id="TBL-7-3-1" style="text-align:left;"></td></tr><tr id="TBL-7-4-"><td class="td01" id="TBL-7-4-1" style="text-align:left;">
-<!-- l. 10 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-7-5-"><td class="td01" id="TBL-7-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-7-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-7-5-3" style="text-align:left;">
+</tr><tr id="TBL-7-3-"><td class="td01" colspan="3" id="TBL-7-3-1" style="text-align:left;"></td></tr><tr id="TBL-7-5-"><td class="td01" id="TBL-7-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-7-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-7-5-3" style="text-align:left;">
 </td></tr>
 <tr id="TBL-7-14-"><td class="td01" id="TBL-7-14-1" style="text-align:left;">
 <!-- l. 13 --><p class="noindent"><span class="ec-lmtt-9">METHODS</span> </p></td><td class="td11" id="TBL-7-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-7-14-3" style="text-align:left;">
@@ -130,7 +129,7 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
   of
   driver
   nodes</span>
-<!-- l. 20 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>N</mi></mrow><mrow><mi>D</mi></mrow></msub></math></p></td>
+<!-- l. 20 --><math display="inline"><msub><mrow>N</mrow><mrow>D</mrow></msub></math></p></td>
 </tr><tr id="TBL-7-22-"><td class="td01" id="TBL-7-22-1" style="text-align:left;">
 <!-- l. 21 --><p class="noindent"><span class="ec-lmtt-9">generate_matrices</span> </p></td><td class="td11" id="TBL-7-22-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-7-22-3" style="text-align:left;">
 <!-- l. 21 --><p class="noindent"><span class="ec-lmr-9">State-space
@@ -164,7 +163,7 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
 <!-- l. 24 --><p class="noindent"><span class="ec-lmtt-9">input_matrix</span> </p></td><td class="td11" id="TBL-7-25-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-7-25-3" style="text-align:left;">
 <!-- l. 24 --><p class="noindent"><span class="ec-lmr-9">Input
   matrix</span>
-<!-- l. 24 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>B</mi></mstyle></math><span class="ec-lmr-9">:
+<!-- l. 24 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></math><span class="ec-lmr-9">:
   one
   column
   per
@@ -184,7 +183,7 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
 <!-- l. 25 --><p class="noindent"><span class="ec-lmtt-9">output_matrix</span> </p></td><td class="td11" id="TBL-7-26-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-7-26-3" style="text-align:left;">
 <!-- l. 25 --><p class="noindent"><span class="ec-lmr-9">Output
   matrix</span>
-<!-- l. 25 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>C</mi></mstyle></math><span class="ec-lmr-9">:
+<!-- l. 25 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle></math><span class="ec-lmr-9">:
   one
   row
   per
@@ -212,31 +211,17 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
   controllable
   and
   observable</span> </p></td>
-</tr><tr id="TBL-7-30-"><td class="td01" id="TBL-7-30-1" style="text-align:left;">
-<!-- l. 27 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-7-31-"><td class="td01" id="TBL-7-31-1" style="text-align:left;">
-<!-- l. 27 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-7-32-"><td class="td01" id="TBL-7-32-1" style="text-align:left;">
-<!-- l. 27 --><p class="noindent"> </p></td>
 </tr>
-<tr id="TBL-7-11-"><td class="td01" colspan="3" id="TBL-7-11-1" style="text-align:left;"></td></tr><tr id="TBL-7-12-"><td class="td01" id="TBL-7-12-1" style="text-align:left;">
-<!-- l. 12 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-7-13-"><td class="td01" id="TBL-7-13-1" style="text-align:left;">
-<!-- l. 12 --><p class="noindent"> </p></td>
-</tr>
+<tr id="TBL-7-11-"><td class="td01" colspan="3" id="TBL-7-11-1" style="text-align:left;"></td></tr>
 </table></div>
-<!-- l. 29 --><p class="noindent">
-</p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.2   </span></span> <a id="x12-121000A.2"></a><span class="ec-lmtt-9">nocad.matching</span><span class="ec-lmr-9">: Matchings, node roles, and edge classes</span></h3>
+<h3 class="sectionHead" id="nocadmatching"><span class="titlemark"><span class="ec-lmr-9">A.2   </span></span> <a id="x12-121000A.2"></a><span class="ec-lmtt-9">nocad.matching</span><span class="ec-lmr-9">: Matchings, node roles, and edge classes</span></h3>
 <!-- l. 30 --><p class="noindent">
 <a id="x12-121001r2"></a></p>
 <!-- l. 31 --><div class="longtable"> <table class="longtable" id="TBL-8"><colgroup id="TBL-8-1g"><col id="TBL-8-1"/><col id="TBL-8-2"/><col id="TBL-8-3"/></colgroup>
 <tr id="TBL-8-1-"><td class="td01" colspan="3" id="TBL-8-1-1" style="text-align:left;"></td></tr><tr id="TBL-8-2-"><td class="td01" id="TBL-8-2-1" style="text-align:left;">
 <!-- l. 31 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-8-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-8-2-3" style="text-align:left;">
 <!-- l. 31 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
-</tr><tr id="TBL-8-3-"><td class="td01" colspan="3" id="TBL-8-3-1" style="text-align:left;"></td></tr><tr id="TBL-8-4-"><td class="td01" id="TBL-8-4-1" style="text-align:left;">
-<!-- l. 31 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-8-5-"><td class="td01" id="TBL-8-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-8-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-8-5-3" style="text-align:left;">
+</tr><tr id="TBL-8-3-"><td class="td01" colspan="3" id="TBL-8-3-1" style="text-align:left;"></td></tr><tr id="TBL-8-5-"><td class="td01" id="TBL-8-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-8-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-8-5-3" style="text-align:left;">
 </td></tr>
 <tr id="TBL-8-14-"><td class="td01" id="TBL-8-14-1" style="text-align:left;">
 <!-- l. 34 --><p class="noindent"><span class="ec-lmtt-9">Matching</span> </p></td><td class="td11" id="TBL-8-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-8-14-3" style="text-align:left;">
@@ -267,7 +252,7 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
   generic
   rank
   of</span>
-<!-- l. 36 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>A</mi></mstyle></math></p></td>
+<!-- l. 36 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></math></p></td>
 </tr><tr id="TBL-8-17-"><td class="td01" id="TBL-8-17-1" style="text-align:left;">
 <!-- l. 37 --><p class="noindent"><span class="ec-lmtt-9">node_roles</span> </p></td><td class="td11" id="TBL-8-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-8-17-3" style="text-align:left;">
 <!-- l. 37 --><p class="noindent"><span class="ec-lmr-9">Role
@@ -322,31 +307,17 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
   of
   the
   classes</span> </p></td>
-</tr><tr id="TBL-8-24-"><td class="td01" id="TBL-8-24-1" style="text-align:left;">
-<!-- l. 42 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-8-25-"><td class="td01" id="TBL-8-25-1" style="text-align:left;">
-<!-- l. 42 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-8-26-"><td class="td01" id="TBL-8-26-1" style="text-align:left;">
-<!-- l. 42 --><p class="noindent"> </p></td>
 </tr>
-<tr id="TBL-8-11-"><td class="td01" colspan="3" id="TBL-8-11-1" style="text-align:left;"></td></tr><tr id="TBL-8-12-"><td class="td01" id="TBL-8-12-1" style="text-align:left;">
-<!-- l. 33 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-8-13-"><td class="td01" id="TBL-8-13-1" style="text-align:left;">
-<!-- l. 33 --><p class="noindent"> </p></td>
-</tr>
+<tr id="TBL-8-11-"><td class="td01" colspan="3" id="TBL-8-11-1" style="text-align:left;"></td></tr>
 </table></div>
-<!-- l. 44 --><p class="noindent">
-</p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.3   </span></span> <a id="x12-122000A.3"></a><span class="ec-lmtt-9">nocad.components</span><span class="ec-lmr-9">: Strongly connected components</span></h3>
+<h3 class="sectionHead" id="nocadcomponents"><span class="titlemark"><span class="ec-lmr-9">A.3   </span></span> <a id="x12-122000A.3"></a><span class="ec-lmtt-9">nocad.components</span><span class="ec-lmr-9">: Strongly connected components</span></h3>
 <!-- l. 45 --><p class="noindent">
 <a id="x12-122001r3"></a></p>
 <!-- l. 46 --><div class="longtable"> <table class="longtable" id="TBL-9"><colgroup id="TBL-9-1g"><col id="TBL-9-1"/><col id="TBL-9-2"/><col id="TBL-9-3"/></colgroup>
 <tr id="TBL-9-1-"><td class="td01" colspan="3" id="TBL-9-1-1" style="text-align:left;"></td></tr><tr id="TBL-9-2-"><td class="td01" id="TBL-9-2-1" style="text-align:left;">
 <!-- l. 46 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-9-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-9-2-3" style="text-align:left;">
 <!-- l. 46 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
-</tr><tr id="TBL-9-3-"><td class="td01" colspan="3" id="TBL-9-3-1" style="text-align:left;"></td></tr><tr id="TBL-9-4-"><td class="td01" id="TBL-9-4-1" style="text-align:left;">
-<!-- l. 46 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-9-5-"><td class="td01" id="TBL-9-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-9-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-9-5-3" style="text-align:left;">
+</tr><tr id="TBL-9-3-"><td class="td01" colspan="3" id="TBL-9-3-1" style="text-align:left;"></td></tr><tr id="TBL-9-5-"><td class="td01" id="TBL-9-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-9-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-9-5-3" style="text-align:left;">
 </td></tr>
 <tr id="TBL-9-14-"><td class="td01" id="TBL-9-14-1" style="text-align:left;">
 <!-- l. 49 --><p class="noindent"><span class="ec-lmtt-9">Condensation</span> </p></td><td class="td11" id="TBL-9-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-9-14-3" style="text-align:left;">
@@ -446,31 +417,17 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
   (no
   cycle
   inside)</span> </p></td>
-</tr><tr id="TBL-9-24-"><td class="td01" id="TBL-9-24-1" style="text-align:left;">
-<!-- l. 57 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-9-25-"><td class="td01" id="TBL-9-25-1" style="text-align:left;">
-<!-- l. 57 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-9-26-"><td class="td01" id="TBL-9-26-1" style="text-align:left;">
-<!-- l. 57 --><p class="noindent"> </p></td>
 </tr>
-<tr id="TBL-9-11-"><td class="td01" colspan="3" id="TBL-9-11-1" style="text-align:left;"></td></tr><tr id="TBL-9-12-"><td class="td01" id="TBL-9-12-1" style="text-align:left;">
-<!-- l. 48 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-9-13-"><td class="td01" id="TBL-9-13-1" style="text-align:left;">
-<!-- l. 48 --><p class="noindent"> </p></td>
-</tr>
+<tr id="TBL-9-11-"><td class="td01" colspan="3" id="TBL-9-11-1" style="text-align:left;"></td></tr>
 </table></div>
-<!-- l. 59 --><p class="noindent">
-</p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.4   </span></span> <a id="x12-123000A.4"></a><span class="ec-lmtt-9">nocad.structural</span><span class="ec-lmr-9">: Controllability and observability tests</span></h3>
+<h3 class="sectionHead" id="nocadstructural"><span class="titlemark"><span class="ec-lmr-9">A.4   </span></span> <a id="x12-123000A.4"></a><span class="ec-lmtt-9">nocad.structural</span><span class="ec-lmr-9">: Controllability and observability tests</span></h3>
 <!-- l. 60 --><p class="noindent">
 <a id="x12-123001r4"></a></p>
 <!-- l. 61 --><div class="longtable"> <table class="longtable" id="TBL-10"><colgroup id="TBL-10-1g"><col id="TBL-10-1"/><col id="TBL-10-2"/><col id="TBL-10-3"/></colgroup>
 <tr id="TBL-10-1-"><td class="td01" colspan="3" id="TBL-10-1-1" style="text-align:left;"></td></tr><tr id="TBL-10-2-"><td class="td01" id="TBL-10-2-1" style="text-align:left;">
 <!-- l. 61 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-10-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-10-2-3" style="text-align:left;">
 <!-- l. 61 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
-</tr><tr id="TBL-10-3-"><td class="td01" colspan="3" id="TBL-10-3-1" style="text-align:left;"></td></tr><tr id="TBL-10-4-"><td class="td01" id="TBL-10-4-1" style="text-align:left;">
-<!-- l. 61 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-10-5-"><td class="td01" id="TBL-10-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-10-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-10-5-3" style="text-align:left;">
+</tr><tr id="TBL-10-3-"><td class="td01" colspan="3" id="TBL-10-3-1" style="text-align:left;"></td></tr><tr id="TBL-10-5-"><td class="td01" id="TBL-10-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-10-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-10-5-3" style="text-align:left;">
 </td></tr>
 <tr id="TBL-10-14-"><td class="td01" id="TBL-10-14-1" style="text-align:left;">
 <!-- l. 64 --><p class="noindent"><span class="ec-lmtt-9">structural_rank</span> </p></td><td class="td11" id="TBL-10-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-10-14-3" style="text-align:left;">
@@ -510,7 +467,7 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
   the
   dual
   pair</span>
-<!-- l. 66 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><msup><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mo class="MathClass-punc" stretchy="false">,</mo><msup><mrow><mstyle mathvariant="bold"><mi>C</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mo class="MathClass-close" stretchy="false">)</mo></mrow></math></p></td>
+<!-- l. 66 --><math display="inline"><mrow>(<msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup>,<msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup>)</mrow></math></p></td>
 </tr><tr id="TBL-10-17-"><td class="td01" id="TBL-10-17-1" style="text-align:left;">
 <!-- l. 67 --><p class="noindent"><span class="ec-lmtt-9">accessible_states</span> </p></td><td class="td11" id="TBL-10-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-10-17-3" style="text-align:left;">
 <!-- l. 67 --><p class="noindent"><span class="ec-lmr-9">Boolean
@@ -526,20 +483,20 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
   the
   graph
   of</span>
-<!-- l. 67 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>A</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>B</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow></math></p></td>
+<!-- l. 67 --><math display="inline"><mrow>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle>)</mrow></math></p></td>
 </tr><tr id="TBL-10-18-"><td class="td01" id="TBL-10-18-1" style="text-align:left;">
 <!-- l. 68 --><p class="noindent"><span class="ec-lmtt-9">controllability_matrix</span> </p></td><td class="td11" id="TBL-10-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-10-18-3" style="text-align:left;">
 <!-- l. 68 --><p class="noindent"><span class="ec-lmr-9">Kalman
   controllability
   matrix</span>
-<!-- l. 68 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">[</mo><mstyle mathvariant="bold"><mi>B</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi>B</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mi>…</mi><mo class="MathClass-punc" stretchy="false">,</mo><msup><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle></mrow><mrow><mi>N</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msup><mstyle mathvariant="bold"><mi>B</mi></mstyle><mo class="MathClass-close" stretchy="false">]</mo></mrow></math>
+<!-- l. 68 --><math display="inline"><mrow>[<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle>,…,<msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></mrow><mrow>N−1</mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle>]</mrow></math>
 <span class="ec-lmr-9">(dense)</span> </p></td>
 </tr><tr id="TBL-10-19-"><td class="td01" id="TBL-10-19-1" style="text-align:left;">
 <!-- l. 69 --><p class="noindent"><span class="ec-lmtt-9">observability_matrix</span> </p></td><td class="td11" id="TBL-10-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-10-19-3" style="text-align:left;">
 <!-- l. 69 --><p class="noindent"><span class="ec-lmr-9">Kalman
   observability
   matrix</span>
-<!-- l. 69 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">[</mo><mstyle mathvariant="bold"><mi>C</mi></mstyle><mo class="MathClass-punc" stretchy="false">;</mo> <mstyle mathvariant="bold"><mi>C</mi></mstyle><mstyle mathvariant="bold"><mi>A</mi></mstyle><mo class="MathClass-punc" stretchy="false">;</mo> <mi>…</mi><mo class="MathClass-punc" stretchy="false">;</mo> <mstyle mathvariant="bold"><mi>C</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle></mrow><mrow><mi>N</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msup><mo class="MathClass-close" stretchy="false">]</mo></mrow></math>
+<!-- l. 69 --><math display="inline"><mrow>[<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle>; <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle>; …; <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></mrow><mrow>N−1</mrow></msup>]</mrow></math>
 <span class="ec-lmr-9">(dense)</span> </p></td>
 </tr><tr id="TBL-10-20-"><td class="td01" id="TBL-10-20-1" style="text-align:left;">
 <!-- l. 70 --><p class="noindent"><span class="ec-lmtt-9">controllable_subspace_dimension</span> </p> </td><td class="td11" id="TBL-10-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-10-20-3" style="text-align:left;">
@@ -568,23 +525,23 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
 <!-- l. 72 --><p class="noindent"><span class="ec-lmtt-9">is_controllable</span> </p></td><td class="td11" id="TBL-10-22-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-10-22-3" style="text-align:left;">
 <!-- l. 72 --><p class="noindent"><span class="ec-lmr-9">Controllability
   of</span>
-<!-- l. 72 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>A</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>B</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow></math></p></td>
+<!-- l. 72 --><math display="inline"><mrow>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle>)</mrow></math></p></td>
 </tr><tr id="TBL-10-23-"><td class="td01" id="TBL-10-23-1" style="text-align:left;">
 <!-- l. 73 --><p class="noindent"><span class="ec-lmtt-9">is_observable</span> </p></td><td class="td11" id="TBL-10-23-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-10-23-3" style="text-align:left;">
 <!-- l. 73 --><p class="noindent"><span class="ec-lmr-9">Observability
   of</span>
-<!-- l. 73 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>A</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>C</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow></math><span class="ec-lmr-9">;
+<!-- l. 73 --><math display="inline"><mrow>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle>)</mrow></math><span class="ec-lmr-9">;
   dual
   of
   is_controllable</span> </p></td>
 </tr><tr id="TBL-10-24-"><td class="td01" id="TBL-10-24-1" style="text-align:left;">
 <!-- l. 74 --><p class="noindent"><span class="ec-lmtt-9">pbh_uncontrollable_modes</span> </p></td><td class="td11" id="TBL-10-24-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-10-24-3" style="text-align:left;">
 <!-- l. 74 --><p class="noindent"><span class="ec-lmr-9">Eigenvalues</span>
-<!-- l. 74 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>λ</mi></math>
+<!-- l. 74 --><math display="inline">λ</math>
 <span class="ec-lmr-9">of</span>
-<!-- l. 74 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>A</mi></mstyle></math>
+<!-- l. 74 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></math>
 <span class="ec-lmr-9">with</span>
-<!-- l. 74 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext class="qopname"> rank</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">[</mo><mstyle mathvariant="bold"><mi>A</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mi>λ</mi><mstyle mathvariant="bold"><mi>I</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>B</mi></mstyle><mo class="MathClass-close" stretchy="false">]</mo> <mo class="MathClass-rel" stretchy="false">&lt;</mo> <mi>N</mi></mrow></math>
+<!-- l. 74 --><math display="inline"><mrow> rank<!-- nolimits -->[<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle> −λ<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐈</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle>] &lt; N</mrow></math>
 <span class="ec-lmr-9">(PBH
   test)</span> </p></td>
 </tr><tr id="TBL-10-25-"><td class="td01" id="TBL-10-25-1" style="text-align:left;">
@@ -627,31 +584,17 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
   high],
   random
   signs</span> </p></td>
-</tr><tr id="TBL-10-30-"><td class="td01" id="TBL-10-30-1" style="text-align:left;">
-<!-- l. 78 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-10-31-"><td class="td01" id="TBL-10-31-1" style="text-align:left;">
-<!-- l. 78 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-10-32-"><td class="td01" id="TBL-10-32-1" style="text-align:left;">
-<!-- l. 78 --><p class="noindent"> </p></td>
 </tr>
-<tr id="TBL-10-11-"><td class="td01" colspan="3" id="TBL-10-11-1" style="text-align:left;"></td></tr><tr id="TBL-10-12-"><td class="td01" id="TBL-10-12-1" style="text-align:left;">
-<!-- l. 63 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-10-13-"><td class="td01" id="TBL-10-13-1" style="text-align:left;">
-<!-- l. 63 --><p class="noindent"> </p></td>
-</tr>
+<tr id="TBL-10-11-"><td class="td01" colspan="3" id="TBL-10-11-1" style="text-align:left;"></td></tr>
 </table></div>
-<!-- l. 80 --><p class="noindent">
-</p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.5   </span></span> <a id="x12-124000A.5"></a><span class="ec-lmtt-9">nocad.profiles</span><span class="ec-lmr-9">: Driver types and control profiles</span></h3>
+<h3 class="sectionHead" id="nocadprofiles"><span class="titlemark"><span class="ec-lmr-9">A.5   </span></span> <a id="x12-124000A.5"></a><span class="ec-lmtt-9">nocad.profiles</span><span class="ec-lmr-9">: Driver types and control profiles</span></h3>
 <!-- l. 81 --><p class="noindent">
 <a id="x12-124001r5"></a></p>
 <!-- l. 82 --><div class="longtable"> <table class="longtable" id="TBL-11"><colgroup id="TBL-11-1g"><col id="TBL-11-1"/><col id="TBL-11-2"/><col id="TBL-11-3"/></colgroup>
 <tr id="TBL-11-1-"><td class="td01" colspan="3" id="TBL-11-1-1" style="text-align:left;"></td></tr><tr id="TBL-11-2-"><td class="td01" id="TBL-11-2-1" style="text-align:left;">
 <!-- l. 82 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-11-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-11-2-3" style="text-align:left;">
 <!-- l. 82 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
-</tr><tr id="TBL-11-3-"><td class="td01" colspan="3" id="TBL-11-3-1" style="text-align:left;"></td></tr><tr id="TBL-11-4-"><td class="td01" id="TBL-11-4-1" style="text-align:left;">
-<!-- l. 82 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-11-5-"><td class="td01" id="TBL-11-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-11-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-11-5-3" style="text-align:left;">
+</tr><tr id="TBL-11-3-"><td class="td01" colspan="3" id="TBL-11-3-1" style="text-align:left;"></td></tr><tr id="TBL-11-5-"><td class="td01" id="TBL-11-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-11-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-11-5-3" style="text-align:left;">
 </td></tr>
 <tr id="TBL-11-14-"><td class="td01" id="TBL-11-14-1" style="text-align:left;">
 <!-- l. 85 --><p class="noindent"><span class="ec-lmtt-9">driver_types</span> </p></td><td class="td11" id="TBL-11-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-11-14-3" style="text-align:left;">
@@ -681,7 +624,7 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
 <!-- l. 87 --><p class="noindent"><span class="ec-lmtt-9">control_profile</span> </p></td><td class="td11" id="TBL-11-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-11-16-3" style="text-align:left;">
 <!-- l. 87 --><p class="noindent"><span class="ec-lmr-9">Control
   profile</span>
-<!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>η</mi></mrow><mrow><mi>s</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>η</mi></mrow><mrow><mi>e</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>η</mi></mrow><mrow><mi>i</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+<!-- l. 87 --><math display="inline"><mrow>(<msub><mrow>η</mrow><mrow>s</mrow></msub>,<msub><mrow>η</mrow><mrow>e</mrow></msub>,<msub><mrow>η</mrow><mrow>i</mrow></msub>)</mrow></math>
 <span class="ec-lmr-9">of
   a
   network
@@ -706,31 +649,17 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
   of
   the
   classes</span> </p></td>
-</tr><tr id="TBL-11-21-"><td class="td01" id="TBL-11-21-1" style="text-align:left;">
-<!-- l. 90 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-11-22-"><td class="td01" id="TBL-11-22-1" style="text-align:left;">
-<!-- l. 90 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-11-23-"><td class="td01" id="TBL-11-23-1" style="text-align:left;">
-<!-- l. 90 --><p class="noindent"> </p></td>
 </tr>
-<tr id="TBL-11-11-"><td class="td01" colspan="3" id="TBL-11-11-1" style="text-align:left;"></td></tr><tr id="TBL-11-12-"><td class="td01" id="TBL-11-12-1" style="text-align:left;">
-<!-- l. 84 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-11-13-"><td class="td01" id="TBL-11-13-1" style="text-align:left;">
-<!-- l. 84 --><p class="noindent"> </p></td>
-</tr>
+<tr id="TBL-11-11-"><td class="td01" colspan="3" id="TBL-11-11-1" style="text-align:left;"></td></tr>
 </table></div>
-<!-- l. 92 --><p class="noindent">
-</p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.6   </span></span> <a id="x12-125000A.6"></a><span class="ec-lmtt-9">nocad.distances</span><span class="ec-lmr-9">: Distances and relative degree</span></h3>
+<h3 class="sectionHead" id="nocaddistances"><span class="titlemark"><span class="ec-lmr-9">A.6   </span></span> <a id="x12-125000A.6"></a><span class="ec-lmtt-9">nocad.distances</span><span class="ec-lmr-9">: Distances and relative degree</span></h3>
 <!-- l. 93 --><p class="noindent">
 <a id="x12-125001r6"></a></p>
 <!-- l. 94 --><div class="longtable"> <table class="longtable" id="TBL-12"><colgroup id="TBL-12-1g"><col id="TBL-12-1"/><col id="TBL-12-2"/><col id="TBL-12-3"/></colgroup>
 <tr id="TBL-12-1-"><td class="td01" colspan="3" id="TBL-12-1-1" style="text-align:left;"></td></tr><tr id="TBL-12-2-"><td class="td01" id="TBL-12-2-1" style="text-align:left;">
 <!-- l. 94 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-12-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-12-2-3" style="text-align:left;">
 <!-- l. 94 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
-</tr><tr id="TBL-12-3-"><td class="td01" colspan="3" id="TBL-12-3-1" style="text-align:left;"></td></tr><tr id="TBL-12-4-"><td class="td01" id="TBL-12-4-1" style="text-align:left;">
-<!-- l. 94 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-12-5-"><td class="td01" id="TBL-12-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-12-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-12-5-3" style="text-align:left;">
+</tr><tr id="TBL-12-3-"><td class="td01" colspan="3" id="TBL-12-3-1" style="text-align:left;"></td></tr><tr id="TBL-12-5-"><td class="td01" id="TBL-12-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-12-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-12-5-3" style="text-align:left;">
 </td></tr>
 <tr id="TBL-12-14-"><td class="td01" id="TBL-12-14-1" style="text-align:left;">
 <!-- l. 97 --><p class="noindent"><span class="ec-lmtt-9">geodesic_distances</span> </p></td><td class="td11" id="TBL-12-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-12-14-3" style="text-align:left;">
@@ -738,11 +667,11 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
   of
   shortest-path
   lengths</span>
-<!-- l. 97 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>ℓ</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub></math>
+<!-- l. 97 --><math display="inline"><msub><mrow>ℓ</mrow><mrow>ij</mrow></msub></math>
 <span class="ec-lmr-9">from</span>
-<!-- l. 97 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></math>
+<!-- l. 97 --><math display="inline"><msub><mrow>x</mrow><mrow>i</mrow></msub></math>
 <span class="ec-lmr-9">to</span>
-<!-- l. 97 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></math></p></td>
+<!-- l. 97 --><math display="inline"><msub><mrow>x</mrow><mrow>j</mrow></msub></math></p></td>
 </tr><tr id="TBL-12-15-"><td class="td01" id="TBL-12-15-1" style="text-align:left;">
 <!-- l. 98 --><p class="noindent"><span class="ec-lmtt-9">all_shortest_paths</span> </p></td><td class="td11" id="TBL-12-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-12-15-3" style="text-align:left;">
 <!-- l. 98 --><p class="noindent"><span class="ec-lmr-9">MATLAB
@@ -775,7 +704,7 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
 <!-- l. 101 --><p class="noindent"><span class="ec-lmtt-9">relative_degree_matrix</span> </p></td><td class="td11" id="TBL-12-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-12-18-3" style="text-align:left;">
 <!-- l. 101 --><p class="noindent"><span class="ec-lmr-9">Relative
   degrees</span>
-<!-- l. 101 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>r</mi></mrow><mrow><mi mathvariant="italic">kl</mi></mrow></msub></math>
+<!-- l. 101 --><math display="inline"><msub><mrow>r</mrow><mrow>kl</mrow></msub></math>
 <span class="ec-lmr-9">between
   every
   sensor
@@ -786,7 +715,7 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
 </tr><tr id="TBL-12-19-"><td class="td01" id="TBL-12-19-1" style="text-align:left;">
 <!-- l. 102 --><p class="noindent"><span class="ec-lmtt-9">control_depth</span> </p></td><td class="td11" id="TBL-12-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-12-19-3" style="text-align:left;">
 <!-- l. 102 --><p class="noindent"><span class="ec-lmr-9">Distance</span>
-<!-- l. 102 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>ρ</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>C</mi></mrow></msubsup></math>
+<!-- l. 102 --><math display="inline"><msubsup><mrow>ρ</mrow><mrow>i</mrow><mrow>C</mrow></msubsup></math>
 <span class="ec-lmr-9">of
   every
   state
@@ -802,7 +731,7 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
 </tr><tr id="TBL-12-20-"><td class="td01" id="TBL-12-20-1" style="text-align:left;">
 <!-- l. 103 --><p class="noindent"><span class="ec-lmtt-9">observation_depth</span> </p></td><td class="td11" id="TBL-12-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-12-20-3" style="text-align:left;">
 <!-- l. 103 --><p class="noindent"><span class="ec-lmr-9">Distance</span>
-<!-- l. 103 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>ρ</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>O</mi></mrow></msubsup></math>
+<!-- l. 103 --><math display="inline"><msubsup><mrow>ρ</mrow><mrow>i</mrow><mrow>O</mrow></msubsup></math>
 <span class="ec-lmr-9">of
   every
   state
@@ -862,16 +791,16 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
   number
   of
   derivations</span>
-<!-- l. 107 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ℓ</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn></mrow></math>
+<!-- l. 107 --><math display="inline">ℓ + 1</math>
 <span class="ec-lmr-9">needed
   by
   driver</span>
-<!-- l. 107 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>j</mi></math>
+<!-- l. 107 --><math display="inline">j</math>
 <span class="ec-lmr-9">(column)
   to
   influence
   state</span>
-<!-- l. 107 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math>
+<!-- l. 107 --><math display="inline">i</math>
 <span class="ec-lmr-9">(row);
   zero
   for
@@ -881,47 +810,33 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
 <!-- l. 108 --><p class="noindent"><span class="ec-lmr-9">MATLAB
   clusterObserve:
   derivations</span>
-<!-- l. 108 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ℓ</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn></mrow></math>
+<!-- l. 108 --><math display="inline">ℓ + 1</math>
 <span class="ec-lmr-9">needed
   by
   sensor</span>
-<!-- l. 108 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>j</mi></math>
+<!-- l. 108 --><math display="inline">j</math>
 <span class="ec-lmr-9">(column)
   to
   observe
   state</span>
-<!-- l. 108 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math>
+<!-- l. 108 --><math display="inline">i</math>
 <span class="ec-lmr-9">(row);
   zero
   for
   non-sensors
   and
   states</span> </p></td>
-</tr><tr id="TBL-12-28-"><td class="td01" id="TBL-12-28-1" style="text-align:left;">
-<!-- l. 109 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-12-29-"><td class="td01" id="TBL-12-29-1" style="text-align:left;">
-<!-- l. 109 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-12-30-"><td class="td01" id="TBL-12-30-1" style="text-align:left;">
-<!-- l. 109 --><p class="noindent"> </p></td>
 </tr>
-<tr id="TBL-12-11-"><td class="td01" colspan="3" id="TBL-12-11-1" style="text-align:left;"></td></tr><tr id="TBL-12-12-"><td class="td01" id="TBL-12-12-1" style="text-align:left;">
-<!-- l. 96 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-12-13-"><td class="td01" id="TBL-12-13-1" style="text-align:left;">
-<!-- l. 96 --><p class="noindent"> </p></td>
-</tr>
+<tr id="TBL-12-11-"><td class="td01" colspan="3" id="TBL-12-11-1" style="text-align:left;"></td></tr>
 </table></div>
-<!-- l. 111 --><p class="noindent">
-</p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.7   </span></span> <a id="x12-126000A.7"></a><span class="ec-lmtt-9">nocad.connection</span><span class="ec-lmr-9">: Connection types</span></h3>
+<h3 class="sectionHead" id="nocadconnection"><span class="titlemark"><span class="ec-lmr-9">A.7   </span></span> <a id="x12-126000A.7"></a><span class="ec-lmtt-9">nocad.connection</span><span class="ec-lmr-9">: Connection types</span></h3>
 <!-- l. 112 --><p class="noindent">
 <a id="x12-126001r7"></a></p>
 <!-- l. 113 --><div class="longtable"> <table class="longtable" id="TBL-13"><colgroup id="TBL-13-1g"><col id="TBL-13-1"/><col id="TBL-13-2"/><col id="TBL-13-3"/></colgroup>
 <tr id="TBL-13-1-"><td class="td01" colspan="3" id="TBL-13-1-1" style="text-align:left;"></td></tr><tr id="TBL-13-2-"><td class="td01" id="TBL-13-2-1" style="text-align:left;">
 <!-- l. 113 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-13-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-13-2-3" style="text-align:left;">
 <!-- l. 113 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
-</tr><tr id="TBL-13-3-"><td class="td01" colspan="3" id="TBL-13-3-1" style="text-align:left;"></td></tr><tr id="TBL-13-4-"><td class="td01" id="TBL-13-4-1" style="text-align:left;">
-<!-- l. 113 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-13-5-"><td class="td01" id="TBL-13-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-13-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-13-5-3" style="text-align:left;">
+</tr><tr id="TBL-13-3-"><td class="td01" colspan="3" id="TBL-13-3-1" style="text-align:left;"></td></tr><tr id="TBL-13-5-"><td class="td01" id="TBL-13-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-13-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-13-5-3" style="text-align:left;">
 </td></tr>
 <tr id="TBL-13-14-"><td class="td01" id="TBL-13-14-1" style="text-align:left;">
 <!-- l. 116 --><p class="noindent"><span class="ec-lmtt-9">CONNECTION_TYPES</span> </p></td><td class="td11" id="TBL-13-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-13-14-3" style="text-align:left;">
@@ -947,9 +862,9 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
   the
   connection
   between</span>
-<!-- l. 117 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></math>
+<!-- l. 117 --><math display="inline"><msub><mrow>x</mrow><mrow>i</mrow></msub></math>
 <span class="ec-lmr-9">and</span>
-<!-- l. 117 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></math></p></td>
+<!-- l. 117 --><math display="inline"><msub><mrow>x</mrow><mrow>j</mrow></msub></math></p></td>
 </tr><tr id="TBL-13-16-"><td class="td01" id="TBL-13-16-1" style="text-align:left;">
 <!-- l. 118 --><p class="noindent"><span class="ec-lmtt-9">connection_type_counts</span> </p></td><td class="td11" id="TBL-13-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-13-16-3" style="text-align:left;">
 <!-- l. 118 --><p class="noindent"><span class="ec-lmr-9">Number
@@ -1011,12 +926,12 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
 </tr><tr id="TBL-13-21-"><td class="td01" id="TBL-13-21-1" style="text-align:left;">
 <!-- l. 123 --><p class="noindent"><span class="ec-lmtt-9">free_symmetric</span> </p></td><td class="td11" id="TBL-13-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-13-21-3" style="text-align:left;">
 <!-- l. 123 --><p class="noindent"><span class="ec-lmr-9">Edges</span>
-<!-- l. 123 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">→</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow></math>
+<!-- l. 123 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>i</mrow></msub> →<msub><mrow>x</mrow><mrow>j</mrow></msub></mrow></math>
 <span class="ec-lmr-9">that
   are
   missing
   while</span>
-<!-- l. 123 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">→</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math>
+<!-- l. 123 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>j</mrow></msub> →<msub><mrow>x</mrow><mrow>i</mrow></msub></mrow></math>
 <span class="ec-lmr-9">exists,
   as
   (i,
@@ -1066,31 +981,17 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
   each
   connection
   type</span> </p></td>
-</tr><tr id="TBL-13-27-"><td class="td01" id="TBL-13-27-1" style="text-align:left;">
-<!-- l. 127 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-13-28-"><td class="td01" id="TBL-13-28-1" style="text-align:left;">
-<!-- l. 127 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-13-29-"><td class="td01" id="TBL-13-29-1" style="text-align:left;">
-<!-- l. 127 --><p class="noindent"> </p></td>
 </tr>
-<tr id="TBL-13-11-"><td class="td01" colspan="3" id="TBL-13-11-1" style="text-align:left;"></td></tr><tr id="TBL-13-12-"><td class="td01" id="TBL-13-12-1" style="text-align:left;">
-<!-- l. 115 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-13-13-"><td class="td01" id="TBL-13-13-1" style="text-align:left;">
-<!-- l. 115 --><p class="noindent"> </p></td>
-</tr>
+<tr id="TBL-13-11-"><td class="td01" colspan="3" id="TBL-13-11-1" style="text-align:left;"></td></tr>
 </table></div>
-<!-- l. 129 --><p class="noindent">
-</p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.8   </span></span> <a id="x12-127000A.8"></a><span class="ec-lmtt-9">nocad.measures</span><span class="ec-lmr-9">: System characterisation</span></h3>
+<h3 class="sectionHead" id="nocadmeasures"><span class="titlemark"><span class="ec-lmr-9">A.8   </span></span> <a id="x12-127000A.8"></a><span class="ec-lmtt-9">nocad.measures</span><span class="ec-lmr-9">: System characterisation</span></h3>
 <!-- l. 130 --><p class="noindent">
 <a id="x12-127001r8"></a></p>
 <!-- l. 131 --><div class="longtable"> <table class="longtable" id="TBL-14"><colgroup id="TBL-14-1g"><col id="TBL-14-1"/><col id="TBL-14-2"/><col id="TBL-14-3"/></colgroup>
 <tr id="TBL-14-1-"><td class="td01" colspan="3" id="TBL-14-1-1" style="text-align:left;"></td></tr><tr id="TBL-14-2-"><td class="td01" id="TBL-14-2-1" style="text-align:left;">
 <!-- l. 131 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-14-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-14-2-3" style="text-align:left;">
 <!-- l. 131 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
-</tr><tr id="TBL-14-3-"><td class="td01" colspan="3" id="TBL-14-3-1" style="text-align:left;"></td></tr><tr id="TBL-14-4-"><td class="td01" id="TBL-14-4-1" style="text-align:left;">
-<!-- l. 131 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-14-5-"><td class="td01" id="TBL-14-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-14-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-14-5-3" style="text-align:left;">
+</tr><tr id="TBL-14-3-"><td class="td01" colspan="3" id="TBL-14-3-1" style="text-align:left;"></td></tr><tr id="TBL-14-5-"><td class="td01" id="TBL-14-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-14-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-14-5-3" style="text-align:left;">
 </td></tr>
 <tr id="TBL-14-14-"><td class="td01" id="TBL-14-14-1" style="text-align:left;">
 <!-- l. 134 --><p class="noindent"><span class="ec-lmtt-9">closeness_centrality</span> </p></td><td class="td11" id="TBL-14-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-14-14-3" style="text-align:left;">
@@ -1130,8 +1031,8 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
 <!-- l. 137 --><p class="noindent"><span class="ec-lmr-9">Freeman’s
   degree
   centralization</span>
-<!-- l. 137 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow> <mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>
-<mi>i</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>d</mi></mrow><mrow><mstyle mathvariant="normal"><mi>max</mi></mstyle></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>d</mi></mrow><mrow><mi>i</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-bin" stretchy="false">∕</mo><mo class="MathClass-open" stretchy="false">(</mo><mo class="MathClass-open" stretchy="false">(</mo><mi>N</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-open" stretchy="false">(</mo><mi>N</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mn>2</mn><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-close" stretchy="false">)</mo></mrow></math></p></td>
+<!-- l. 137 --><math display="inline"><mrow><msub><mrow> ∑<!-- nolimits --></mrow><mrow>
+i</mrow></msub>(<msub><mrow>d</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub> −<msub><mrow>d</mrow><mrow>i</mrow></msub>)∕((N −1)(N −2))</mrow></math></p></td>
 </tr><tr id="TBL-14-18-"><td class="td01" id="TBL-14-18-1" style="text-align:left;">
 <!-- l. 138 --><p class="noindent"><span class="ec-lmtt-9">degree_in</span> </p></td><td class="td11" id="TBL-14-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-14-18-3" style="text-align:left;">
 <!-- l. 138 --><p class="noindent"><span class="ec-lmr-9">In-degree
@@ -1153,7 +1054,7 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
 <!-- l. 140 --><p class="noindent"><span class="ec-lmr-9">Scott’s
   normalized
   degree</span>
-<!-- l. 140 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>d</mi></mrow><mrow><mi>i</mi></mrow></msub><mo class="MathClass-bin" stretchy="false">∕</mo><mo class="MathClass-open" stretchy="false">(</mo><mn>2</mn><mo class="MathClass-open" stretchy="false">(</mo><mi>N</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+<!-- l. 140 --><math display="inline"><mrow><msub><mrow>d</mrow><mrow>i</mrow></msub>∕(2(N −1))</mrow></math>
 <span class="ec-lmr-9">for
   directed
   networks</span> </p></td>
@@ -1168,7 +1069,7 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
 </tr><tr id="TBL-14-22-"><td class="td01" id="TBL-14-22-1" style="text-align:left;">
 <!-- l. 142 --><p class="noindent"><span class="ec-lmtt-9">density</span> </p></td><td class="td11" id="TBL-14-22-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-14-22-3" style="text-align:left;">
 <!-- l. 142 --><p class="noindent"><span class="ec-lmr-9">Density</span>
-<!-- l. 142 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-rel" stretchy="false">|</mo><mstyle mathvariant="script"><mi>E</mi></mstyle><mo class="MathClass-rel" stretchy="false">|</mo><mo class="MathClass-bin" stretchy="false">∕</mo><msup><mrow><mi>N</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>
+<!-- l. 142 --><math display="inline"><mrow>|<mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle>|∕<msup><mrow>N</mrow><mrow>2</mrow></msup></mrow></math>
 <span class="ec-lmr-9">(self-loops
   are
   possible
@@ -1206,7 +1107,7 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
 <!-- l. 145 --><p class="noindent"><span class="ec-lmr-9">Number
   of
   edges</span>
-<!-- l. 145 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-rel" stretchy="false">|</mo><mstyle mathvariant="script"><mi>E</mi></mstyle><mo class="MathClass-rel" stretchy="false">|</mo></mrow></math>
+<!-- l. 145 --><math display="inline"><mrow>|<mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle>|</mrow></math>
 <span class="ec-lmr-9">(self-loops
   included)</span> </p></td>
 </tr><tr id="TBL-14-26-"><td class="td01" id="TBL-14-26-1" style="text-align:left;">
@@ -1215,7 +1116,7 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
   of
   state
   variables</span>
-<!-- l. 146 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>N</mi></math></p></td>
+<!-- l. 146 --><math display="inline">N</math></p></td>
 </tr><tr id="TBL-14-27-"><td class="td01" id="TBL-14-27-1" style="text-align:left;">
 <!-- l. 147 --><p class="noindent"><span class="ec-lmtt-9">pagerank</span> </p></td><td class="td11" id="TBL-14-27-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-14-27-3" style="text-align:left;">
 <!-- l. 147 --><p class="noindent"><span class="ec-lmr-9">PageRank
@@ -1307,13 +1208,13 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
 <!-- l. 154 --><p class="noindent"><span class="ec-lmr-9">MATLAB
   reachC:
   row</span>
-<!-- l. 154 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math>
+<!-- l. 154 --><math display="inline">i</math>
 <span class="ec-lmr-9">marks
   the
   states
   that
   node</span>
-<!-- l. 154 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math>
+<!-- l. 154 --><math display="inline">i</math>
 <span class="ec-lmr-9">can
   influence,
   computed
@@ -1326,13 +1227,13 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
 <!-- l. 155 --><p class="noindent"><span class="ec-lmr-9">MATLAB
   reachO:
   row</span>
-<!-- l. 155 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math>
+<!-- l. 155 --><math display="inline">i</math>
 <span class="ec-lmr-9">marks
   the
   states
   that
   node</span>
-<!-- l. 155 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math>
+<!-- l. 155 --><math display="inline">i</math>
 <span class="ec-lmr-9">can
   observe</span> </p></td>
 </tr><tr id="TBL-14-36-"><td class="td01" id="TBL-14-36-1" style="text-align:left;">
@@ -1344,12 +1245,12 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
   is
   True
   iff</span>
-<!-- l. 156 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></math>
+<!-- l. 156 --><math display="inline"><msub><mrow>x</mrow><mrow>j</mrow></msub></math>
 <span class="ec-lmr-9">can
   be
   reached
   from</span>
-<!-- l. 156 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></math>
+<!-- l. 156 --><math display="inline"><msub><mrow>x</mrow><mrow>i</mrow></msub></math>
 <span class="ec-lmr-9">(every
   node
   reaches
@@ -1410,31 +1311,17 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
   system
   characterisation
   module</span> </p></td>
-</tr><tr id="TBL-14-44-"><td class="td01" id="TBL-14-44-1" style="text-align:left;">
-<!-- l. 162 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-14-45-"><td class="td01" id="TBL-14-45-1" style="text-align:left;">
-<!-- l. 162 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-14-46-"><td class="td01" id="TBL-14-46-1" style="text-align:left;">
-<!-- l. 162 --><p class="noindent"> </p></td>
 </tr>
-<tr id="TBL-14-11-"><td class="td01" colspan="3" id="TBL-14-11-1" style="text-align:left;"></td></tr><tr id="TBL-14-12-"><td class="td01" id="TBL-14-12-1" style="text-align:left;">
-<!-- l. 133 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-14-13-"><td class="td01" id="TBL-14-13-1" style="text-align:left;">
-<!-- l. 133 --><p class="noindent"> </p></td>
-</tr>
+<tr id="TBL-14-11-"><td class="td01" colspan="3" id="TBL-14-11-1" style="text-align:left;"></td></tr>
 </table></div>
-<!-- l. 164 --><p class="noindent">
-</p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.9   </span></span> <a id="x12-128000A.9"></a><span class="ec-lmtt-9">nocad.placement</span><span class="ec-lmr-9">: Placement of additional inputs and outputs</span></h3>
+<h3 class="sectionHead" id="nocadplacement"><span class="titlemark"><span class="ec-lmr-9">A.9   </span></span> <a id="x12-128000A.9"></a><span class="ec-lmtt-9">nocad.placement</span><span class="ec-lmr-9">: Placement of additional inputs and outputs</span></h3>
 <!-- l. 165 --><p class="noindent">
 <a id="x12-128001r9"></a></p>
 <!-- l. 166 --><div class="longtable"> <table class="longtable" id="TBL-15"><colgroup id="TBL-15-1g"><col id="TBL-15-1"/><col id="TBL-15-2"/><col id="TBL-15-3"/></colgroup>
 <tr id="TBL-15-1-"><td class="td01" colspan="3" id="TBL-15-1-1" style="text-align:left;"></td></tr><tr id="TBL-15-2-"><td class="td01" id="TBL-15-2-1" style="text-align:left;">
 <!-- l. 166 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-15-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-15-2-3" style="text-align:left;">
 <!-- l. 166 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
-</tr><tr id="TBL-15-3-"><td class="td01" colspan="3" id="TBL-15-3-1" style="text-align:left;"></td></tr><tr id="TBL-15-4-"><td class="td01" id="TBL-15-4-1" style="text-align:left;">
-<!-- l. 166 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-15-5-"><td class="td01" id="TBL-15-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-15-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-15-5-3" style="text-align:left;">
+</tr><tr id="TBL-15-3-"><td class="td01" colspan="3" id="TBL-15-3-1" style="text-align:left;"></td></tr><tr id="TBL-15-5-"><td class="td01" id="TBL-15-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-15-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-15-5-3" style="text-align:left;">
 </td></tr>
 <tr id="TBL-15-14-"><td class="td01" id="TBL-15-14-1" style="text-align:left;">
 <!-- l. 169 --><p class="noindent"><span class="ec-lmtt-9">PLACEMENT_METHODS</span> </p></td><td class="td11" id="TBL-15-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-15-14-3" style="text-align:left;">
@@ -1509,15 +1396,15 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
   matrix
   R[i,
   j]:</span>
-<!-- l. 176 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></math>
+<!-- l. 176 --><math display="inline"><msub><mrow>x</mrow><mrow>j</mrow></msub></math>
 <span class="ec-lmr-9">is
   reachable
   from</span>
-<!-- l. 176 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></math>
+<!-- l. 176 --><math display="inline"><msub><mrow>x</mrow><mrow>i</mrow></msub></math>
 <span class="ec-lmr-9">in
   at
   most</span>
-<!-- l. 176 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>r</mi></mrow><mrow><mstyle mathvariant="normal"><mi>max</mi></mstyle></mrow></msub></math>
+<!-- l. 176 --><math display="inline"><msub><mrow>r</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub></math>
 <span class="ec-lmr-9">steps
   (every
   node
@@ -1532,7 +1419,7 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
   setCover):
   nodes
   whose</span>
-<!-- l. 177 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>r</mi></mrow><mrow><mstyle mathvariant="normal"><mi>max</mi></mstyle></mrow></msub></math><span class="ec-lmr-9">-step
+<!-- l. 177 --><math display="inline"><msub><mrow>r</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub></math><span class="ec-lmr-9">-step
   reach
   covers
   the
@@ -1564,31 +1451,17 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
   (unreachable
   =
   N)</span> </p></td>
-</tr><tr id="TBL-15-27-"><td class="td01" id="TBL-15-27-1" style="text-align:left;">
-<!-- l. 180 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-15-28-"><td class="td01" id="TBL-15-28-1" style="text-align:left;">
-<!-- l. 180 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-15-29-"><td class="td01" id="TBL-15-29-1" style="text-align:left;">
-<!-- l. 180 --><p class="noindent"> </p></td>
 </tr>
-<tr id="TBL-15-11-"><td class="td01" colspan="3" id="TBL-15-11-1" style="text-align:left;"></td></tr><tr id="TBL-15-12-"><td class="td01" id="TBL-15-12-1" style="text-align:left;">
-<!-- l. 168 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-15-13-"><td class="td01" id="TBL-15-13-1" style="text-align:left;">
-<!-- l. 168 --><p class="noindent"> </p></td>
-</tr>
+<tr id="TBL-15-11-"><td class="td01" colspan="3" id="TBL-15-11-1" style="text-align:left;"></td></tr>
 </table></div>
-<!-- l. 182 --><p class="noindent">
-</p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.10   </span></span> <a id="x12-129000A.10"></a><span class="ec-lmtt-9">nocad.robustness</span><span class="ec-lmr-9">: Robustness</span></h3>
+<h3 class="sectionHead" id="nocadrobustness"><span class="titlemark"><span class="ec-lmr-9">A.10   </span></span> <a id="x12-129000A.10"></a><span class="ec-lmtt-9">nocad.robustness</span><span class="ec-lmr-9">: Robustness</span></h3>
 <!-- l. 183 --><p class="noindent">
 <a id="x12-129001r10"></a></p>
 <!-- l. 184 --><div class="longtable"> <table class="longtable" id="TBL-16"><colgroup id="TBL-16-1g"><col id="TBL-16-1"/><col id="TBL-16-2"/><col id="TBL-16-3"/></colgroup>
 <tr id="TBL-16-1-"><td class="td01" colspan="3" id="TBL-16-1-1" style="text-align:left;"></td></tr><tr id="TBL-16-2-"><td class="td01" id="TBL-16-2-1" style="text-align:left;">
 <!-- l. 184 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-16-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-16-2-3" style="text-align:left;">
 <!-- l. 184 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
-</tr><tr id="TBL-16-3-"><td class="td01" colspan="3" id="TBL-16-3-1" style="text-align:left;"></td></tr><tr id="TBL-16-4-"><td class="td01" id="TBL-16-4-1" style="text-align:left;">
-<!-- l. 184 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-16-5-"><td class="td01" id="TBL-16-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-16-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-16-5-3" style="text-align:left;">
+</tr><tr id="TBL-16-3-"><td class="td01" colspan="3" id="TBL-16-3-1" style="text-align:left;"></td></tr><tr id="TBL-16-5-"><td class="td01" id="TBL-16-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-16-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-16-5-3" style="text-align:left;">
 </td></tr>
 <tr id="TBL-16-14-"><td class="td01" id="TBL-16-14-1" style="text-align:left;">
 <!-- l. 187 --><p class="noindent"><span class="ec-lmtt-9">node_removal_robustness</span> </p></td><td class="td11" id="TBL-16-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-16-14-3" style="text-align:left;">
@@ -1627,31 +1500,17 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
   every
   single
   edge</span> </p></td>
-</tr><tr id="TBL-16-19-"><td class="td01" id="TBL-16-19-1" style="text-align:left;">
-<!-- l. 190 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-16-20-"><td class="td01" id="TBL-16-20-1" style="text-align:left;">
-<!-- l. 190 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-16-21-"><td class="td01" id="TBL-16-21-1" style="text-align:left;">
-<!-- l. 190 --><p class="noindent"> </p></td>
 </tr>
-<tr id="TBL-16-11-"><td class="td01" colspan="3" id="TBL-16-11-1" style="text-align:left;"></td></tr><tr id="TBL-16-12-"><td class="td01" id="TBL-16-12-1" style="text-align:left;">
-<!-- l. 186 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-16-13-"><td class="td01" id="TBL-16-13-1" style="text-align:left;">
-<!-- l. 186 --><p class="noindent"> </p></td>
-</tr>
+<tr id="TBL-16-11-"><td class="td01" colspan="3" id="TBL-16-11-1" style="text-align:left;"></td></tr>
 </table></div>
-<!-- l. 192 --><p class="noindent">
-</p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.11   </span></span> <a id="x12-130000A.11"></a><span class="ec-lmtt-9">nocad.annotation</span><span class="ec-lmr-9">: Role annotations</span></h3>
+<h3 class="sectionHead" id="nocadannotation"><span class="titlemark"><span class="ec-lmr-9">A.11   </span></span> <a id="x12-130000A.11"></a><span class="ec-lmtt-9">nocad.annotation</span><span class="ec-lmr-9">: Role annotations</span></h3>
 <!-- l. 193 --><p class="noindent">
 <a id="x12-130001r11"></a></p>
 <!-- l. 194 --><div class="longtable"> <table class="longtable" id="TBL-17"><colgroup id="TBL-17-1g"><col id="TBL-17-1"/><col id="TBL-17-2"/><col id="TBL-17-3"/></colgroup>
 <tr id="TBL-17-1-"><td class="td01" colspan="3" id="TBL-17-1-1" style="text-align:left;"></td></tr><tr id="TBL-17-2-"><td class="td01" id="TBL-17-2-1" style="text-align:left;">
 <!-- l. 194 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-17-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-17-2-3" style="text-align:left;">
 <!-- l. 194 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
-</tr><tr id="TBL-17-3-"><td class="td01" colspan="3" id="TBL-17-3-1" style="text-align:left;"></td></tr><tr id="TBL-17-4-"><td class="td01" id="TBL-17-4-1" style="text-align:left;">
-<!-- l. 194 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-17-5-"><td class="td01" id="TBL-17-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-17-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-17-5-3" style="text-align:left;">
+</tr><tr id="TBL-17-3-"><td class="td01" colspan="3" id="TBL-17-3-1" style="text-align:left;"></td></tr><tr id="TBL-17-5-"><td class="td01" id="TBL-17-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-17-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-17-5-3" style="text-align:left;">
 </td></tr>
 <tr id="TBL-17-14-"><td class="td01" id="TBL-17-14-1" style="text-align:left;">
 <!-- l. 197 --><p class="noindent"><span class="ec-lmtt-9">annotate</span> </p></td><td class="td11" id="TBL-17-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-17-14-3" style="text-align:left;">
@@ -1697,31 +1556,17 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
 <!-- l. 202 --><p class="noindent"><span class="ec-lmtt-9">EDGE_COLUMNS</span> </p></td><td class="td11" id="TBL-17-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-17-19-3" style="text-align:left;">
 <!-- l. 202 --><p class="noindent"><span class="ec-lmr-9">dict
   constant</span> </p></td>
-</tr><tr id="TBL-17-22-"><td class="td01" id="TBL-17-22-1" style="text-align:left;">
-<!-- l. 203 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-17-23-"><td class="td01" id="TBL-17-23-1" style="text-align:left;">
-<!-- l. 203 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-17-24-"><td class="td01" id="TBL-17-24-1" style="text-align:left;">
-<!-- l. 203 --><p class="noindent"> </p></td>
 </tr>
-<tr id="TBL-17-11-"><td class="td01" colspan="3" id="TBL-17-11-1" style="text-align:left;"></td></tr><tr id="TBL-17-12-"><td class="td01" id="TBL-17-12-1" style="text-align:left;">
-<!-- l. 196 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-17-13-"><td class="td01" id="TBL-17-13-1" style="text-align:left;">
-<!-- l. 196 --><p class="noindent"> </p></td>
-</tr>
+<tr id="TBL-17-11-"><td class="td01" colspan="3" id="TBL-17-11-1" style="text-align:left;"></td></tr>
 </table></div>
-<!-- l. 205 --><p class="noindent">
-</p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.12   </span></span> <a id="x12-131000A.12"></a><span class="ec-lmtt-9">nocad.io</span><span class="ec-lmr-9">: Import and export</span></h3>
+<h3 class="sectionHead" id="nocadio"><span class="titlemark"><span class="ec-lmr-9">A.12   </span></span> <a id="x12-131000A.12"></a><span class="ec-lmtt-9">nocad.io</span><span class="ec-lmr-9">: Import and export</span></h3>
 <!-- l. 206 --><p class="noindent">
 <a id="x12-131001r12"></a></p>
 <!-- l. 207 --><div class="longtable"> <table class="longtable" id="TBL-18"><colgroup id="TBL-18-1g"><col id="TBL-18-1"/><col id="TBL-18-2"/><col id="TBL-18-3"/></colgroup>
 <tr id="TBL-18-1-"><td class="td01" colspan="3" id="TBL-18-1-1" style="text-align:left;"></td></tr><tr id="TBL-18-2-"><td class="td01" id="TBL-18-2-1" style="text-align:left;">
 <!-- l. 207 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-18-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-18-2-3" style="text-align:left;">
 <!-- l. 207 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
-</tr><tr id="TBL-18-3-"><td class="td01" colspan="3" id="TBL-18-3-1" style="text-align:left;"></td></tr><tr id="TBL-18-4-"><td class="td01" id="TBL-18-4-1" style="text-align:left;">
-<!-- l. 207 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-18-5-"><td class="td01" id="TBL-18-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-18-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-18-5-3" style="text-align:left;">
+</tr><tr id="TBL-18-3-"><td class="td01" colspan="3" id="TBL-18-3-1" style="text-align:left;"></td></tr><tr id="TBL-18-5-"><td class="td01" id="TBL-18-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-18-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-18-5-3" style="text-align:left;">
 </td></tr>
 <tr id="TBL-18-14-"><td class="td01" id="TBL-18-14-1" style="text-align:left;">
 <!-- l. 210 --><p class="noindent"><span class="ec-lmtt-9">from_networkx</span> </p></td><td class="td11" id="TBL-18-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-18-14-3" style="text-align:left;">
@@ -1783,7 +1628,7 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
   row
   per
   edge</span>
-<!-- l. 214 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">→</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math><span class="ec-lmr-9">)</span> </p> </td>
+<!-- l. 214 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>j</mrow></msub> →<msub><mrow>x</mrow><mrow>i</mrow></msub></mrow></math><span class="ec-lmr-9">)</span> </p> </td>
 </tr><tr id="TBL-18-19-"><td class="td01" id="TBL-18-19-1" style="text-align:left;">
 <!-- l. 215 --><p class="noindent"><span class="ec-lmtt-9">to_pandas</span> </p></td><td class="td11" id="TBL-18-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-18-19-3" style="text-align:left;">
 <!-- l. 215 --><p class="noindent"><span class="ec-lmr-9">Node
@@ -1801,7 +1646,7 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
   a
   state-space
   model:</span>
-<!-- l. 216 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>W</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo><msup><mrow> <mstyle mathvariant="bold"><mi>A</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup></mrow></math></p></td>
+<!-- l. 216 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle> =<msup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup></mrow></math></p></td>
 </tr><tr id="TBL-18-21-"><td class="td01" id="TBL-18-21-1" style="text-align:left;">
 <!-- l. 217 --><p class="noindent"><span class="ec-lmtt-9">from_control</span> </p></td><td class="td11" id="TBL-18-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-18-21-3" style="text-align:left;">
 <!-- l. 217 --><p class="noindent"><span class="ec-lmr-9">Network
@@ -1903,31 +1748,17 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
 <!-- l. 224 --><p class="noindent"><span class="ec-lmtt-9">FORMATS</span> </p></td><td class="td11" id="TBL-18-28-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-18-28-3" style="text-align:left;">
 <!-- l. 224 --><p class="noindent"><span class="ec-lmr-9">dict
   constant</span> </p></td>
-</tr><tr id="TBL-18-31-"><td class="td01" id="TBL-18-31-1" style="text-align:left;">
-<!-- l. 225 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-18-32-"><td class="td01" id="TBL-18-32-1" style="text-align:left;">
-<!-- l. 225 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-18-33-"><td class="td01" id="TBL-18-33-1" style="text-align:left;">
-<!-- l. 225 --><p class="noindent"> </p></td>
 </tr>
-<tr id="TBL-18-11-"><td class="td01" colspan="3" id="TBL-18-11-1" style="text-align:left;"></td></tr><tr id="TBL-18-12-"><td class="td01" id="TBL-18-12-1" style="text-align:left;">
-<!-- l. 209 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-18-13-"><td class="td01" id="TBL-18-13-1" style="text-align:left;">
-<!-- l. 209 --><p class="noindent"> </p></td>
-</tr>
+<tr id="TBL-18-11-"><td class="td01" colspan="3" id="TBL-18-11-1" style="text-align:left;"></td></tr>
 </table></div>
-<!-- l. 227 --><p class="noindent">
-</p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.13   </span></span> <a id="x12-132000A.13"></a><span class="ec-lmtt-9">nocad.viz</span><span class="ec-lmr-9">: Visualization</span></h3>
+<h3 class="sectionHead" id="nocadviz"><span class="titlemark"><span class="ec-lmr-9">A.13   </span></span> <a id="x12-132000A.13"></a><span class="ec-lmtt-9">nocad.viz</span><span class="ec-lmr-9">: Visualization</span></h3>
 <!-- l. 228 --><p class="noindent">
 <a id="x12-132001r13"></a></p>
 <!-- l. 229 --><div class="longtable"> <table class="longtable" id="TBL-19"><colgroup id="TBL-19-1g"><col id="TBL-19-1"/><col id="TBL-19-2"/><col id="TBL-19-3"/></colgroup>
 <tr id="TBL-19-1-"><td class="td01" colspan="3" id="TBL-19-1-1" style="text-align:left;"></td></tr><tr id="TBL-19-2-"><td class="td01" id="TBL-19-2-1" style="text-align:left;">
 <!-- l. 229 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-19-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-19-2-3" style="text-align:left;">
 <!-- l. 229 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
-</tr><tr id="TBL-19-3-"><td class="td01" colspan="3" id="TBL-19-3-1" style="text-align:left;"></td></tr><tr id="TBL-19-4-"><td class="td01" id="TBL-19-4-1" style="text-align:left;">
-<!-- l. 229 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-19-5-"><td class="td01" id="TBL-19-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-19-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-19-5-3" style="text-align:left;">
+</tr><tr id="TBL-19-3-"><td class="td01" colspan="3" id="TBL-19-3-1" style="text-align:left;"></td></tr><tr id="TBL-19-5-"><td class="td01" id="TBL-19-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-19-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-19-5-3" style="text-align:left;">
 </td></tr>
 <tr id="TBL-19-14-"><td class="td01" id="TBL-19-14-1" style="text-align:left;">
 <!-- l. 232 --><p class="noindent"><span class="ec-lmtt-9">hierarchy_layout</span> </p></td><td class="td11" id="TBL-19-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-19-14-3" style="text-align:left;">
@@ -2046,12 +1877,12 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
   the
   system
   matrix</span>
-<!-- l. 240 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <mrow><mo fence="true" form="prefix"> [</mo><mrow><mtable><mtr class="smallmatrix">
-<mtd><mstyle mathvariant="bold"><mi>A</mi></mstyle></mtd>
-<mtd><mstyle mathvariant="bold"><mi>B</mi></mstyle></mtd>
+<!-- l. 240 --><math display="inline"> <mrow><mo fence="true" form="prefix">[</mo><mrow><mtable rowlines="" style=""><mtr class="smallmatrix">
+<mtd><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></mtd>
+<mtd><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></mtd>
 </mtr><mtr class="smallmatrix">
-<mtd><mstyle mathvariant="bold"><mi>C</mi></mstyle></mtd>
-<mtd><mstyle mathvariant="bold"><mn>0</mn></mstyle></mtd>
+<mtd><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle></mtd>
+<mtd><mstyle mathvariant="bold"><mtext mathvariant="bold">0</mtext></mstyle></mtd>
 </mtr> </mtable></mrow><mo fence="true" form="postfix">]</mo></mrow></math>
 <span class="ec-lmr-9">in
   block-triangular</span> </p></td>
@@ -2076,11 +1907,11 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
   by
   control
   depth</span>
-<!-- l. 242 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>ρ</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>C</mi></mrow></msubsup></math>
+<!-- l. 242 --><math display="inline"><msubsup><mrow>ρ</mrow><mrow>i</mrow><mrow>C</mrow></msubsup></math>
 <span class="ec-lmr-9">(or
   observation
   depth</span>
-<!-- l. 242 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>ρ</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>O</mi></mrow></msubsup></math><span class="ec-lmr-9">)</span> </p> </td>
+<!-- l. 242 --><math display="inline"><msubsup><mrow>ρ</mrow><mrow>i</mrow><mrow>O</mrow></msubsup></math><span class="ec-lmr-9">)</span> </p> </td>
 </tr><tr id="TBL-19-25-"><td class="td01" id="TBL-19-25-1" style="text-align:left;">
 <!-- l. 243 --><p class="noindent"><span class="ec-lmtt-9">plot_distance_matrix</span> </p></td><td class="td11" id="TBL-19-25-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-19-25-3" style="text-align:left;">
 <!-- l. 243 --><p class="noindent"><span class="ec-lmr-9">Distances
@@ -2165,7 +1996,7 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
 <!-- l. 249 --><p class="noindent"><span class="ec-lmtt-9">plot_control_profiles</span> </p></td><td class="td11" id="TBL-19-31-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-19-31-3" style="text-align:left;">
 <!-- l. 249 --><p class="noindent"><span class="ec-lmr-9">Control
   profiles</span>
-<!-- l. 249 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>η</mi></mrow><mrow><mi>s</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>η</mi></mrow><mrow><mi>e</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>η</mi></mrow><mrow><mi>i</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+<!-- l. 249 --><math display="inline"><mrow>(<msub><mrow>η</mrow><mrow>s</mrow></msub>,<msub><mrow>η</mrow><mrow>e</mrow></msub>,<msub><mrow>η</mrow><mrow>i</mrow></msub>)</mrow></math>
 <span class="ec-lmr-9">in
   a
   ternary
@@ -2212,31 +2043,17 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
   of
   a
   network</span> </p></td>
-</tr><tr id="TBL-19-37-"><td class="td01" id="TBL-19-37-1" style="text-align:left;">
-<!-- l. 253 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-19-38-"><td class="td01" id="TBL-19-38-1" style="text-align:left;">
-<!-- l. 253 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-19-39-"><td class="td01" id="TBL-19-39-1" style="text-align:left;">
-<!-- l. 253 --><p class="noindent"> </p></td>
 </tr>
-<tr id="TBL-19-11-"><td class="td01" colspan="3" id="TBL-19-11-1" style="text-align:left;"></td></tr><tr id="TBL-19-12-"><td class="td01" id="TBL-19-12-1" style="text-align:left;">
-<!-- l. 231 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-19-13-"><td class="td01" id="TBL-19-13-1" style="text-align:left;">
-<!-- l. 231 --><p class="noindent"> </p></td>
-</tr>
+<tr id="TBL-19-11-"><td class="td01" colspan="3" id="TBL-19-11-1" style="text-align:left;"></td></tr>
 </table></div>
-<!-- l. 255 --><p class="noindent">
-</p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.14   </span></span> <a id="x12-133000A.14"></a><span class="ec-lmtt-9">nocad.plotting</span><span class="ec-lmr-9">: Plotting primitives</span></h3>
+<h3 class="sectionHead" id="nocadplotting"><span class="titlemark"><span class="ec-lmr-9">A.14   </span></span> <a id="x12-133000A.14"></a><span class="ec-lmtt-9">nocad.plotting</span><span class="ec-lmr-9">: Plotting primitives</span></h3>
 <!-- l. 256 --><p class="noindent">
 <a id="x12-133001r14"></a></p>
 <!-- l. 257 --><div class="longtable"> <table class="longtable" id="TBL-20"><colgroup id="TBL-20-1g"><col id="TBL-20-1"/><col id="TBL-20-2"/><col id="TBL-20-3"/></colgroup>
 <tr id="TBL-20-1-"><td class="td01" colspan="3" id="TBL-20-1-1" style="text-align:left;"></td></tr><tr id="TBL-20-2-"><td class="td01" id="TBL-20-2-1" style="text-align:left;">
 <!-- l. 257 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-20-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-20-2-3" style="text-align:left;">
 <!-- l. 257 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
-</tr><tr id="TBL-20-3-"><td class="td01" colspan="3" id="TBL-20-3-1" style="text-align:left;"></td></tr><tr id="TBL-20-4-"><td class="td01" id="TBL-20-4-1" style="text-align:left;">
-<!-- l. 257 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-20-5-"><td class="td01" id="TBL-20-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-20-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-20-5-3" style="text-align:left;">
+</tr><tr id="TBL-20-3-"><td class="td01" colspan="3" id="TBL-20-3-1" style="text-align:left;"></td></tr><tr id="TBL-20-5-"><td class="td01" id="TBL-20-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-20-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-20-5-3" style="text-align:left;">
 </td></tr>
 <tr id="TBL-20-14-"><td class="td01" id="TBL-20-14-1" style="text-align:left;">
 <!-- l. 260 --><p class="noindent"><span class="ec-lmtt-9">PALETTE</span> </p></td><td class="td11" id="TBL-20-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-20-14-3" style="text-align:left;">
@@ -2322,31 +2139,17 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
   the
   role
   colors</span> </p></td>
-</tr><tr id="TBL-20-25-"><td class="td01" id="TBL-20-25-1" style="text-align:left;">
-<!-- l. 269 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-20-26-"><td class="td01" id="TBL-20-26-1" style="text-align:left;">
-<!-- l. 269 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-20-27-"><td class="td01" id="TBL-20-27-1" style="text-align:left;">
-<!-- l. 269 --><p class="noindent"> </p></td>
 </tr>
-<tr id="TBL-20-11-"><td class="td01" colspan="3" id="TBL-20-11-1" style="text-align:left;"></td></tr><tr id="TBL-20-12-"><td class="td01" id="TBL-20-12-1" style="text-align:left;">
-<!-- l. 259 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-20-13-"><td class="td01" id="TBL-20-13-1" style="text-align:left;">
-<!-- l. 259 --><p class="noindent"> </p></td>
-</tr>
+<tr id="TBL-20-11-"><td class="td01" colspan="3" id="TBL-20-11-1" style="text-align:left;"></td></tr>
 </table></div>
-<!-- l. 271 --><p class="noindent">
-</p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.15   </span></span> <a id="x12-134000A.15"></a><span class="ec-lmtt-9">nocad.datasets</span><span class="ec-lmr-9">: Data sets</span></h3>
+<h3 class="sectionHead" id="nocaddatasets"><span class="titlemark"><span class="ec-lmr-9">A.15   </span></span> <a id="x12-134000A.15"></a><span class="ec-lmtt-9">nocad.datasets</span><span class="ec-lmr-9">: Data sets</span></h3>
 <!-- l. 272 --><p class="noindent">
 <a id="x12-134001r15"></a></p>
 <!-- l. 273 --><div class="longtable"> <table class="longtable" id="TBL-21"><colgroup id="TBL-21-1g"><col id="TBL-21-1"/><col id="TBL-21-2"/><col id="TBL-21-3"/></colgroup>
 <tr id="TBL-21-1-"><td class="td01" colspan="3" id="TBL-21-1-1" style="text-align:left;"></td></tr><tr id="TBL-21-2-"><td class="td01" id="TBL-21-2-1" style="text-align:left;">
 <!-- l. 273 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-21-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-21-2-3" style="text-align:left;">
 <!-- l. 273 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
-</tr><tr id="TBL-21-3-"><td class="td01" colspan="3" id="TBL-21-3-1" style="text-align:left;"></td></tr><tr id="TBL-21-4-"><td class="td01" id="TBL-21-4-1" style="text-align:left;">
-<!-- l. 273 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-21-5-"><td class="td01" id="TBL-21-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-21-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-21-5-3" style="text-align:left;">
+</tr><tr id="TBL-21-3-"><td class="td01" colspan="3" id="TBL-21-3-1" style="text-align:left;"></td></tr><tr id="TBL-21-5-"><td class="td01" id="TBL-21-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-21-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-21-5-3" style="text-align:left;">
 </td></tr>
 <tr id="TBL-21-14-"><td class="td01" id="TBL-21-14-1" style="text-align:left;">
 <!-- l. 276 --><p class="noindent"><span class="ec-lmtt-9">NETWORKS</span> </p></td><td class="td11" id="TBL-21-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-21-14-3" style="text-align:left;">
@@ -2455,7 +2258,7 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
 <!-- l. 285 --><p class="noindent"><span class="ec-lmtt-9">make_cycle_example</span> </p></td><td class="td11" id="TBL-21-23-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-21-23-3" style="text-align:left;">
 <!-- l. 285 --><p class="noindent"><span class="ec-lmr-9">Two-node
   cycle</span>
-<!-- l. 285 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">↔</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow></math>
+<!-- l. 285 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>1</mrow></msub> ↔<msub><mrow>x</mrow><mrow>2</mrow></msub></mrow></math>
 <span class="ec-lmr-9">feeding
   a
   chain:
@@ -2473,18 +2276,8 @@ docstrings in table <a href="02-foundations-controllability-and-observability-o
   same
   unmatched
   node</span> </p></td>
-</tr><tr id="TBL-21-27-"><td class="td01" id="TBL-21-27-1" style="text-align:left;">
-<!-- l. 287 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-21-28-"><td class="td01" id="TBL-21-28-1" style="text-align:left;">
-<!-- l. 287 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-21-29-"><td class="td01" id="TBL-21-29-1" style="text-align:left;">
-<!-- l. 287 --><p class="noindent"> </p></td>
 </tr>
-<tr id="TBL-21-11-"><td class="td01" colspan="3" id="TBL-21-11-1" style="text-align:left;"></td></tr><tr id="TBL-21-12-"><td class="td01" id="TBL-21-12-1" style="text-align:left;">
-<!-- l. 275 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-21-13-"><td class="td01" id="TBL-21-13-1" style="text-align:left;">
-<!-- l. 275 --><p class="noindent"> </p></td>
-</tr>
+<tr id="TBL-21-11-"><td class="td01" colspan="3" id="TBL-21-11-1" style="text-align:left;"></td></tr>
 </table></div>
 <!-- l. 1 -->
 <!-- l. 1 --><p class="indent"> <a id="tailmain_webap1.html"></a> </p>

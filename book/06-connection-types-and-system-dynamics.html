@@ -22,9 +22,9 @@
 <aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations-controllability-and-observability-of.html'><span class='num'>2</span>Foundations: controllability and observability of structured
 systems</a></li><li><a href='03-maximum-matching-and-the-design.html'><span class='num'>3</span>Maximum matching and the design of inputs and outputs</a></li><li><a href='04-visualizing-controllability-and-observability.html'><span class='num'>4</span>Visualizing controllability and observability</a></li><li><a href='05-node-roles-control-profiles-and.html'><span class='num'>5</span>Node roles, control profiles and robustness</a></li><li class='current'><a href='06-connection-types-and-system-dynamics.html'><span class='num'>6</span>Connection types and system dynamics</a></li><li><a href='07-measures-for-system-characterization.html'><span class='num'>7</span>Measures for system characterization</a></li><li><a href='08-placement-of-additional-drivers-and.html'><span class='num'>8</span>Placement of additional drivers and sensors</a></li><li><a href='09-applications.html'><span class='num'>9</span>Applications</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-migration-from-the-matlab-toolbox.html'><span class='num'>B</span>Migration from the MATLAB toolbox</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
 <main class="content">
-
+<span id="examplesconnectiontypesplotdynamicsheatmappy"></span><span id="examplesconnectiontypesplotnetworksetspy"></span>
 <!-- l. 1 -->
-<h2 class="chapterHead"><span class="titlemark">Chapter 6</span><br/><a id="x8-720006"></a>Connection types and system dynamics</h2>
+<h2 class="chapterHead" id="connection-types-and-system-dynamics"><span class="titlemark">Chapter 6</span><br/> <a id="x8-720006"></a>Connection types and system dynamics</h2>
 <div class="box roadmap">
 <!-- l. 3 --><p class="indent">   The networks used in controllability studies are often taken as they are
 recorded: who regulates whom, who links to whom. A dynamical system built on
@@ -39,35 +39,35 @@ can overestimate the inputs and outputs a dynamical system needs by an order of
 magnitude.
 </p>
 </div>
-<h3 class="sectionHead"><span class="titlemark">6.1   </span> <a id="x8-730006.1"></a>Problem and idea</h3>
+<h3 class="sectionHead" id="problem-and-idea5"><span class="titlemark">6.1   </span> <a id="x8-730006.1"></a>Problem and idea</h3>
 <!-- l. 8 --><p class="noindent">Two tanks connected by a pipe illustrate why the bare network is
-not enough (fig. <a href="#x8-73002r1">6.1</a>). If a pump moves liquid from the first tank to
+not enough (fig. <a href="#one-layout-three-networks">6.1</a>). If a pump moves liquid from the first tank to
 the second at a rate that does not depend on the levels, the level
-<!-- l. 8 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
+<!-- l. 8 --><math display="inline"><msub><mrow>x</mrow><mrow>1</mrow></msub></math>
 influences nothing and the network has a single edge
-<!-- l. 8 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">→</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow></math> at most.
+<!-- l. 8 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>1</mrow></msub> →<msub><mrow>x</mrow><mrow>2</mrow></msub></mrow></math> at most.
 If the liquid flows out by gravity, the outflow depends on the level above the outlet:
-<!-- l. 8 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>ẋ</mi></mrow><mrow><mn>1</mn></mrow></msub></math> depends on
-<!-- l. 8 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math> (a self-loop)
-and <!-- l. 8 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>ẋ</mi></mrow><mrow><mn>2</mn></mrow></msub></math> on
-<!-- l. 8 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math>; with a free outlet
-on the second tank, <!-- l. 8 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>ẋ</mi></mrow><mrow><mn>2</mn></mrow></msub></math>
-also depends on <!-- l. 8 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub></math>.
+<!-- l. 8 --><math display="inline"><msub><mrow>ẋ</mrow><mrow>1</mrow></msub></math> depends on
+<!-- l. 8 --><math display="inline"><msub><mrow>x</mrow><mrow>1</mrow></msub></math> (a self-loop)
+and <!-- l. 8 --><math display="inline"><msub><mrow>ẋ</mrow><mrow>2</mrow></msub></math> on
+<!-- l. 8 --><math display="inline"><msub><mrow>x</mrow><mrow>1</mrow></msub></math>; with a free outlet
+on the second tank, <!-- l. 8 --><math display="inline"><msub><mrow>ẋ</mrow><mrow>2</mrow></msub></math>
+also depends on <!-- l. 8 --><math display="inline"><msub><mrow>x</mrow><mrow>2</mrow></msub></math>.
 If the two tanks are connected vessels, the flow depends on the difference of
 the levels and runs in both directions: the edge becomes an interaction
-<!-- l. 8 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">↔</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow></math>,
+<!-- l. 8 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>1</mrow></msub> ↔<msub><mrow>x</mrow><mrow>2</mrow></msub></mrow></math>,
 again with self-loops. The three cases have the same physical layout and different
-networks, and the numbers of inputs and outputs needed to control and observe
                                                                      
 
                                                                      
-them differ. Leitold, Vathy-Fogarassy and Abonyi [<a id="x8-73001"></a><a href="bibliography.html#cite.0@leitold:2017:connection">1</a>] classified the possible
+networks, and the numbers of inputs and outputs needed to control and observe
+them differ. Leitold, Vathy-Fogarassy and Abonyi [<a id="x8-73001"></a><a id="page.205"></a><a href="#X0-leitold_2017_connection">1</a>] classified the possible
 patterns between two connected states into seven connection types and showed
 that the type of the connections, not only the topology, decides the driver and
 sensor nodes.
 </p>
 <figure class="figure">
-<!-- l. 11 --><p class="noindent"><img alt="Figure 6.1" src="main_web14x.svg"/>
+<!-- l. 11 --><p class="noindent" id="one-layout-three-networks"><img alt="Figure 6.1" src="main_web14x.svg"/>
 <a id="x8-73002r1"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.1. </span></span><span class="content"><span class="ec-lmr-10">One physical layout, three networks. (a) A pump: the flow does not
@@ -76,34 +76,32 @@ which adds self-loops. (c) Connected vessels: the flow depends on the level diff
 which adds the reverse edge.</span>
 </span></figcaption><!-- tex4ht:label?: x8-73002r1  -->
 </figure>
-<h3 class="sectionHead"><span class="titlemark">6.2   </span> <a id="x8-740006.2"></a>Theory</h3>
-<!-- l. 60 --><p class="noindent">
-</p>
-<h4 class="subsectionHead"><span class="titlemark">6.2.1   </span> <a id="x8-750006.2.1"></a>Seven connection types</h4>
-<!-- l. 62 --><p class="noindent">Let <!-- l. 62 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">→</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow></math> be an edge.
-The <!-- l. 62 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn> <mo class="MathClass-bin" stretchy="false">×</mo><mn>2</mn></mrow></math> block
-<!-- l. 62 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <mrow><mo fence="true" form="prefix"> [</mo><mrow><mtable><mtr class="smallmatrix">
-<mtd><msub><mrow><mi>a</mi></mrow><mrow><mi mathvariant="italic">ii</mi></mrow></msub></mtd>
-<mtd><msub><mrow><mi>a</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub></mtd>
+<h3 class="sectionHead" id="theory4"><span class="titlemark">6.2   </span> <a id="x8-740006.2"></a>Theory</h3>
+<h4 class="subsectionHead" id="seven-connection-types"><span class="titlemark">6.2.1   </span> <a id="x8-750006.2.1"></a>Seven connection types</h4>
+<!-- l. 62 --><p class="noindent">Let <!-- l. 62 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>i</mrow></msub> →<msub><mrow>x</mrow><mrow>j</mrow></msub></mrow></math> be an edge.
+The <!-- l. 62 --><math display="inline">2 ×2</math> block
+<!-- l. 62 --><math display="inline"> <mrow><mo fence="true" form="prefix">[</mo><mrow><mtable rowlines="" style=""><mtr class="smallmatrix">
+<mtd><msub><mrow>a</mrow><mrow>ii</mrow></msub></mtd>
+<mtd><msub><mrow>a</mrow><mrow>ij</mrow></msub></mtd>
 </mtr><mtr class="smallmatrix">
-<mtd><msub><mrow><mi>a</mi></mrow><mrow><mi mathvariant="italic">ji</mi></mrow></msub></mtd>
-<mtd><msub><mrow><mi>a</mi></mrow><mrow><mi mathvariant="italic">jj</mi></mrow></msub></mtd>
+<mtd><msub><mrow>a</mrow><mrow>ji</mrow></msub></mtd>
+<mtd><msub><mrow>a</mrow><mrow>jj</mrow></msub></mtd>
 </mtr> </mtable></mrow><mo fence="true" form="postfix">]</mo></mrow></math>of the two
-states, with <!-- l. 62 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>a</mi></mrow><mrow><mi mathvariant="italic">ji</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">≠</mo><mn>0</mn></mrow></math>,
-can take seven essentially different zero patterns [<a id="x8-75001"></a><a href="bibliography.html#cite.0@leitold:2017:connection">1</a>]: the bare edge (type a), the edge
+states, with <!-- l. 62 --><math display="inline"><mrow><msub><mrow>a</mrow><mrow>ji</mrow></msub>≠0</mrow></math>,
+can take seven essentially different zero patterns [<a id="x8-75001"></a><a id="page.209"></a><a href="#X0-leitold_2017_connection">1</a>]: the bare edge (type a), the edge
 with a self-loop on its start (b), on its end (c) or on both (d), the interaction
-<!-- l. 62 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">↔</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow></math> (e),
+<!-- l. 62 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>i</mrow></msub> ↔<msub><mrow>x</mrow><mrow>j</mrow></msub></mrow></math> (e),
 and the interaction with a self-loop on one end (f) or on both (g). Self-loops
-stand for self-influence: capacities and accumulation in process systems [<a id="x8-75002"></a><a href="bibliography.html#cite.0@hangos:2001">26</a>],
+stand for self-influence: capacities and accumulation in process systems [<a id="x8-75002"></a><a href="#X0-hangos_2001">26</a>],
 decay and degradation in biological networks, inertia in mechanical ones.
 Interactions stand for flows driven by differences, such as conduction, diffusion
 and pressure-driven flow, and for every pair of mutually coupled conservation
 balances. The MATLAB toolbox and <span class="ec-lmtt-10x-x-109">nocad.connection </span>count the types of a
 network, add self-loops and reverse edges, and turn every edge into a given
 type.
-</p><!-- l. 64 --><p class="noindent">
+   
 </p>
-<h4 class="subsectionHead"><span class="titlemark">6.2.2   </span> <a id="x8-760006.2.2"></a>Dynamics can only help</h4>
+<h4 class="subsectionHead" id="dynamics-can-only-help"><span class="titlemark">6.2.2   </span> <a id="x8-760006.2.2"></a>Dynamics can only help</h4>
 <div class="newtheorem">
 <!-- l. 66 --><p class="noindent"><span class="head">
 <a id="x8-76001r1"></a>
@@ -119,21 +117,21 @@ nor the minimum number of sensor nodes.
 </p>
 <div class="proof">
 <!-- l. 70 --><p class="indent"> <span class="head">
-<span class="ec-lmri-10x-x-109">Proof.</span> </span>Let <!-- l. 70 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="script"><mi>D</mi></mstyle></math>
-be a minimum set of dedicated driver nodes of <!-- l. 70 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="script"><mi>G</mi></mstyle></math>.
-Every state of <!-- l. 70 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="script"><mi>G</mi></mstyle></math>
-is reachable from <!-- l. 70 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="script"><mi>D</mi></mstyle></math>,
-and some matching of <!-- l. 70 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="script"><mi>G</mi></mstyle></math>
-leaves only nodes of <!-- l. 70 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="script"><mi>D</mi></mstyle></math>
-unmatched  (Lin’s  conditions,  section <a href="03-maximum-matching-and-the-design.html#x5-330003.2.4">3.2.4</a>).  Both  properties  survive  the
-addition of edges: paths and matchings of <!-- l. 70 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="script"><mi>G</mi></mstyle></math>
-remain paths and matchings of the larger network. Hence <!-- l. 70 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="script"><mi>D</mi></mstyle></math>
+<span class="ec-lmri-10x-x-109">Proof.</span> </span>Let <!-- l. 70 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle></math>
+be a minimum set of dedicated driver nodes of <!-- l. 70 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒢</mtext></mstyle></math>.
+Every state of <!-- l. 70 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒢</mtext></mstyle></math>
+is reachable from <!-- l. 70 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle></math>,
+and some matching of <!-- l. 70 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒢</mtext></mstyle></math>
+leaves only nodes of <!-- l. 70 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle></math>
+unmatched  (Lin’s  conditions,  section <a href="03-maximum-matching-and-the-design.html#the-exact-minimum-of-dedicated-inputs">3.2.4</a>).  Both  properties  survive  the
+addition of edges: paths and matchings of <!-- l. 70 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒢</mtext></mstyle></math>
+remain paths and matchings of the larger network. Hence <!-- l. 70 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle></math>
 is  a  valid  design  for  the  larger  network,  whose  minimum  is  at  most
-<!-- l. 70 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-rel" stretchy="false">|</mo><mstyle mathvariant="script"><mi>D</mi></mstyle><mo class="MathClass-rel" stretchy="false">|</mo></mrow></math>.
+<!-- l. 70 --><math display="inline"><mrow>|<mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle>|</mrow></math>.
 Sensors follow by duality.                                                                □
 </p>
 </div>
-<!-- l. 73 --><p class="noindent">The heat maps of section <a href="#x8-800006.4">6.4</a> are therefore monotone in expectation. What
+<!-- l. 73 --><p class="noindent">The heat maps of section <a href="#examples4">6.4</a> are therefore monotone in expectation. What
 remains when the dynamics are present everywhere is determined by two graph
 quantities.
 </p>
@@ -141,8 +139,8 @@ quantities.
 <!-- l. 75 --><p class="noindent"><span class="head">
 <a id="x8-76002r2"></a>
 <span class="ec-lmbx-10x-x-109">Proposition 6.2. </span> </span> (a) If every node has a self-loop, the minimum number of
-dedicated inputs equals the number <!-- l. 76 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>β</mi></math>
-of source components of <!-- l. 76 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="script"><mi>G</mi></mstyle></math>,
+dedicated inputs equals the number <!-- l. 76 --><math display="inline">β</math>
+of source components of <!-- l. 76 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒢</mtext></mstyle></math>,
                                                                      
 
                                                                      
@@ -157,11 +155,11 @@ number of weakly connected components.
 <!-- l. 79 --><p class="indent"> <span class="head">
 <span class="ec-lmri-10x-x-109">Proof.</span>
 </span>(a) Every source component needs a driver node (accessibility), so at least
-<!-- l. 79 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>β</mi></math>
+<!-- l. 79 --><math display="inline">β</math>
 inputs              are              necessary.              The              self-loops
 form a perfect matching, so condition (ii) holds for any set of driver nodes;
 one driver node in every source component makes every node reachable, so
-<!-- l. 79 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>β</mi></math>
+<!-- l. 79 --><math display="inline">β</math>
 inputs  suffice.  (b)  With  every  edge  reversible,  every  weakly  connected
 component is strongly connected and has no incoming edge, so it is a source
 (and a sink) component; part (a) applies.                                           □
@@ -176,36 +174,34 @@ and only one after type g. Self-loops alone leave the source components
 untouched, so they cannot remove the driver nodes that sit on source
 nodes; interactions can, because a reverse edge gives every source node a
 parent.
-</p><!-- l. 84 --><p class="noindent">
+   
 </p>
-<h4 class="subsectionHead"><span class="titlemark">6.2.3   </span> <a id="x8-770006.2.3"></a>Heat maps of node and edge dynamics</h4>
+<h4 class="subsectionHead" id="heat-maps-of-node-and-edge-dynamics"><span class="titlemark">6.2.3   </span> <a id="x8-770006.2.3"></a>Heat maps of node and edge dynamics</h4>
 <!-- l. 86 --><p class="noindent">To see how quickly the driver and sensor nodes disappear, the NOCAD study adds a share
-<!-- l. 86 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>p</mi></mrow><mrow><mi>ℓ</mi></mrow></msub></math> of the missing
-self-loops and a share <!-- l. 86 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>p</mi></mrow><mrow><mi>s</mi></mrow></msub></math>
+<!-- l. 86 --><math display="inline"><msub><mrow>p</mrow><mrow>ℓ</mrow></msub></math> of the missing
+self-loops and a share <!-- l. 86 --><math display="inline"><msub><mrow>p</mrow><mrow>s</mrow></msub></math>
 of the missing reverse edges at random and records the mean numbers of driver and sensor
-nodes on a grid of <!-- l. 86 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>p</mi></mrow><mrow><mi>ℓ</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>p</mi></mrow><mrow><mi>s</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+nodes on a grid of <!-- l. 86 --><math display="inline"><mrow>(<msub><mrow>p</mrow><mrow>ℓ</mrow></msub>,<msub><mrow>p</mrow><mrow>s</mrow></msub>)</mrow></math>
 values (algorithm <a href="#x8-77001r1">6.1</a>). The corners of the grid are the bare network
-(<!-- l. 86 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>p</mi></mrow><mrow><mi>ℓ</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>p</mi></mrow><mrow><mi>s</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0</mn></mrow></math>), type
-d (<!-- l. 86 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>p</mi></mrow><mrow><mi>ℓ</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn></mrow></math>),
-type e (<!-- l. 86 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>p</mi></mrow><mrow><mi>s</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn></mrow></math>)
+(<!-- l. 86 --><math display="inline"><mrow><msub><mrow>p</mrow><mrow>ℓ</mrow></msub> = <msub><mrow>p</mrow><mrow>s</mrow></msub> = 0</mrow></math>), type
+d (<!-- l. 86 --><math display="inline"><mrow><msub><mrow>p</mrow><mrow>ℓ</mrow></msub> = 1</mrow></math>),
+type e (<!-- l. 86 --><math display="inline"><mrow><msub><mrow>p</mrow><mrow>s</mrow></msub> = 1</mrow></math>)
 and type g (both); by proposition <a href="#x8-76002r2">6.2</a> the last corner shows the number of weakly
 connected components.
 </p>
-<p><img alt="Algorithm" class="algobox" src="main_web15x.svg"/><a id="x8-77001r1"></a><a id="x8-77002r8"></a><a id="x8-77003r1"></a><a id="x8-77004r2"></a><a id="x8-77005r3"></a><a id="x8-77006r4"></a><a id="x8-77007r5"></a><a id="x8-77008r6"></a>
-</p><!-- l. 104 --><p class="noindent">
-</p>
-<h4 class="subsectionHead"><span class="titlemark">6.2.4   </span> <a id="x8-780006.2.4"></a>Networks with and without system dynamics</h4>
-<!-- l. 106 --><p class="noindent">The NOCAD study compared three sets of networks [<a id="x8-78001"></a><a href="bibliography.html#cite.0@leitold:2017:connection">1</a>]. Set I contains networks
+<p><img alt="Algorithm\special {t4ht^+}" class="algobox" src="main_web15x.svg"/><a id="x8-77001r1"></a><a id="x8-77002r8"></a><a id="x8-77003r1"></a><a id="x8-77004r2"></a><a id="x8-77005r3"></a><a id="x8-77006r4"></a><a id="x8-77007r5"></a><a id="x8-77008r6"></a>
+</p><h4 class="subsectionHead" id="networks-with-and-without-system-dynamics"><span class="titlemark">6.2.4   </span> <a id="x8-780006.2.4"></a>Networks with and without system dynamics</h4>
+<!-- l. 106 --><p class="noindent">The NOCAD study compared three sets of networks [<a id="x8-78001"></a><a id="page.212"></a><a href="#X0-leitold_2017_connection">1</a>]. Set I contains networks
 used in controllability studies whose dynamics can be interpreted: the neural
 network of <span class="ec-lmri-10x-x-109">C. elegans</span>, the transcription networks of <span class="ec-lmri-10x-x-109">E. coli </span>and yeast,
-the macaque cortex and three electronic circuits [<a id="x8-78002"></a><a href="bibliography.html#cite.0@liu:2011:nature">10</a>]. Set II contains
+the macaque cortex and three electronic circuits [<a id="x8-78002"></a><a href="#X0-liu_2011_nature">10</a>]. Set II contains
+networks without system dynamics: the dolphin social network [<a id="x8-78003"></a><a href="#X0-lusseau_2003">53</a>], a social
+network of researchers and two food webs. Set III contains the state
                                                                      
 
                                                                      
-networks without system dynamics: the dolphin social network [<a id="x8-78003"></a><a href="bibliography.html#cite.0@lusseau:2003">53</a>], a social
-network of researchers and two food webs. Set III contains the state
 matrices of real dynamical systems from the benchmark collection of
-Chahlaoui and Van Dooren [<a id="x8-78004"></a><a href="bibliography.html#cite.0@chahlaoui:2002">54</a>]: structural models, thermal and fluid systems,
+Chahlaoui and Van Dooren [<a id="x8-78004"></a><a href="#X0-chahlaoui_2002">54</a>]: structural models, thermal and fluid systems,
 circuit models, an <span class="ec-lmri-10x-x-109">International Space Station </span>module, a CD player and
 others. Self-loops and interactions are frequent in Set III and rare in
 Sets I and II; turning the connections of Sets I and II into types with
@@ -233,9 +229,7 @@ needs.
      how fast the counts fall; real dynamical systems already contain these
      dynamics.</li></ul>
 </div>
-<!-- l. 117 --><p class="noindent">
-</p>
-<h3 class="sectionHead"><span class="titlemark">6.3   </span> <a id="x8-790006.3"></a>Using it in nocad</h3>
+<h3 class="sectionHead" id="using-it-in-nocad4"><span class="titlemark">6.3   </span> <a id="x8-790006.3"></a>Using it in nocad</h3>
 <div class="box apibox">
 <!-- l. 119 --><p class="noindent"><span class="ec-lmtk-10x-x-109">functions of nocad.connection</span>
 </p><!-- l. 120 --><p class="indent"> <span class="ec-lmtt-10x-x-109">CONNECTION_TYPES </span>maps <span class="ec-lmtt-10x-x-109">"a"</span>–<span class="ec-lmtt-10x-x-109">"g" </span>to (loop on start, loop on end, reverse
@@ -249,37 +243,33 @@ driver and sensor shares of every type; <span class="ec-lmtt-10x-x-109">nocad.vi
 draws the result.
 </p>
 </div>
-<!-- l. 123 --><p class="noindent">The driver shares of three networks under every connection type:  </p><!-- l. 124 --><pre class="lstinputlisting" id="listing-17"><span class="label"><a id="x8-79002r45"></a></span><span style="color:#000000"><span class="ec-lmtt-9">nets</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">random</span></span><span style="color:#008662"> <span class="ec-lmtt-9">(N=100)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">make_random_network(100, 1.5, random_state=0).adj,</span> 
-</span><span class="label"><a id="x8-79003r46"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">dolphins</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">load_network(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">dolphins</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">adj</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
-<span class="label"><a id="x8-79004r47"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">s208</span></span><span style="color:#008662"> <span class="ec-lmtt-9">circuit"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">load_network(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">s208</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">adj</span></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
-<span class="label"><a id="x8-79005r48"></a></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= connection_type_study(nets, method=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">minimum</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x8-79006r49"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">pivot</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">type</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">columns=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">network</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">values=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">driver_share</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+<!-- l. 123 --><p class="noindent">The driver shares of three networks under every connection type:  </p><!-- l. 124 --><pre class="lstinputlisting" id="listing-17"><span class="label"><a id="x8-79001r45"></a></span><span style="color:#000000"><span class="ec-lmtt-9">nets</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">random</span></span><span style="color:#008662"> <span class="ec-lmtt-9">(N=100)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">make_random_network(100, 1.5, random_state=0).adj,</span> 
+</span><span class="label"><a id="x8-79002r46"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">dolphins</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">load_network(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">dolphins</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">adj</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x8-79003r47"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">s208</span></span><span style="color:#008662"> <span class="ec-lmtt-9">circuit"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">load_network(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">s208</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">adj</span></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
+<span class="label"><a id="x8-79004r48"></a></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= connection_type_study(nets, method=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">minimum</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x8-79005r49"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">pivot</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">type</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">columns=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">network</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">values=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">driver_share</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre><p>
+The comparison of the three network sets:  <!-- l. 126 --></p><pre class="lstinputlisting" id="listing-18"><span class="label"><a id="x8-79008r27"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= []</span> 
+</span><span class="label"><a id="x8-79009r28"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">names:</span> 
+</span><span class="label"><a id="x8-79010r29"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">net = load_network(name)</span> 
+</span><span class="label"><a id="x8-79011r30"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">loops, sym = percent_loop_sym(net.adj)</span> 
+</span><span class="label"><a id="x8-79012r31"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">n = net.n_states</span> 
+</span><span class="label"><a id="x8-79013r32"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">row = {</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">network</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">set</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">net.group,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">N</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">n,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">loops</span></span><span style="color:#008662"> <span class="ec-lmtt-9">%"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">loops,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">symmetric</span></span><span style="color:#008662"> <span class="ec-lmtt-9">%"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">sym}</span> 
+</span><span class="label"><a id="x8-79014r33"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">kind</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">a</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">d</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">e</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">g</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x8-79015r34"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">G = nocad.apply_connection_type(net.adj, kind)</span> 
+</span><span class="label"><a id="x8-79016r35"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">row[f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">drivers</span></span><span style="color:#008662"> <span class="ec-lmtt-9">{kind}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= nocad.n_driver_nodes(G,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">minimum</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> <span class="ec-lmtt-9">/ n</span> 
+</span><span class="label"><a id="x8-79017r36"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">row[f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sensors</span></span><span style="color:#008662"> <span class="ec-lmtt-9">{kind}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= nocad.sensor_nodes(G,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">minimum</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">size</span></span><span style="color:#000000"> <span class="ec-lmtt-9">/ n</span> 
+</span><span class="label"><a id="x8-79018r37"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rows.append(row)</span> 
+</span><span class="label"><a id="x8-79019r38"></a></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame(rows)</span></span>
+   </pre><p>
+A heat map:  <!-- l. 128 --></p><pre class="lstinputlisting" id="listing-19"><span class="label"><a id="x8-79022r24"></a></span><span style="color:#000000"><span class="ec-lmtt-9">net</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= load_network(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">celegans131</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x8-79023r25"></a></span><span style="color:#000000"><span class="ec-lmtt-9">result</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= nocad.dynamics_heatmap(net.adj, levels=11, n_repeats=3, method=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">minimum</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">random_state=0)</span> 
+</span><span class="label"><a id="x8-79024r26"></a></span><span style="color:#000000"><span class="ec-lmtt-9">axes</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= plot_dynamics_heatmap(result, title=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">C</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"> <span class="ec-lmtt-9">elegans frontal network (131 neurons)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
    </pre>
-<!-- l. 125 --><p class="noindent">The comparison of the three network sets:  </p><!-- l. 126 --><pre class="lstinputlisting" id="listing-18"><span class="label"><a id="x8-79010r27"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= []</span> 
-</span><span class="label"><a id="x8-79011r28"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">names:</span> 
-</span><span class="label"><a id="x8-79012r29"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">net = load_network(name)</span> 
-</span><span class="label"><a id="x8-79013r30"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">loops, sym = percent_loop_sym(net.adj)</span> 
-</span><span class="label"><a id="x8-79014r31"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">n = net.n_states</span> 
-</span><span class="label"><a id="x8-79015r32"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">row = {</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">network</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">set</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">net.group,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">N</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">n,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">loops</span></span><span style="color:#008662"> <span class="ec-lmtt-9">%"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">loops,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">symmetric</span></span><span style="color:#008662"> <span class="ec-lmtt-9">%"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">sym}</span> 
-</span><span class="label"><a id="x8-79016r33"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">kind</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">a</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">d</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">e</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">g</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
-<span class="label"><a id="x8-79017r34"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">G = nocad.apply_connection_type(net.adj, kind)</span> 
-</span><span class="label"><a id="x8-79018r35"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">row[f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">drivers</span></span><span style="color:#008662"> <span class="ec-lmtt-9">{kind}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= nocad.n_driver_nodes(G,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">minimum</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> <span class="ec-lmtt-9">/ n</span> 
-</span><span class="label"><a id="x8-79019r36"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">row[f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sensors</span></span><span style="color:#008662"> <span class="ec-lmtt-9">{kind}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= nocad.sensor_nodes(G,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">minimum</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">size</span></span><span style="color:#000000"> <span class="ec-lmtt-9">/ n</span> 
-</span><span class="label"><a id="x8-79020r37"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rows.append(row)</span> 
-</span><span class="label"><a id="x8-79021r38"></a></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame(rows)</span></span>
-   </pre>
-<!-- l. 127 --><p class="noindent">A heat map:  </p><!-- l. 128 --><pre class="lstinputlisting" id="listing-19"><span class="label"><a id="x8-79025r24"></a></span><span style="color:#000000"><span class="ec-lmtt-9">net</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= load_network(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">celegans131</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x8-79026r25"></a></span><span style="color:#000000"><span class="ec-lmtt-9">result</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= nocad.dynamics_heatmap(net.adj, levels=11, n_repeats=3, method=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">minimum</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">random_state=0)</span> 
-</span><span class="label"><a id="x8-79027r26"></a></span><span style="color:#000000"><span class="ec-lmtt-9">axes</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= plot_dynamics_heatmap(result, title=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">C</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"> <span class="ec-lmtt-9">elegans frontal network (131 neurons)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
-   </pre>
-<!-- l. 130 --><p class="noindent">
-</p>
-<h3 class="sectionHead"><span class="titlemark">6.4   </span> <a id="x8-800006.4"></a>Examples</h3>
-<!-- l. 132 --><p class="noindent">
-</p>
-<h4 class="subsectionHead"><span class="titlemark">6.4.1   </span> <a id="x8-810006.4.1"></a>The seven types on three networks</h4>
-<!-- l. 134 --><p class="noindent">Figure <a href="#x8-81001r2">6.2</a> shows the seven patterns. Applied to every edge of a sparse random
-network, the dolphin network and the <span class="ec-lmri-10x-x-109">s208 </span>circuit (fig. <a href="#x8-81002r3">6.3</a>), they change the
+<h3 class="sectionHead" id="examples4"><span class="titlemark">6.4   </span> <a id="x8-800006.4"></a>Examples</h3>
+<h4 class="subsectionHead" id="the-seven-types-on-three-networks"><span class="titlemark">6.4.1   </span> <a id="x8-810006.4.1"></a>The seven types on three networks</h4>
+<!-- l. 134 --><p class="noindent">Figure <a href="#the-seven-connection-types-between-two-connected-states-xi-xj">6.2</a> shows the seven patterns. Applied to every edge of a sparse random
+network, the dolphin network and the <span class="ec-lmri-10x-x-109">s208 </span>circuit (fig. <a href="#shares-of-driver-left-and-sensor-right-nodes-of-three-networks-when-every-edge-is-turned-into-one-connection-type-exact-minimum-of-dedicated-inputs-and-outputs">6.3</a>), they change the
 share of driver nodes from 0.29, 0.31 and 0.24 (type a) to 0.21, 0.24 and 0.08 with
 self-loops on the targets or on both ends (types c and d), and to 0.07, 0.02 and
 0.01 with interactions and self-loops (type g). Types c and d give the same
@@ -289,27 +279,27 @@ self-loops, so more of them remain unmatched. For type b, path finding needs
 more driver nodes than the exact minimum (0.30 instead of 0.21 on the
 random network, 0.32 instead of 0.26 on the dolphins): many self-looped
 source nodes compete for the same unmatched nodes, the situation of
-fig. <a href="03-maximum-matching-and-the-design.html#x5-37002r6">3.6</a>.
+fig. <a href="03-maximum-matching-and-the-design.html#two-source-cycles-compete-for-x-path-finding-needs-three-dedicated-inputs-the-exact-minimum-two-signal-sharing-uses-two-inputs-and-four-driver-nodes">3.6</a>.
 </p>
 <figure class="figure">
-<!-- l. 136 --><p class="noindent"><img alt="Figure 6.2" class="exfig" src="figures/04_connection_types/plot_01_connection_types_1.png"/> <a id="x8-81001r2"></a>
+<!-- l. 136 --><p class="noindent" id="the-seven-connection-types-between-two-connected-states-xi-xj"><img alt="Figure 6.2" class="exfig" src="figures/04_connection_types/plot_01_connection_types_1.png"/> <a id="x8-81001r2"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.2.   </span></span><span class="content"><span class="ec-lmr-10">The   seven   connection   types   between   two   connected   states</span>
-<!-- l. 136 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">→</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow></math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x8-81001r2  -->
+<!-- l. 136 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>i</mrow></msub> →<msub><mrow>x</mrow><mrow>j</mrow></msub></mrow></math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x8-81001r2  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/nocad/blob/gh-pages/notebooks/auto_examples/04_connection_types/plot_01_connection_types.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_connection_types/plot_01_connection_types.html" target="_blank" rel="noopener">Example <code>plot_01_connection_types.py</code> in the gallery</a></p></figure>
 <figure class="figure">
-<!-- l. 138 --><p class="noindent"><img alt="Figure 6.3" class="exfig" src="figures/04_connection_types/plot_01_connection_types_2.png"/> <a id="x8-81002r3"></a>
+<!-- l. 138 --><p class="noindent" id="shares-of-driver-left-and-sensor-right-nodes-of-three-networks-when-every-edge-is-turned-into-one-connection-type-exact-minimum-of-dedicated-inputs-and-outputs"><img alt="Figure 6.3" class="exfig" src="figures/04_connection_types/plot_01_connection_types_2.png"/> <a id="x8-81002r3"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.3. </span></span><span class="content"><span class="ec-lmr-10">Shares of driver (left) and sensor (right) nodes of three networks when
 every edge is turned into one connection type (exact minimum of dedicated inputs
 and outputs).</span> </span></figcaption><!-- tex4ht:label?: x8-81002r3  -->
 </figure>
-<h4 class="subsectionHead"><span class="titlemark">6.4.2   </span> <a id="x8-820006.4.2"></a>Three network sets</h4>
+<h4 class="subsectionHead" id="three-network-sets"><span class="titlemark">6.4.2   </span> <a id="x8-820006.4.2"></a>Three network sets</h4>
 <!-- l. 142 --><p class="noindent">The networks of Sets I and II have almost no self-loops and few symmetric edges,
 whereas most state matrices of Set III have self-loops on half or all of their states
-and symmetric patterns (fig. <a href="#x8-82001r4">6.4</a>). Turning every edge into type g reduces the
+and symmetric patterns (fig. <a href="#selfloops-of-the-nodes-and-symmetric-edges-of-the-edges-in-the-three-network-sets">6.4</a>). Turning every edge into type g reduces the
 mean share of driver nodes of Set I from 0.32 to 0.02 and that of Set II from 0.34
-to 0.02, with similar reductions for the sensors (fig. <a href="#x8-82002r5">6.5</a>). The shares of
+to 0.02, with similar reductions for the sensors (fig. <a href="#mean-shares-of-driver-left-and-sensor-right-nodes-of-the-three-sets-for-the-original-networks-and-after-turning-every-edge-into-type-d-e-or-g">6.5</a>). The shares of
 Set III do not change at all. Their mean, 0.21, is dominated by four
 models whose state matrices are diagonal or block diagonal, the CD player,
 the ISS module, the transmission line and the FOM benchmark: each
@@ -318,48 +308,48 @@ proposition <a href="#x8-76002r2">6.2</a> predicts; the other models of Set III
 few.
 </p>
 <figure class="figure">
-<!-- l. 144 --><p class="noindent"><img alt="Figure 6.4" class="exfig" src="figures/04_connection_types/plot_02_network_sets_1.png"/> <a id="x8-82001r4"></a>
+<!-- l. 144 --><p class="noindent" id="selfloops-of-the-nodes-and-symmetric-edges-of-the-edges-in-the-three-network-sets"><img alt="Figure 6.4" class="exfig" src="figures/04_connection_types/plot_02_network_sets_1.png"/> <a id="x8-82001r4"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.4. </span></span><span class="content"><span class="ec-lmr-10">Self-loops (% of the nodes) and symmetric edges (% of the edges) in
 the three network sets.</span> </span></figcaption><!-- tex4ht:label?: x8-82001r4  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/nocad/blob/gh-pages/notebooks/auto_examples/04_connection_types/plot_02_network_sets.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_connection_types/plot_02_network_sets.html" target="_blank" rel="noopener">Example <code>plot_02_network_sets.py</code> in the gallery</a></p></figure>
 <figure class="figure">
-<!-- l. 146 --><p class="noindent"><img alt="Figure 6.5" class="exfig" src="figures/04_connection_types/plot_02_network_sets_2.png"/> <a id="x8-82002r5"></a>
+<!-- l. 146 --><p class="noindent" id="mean-shares-of-driver-left-and-sensor-right-nodes-of-the-three-sets-for-the-original-networks-and-after-turning-every-edge-into-type-d-e-or-g"><img alt="Figure 6.5" class="exfig" src="figures/04_connection_types/plot_02_network_sets_2.png"/> <a id="x8-82002r5"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.5. </span></span><span class="content"><span class="ec-lmr-10">Mean shares of driver (left) and sensor (right) nodes of the three sets
 for the original networks and after turning every edge into type d, e or g.</span> </span></figcaption><!-- tex4ht:label?: x8-82002r5  -->
 </figure>
-<h4 class="subsectionHead"><span class="titlemark">6.4.3   </span> <a id="x8-830006.4.3"></a>Heat maps</h4>
+<h4 class="subsectionHead" id="heat-maps"><span class="titlemark">6.4.3   </span> <a id="x8-830006.4.3"></a>Heat maps</h4>
 <!-- l. 150 --><p class="noindent">The frontal network of <span class="ec-lmri-10x-x-109">C. elegans </span>(131 neurons, 764 edges, 20% symmetric edges)
-needs twelve driver nodes as recorded (fig. <a href="#x8-83001r6">6.6</a>). Self-loops alone reduce them
+needs twelve driver nodes as recorded (fig. <a href="#mean-numbers-of-driver-left-and-sensor-right-nodes-of-the-c-elegans-frontal-network-as-shares-of-the-missing-selfloops-rows-and-reverse-edges-columns-are-added">6.6</a>). Self-loops alone reduce them
 only to ten, because most driver nodes sit on neurons without incoming edges;
 interactions alone bring them down to one, and so do both together,
 since the network is weakly connected. The dolphin network (62 nodes,
-stored with one direction per tie) behaves similarly (fig. <a href="#x8-83002r7">6.7</a>): 19 driver
+stored with one direction per tie) behaves similarly (fig. <a href="#heat-maps-of-the-dolphin-social-network-interactions-remove-the-driver-and-sensor-nodes-much-faster-than-selfloops">6.7</a>): 19 driver
 nodes as stored, 15 with all self-loops, two with all interactions, one with
 both.
 </p>
 <figure class="figure">
-<!-- l. 152 --><p class="noindent"><img alt="Figure 6.6" class="exfig" src="figures/04_connection_types/plot_03_dynamics_heatmap_1.png"/> <a id="x8-83001r6"></a>
+<!-- l. 152 --><p class="noindent" id="mean-numbers-of-driver-left-and-sensor-right-nodes-of-the-c-elegans-frontal-network-as-shares-of-the-missing-selfloops-rows-and-reverse-edges-columns-are-added"><img alt="Figure 6.6" class="exfig" src="figures/04_connection_types/plot_03_dynamics_heatmap_1.png"/> <a id="x8-83001r6"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.6. </span></span><span class="content"><span class="ec-lmr-10">Mean numbers of driver (left) and sensor (right) nodes of the </span><span class="ec-lmri-10">C.
 elegans </span><span class="ec-lmr-10">frontal network as shares of the missing self-loops (rows) and reverse edges
 (columns) are added.</span> </span></figcaption><!-- tex4ht:label?: x8-83001r6  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/nocad/blob/gh-pages/notebooks/auto_examples/04_connection_types/plot_03_dynamics_heatmap.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_connection_types/plot_03_dynamics_heatmap.html" target="_blank" rel="noopener">Example <code>plot_03_dynamics_heatmap.py</code> in the gallery</a></p></figure>
 <figure class="figure">
-<!-- l. 154 --><p class="noindent"><img alt="Figure 6.7" class="exfig" src="figures/04_connection_types/plot_03_dynamics_heatmap_2.png"/> <a id="x8-83002r7"></a>
+<!-- l. 154 --><p class="noindent" id="heat-maps-of-the-dolphin-social-network-interactions-remove-the-driver-and-sensor-nodes-much-faster-than-selfloops"><img alt="Figure 6.7" class="exfig" src="figures/04_connection_types/plot_03_dynamics_heatmap_2.png"/> <a id="x8-83002r7"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.7. </span></span><span class="content"><span class="ec-lmr-10">Heat maps of the dolphin social network: interactions remove the
 driver and sensor nodes much faster than self-loops.</span> </span></figcaption><!-- tex4ht:label?: x8-83002r7  -->
 </figure>
-<h3 class="sectionHead"><span class="titlemark">6.5   </span> <a id="x8-840006.5"></a>Further reading</h3>
+<h3 class="sectionHead" id="further-reading5"><span class="titlemark">6.5   </span> <a id="x8-840006.5"></a>Further reading</h3>
 <!-- l. 158 --><p class="noindent">The connection types and the three network sets are from Leitold, Vathy-Fogarassy
-and Abonyi [<a id="x8-84001"></a><a href="bibliography.html#cite.0@leitold:2017:connection">1</a>]; the book [<a id="x8-84002"></a><a href="bibliography.html#cite.0@leitold:2020:book">3</a>] treats them in the broader context of network-based
-analysis of dynamical systems. Cowan et al. [<a id="x8-84003"></a><a href="bibliography.html#cite.0@cowan:2012">55</a>] showed earlier that self-loops
+and Abonyi [<a id="x8-84001"></a><a id="page.233"></a><a href="#X0-leitold_2017_connection">1</a>]; the book [<a id="x8-84002"></a><a href="#X0-leitold_2020_book">3</a>] treats them in the broader context of network-based
+analysis of dynamical systems. Cowan et al. [<a id="x8-84003"></a><a href="#X0-cowan_2012">55</a>] showed earlier that self-loops
 (nodal dynamics) change the controllability of networks fundamentally, and the
-role of self-influence in process systems is discussed by Hangos and Cameron [<a id="x8-84004"></a><a href="bibliography.html#cite.0@hangos:2001">26</a>].
+role of self-influence in process systems is discussed by Hangos and Cameron [<a id="x8-84004"></a><a href="#X0-hangos_2001">26</a>].
 The Set III benchmarks are described by Chahlaoui and Van Dooren
-[<a id="x8-84005"></a><a href="bibliography.html#cite.0@chahlaoui:2002">54</a>].
+[<a id="x8-84005"></a><a href="#X0-chahlaoui_2002">54</a>].
                                                                      
 
                                                                      

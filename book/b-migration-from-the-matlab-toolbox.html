@@ -24,25 +24,23 @@ systems</a></li><li><a href='03-maximum-matching-and-the-design.html'><span clas
 <main class="content">
 
 <!-- l. 1 -->
-<h2 class="appendixHead"><span class="titlemark">Appendix B</span><br/><a id="x13-135000B"></a>Migration from the MATLAB toolbox</h2>
-<!-- l. 2 --><p class="noindent">The MATLAB/Octave NOCAD toolbox [<a id="x13-135001"></a><a href="bibliography.html#cite.0@nocad:matlab">19</a>] is organized in three
+<h2 class="appendixHead" id="migration-from-the-matlab-toolbox"><span class="titlemark">Appendix B</span><br/> <a id="x13-135000B"></a>Migration from the MATLAB toolbox</h2>
+<!-- l. 2 --><p class="noindent">The MATLAB/Octave NOCAD toolbox [<a id="x13-135001"></a><a id="page.369"></a><a href="#X0-nocad_matlab">19</a>] is organized in three
 modules. Every function maps onto <span class="ec-lmtt-10x-x-109">nocad </span>as listed below. Node
 indices are 0-based in Python; <span class="ec-lmtt-10x-x-109">matchedBy </span>becomes <span class="ec-lmtt-10x-x-109">matched_by </span>with
-<!-- l. 2 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></math>
+<!-- l. 2 --><math display="inline"> −1</math>
 for unmatched nodes. As in MATLAB, functions of a <span class="ec-lmri-10x-x-109">network </span>take
 the adjacency matrix and functions of a <span class="ec-lmri-10x-x-109">system </span>the state matrix
-<!-- l. 2 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo><msup><mrow> <mstyle mathvariant="bold"><mi>W</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup></mrow></math>.
+<!-- l. 2 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle> =<msup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup></mrow></math>.
 </p>
-<h3 class="likesectionHead"><a id="x13-136000"></a>Module 1: network mapping</h3>
-<p><a id="Q1-13-241"></a>
-</p><!-- l. 5 --><p class="noindent">
+<h3 class="likesectionHead" id="module-network-mapping"> <a id="x13-136000"></a>Module 1: network mapping</h3>
+<p id="module-network-mapping1"><a id="Q1-13-241"></a>
+<!-- l. 5 --></p><p class="noindent">
 <a id="x13-136001r1"></a></p> <!-- l. 6 --><div class="longtable"> <table class="longtable" id="TBL-22"><colgroup id="TBL-22-1g"><col id="TBL-22-1"/><col id="TBL-22-2"/></colgroup>
 <tr id="TBL-22-1-"><td class="td01" colspan="2" id="TBL-22-1-1" style="text-align:left;"></td></tr><tr id="TBL-22-2-"><td class="td01" id="TBL-22-2-1" style="text-align:left;">
 <!-- l. 6 --><p class="noindent">MATLAB                        </p></td><td class="td10" id="TBL-22-2-2" style="text-align:left;">
 <!-- l. 6 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad</span> </p></td>
-</tr><tr id="TBL-22-3-"><td class="td01" colspan="2" id="TBL-22-3-1" style="text-align:left;"></td></tr><tr id="TBL-22-4-"><td class="td01" id="TBL-22-4-1" style="text-align:left;">
-<!-- l. 6 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-22-5-"><td class="td01" id="TBL-22-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-22-5-2" style="text-align:left;"></td></tr>
+</tr><tr id="TBL-22-3-"><td class="td01" colspan="2" id="TBL-22-3-1" style="text-align:left;"></td></tr><tr id="TBL-22-5-"><td class="td01" id="TBL-22-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-22-5-2" style="text-align:left;"></td></tr>
 <tr id="TBL-22-6-"><td class="td01" id="TBL-22-6-1" style="text-align:left;">
 <!-- l. 7 --><p class="noindent"><span class="ec-lmtt-10x-x-109">components</span> </p></td><td class="td10" id="TBL-22-6-2" style="text-align:left;">
 <!-- l. 7 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.components.components</span>,
@@ -74,26 +72,16 @@ the adjacency matrix and functions of a <span class="ec-lmri-10x-x-109">system <
  /
   <span class="ec-lmtt-10x-x-109">generate_matrices(adj,
  "signal_sharing")</span> </p></td>
-</tr><tr id="TBL-22-13-"><td class="td01" colspan="2" id="TBL-22-13-1" style="text-align:left;"></td></tr><tr id="TBL-22-16-"><td class="td01" id="TBL-22-16-1" style="text-align:left;">
-<!-- l. 14 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-22-17-"><td class="td01" id="TBL-22-17-1" style="text-align:left;">
-<!-- l. 14 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-22-18-"><td class="td01" id="TBL-22-18-1" style="text-align:left;">
-<!-- l. 14 --><p class="noindent"> </p></td>
-</tr>
+</tr><tr id="TBL-22-13-"><td class="td01" colspan="2" id="TBL-22-13-1" style="text-align:left;"></td></tr>
 </table></div>
-<!-- l. 15 --><p class="noindent">
-</p>
-<h3 class="likesectionHead"><a id="x13-137000"></a>Module 2: system characterization</h3>
-<p><a id="Q1-13-243"></a>
-</p><!-- l. 17 --><p class="noindent">
+<h3 class="likesectionHead" id="module-system-characterization"> <a id="x13-137000"></a>Module 2: system characterization</h3>
+<p id="module-system-characterization1"><a id="Q1-13-243"></a>
+<!-- l. 17 --></p><p class="noindent">
 <a id="x13-137001r2"></a></p> <!-- l. 18 --><div class="longtable"> <table class="longtable" id="TBL-23"><colgroup id="TBL-23-1g"><col id="TBL-23-1"/><col id="TBL-23-2"/></colgroup>
 <tr id="TBL-23-1-"><td class="td01" colspan="2" id="TBL-23-1-1" style="text-align:left;"></td></tr><tr id="TBL-23-2-"><td class="td01" id="TBL-23-2-1" style="text-align:left;">
 <!-- l. 18 --><p class="noindent">MATLAB                        </p></td><td class="td10" id="TBL-23-2-2" style="text-align:left;">
 <!-- l. 18 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad</span> </p></td>
-</tr><tr id="TBL-23-3-"><td class="td01" colspan="2" id="TBL-23-3-1" style="text-align:left;"></td></tr><tr id="TBL-23-4-"><td class="td01" id="TBL-23-4-1" style="text-align:left;">
-<!-- l. 18 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-23-5-"><td class="td01" id="TBL-23-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-23-5-2" style="text-align:left;"></td></tr>
+</tr><tr id="TBL-23-3-"><td class="td01" colspan="2" id="TBL-23-3-1" style="text-align:left;"></td></tr><tr id="TBL-23-5-"><td class="td01" id="TBL-23-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-23-5-2" style="text-align:left;"></td></tr>
 <tr id="TBL-23-6-"><td class="td01" id="TBL-23-6-1" style="text-align:left;">
 <!-- l. 19 --><p class="noindent"><span class="ec-lmtt-10x-x-109">numOfNodes</span>,
 <span class="ec-lmtt-10x-x-109">numOfEdges</span>,
@@ -217,26 +205,16 @@ the adjacency matrix and functions of a <span class="ec-lmri-10x-x-109">system <
   <span class="ec-lmtt-10x-x-109">system_measures</span>
  /
   <span class="ec-lmtt-10x-x-109">measures_tables</span> </p></td>
-</tr><tr id="TBL-23-31-"><td class="td01" colspan="2" id="TBL-23-31-1" style="text-align:left;"></td></tr><tr id="TBL-23-34-"><td class="td01" id="TBL-23-34-1" style="text-align:left;">
-<!-- l. 44 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-23-35-"><td class="td01" id="TBL-23-35-1" style="text-align:left;">
-<!-- l. 44 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-23-36-"><td class="td01" id="TBL-23-36-1" style="text-align:left;">
-<!-- l. 44 --><p class="noindent"> </p></td>
-</tr>
+</tr><tr id="TBL-23-31-"><td class="td01" colspan="2" id="TBL-23-31-1" style="text-align:left;"></td></tr>
 </table></div>
-<!-- l. 45 --><p class="noindent">
-</p>
-<h3 class="likesectionHead"><a id="x13-138000"></a>Module 3: improvement and robustness</h3>
-<p><a id="Q1-13-245"></a>
-</p><!-- l. 47 --><p class="noindent">
+<h3 class="likesectionHead" id="module-improvement-and-robustness"> <a id="x13-138000"></a>Module 3: improvement and robustness</h3>
+<p id="module-improvement-and-robustness1"><a id="Q1-13-245"></a>
+<!-- l. 47 --></p><p class="noindent">
 <a id="x13-138001r3"></a></p> <!-- l. 48 --><div class="longtable"> <table class="longtable" id="TBL-24"><colgroup id="TBL-24-1g"><col id="TBL-24-1"/><col id="TBL-24-2"/></colgroup>
 <tr id="TBL-24-1-"><td class="td01" colspan="2" id="TBL-24-1-1" style="text-align:left;"></td></tr><tr id="TBL-24-2-"><td class="td01" id="TBL-24-2-1" style="text-align:left;">
 <!-- l. 48 --><p class="noindent">MATLAB                        </p></td><td class="td10" id="TBL-24-2-2" style="text-align:left;">
 <!-- l. 48 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad</span> </p></td>
-</tr><tr id="TBL-24-3-"><td class="td01" colspan="2" id="TBL-24-3-1" style="text-align:left;"></td></tr><tr id="TBL-24-4-"><td class="td01" id="TBL-24-4-1" style="text-align:left;">
-<!-- l. 48 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-24-5-"><td class="td01" id="TBL-24-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-24-5-2" style="text-align:left;"></td></tr>
+</tr><tr id="TBL-24-3-"><td class="td01" colspan="2" id="TBL-24-3-1" style="text-align:left;"></td></tr><tr id="TBL-24-5-"><td class="td01" id="TBL-24-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-24-5-2" style="text-align:left;"></td></tr>
 <tr id="TBL-24-6-"><td class="td01" id="TBL-24-6-1" style="text-align:left;">
 <!-- l. 49 --><p class="noindent"><span class="ec-lmtt-10x-x-109">setCover</span>,
 <span class="ec-lmtt-10x-x-109">setCoverExcept</span> </p></td><td class="td10" id="TBL-24-6-2" style="text-align:left;">
@@ -287,45 +265,37 @@ the adjacency matrix and functions of a <span class="ec-lmri-10x-x-109">system <
 <!-- l. 58 --><p class="noindent"><span class="ec-lmtt-10x-x-109">robust</span> </p></td><td class="td10" id="TBL-24-15-2" style="text-align:left;">
 <!-- l. 58 --><p class="noindent"><span class="ec-lmtt-10x-x-109">nocad.node_removal_robustness</span>,
   <span class="ec-lmtt-10x-x-109">robustness_table</span> </p></td>
-</tr><tr id="TBL-24-16-"><td class="td01" colspan="2" id="TBL-24-16-1" style="text-align:left;"></td></tr><tr id="TBL-24-19-"><td class="td01" id="TBL-24-19-1" style="text-align:left;">
-<!-- l. 59 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-24-20-"><td class="td01" id="TBL-24-20-1" style="text-align:left;">
-<!-- l. 59 --><p class="noindent"> </p></td>
-</tr><tr id="TBL-24-21-"><td class="td01" id="TBL-24-21-1" style="text-align:left;">
-<!-- l. 59 --><p class="noindent"> </p></td>
-</tr>
+</tr><tr id="TBL-24-16-"><td class="td01" colspan="2" id="TBL-24-16-1" style="text-align:left;"></td></tr>
 </table></div>
-<!-- l. 60 --><p class="noindent">
-</p>
-<h3 class="likesectionHead"><a id="x13-139000"></a>Exchanging data with the MATLAB toolbox</h3>
-<p><a id="Q1-13-247"></a>
-</p><!-- l. 62 --><p class="noindent">The function <span class="ec-lmtt-10x-x-109">nocad.io.write_mat</span>, also called by <span class="ec-lmtt-10x-x-109">write_network </span>for a file name ending in
-<span class="ec-lmtt-10x-x-109">.mat</span>, stores <!-- l. 62 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>A</mi></mstyle></math>,
-<!-- l. 62 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>B</mi></mstyle></math>,
-<!-- l. 62 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>C</mi></mstyle></math>,
-<!-- l. 62 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>D</mi></mstyle></math>, the
+<h3 class="likesectionHead" id="exchanging-data-with-the-matlab-toolbox"> <a id="x13-139000"></a>Exchanging data with the MATLAB toolbox</h3>
+<p id="exchanging-data-with-the-matlab-toolbox1"><a id="Q1-13-247"></a>
+<!-- l. 62 --></p><p class="noindent">The function <span class="ec-lmtt-10x-x-109">nocad.io.write_mat</span>, also called by <span class="ec-lmtt-10x-x-109">write_network </span>for a file name ending in
+<span class="ec-lmtt-10x-x-109">.mat</span>, stores <!-- l. 62 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></math>,
+<!-- l. 62 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></math>,
+<!-- l. 62 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle></math>,
+<!-- l. 62 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></math>, the
 adjacency matrix <span class="ec-lmtt-10x-x-109">adj</span>, the node <span class="ec-lmtt-10x-x-109">labels </span>and the 1-based <span class="ec-lmtt-10x-x-109">drivers </span>and
 <span class="ec-lmtt-10x-x-109">sensors </span>for MATLAB; <span class="ec-lmtt-10x-x-109">nocad.io.read_mat </span>reads a file with <span class="ec-lmtt-10x-x-109">A </span>(and
 optionally <span class="ec-lmtt-10x-x-109">B</span>, <span class="ec-lmtt-10x-x-109">C</span>, <span class="ec-lmtt-10x-x-109">D</span>) as a state-space model, or any square matrix as a
 network.
-                                                                     
-
-                                                                     
 </p>
-<h3 class="likesectionHead"><a id="x13-140000"></a>Differences</h3>
-<p><a id="Q1-13-249"></a>
+<h3 class="likesectionHead" id="differences"> <a id="x13-140000"></a>Differences</h3>
+<p id="differences1"><a id="Q1-13-249"></a>
 </p><ul class="itemize1">
 <li class="itemize"><span class="ec-lmbx-10x-x-109">Controllability  tests. </span><span class="ec-lmtt-10x-x-109">isControllable </span>took  the  structural  rank
      of the numerically formed Kalman matrix. That value is an upper
      bound of the generic rank, so it can report a dilation-ridden system as
-     controllable. <span class="ec-lmtt-10x-x-109">nocad </span>uses Lin’s exact graph test (<span class="ec-lmtt-10x-x-109">method="structural"</span>),
+     controllable. <span class="ec-lmtt-10x-x-109">nocad</span>uses Lin’s exact graph test (<span class="ec-lmtt-10x-x-109">method="structural"</span>),
      a  numerical  test  on  the  given  values  (<span class="ec-lmtt-10x-x-109">"kalman"</span>)  or  on  a  random
      realization (<span class="ec-lmtt-10x-x-109">"generic"</span>). On the example of the manual this changes
-     the robustness of the improved configuration: removing <!-- l. 66 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mstyle class="text"><mtext>_</mtext></mstyle><mn>8</mn></mrow></math>
-     leaves <!-- l. 66 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mstyle class="text"><mtext>_</mtext></mstyle><mn>4</mn></mrow></math>
+     the robustness of the improved configuration: removing <!-- l. 66 --><math display="inline"><mrow>x<mstyle class="text"><mtext>_</mtext></mstyle>8</mrow></math>
+     leaves <!-- l. 66 --><math display="inline"><mrow>x<mstyle class="text"><mtext>_</mtext></mstyle>4</mrow></math>
      as the only driver with two children that have no other parent, a
-     dilation, so <!-- l. 66 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mstyle class="text"><mtext>_</mtext></mstyle><mn>8</mn></mrow></math>
+     dilation, so <!-- l. 66 --><math display="inline"><mrow>x<mstyle class="text"><mtext>_</mtext></mstyle>8</mrow></math>
      is a critical node too (robustness 5/9, not 6/9).
+                                                                     
+
+                                                                     
      </li>
 <li class="itemize"><span class="ec-lmbx-10x-x-109">Control       centrality      </span>is       the       generic       dimension
      of the controllable subspace (random realization, orthogonal Krylov

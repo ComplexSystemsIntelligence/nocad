@@ -24,10 +24,10 @@ systems</a></li><li><a href='03-maximum-matching-and-the-design.html'><span clas
 <main class="content">
 
 <!-- l. 1 -->
-<h2 class="likechapterHead"><a id="x2-1000"></a>Preface</h2>
-<p><a id="x2-1000doc"></a>
+<h2 class="likechapterHead" id="preface"> <a id="x2-1000"></a>Preface</h2>
+<p id="preface1"><a id="x2-1000doc"></a>
 <a id="Q1-2-2"></a>
-</p><!-- l. 4 --><p class="noindent">This book is about a simple question with far-reaching consequences: where must
+<!-- l. 4 --></p><p class="noindent">This book is about a simple question with far-reaching consequences: where must
 a dynamical system be actuated and measured so that it can be steered to any
 state and its state reconstructed from the measurements? For a linear system the
 question has a classical answer, the rank conditions of Kalman, but checking
@@ -39,28 +39,30 @@ the location and the number of the necessary inputs and outputs follow
 from the structure of this network: from a maximum matching, from
 its strongly connected components, and from the distances between its
 nodes.
+   
 </p>
-<!-- l. 6 --><p class="noindent"><span class="paragraphHead"><a id="x2-2000"></a><span class="ec-lmbx-10x-x-109">The toolbox and its predecessor.</span></span>
+<!-- l. 6 --><p class="noindent"><span class="paragraphHead" id="the-toolbox-and-its-predecessor"> <a id="x2-2000"></a><span class="ec-lmbx-10x-x-109">The toolbox and its predecessor.</span></span>
    The methods of the book were developed by the authors at the University of
 Pannonia and implemented in the <span class="ec-lmri-10x-x-109">NOCAD </span>(Network-based Observability and
 Controllability Analysis of Dynamical systems) toolbox for MATLAB and Octave
-[<a id="x2-2001"></a><a href="bibliography.html#cite.0@leitold:2017:connection">1</a>, <a id="x2-2002"></a><a href="bibliography.html#cite.0@leitold:2019:nocad">2</a>, <a id="x2-2003"></a><a href="bibliography.html#cite.0@leitold:2020:book">3</a>]. The NOCAD toolbox has three modules: network mapping (input and
+[<a id="x2-2001"></a><a id="page.6"></a><a href="#X0-leitold_2017_connection">1</a>, <a id="x2-2002"></a><a href="#X0-leitold_2019_nocad">2</a>, <a id="x2-2003"></a><a href="#X0-leitold_2020_book">3</a>]. The NOCAD toolbox has three modules: network mapping (input and
 output design by maximum matching), system characterisation (about fifty
 measures of the network and of the designed system), and improvement and
 robustness (placement of additional sensors and actuators, robustness against the
-loss of a state variable). <span class="ec-lmtt-10x-x-109">nocad </span>is its Python successor. All functions of the three
                                                                      
 
                                                                      
-modules are available, function by function (chapter <a href="b-migration-from-the-matlab-toolbox.html#x13-135000B">B</a>), and the package adds
+loss of a state variable). <span class="ec-lmtt-10x-x-109">nocad </span>is its Python successor. All functions of the three
+modules are available, function by function (chapter <a href="b-migration-from-the-matlab-toolbox.html#migration-from-the-matlab-toolbox">B</a>), and the package adds
 what the past years have taught us: exact structural tests instead of rank
 computations on numerical matrices, an exact minimum of dedicated inputs that
 the greedy path-finding method approaches, the roles that nodes and edges play
 across all maximum matchings, and, above all, a set of visualization algorithms
 that show not only <span class="ec-lmri-10x-x-109">that </span>a system is controllable and observable but also
 <span class="ec-lmri-10x-x-109">why</span>.
+   
 </p>
-<!-- l. 8 --><p class="noindent"><span class="paragraphHead"><a id="x2-3000"></a><span class="ec-lmbx-10x-x-109">Who the book is for.</span></span>
+<!-- l. 8 --><p class="noindent"><span class="paragraphHead" id="who-the-book-is-for"> <a id="x2-3000"></a><span class="ec-lmbx-10x-x-109">Who the book is for.</span></span>
    It is written for engineers, network scientists, and graduate students who
 want to analyse the controllability and observability of large systems: process
 plants and heat exchanger networks, neural and regulatory networks, power grids
@@ -70,23 +72,25 @@ bullets, and demonstrated on networks whose structure is known. Readers who
 only want to use the toolbox can read the <span class="ec-lmri-10x-x-109">Using it in nocad </span>and <span class="ec-lmri-10x-x-109">Examples</span>
 sections of each chapter; readers interested only in the methods can skip the
 code.
+   
 </p>
-<!-- l. 10 --><p class="noindent"><span class="paragraphHead"><a id="x2-4000"></a><span class="ec-lmbx-10x-x-109">How to run the examples.</span></span>
+<!-- l. 10 --><p class="noindent"><span class="paragraphHead" id="how-to-run-the-examples"> <a id="x2-4000"></a><span class="ec-lmbx-10x-x-109">How to run the examples.</span></span>
    The package is installed with <span class="ec-lmtt-10x-x-109">pip install nocad</span>. The scripts that produce
 the figures are in the <span class="ec-lmtt-10x-x-109">examples/ </span>directory of the repository, grouped into folders
-by topic, and are listed in chapter <a href="c-the-example-gallery.html#x14-141000C">C</a>. The sphinx-gallery extension renders them
+by topic, and are listed in chapter <a href="c-the-example-gallery.html#the-example-gallery">C</a>. The sphinx-gallery extension renders them
 as the online gallery of the documentation and converts them into Jupyter
 notebooks, so every experiment in the book can be rerun and modified.
 The code snippets printed in the chapters are extracted from the same
 scripts and therefore run with the version of the toolbox that the book
 describes.
+   
 </p>
-<!-- l. 12 --><p class="noindent"><span class="paragraphHead"><a id="x2-5000"></a><span class="ec-lmbx-10x-x-109">Acknowledgments.</span></span>
-   The NOCAD toolbox and most methods of this book were developed in the
+<!-- l. 12 --><p class="noindent"><span class="paragraphHead" id="acknowledgments"> <a id="x2-5000"></a><span class="ec-lmbx-10x-x-109">Acknowledgments.</span></span>
                                                                      
 
                                                                      
-papers of the authors and in their SpringerBriefs monograph [<a id="x2-5001"></a><a href="bibliography.html#cite.0@leitold:2020:book">3</a>], which are the
+   The NOCAD toolbox and most methods of this book were developed in the
+papers of the authors and in their SpringerBriefs monograph [<a id="x2-5001"></a><a id="page.7"></a><a href="#X0-leitold_2020_book">3</a>], which are the
 backbone of the theory chapters. The fuzzy clustering behind the GDFCMSA
 placement method goes back to work with András Király and Balázs Feil.
 The authors acknowledge the support of the OTKA 143482 project of
