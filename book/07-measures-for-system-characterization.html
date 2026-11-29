@@ -41,7 +41,7 @@ and observing it [<a id="x9-86001"></a><a id="page.235"></a><a href="#X0-leitold
 are from them, and how evenly the inputs share the work. Measures of
 complex networks answer part of these questions, provided that they
 are computed on the right network (the network of the state variables,
-<!-- l. 8 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle> =<msup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup></mrow></math>) and
+<!-- l. 8 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle><mo>=</mo><msup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup></mrow></math>) and
 interpreted with the direction of the edges in mind. The toolbox therefore
 organizes its measures in four groups, from the whole system down to single
 edges, and returns them in a form that can be compared across systems
@@ -58,26 +58,25 @@ as three tables.</span>
 </figure>
 <h3 class="sectionHead" id="theory5"><span class="titlemark">7.2   </span> <a id="x9-870007.2"></a>Theory</h3>
 <h4 class="subsectionHead" id="systemlevel-measures"><span class="titlemark">7.2.1   </span> <a id="x9-880007.2.1"></a>System-level measures</h4>
-<!-- l. 32 --><p class="noindent">With <!-- l. 32 --><math display="inline"><msubsup><mrow>d</mrow><mrow>i</mrow><mrow>in</mrow></msubsup></math> and
-<!-- l. 32 --><math display="inline"><msubsup><mrow>d</mrow><mrow>i</mrow><mrow>out</mrow></msubsup></math> the in- and
-out-degrees of <!-- l. 32 --><math display="inline"><msub><mrow>x</mrow><mrow>i</mrow></msub></math> without
-self-loops and <!-- l. 32 --><math display="inline"><mrow><msub><mrow>d</mrow><mrow>i</mrow></msub> = <msubsup><mrow>d</mrow><mrow>i</mrow><mrow>in</mrow></msubsup> + <msubsup><mrow>d</mrow><mrow>i</mrow><mrow>out</mrow></msubsup></mrow></math>,
+<!-- l. 32 --><p class="noindent">With <!-- l. 32 --><math display="inline"><msubsup><mrow><mi>d</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>in</mi></mrow></msubsup></math> and
+<!-- l. 32 --><math display="inline"><msubsup><mrow><mi>d</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>out</mi></mrow></msubsup></math> the in- and
+out-degrees of <!-- l. 32 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></math> without
+self-loops and <!-- l. 32 --><math display="inline"><mrow><msub><mrow><mi>d</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>=</mo><msubsup><mrow><mi>d</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>in</mi></mrow></msubsup><mo>+</mo><msubsup><mrow><mi>d</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>out</mi></mrow></msubsup></mrow></math>,
 the toolbox computes: </p>
 <ul class="itemize1">
-<li class="itemize">the <span class="ec-lmri-10x-x-109">density </span><!-- l. 34 --><math display="inline"><mrow>|<mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle>|∕<msup><mrow>N</mrow><mrow>2</mrow></msup></mrow></math>,
+<li class="itemize">the <span class="ec-lmri-10x-x-109">density </span><!-- l. 34 --><math display="inline"><mrow><mo>|</mo><mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle><mo>|</mo><mo>∕</mo><msup><mrow><mi>N</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>,
      counting self-loops as possible edges;
      </li>
-<li class="itemize">the <span class="ec-lmri-10x-x-109">diameter</span>, the largest finite distance <!-- l. 35 --><math display="inline"><msub><mrow>ℓ</mrow><mrow>ij</mrow></msub></math>;
+<li class="itemize">the <span class="ec-lmri-10x-x-109">diameter</span>, the largest finite distance <!-- l. 35 --><math display="inline"><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>ij</mi></mrow></msub></math>;
      </li>
-<li class="itemize">the <span class="ec-lmri-10x-x-109">degree variance </span>of the <!-- l. 36 --><math display="inline"><msub><mrow>d</mrow><mrow>i</mrow></msub></math>
-     and Freeman’s <span class="ec-lmri-10x-x-109">degree centralization </span><!-- l. 36 --><math display="inline"><mrow><msub><mrow>∑
-  <!-- nolimits --></mrow><mrow>i</mrow></msub>(<msub><mrow>d</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub> −<msub><mrow>d</mrow><mrow>i</mrow></msub>)∕((N −1)(N −2))</mrow></math>
+<li class="itemize">the <span class="ec-lmri-10x-x-109">degree variance </span>of the <!-- l. 36 --><math display="inline"><msub><mrow><mi>d</mi></mrow><mrow><mi>i</mi></mrow></msub></math>
+     and Freeman’s <span class="ec-lmri-10x-x-109">degree centralization </span><!-- l. 36 --><math display="inline"><mrow><msub><mrow><mo>∑</mo><!-- nolimits --></mrow><mrow><mi>i</mi></mrow></msub><mo>(</mo><msub><mrow><mi>d</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub><mo>−</mo><msub><mrow><mi>d</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>)</mo><mo>∕</mo><mo>(</mo><mo>(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>N</mi><mo>−</mo><mn>2</mn><mo>)</mo><mo>)</mo></mrow></math>
      [<a id="x9-88001"></a><a id="page.238"></a><a href="#X0-freeman_1978">56</a>], which is one for a star and zero for a regular network;
      </li>
-<li class="itemize">four <span class="ec-lmri-10x-x-109">degree assortativities </span><!-- l. 37 --><math display="inline"><msub><mrow>r</mrow><mrow>in,in</mrow></msub></math>,
-     <!-- l. 37 --><math display="inline"><msub><mrow>r</mrow><mrow>in,out</mrow></msub></math>,
-     <!-- l. 37 --><math display="inline"><msub><mrow>r</mrow><mrow>out,out</mrow></msub></math>,
-     <!-- l. 37 --><math display="inline"><msub><mrow>r</mrow><mrow>out,in</mrow></msub></math>:
+<li class="itemize">four <span class="ec-lmri-10x-x-109">degree assortativities </span><!-- l. 37 --><math display="inline"><msub><mrow><mi>r</mi></mrow><mrow><mi>in</mi><mo>,</mo><mi>in</mi></mrow></msub></math>,
+     <!-- l. 37 --><math display="inline"><msub><mrow><mi>r</mi></mrow><mrow><mi>in</mi><mo>,</mo><mi>out</mi></mrow></msub></math>,
+     <!-- l. 37 --><math display="inline"><msub><mrow><mi>r</mi></mrow><mrow><mi>out</mi><mo>,</mo><mi>out</mi></mrow></msub></math>,
+     <!-- l. 37 --><math display="inline"><msub><mrow><mi>r</mi></mrow><mrow><mi>out</mi><mo>,</mo><mi>in</mi></mrow></msub></math>:
      Pearson correlations, over the edges, between a degree of the start
      node and a degree of the end node [<a id="x9-88002"></a><a href="#X0-newman_2002">57</a>, <a id="x9-88003"></a><a href="#X0-newman_2003">58</a>];
      </li>
@@ -87,24 +86,22 @@ the toolbox computes: </p>
                                                                      
      exists (the connection dynamics of chapter <a href="06-connection-types-and-system-dynamics.html#connection-types-and-system-dynamics">6</a>);
      </li>
-<li class="itemize">the <span class="ec-lmri-10x-x-109">relative degree </span>of the configuration, <!-- l. 39 --><math display="inline"><mrow>r =<msub><mrow> max </mrow><mrow>k</mrow></msub><msub><mrow> min </mrow><mrow>l</mrow></msub><msub><mrow>ℓ</mrow><mrow><msub><mrow>d</mrow><mrow>l</mrow></msub><msub><mrow>s</mrow><mrow>k</mrow></msub></mrow></msub></mrow></math>:
+<li class="itemize">the <span class="ec-lmri-10x-x-109">relative degree </span>of the configuration, <!-- l. 39 --><math display="inline"><mrow><mi>r</mi><mo>=</mo><msub><mrow><mi>max</mi></mrow><mrow><mi>k</mi></mrow></msub><msub><mrow><mi>min</mi></mrow><mrow><mi>l</mi></mrow></msub><msub><mrow><mi>ℓ</mi></mrow><mrow><msub><mrow><mi>d</mi></mrow><mrow><mi>l</mi></mrow></msub><msub><mrow><mi>s</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow></msub></mrow></math>:
      every sensor node is assigned to its closest driver node and the worst
      sensor decides [<a id="x9-88004"></a><a id="page.239"></a><a href="#X0-leitold_2018_sensors">20</a>].</li></ul>
 <h4 class="subsectionHead" id="node-centralities"><span class="titlemark">7.2.2   </span> <a id="x9-890007.2.2"></a>Node centralities</h4>
 <!-- l. 44 --><p class="noindent">Besides the degrees and Scott’s normalized degree
-<!-- l. 44 --><math display="inline"><mrow><msub><mrow>d</mrow><mrow>i</mrow></msub>∕(2(N −1))</mrow></math>, the
+<!-- l. 44 --><math display="inline"><mrow><msub><mrow><mi>d</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>∕</mo><mo>(</mo><mn>2</mn><mo>(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>)</mo></mrow></math>, the
 toolbox computes three classical centralities on the directed network. The <span class="ec-lmri-10x-x-109">closeness</span>
-of <!-- l. 44 --><math display="inline"><msub><mrow>x</mrow><mrow>i</mrow></msub></math> is
+of <!-- l. 44 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></math> is
 corrected for the nodes it cannot reach, </p><table class="equation"><tr><td>
 <!-- l. 45 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x9-89001r1"></mstyle><!-- endlabel --><msubsup><mrow>C</mrow><mrow>i</mrow><mrow>out</mrow></msubsup> = <mfrac><mrow>|<msubsup><mrow>R</mrow><mrow>i</mrow><mrow>out</mrow></msubsup>|</mrow>
-<mrow>N −1</mrow></mfrac> ⋅   <mfrac><mrow>|<msubsup><mrow>R</mrow><mrow>i</mrow><mrow>out</mrow></msubsup>|</mrow>
-<mrow><msub><mrow>∑
-  </mrow><mrow>j∈<msubsup><mrow>R</mrow><mrow>i</mrow><mrow>out</mrow></msubsup></mrow></msub><msub><mrow>ℓ</mrow><mrow>ij</mrow></msub></mrow></mfrac>,
-</mrow></math></td><td class="eq-no">(7.1)</td></tr></table>
-<!-- l. 48 --><p class="noindent">where <!-- l. 49 --><math display="inline"><msubsup><mrow>R</mrow><mrow>i</mrow><mrow>out</mrow></msubsup></math> is the set of nodes
-reachable from <!-- l. 49 --><math display="inline"><msub><mrow>x</mrow><mrow>i</mrow></msub></math>; in-closeness
-uses the nodes that reach <!-- l. 49 --><math display="inline"><msub><mrow>x</mrow><mrow>i</mrow></msub></math>
+<mstyle class="label" id="x9-89001r1"></mstyle><!-- endlabel --><msubsup><mrow><mi>C</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>out</mi></mrow></msubsup><mo>=</mo><mfrac><mrow><mo>|</mo><msubsup><mrow><mi>R</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>out</mi></mrow></msubsup><mo>|</mo></mrow>
+<mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>⋅</mo><mfrac><mrow><mo>|</mo><msubsup><mrow><mi>R</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>out</mi></mrow></msubsup><mo>|</mo></mrow>
+<mrow><msub><mrow><mo>∑</mo></mrow><mrow><mi>j</mi><mo>∈</mo><msubsup><mrow><mi>R</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>out</mi></mrow></msubsup></mrow></msub><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>ij</mi></mrow></msub></mrow></mfrac><mo>,</mo></mrow></math></td><td class="eq-no">(7.1)</td></tr></table>
+<!-- l. 48 --><p class="noindent">where <!-- l. 49 --><math display="inline"><msubsup><mrow><mi>R</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>out</mi></mrow></msubsup></math> is the set of nodes
+reachable from <!-- l. 49 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></math>; in-closeness
+uses the nodes that reach <!-- l. 49 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></math>
 [<a id="x9-89002"></a><a href="#X0-freeman_1978">56</a>]. The <span class="ec-lmri-10x-x-109">betweenness </span>of a node counts the shortest paths through it [<a id="x9-89003"></a><a href="#X0-freeman_1977">59</a>], and
 <span class="ec-lmri-10x-x-109">PageRank </span>[<a id="x9-89004"></a><a href="#X0-brin_1998">60</a>] is the stationary distribution of a random walk with teleportation,
 reported in percent as in the MATLAB code. Out-closeness and betweenness
@@ -119,9 +116,9 @@ needs.
 <h4 class="subsectionHead" id="control-and-observe-centrality"><span class="titlemark">7.2.3   </span> <a id="x9-900007.2.3"></a>Control and observe centrality</h4>
 <!-- l. 53 --><p class="noindent">Liu, Slotine and Barabási [<a id="x9-90001"></a><a id="page.240"></a><a href="#X0-liu_2012_centrality">61</a>] defined the <span class="ec-lmri-10x-x-109">control centrality </span>of a node as the
 dimension of the subspace that an input acting on it alone can control, the generic
-rank of <!-- l. 53 --><math display="inline"><mrow>[<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐛</mtext></mstyle></mrow><mrow>i</mrow></msub>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐛</mtext></mstyle></mrow><mrow>i</mrow></msub>,…,<msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></mrow><mrow>N−1</mrow></msup><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐛</mtext></mstyle></mrow><mrow>i</mrow></msub>]</mrow></math>
-with <!-- l. 53 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐛</mtext></mstyle></mrow><mrow>i</mrow></msub></math> the
-<!-- l. 53 --><math display="inline">i</math>-th
+rank of <!-- l. 53 --><math display="inline"><mrow><mo>[</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐛</mtext></mstyle></mrow><mrow><mi>i</mi></mrow></msub><mo>,</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐛</mtext></mstyle></mrow><mrow><mi>i</mi></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></mrow><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></msup><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐛</mtext></mstyle></mrow><mrow><mi>i</mi></mrow></msub><mo>]</mo></mrow></math>
+with <!-- l. 53 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐛</mtext></mstyle></mrow><mrow><mi>i</mi></mrow></msub></math> the
+<!-- l. 53 --><math display="inline"><mi>i</mi></math>-th
 unit vector. Hosoe’s theorem [<a id="x9-90002"></a><a href="#X0-hosoe_1980">27</a>] gives it a graph meaning: the generic dimension
 of the controllable subspace is the largest number of edges in a subgraph made of
 a stem from the input and of disjoint cycles that the input reaches. Observe
@@ -134,11 +131,11 @@ one.
 <!-- l. 55 --><p class="noindent"><span class="head">
 <a id="x9-90003r1"></a>
 <span class="ec-lmbx-10x-x-109">Proposition 7.1. </span> </span>          The           control           centrality           of
-<!-- l. 56 --><math display="inline"><msub><mrow>x</mrow><mrow>i</mrow></msub></math>
+<!-- l. 56 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></math>
 is                  at                  most                  the                  number
-<!-- l. 56 --><math display="inline"><mrow>|<msubsup><mrow>R</mrow><mrow>i</mrow><mrow>out</mrow></msubsup>|</mrow></math>
+<!-- l. 56 --><math display="inline"><mrow><mo>|</mo><msubsup><mrow><mi>R</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>out</mi></mrow></msubsup><mo>|</mo></mrow></math>
 of                                          nodes                                          that
-<!-- l. 56 --><math display="inline"><msub><mrow>x</mrow><mrow>i</mrow></msub></math>
+<!-- l. 56 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></math>
 reaches (itself included), with equality if every node has a self-loop.
 </p>
 </div>
@@ -148,11 +145,11 @@ reaches (itself included), with equality if every node has a self-loop.
 <!-- l. 59 --><p class="indent"> <span class="head">
 <span class="ec-lmri-10x-x-109">Proof.</span> </span>States  that  the  input  cannot  reach  are  not  influenced  by  it,
 which  gives  the  bound.  If  every  node  has  a  self-loop,  the  path  from
-<!-- l. 59 --><math display="inline"><msub><mrow>x</mrow><mrow>i</mrow></msub></math>
+<!-- l. 59 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></math>
 to itself is a stem of length zero and every other reachable node carries
 a  cycle  of  its  own,  its  self-loop,  reached  by  the  input;  this  subgraph
 covers all reachable nodes, so by Hosoe’s theorem the generic dimension is
-<!-- l. 59 --><math display="inline"><mrow>|<msubsup><mrow>R</mrow><mrow>i</mrow><mrow>out</mrow></msubsup>|</mrow></math>.
+<!-- l. 59 --><math display="inline"><mrow><mo>|</mo><msubsup><mrow><mi>R</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>out</mi></mrow></msubsup><mo>|</mo></mrow></math>.
                                                                    □
 </p>
 </div>
@@ -162,31 +159,29 @@ controls as many dimensions as the longest path has nodes, however many nodes it
 reaches. The MATLAB toolbox computed the structural rank of the numerically
 formed Kalman matrix; that value is an upper bound of the generic rank and can
 exceed it (<span class="ec-lmtt-10x-x-109">method="sprank" </span>reproduces it): for the NOCAD example without
-<!-- l. 62 --><math display="inline"><msub><mrow>x</mrow><mrow>8</mrow></msub></math> and with the
-input at <!-- l. 62 --><math display="inline"><msub><mrow>x</mrow><mrow>4</mrow></msub></math>,
+<!-- l. 62 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub></math> and with the
+input at <!-- l. 62 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub></math>,
 the structural rank of the Kalman matrix is eight, the generic dimension
 seven.
    
 </p>
 <h4 class="subsectionHead" id="similarity-of-drivers-sensors-and-edges"><span class="titlemark">7.2.4   </span> <a id="x9-910007.2.4"></a>Similarity of drivers, sensors and edges</h4>
 <!-- l. 66 --><p class="noindent">The NOCAD toolbox introduced three similarity measures built on reachability and the Jaccard
-index <!-- l. 66 --><math display="inline">J(X,Y ) = |X ∩Y |∕|X ∪Y |</math>[<a id="x9-91001"></a><a id="page.241"></a><a href="#X0-jaccard_1901">62</a>]. Let
-<!-- l. 66 --><math display="inline"><msub><mrow>X</mrow><mrow>a</mrow></msub></math> be the set of states
-that driver node <!-- l. 66 --><math display="inline"><msub><mrow>d</mrow><mrow>a</mrow></msub></math>
-influences and <!-- l. 66 --><math display="inline"><mrow><msub><mrow>ℓ</mrow><mrow>ia</mrow></msub> + 1</mrow></math>
+index <!-- l. 66 --><math display="inline"><mi>J</mi><mo>(</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo>)</mo><mo>=</mo><mo>|</mo><mi>X</mi><mo>∩</mo><mi>Y</mi><mo>|</mo><mo>∕</mo><mo>|</mo><mi>X</mi><mo>∪</mo><mi>Y</mi><mo>|</mo></math>[<a id="x9-91001"></a><a id="page.241"></a><a href="#X0-jaccard_1901">62</a>]. Let
+<!-- l. 66 --><math display="inline"><msub><mrow><mi>X</mi></mrow><mrow><mi>a</mi></mrow></msub></math> be the set of states
+that driver node <!-- l. 66 --><math display="inline"><msub><mrow><mi>d</mi></mrow><mrow><mi>a</mi></mrow></msub></math>
+influences and <!-- l. 66 --><math display="inline"><mrow><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>ia</mi></mrow></msub><mo>+</mo><mn>1</mn></mrow></math>
 the number of derivations after which its input appears in
-<!-- l. 66 --><math display="inline"><msub><mrow>x</mrow><mrow>i</mrow></msub></math>. The
+<!-- l. 66 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></math>. The
 <span class="ec-lmri-10x-x-109">driver similarity </span>of two driver nodes is </p><table class="equation"><tr><td>
 <!-- l. 67 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x9-91002r2"></mstyle><!-- endlabel -->s(<msub><mrow>d</mrow><mrow>a</mrow></msub>,<msub><mrow>d</mrow><mrow>b</mrow></msub>) = J(<msub><mrow>X</mrow><mrow>a</mrow></msub>,<msub><mrow>X</mrow><mrow>b</mrow></msub>) ⋅(1 − <mfrac><mrow><msub><mrow>∑
-  </mrow><mrow>i∈<msub><mrow>X</mrow><mrow>a</mrow></msub>∩<msub><mrow>X</mrow><mrow>b</mrow></msub></mrow></msub>|<msub><mrow>ℓ</mrow><mrow>ia</mrow></msub> −<msub><mrow>ℓ</mrow><mrow>ib</mrow></msub>|</mrow>
-<mrow>|<msub><mrow>X</mrow><mrow>a</mrow></msub> ∩<msub><mrow>X</mrow><mrow>b</mrow></msub>|<mspace class="thinspace" width="0.17em"></mspace><msub><mrow>ℓ</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub></mrow></mfrac>     ),
-</mrow></math></td><td class="eq-no">(7.2)</td></tr></table>
+<mstyle class="label" id="x9-91002r2"></mstyle><!-- endlabel --><mi>s</mi><mo>(</mo><msub><mrow><mi>d</mi></mrow><mrow><mi>a</mi></mrow></msub><mo>,</mo><msub><mrow><mi>d</mi></mrow><mrow><mi>b</mi></mrow></msub><mo>)</mo><mo>=</mo><mi>J</mi><mo>(</mo><msub><mrow><mi>X</mi></mrow><mrow><mi>a</mi></mrow></msub><mo>,</mo><msub><mrow><mi>X</mi></mrow><mrow><mi>b</mi></mrow></msub><mo>)</mo><mo>⋅</mo><mo>(</mo><mn>1</mn><mo>−</mo><mfrac><mrow><msub><mrow><mo>∑</mo></mrow><mrow><mi>i</mi><mo>∈</mo><msub><mrow><mi>X</mi></mrow><mrow><mi>a</mi></mrow></msub><mo>∩</mo><msub><mrow><mi>X</mi></mrow><mrow><mi>b</mi></mrow></msub></mrow></msub><mo>|</mo><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>ia</mi></mrow></msub><mo>−</mo><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>ib</mi></mrow></msub><mo>|</mo></mrow>
+<mrow><mo>|</mo><msub><mrow><mi>X</mi></mrow><mrow><mi>a</mi></mrow></msub><mo>∩</mo><msub><mrow><mi>X</mi></mrow><mrow><mi>b</mi></mrow></msub><mo>|</mo><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>ℓ</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub></mrow></mfrac><mo>)</mo><mo>,</mo></mrow></math></td><td class="eq-no">(7.2)</td></tr></table>
 <!-- l. 70 --><p class="noindent">the overlap of what they control, weighted by the agreement of the delays; two
 driver nodes with similarity close to one duplicate each other’s work. Sensor
 similarity is the same on the reversed network. The <span class="ec-lmri-10x-x-109">endpoint similarity </span>of an edge
-<!-- l. 71 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>j</mrow></msub> →<msub><mrow>x</mrow><mrow>i</mrow></msub></mrow></math> is the
-product <!-- l. 71 --><math display="inline"><mrow>J(<msubsup><mrow>R</mrow><mrow>j</mrow><mrow>out</mrow></msubsup>,<msubsup><mrow>R</mrow><mrow>i</mrow><mrow>out</mrow></msubsup>)<mspace class="thinspace" width="0.17em"></mspace>J(<msubsup><mrow>R</mrow><mrow>j</mrow><mrow>in</mrow></msubsup>,<msubsup><mrow>R</mrow><mrow>i</mrow><mrow>in</mrow></msubsup>)</mrow></math>;
+<!-- l. 71 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math> is the
+product <!-- l. 71 --><math display="inline"><mrow><mi>J</mi><mo>(</mo><msubsup><mrow><mi>R</mi></mrow><mrow><mi>j</mi></mrow><mrow><mi>out</mi></mrow></msubsup><mo>,</mo><msubsup><mrow><mi>R</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>out</mi></mrow></msubsup><mo>)</mo><mspace class="thinspace" width="0.17em"></mspace><mi>J</mi><mo>(</mo><msubsup><mrow><mi>R</mi></mrow><mrow><mi>j</mi></mrow><mrow><mi>in</mi></mrow></msubsup><mo>,</mo><msubsup><mrow><mi>R</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>in</mi></mrow></msubsup><mo>)</mo></mrow></math>;
 it is one for edges inside a strongly connected component, whose endpoints reach
 and are reached by the same nodes, and low for edges at which what can be
 reached, or what reaches, changes much. The <span class="ec-lmri-10x-x-109">edge similarity </span>of two edges
@@ -194,7 +189,7 @@ multiplies the Jaccard indices of the four corresponding sets of their
 endpoints; groups of similar edges mark redundant parts of a network,
 dissimilar edges the bridges that carry a unique share of the influence.
 The <span class="ec-lmri-10x-x-109">controlling </span>and <span class="ec-lmri-10x-x-109">observing </span>matrices list the number of derivations
-<!-- l. 71 --><math display="inline">ℓ + 1</math>
+<!-- l. 71 --><math display="inline"><mi>ℓ</mi><mo>+</mo><mn>1</mn></math>
 between every driver (sensor) node and every state.
 </p>
 <div class="box summarybox">
@@ -252,20 +247,20 @@ The similarity measures:  <!-- l. 93 --></p><pre class="lstinputlisting" id="lis
 <h3 class="sectionHead" id="examples5"><span class="titlemark">7.4   </span> <a id="x9-930007.4"></a>Examples</h3>
 <h4 class="subsectionHead" id="network-and-node-measures"><span class="titlemark">7.4.1   </span> <a id="x9-940007.4.1"></a>Network and node measures</h4>
 <!-- l. 99 --><p class="noindent">The nine-state example has 15 edges, density
-<!-- l. 99 --><math display="inline">15∕81 ≈0.185</math>, diameter
+<!-- l. 99 --><math display="inline"><mn>15</mn><mo>∕</mo><mn>81</mn><mo>≈</mo><mn>0.185</mn></math>, diameter
 four, degree variance 2.67, Freeman centralization 0.43 and 40% symmetric edges,
 the values printed in the NOCAD manual; its relative degree is four (the sensor
-<!-- l. 99 --><math display="inline"><msub><mrow>x</mrow><mrow>1</mrow></msub></math> is four edges from
-the driver <!-- l. 99 --><math display="inline"><msub><mrow>x</mrow><mrow>8</mrow></msub></math>). The node
-table (fig. <a href="#normalized-node-centralities-of-the-nocad-example-scotts-degree-closeness-betweenness-and-pagerank">7.2</a>) shows <!-- l. 99 --><math display="inline"><msub><mrow>x</mrow><mrow>4</mrow></msub></math>
+<!-- l. 99 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math> is four edges from
+the driver <!-- l. 99 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub></math>). The node
+table (fig. <a href="#normalized-node-centralities-of-the-nocad-example-scotts-degree-closeness-betweenness-and-pagerank">7.2</a>) shows <!-- l. 99 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub></math>
 as the most central node by degree and closeness and, with
-<!-- l. 99 --><math display="inline"><msub><mrow>x</mrow><mrow>2</mrow></msub></math>, by
+<!-- l. 99 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub></math>, by
 betweenness, whereas PageRank, which accumulates along the edges, favors the sink cycle
-<!-- l. 99 --><math display="inline"><mrow>{<msub><mrow>x</mrow><mrow>1</mrow></msub>,<msub><mrow>x</mrow><mrow>2</mrow></msub>,<msub><mrow>x</mrow><mrow>3</mrow></msub>}</mrow></math>. The control
-centrality of the driver <!-- l. 99 --><math display="inline"><msub><mrow>x</mrow><mrow>8</mrow></msub></math>
+<!-- l. 99 --><math display="inline"><mrow><mo>{</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>,</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msub><mo>}</mo></mrow></math>. The control
+centrality of the driver <!-- l. 99 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub></math>
 is nine, the observe centralities of the sensors
-<!-- l. 99 --><math display="inline"><msub><mrow>x</mrow><mrow>1</mrow></msub></math> and
-<!-- l. 99 --><math display="inline"><msub><mrow>x</mrow><mrow>9</mrow></msub></math> are
+<!-- l. 99 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math> and
+<!-- l. 99 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>9</mn></mrow></msub></math> are
 seven and six. For Erdős–Rényi networks (fig. <a href="#density-diameter-and-freeman-centralization-of-erdosrenyi-networks-with-nodes-against-the-mean-degree">7.3</a>) the diameter peaks near
 mean degree 1.5, where the long chains of the emerging giant component appear,
 and falls afterward.
@@ -301,29 +296,29 @@ network with 80 nodes, without (left) and with (right) self-loops on every node;
 dashed line is equality.</span> </span></figcaption><!-- tex4ht:label?: x9-95001r4  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/nocad/blob/gh-pages/notebooks/auto_examples/05_measures/plot_02_control_centrality.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/05_measures/plot_02_control_centrality.html" target="_blank" rel="noopener">Example <code>plot_02_control_centrality.py</code> in the gallery</a></p></figure>
 <h4 class="subsectionHead" id="similarities"><span class="titlemark">7.4.3   </span> <a id="x9-960007.4.3"></a>Similarities</h4>
-<!-- l. 113 --><p class="noindent">With the drivers <!-- l. 113 --><math display="inline"><msub><mrow>x</mrow><mrow>4</mrow></msub></math>,
-<!-- l. 113 --><math display="inline"><msub><mrow>x</mrow><mrow>6</mrow></msub></math> and
-<!-- l. 113 --><math display="inline"><msub><mrow>x</mrow><mrow>8</mrow></msub></math>,
+<!-- l. 113 --><p class="noindent">With the drivers <!-- l. 113 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub></math>,
+<!-- l. 113 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>6</mn></mrow></msub></math> and
+<!-- l. 113 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub></math>,
 the first two are the most similar pair (0.81; fig. <a href="#driver-similarity-of-the-drivers-x-x-x-left-and-edge-similarity-of-all-edges-of-the-nocad-example-right">7.5</a>):
-<!-- l. 113 --><math display="inline"><msub><mrow>x</mrow><mrow>4</mrow></msub></math> and
-<!-- l. 113 --><math display="inline"><msub><mrow>x</mrow><mrow>6</mrow></msub></math> lie on
+<!-- l. 113 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub></math> and
+<!-- l. 113 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>6</mn></mrow></msub></math> lie on
 the same cycle and reach the same states with similar delays, whereas
-<!-- l. 113 --><math display="inline"><msub><mrow>x</mrow><mrow>8</mrow></msub></math>
+<!-- l. 113 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub></math>
 reaches the same states one step later. The edge similarity matrix groups
 the edges of each cycle into blocks. The endpoint similarities (fig. <a href="#endpoint-similarity-of-the-edges-of-the-nocad-example-color-and-width">7.6</a>)
 are one on the edges of the two cycles and lowest on the edges into
-<!-- l. 113 --><math display="inline"><msub><mrow>x</mrow><mrow>7</mrow></msub></math> (0.20), into
-<!-- l. 113 --><math display="inline"><msub><mrow>x</mrow><mrow>2</mrow></msub></math> (0.21) and from
-the source <!-- l. 113 --><math display="inline"><msub><mrow>x</mrow><mrow>8</mrow></msub></math>
+<!-- l. 113 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>7</mn></mrow></msub></math> (0.20), into
+<!-- l. 113 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub></math> (0.21) and from
+the source <!-- l. 113 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub></math>
 (0.22), the places where reachability changes most.
 </p>
 <figure class="figure">
 <!-- l. 115 --><p class="noindent" id="driver-similarity-of-the-drivers-x-x-x-left-and-edge-similarity-of-all-edges-of-the-nocad-example-right"><img alt="Figure 7.5" class="exfig" src="figures/05_measures/plot_03_similarity_1.png"/> <a id="x9-96001r5"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.5.           </span></span><span class="content"><span class="ec-lmr-10">Driver           similarity           of           the           drivers</span>
-<!-- l. 115 --><math display="inline"><msub><mrow>x</mrow><mrow>4</mrow></msub></math><span class="ec-lmr-10">,</span>
-<!-- l. 115 --><math display="inline"><msub><mrow>x</mrow><mrow>6</mrow></msub></math><span class="ec-lmr-10">,</span>
-<!-- l. 115 --><math display="inline"><msub><mrow>x</mrow><mrow>8</mrow></msub></math>
+<!-- l. 115 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub></math><span class="ec-lmr-10">,</span>
+<!-- l. 115 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>6</mn></mrow></msub></math><span class="ec-lmr-10">,</span>
+<!-- l. 115 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub></math>
 <span class="ec-lmr-10">(left) and edge similarity of all edges of the NOCAD example (right).</span> </span></figcaption><!-- tex4ht:label?: x9-96001r5  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/nocad/blob/gh-pages/notebooks/auto_examples/05_measures/plot_03_similarity.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/05_measures/plot_03_similarity.html" target="_blank" rel="noopener">Example <code>plot_03_similarity.py</code> in the gallery</a></p></figure>
 <figure class="figure">

@@ -43,19 +43,19 @@ magnitude.
 <!-- l. 8 --><p class="noindent">Two tanks connected by a pipe illustrate why the bare network is
 not enough (fig. <a href="#one-layout-three-networks">6.1</a>). If a pump moves liquid from the first tank to
 the second at a rate that does not depend on the levels, the level
-<!-- l. 8 --><math display="inline"><msub><mrow>x</mrow><mrow>1</mrow></msub></math>
+<!-- l. 8 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
 influences nothing and the network has a single edge
-<!-- l. 8 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>1</mrow></msub> →<msub><mrow>x</mrow><mrow>2</mrow></msub></mrow></math> at most.
+<!-- l. 8 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow></math> at most.
 If the liquid flows out by gravity, the outflow depends on the level above the outlet:
-<!-- l. 8 --><math display="inline"><msub><mrow>ẋ</mrow><mrow>1</mrow></msub></math> depends on
-<!-- l. 8 --><math display="inline"><msub><mrow>x</mrow><mrow>1</mrow></msub></math> (a self-loop)
-and <!-- l. 8 --><math display="inline"><msub><mrow>ẋ</mrow><mrow>2</mrow></msub></math> on
-<!-- l. 8 --><math display="inline"><msub><mrow>x</mrow><mrow>1</mrow></msub></math>; with a free outlet
-on the second tank, <!-- l. 8 --><math display="inline"><msub><mrow>ẋ</mrow><mrow>2</mrow></msub></math>
-also depends on <!-- l. 8 --><math display="inline"><msub><mrow>x</mrow><mrow>2</mrow></msub></math>.
+<!-- l. 8 --><math display="inline"><msub><mrow><mo>ẋ</mo></mrow><mrow><mn>1</mn></mrow></msub></math> depends on
+<!-- l. 8 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math> (a self-loop)
+and <!-- l. 8 --><math display="inline"><msub><mrow><mo>ẋ</mo></mrow><mrow><mn>2</mn></mrow></msub></math> on
+<!-- l. 8 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math>; with a free outlet
+on the second tank, <!-- l. 8 --><math display="inline"><msub><mrow><mo>ẋ</mo></mrow><mrow><mn>2</mn></mrow></msub></math>
+also depends on <!-- l. 8 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub></math>.
 If the two tanks are connected vessels, the flow depends on the difference of
 the levels and runs in both directions: the edge becomes an interaction
-<!-- l. 8 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>1</mrow></msub> ↔<msub><mrow>x</mrow><mrow>2</mrow></msub></mrow></math>,
+<!-- l. 8 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>↔</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow></math>,
 again with self-loops. The three cases have the same physical layout and different
                                                                      
 
@@ -78,19 +78,19 @@ which adds the reverse edge.</span>
 </figure>
 <h3 class="sectionHead" id="theory4"><span class="titlemark">6.2   </span> <a id="x8-740006.2"></a>Theory</h3>
 <h4 class="subsectionHead" id="seven-connection-types"><span class="titlemark">6.2.1   </span> <a id="x8-750006.2.1"></a>Seven connection types</h4>
-<!-- l. 62 --><p class="noindent">Let <!-- l. 62 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>i</mrow></msub> →<msub><mrow>x</mrow><mrow>j</mrow></msub></mrow></math> be an edge.
-The <!-- l. 62 --><math display="inline">2 ×2</math> block
+<!-- l. 62 --><p class="noindent">Let <!-- l. 62 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow></math> be an edge.
+The <!-- l. 62 --><math display="inline"><mn>2</mn><mo>×</mo><mn>2</mn></math> block
 <!-- l. 62 --><math display="inline"> <mrow><mo fence="true" form="prefix">[</mo><mrow><mtable rowlines="" style=""><mtr class="smallmatrix">
-<mtd><msub><mrow>a</mrow><mrow>ii</mrow></msub></mtd>
-<mtd><msub><mrow>a</mrow><mrow>ij</mrow></msub></mtd>
+<mtd><msub><mrow><mi>a</mi></mrow><mrow><mi>ii</mi></mrow></msub></mtd>
+<mtd><msub><mrow><mi>a</mi></mrow><mrow><mi>ij</mi></mrow></msub></mtd>
 </mtr><mtr class="smallmatrix">
-<mtd><msub><mrow>a</mrow><mrow>ji</mrow></msub></mtd>
-<mtd><msub><mrow>a</mrow><mrow>jj</mrow></msub></mtd>
+<mtd><msub><mrow><mi>a</mi></mrow><mrow><mi>ji</mi></mrow></msub></mtd>
+<mtd><msub><mrow><mi>a</mi></mrow><mrow><mi>jj</mi></mrow></msub></mtd>
 </mtr> </mtable></mrow><mo fence="true" form="postfix">]</mo></mrow></math>of the two
-states, with <!-- l. 62 --><math display="inline"><mrow><msub><mrow>a</mrow><mrow>ji</mrow></msub>≠0</mrow></math>,
+states, with <!-- l. 62 --><math display="inline"><mrow><msub><mrow><mi>a</mi></mrow><mrow><mi>ji</mi></mrow></msub><mo>≠</mo><mn>0</mn></mrow></math>,
 can take seven essentially different zero patterns [<a id="x8-75001"></a><a id="page.209"></a><a href="#X0-leitold_2017_connection">1</a>]: the bare edge (type a), the edge
 with a self-loop on its start (b), on its end (c) or on both (d), the interaction
-<!-- l. 62 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>i</mrow></msub> ↔<msub><mrow>x</mrow><mrow>j</mrow></msub></mrow></math> (e),
+<!-- l. 62 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>↔</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow></math> (e),
 and the interaction with a self-loop on one end (f) or on both (g). Self-loops
 stand for self-influence: capacities and accumulation in process systems [<a id="x8-75002"></a><a href="#X0-hangos_2001">26</a>],
 decay and degradation in biological networks, inertia in mechanical ones.
@@ -127,7 +127,7 @@ unmatched  (Lin’s  conditions,  section <a href="03-maximum-matching-and-the-
 addition of edges: paths and matchings of <!-- l. 70 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒢</mtext></mstyle></math>
 remain paths and matchings of the larger network. Hence <!-- l. 70 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle></math>
 is  a  valid  design  for  the  larger  network,  whose  minimum  is  at  most
-<!-- l. 70 --><math display="inline"><mrow>|<mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle>|</mrow></math>.
+<!-- l. 70 --><math display="inline"><mrow><mo>|</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle><mo>|</mo></mrow></math>.
 Sensors follow by duality.                                                                □
 </p>
 </div>
@@ -139,7 +139,7 @@ quantities.
 <!-- l. 75 --><p class="noindent"><span class="head">
 <a id="x8-76002r2"></a>
 <span class="ec-lmbx-10x-x-109">Proposition 6.2. </span> </span> (a) If every node has a self-loop, the minimum number of
-dedicated inputs equals the number <!-- l. 76 --><math display="inline">β</math>
+dedicated inputs equals the number <!-- l. 76 --><math display="inline"><mi>β</mi></math>
 of source components of <!-- l. 76 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒢</mtext></mstyle></math>,
                                                                      
 
@@ -155,11 +155,11 @@ number of weakly connected components.
 <!-- l. 79 --><p class="indent"> <span class="head">
 <span class="ec-lmri-10x-x-109">Proof.</span>
 </span>(a) Every source component needs a driver node (accessibility), so at least
-<!-- l. 79 --><math display="inline">β</math>
+<!-- l. 79 --><math display="inline"><mi>β</mi></math>
 inputs              are              necessary.              The              self-loops
 form a perfect matching, so condition (ii) holds for any set of driver nodes;
 one driver node in every source component makes every node reachable, so
-<!-- l. 79 --><math display="inline">β</math>
+<!-- l. 79 --><math display="inline"><mi>β</mi></math>
 inputs  suffice.  (b)  With  every  edge  reversible,  every  weakly  connected
 component is strongly connected and has no incoming edge, so it is a source
 (and a sink) component; part (a) applies.                                           □
@@ -178,14 +178,14 @@ parent.
 </p>
 <h4 class="subsectionHead" id="heat-maps-of-node-and-edge-dynamics"><span class="titlemark">6.2.3   </span> <a id="x8-770006.2.3"></a>Heat maps of node and edge dynamics</h4>
 <!-- l. 86 --><p class="noindent">To see how quickly the driver and sensor nodes disappear, the NOCAD study adds a share
-<!-- l. 86 --><math display="inline"><msub><mrow>p</mrow><mrow>ℓ</mrow></msub></math> of the missing
-self-loops and a share <!-- l. 86 --><math display="inline"><msub><mrow>p</mrow><mrow>s</mrow></msub></math>
+<!-- l. 86 --><math display="inline"><msub><mrow><mi>p</mi></mrow><mrow><mi>ℓ</mi></mrow></msub></math> of the missing
+self-loops and a share <!-- l. 86 --><math display="inline"><msub><mrow><mi>p</mi></mrow><mrow><mi>s</mi></mrow></msub></math>
 of the missing reverse edges at random and records the mean numbers of driver and sensor
-nodes on a grid of <!-- l. 86 --><math display="inline"><mrow>(<msub><mrow>p</mrow><mrow>ℓ</mrow></msub>,<msub><mrow>p</mrow><mrow>s</mrow></msub>)</mrow></math>
+nodes on a grid of <!-- l. 86 --><math display="inline"><mrow><mo>(</mo><msub><mrow><mi>p</mi></mrow><mrow><mi>ℓ</mi></mrow></msub><mo>,</mo><msub><mrow><mi>p</mi></mrow><mrow><mi>s</mi></mrow></msub><mo>)</mo></mrow></math>
 values (algorithm <a href="#x8-77001r1">6.1</a>). The corners of the grid are the bare network
-(<!-- l. 86 --><math display="inline"><mrow><msub><mrow>p</mrow><mrow>ℓ</mrow></msub> = <msub><mrow>p</mrow><mrow>s</mrow></msub> = 0</mrow></math>), type
-d (<!-- l. 86 --><math display="inline"><mrow><msub><mrow>p</mrow><mrow>ℓ</mrow></msub> = 1</mrow></math>),
-type e (<!-- l. 86 --><math display="inline"><mrow><msub><mrow>p</mrow><mrow>s</mrow></msub> = 1</mrow></math>)
+(<!-- l. 86 --><math display="inline"><mrow><msub><mrow><mi>p</mi></mrow><mrow><mi>ℓ</mi></mrow></msub><mo>=</mo><msub><mrow><mi>p</mi></mrow><mrow><mi>s</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow></math>), type
+d (<!-- l. 86 --><math display="inline"><mrow><msub><mrow><mi>p</mi></mrow><mrow><mi>ℓ</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow></math>),
+type e (<!-- l. 86 --><math display="inline"><mrow><msub><mrow><mi>p</mi></mrow><mrow><mi>s</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow></math>)
 and type g (both); by proposition <a href="#x8-76002r2">6.2</a> the last corner shows the number of weakly
 connected components.
 </p>
@@ -285,7 +285,7 @@ fig. <a href="03-maximum-matching-and-the-design.html#two-source-cycles-compete
 <!-- l. 136 --><p class="noindent" id="the-seven-connection-types-between-two-connected-states-xi-xj"><img alt="Figure 6.2" class="exfig" src="figures/04_connection_types/plot_01_connection_types_1.png"/> <a id="x8-81001r2"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.2.   </span></span><span class="content"><span class="ec-lmr-10">The   seven   connection   types   between   two   connected   states</span>
-<!-- l. 136 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>i</mrow></msub> →<msub><mrow>x</mrow><mrow>j</mrow></msub></mrow></math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x8-81001r2  -->
+<!-- l. 136 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow></math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x8-81001r2  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/nocad/blob/gh-pages/notebooks/auto_examples/04_connection_types/plot_01_connection_types.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_connection_types/plot_01_connection_types.html" target="_blank" rel="noopener">Example <code>plot_01_connection_types.py</code> in the gallery</a></p></figure>
 <figure class="figure">
 <!-- l. 138 --><p class="noindent" id="shares-of-driver-left-and-sensor-right-nodes-of-three-networks-when-every-edge-is-turned-into-one-connection-type-exact-minimum-of-dedicated-inputs-and-outputs"><img alt="Figure 6.3" class="exfig" src="figures/04_connection_types/plot_01_connection_types_2.png"/> <a id="x8-81002r3"></a>

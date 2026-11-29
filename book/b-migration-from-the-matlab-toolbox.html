@@ -28,10 +28,10 @@ systems</a></li><li><a href='03-maximum-matching-and-the-design.html'><span clas
 <!-- l. 2 --><p class="noindent">The MATLAB/Octave NOCAD toolbox [<a id="x13-135001"></a><a id="page.369"></a><a href="#X0-nocad_matlab">19</a>] is organized in three
 modules. Every function maps onto <span class="ec-lmtt-10x-x-109">nocad </span>as listed below. Node
 indices are 0-based in Python; <span class="ec-lmtt-10x-x-109">matchedBy </span>becomes <span class="ec-lmtt-10x-x-109">matched_by </span>with
-<!-- l. 2 --><math display="inline"> −1</math>
+<!-- l. 2 --><math display="inline"><mo>−</mo><mn>1</mn></math>
 for unmatched nodes. As in MATLAB, functions of a <span class="ec-lmri-10x-x-109">network </span>take
 the adjacency matrix and functions of a <span class="ec-lmri-10x-x-109">system </span>the state matrix
-<!-- l. 2 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle> =<msup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup></mrow></math>.
+<!-- l. 2 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mo>=</mo><msup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup></mrow></math>.
 </p>
 <h3 class="likesectionHead" id="module-network-mapping"> <a id="x13-136000"></a>Module 1: network mapping</h3>
 <p id="module-network-mapping1"><a id="Q1-13-241"></a>
@@ -288,10 +288,10 @@ network.
      controllable. <span class="ec-lmtt-10x-x-109">nocad</span>uses Lin’s exact graph test (<span class="ec-lmtt-10x-x-109">method="structural"</span>),
      a  numerical  test  on  the  given  values  (<span class="ec-lmtt-10x-x-109">"kalman"</span>)  or  on  a  random
      realization (<span class="ec-lmtt-10x-x-109">"generic"</span>). On the example of the manual this changes
-     the robustness of the improved configuration: removing <!-- l. 66 --><math display="inline"><mrow>x<mstyle class="text"><mtext>_</mtext></mstyle>8</mrow></math>
-     leaves <!-- l. 66 --><math display="inline"><mrow>x<mstyle class="text"><mtext>_</mtext></mstyle>4</mrow></math>
+     the robustness of the improved configuration: removing <!-- l. 66 --><math display="inline"><mrow><mi>x</mi><mstyle class="text"><mtext>_</mtext></mstyle><mn>8</mn></mrow></math>
+     leaves <!-- l. 66 --><math display="inline"><mrow><mi>x</mi><mstyle class="text"><mtext>_</mtext></mstyle><mn>4</mn></mrow></math>
      as the only driver with two children that have no other parent, a
-     dilation, so <!-- l. 66 --><math display="inline"><mrow>x<mstyle class="text"><mtext>_</mtext></mstyle>8</mrow></math>
+     dilation, so <!-- l. 66 --><math display="inline"><mrow><mi>x</mi><mstyle class="text"><mtext>_</mtext></mstyle><mn>8</mn></mrow></math>
      is a critical node too (robustness 5/9, not 6/9).
                                                                      
 

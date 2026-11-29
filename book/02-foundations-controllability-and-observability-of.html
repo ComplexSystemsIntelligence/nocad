@@ -40,30 +40,29 @@ results end.
 </p>
 </div>
 <h3 class="sectionHead" id="problem-and-idea1"><span class="titlemark">2.1   </span> <a id="x4-140002.1"></a>Problem and idea</h3>
-<!-- l. 8 --><p class="noindent">A linear time-invariant system with <!-- l. 8 --><math display="inline">N</math>
-state variables, <!-- l. 8 --><math display="inline">M</math>
-inputs and <!-- l. 8 --><math display="inline">K</math>
+<!-- l. 8 --><p class="noindent">A linear time-invariant system with <!-- l. 8 --><math display="inline"><mi>N</mi></math>
+state variables, <!-- l. 8 --><math display="inline"><mi>M</mi></math>
+inputs and <!-- l. 8 --><math display="inline"><mi>K</mi></math>
 outputs is written as </p><table class="equation"><tr><td>
 <!-- l. 9 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x4-14001r1"></mstyle><!-- endlabel --><mover accent="true"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mo accent="true">˙</mo></mover>(t) = <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle>(t) + <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐮</mtext></mstyle>(t),<mspace class="qquad" width="2em"></mspace><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle>(t) = <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle>(t) + <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐮</mtext></mstyle>(t),
-</mrow></math></td><td class="eq-no">(2.1)</td></tr></table>
-<!-- l. 12 --><p class="noindent">with <!-- l. 13 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle> ∈<msup><mrow>ℝ</mrow><mrow>N×N</mrow></msup></mrow></math>,
-<!-- l. 13 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle> ∈<msup><mrow>ℝ</mrow><mrow>N×M</mrow></msup></mrow></math>,
-<!-- l. 13 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle> ∈<msup><mrow>ℝ</mrow><mrow>K×N</mrow></msup></mrow></math> and
-<!-- l. 13 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle> ∈<msup><mrow>ℝ</mrow><mrow>K×M</mrow></msup></mrow></math>. The entry
+<mstyle class="label" id="x4-14001r1"></mstyle><!-- endlabel --><mover accent="true"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mo accent="true">˙</mo></mover><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle><mo>(</mo><mi>t</mi><mo>)</mo><mo>+</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐮</mtext></mstyle><mo>(</mo><mi>t</mi><mo>)</mo><mo>,</mo><mspace class="qquad" width="2em"></mspace><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle><mo>(</mo><mi>t</mi><mo>)</mo><mo>+</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐮</mtext></mstyle><mo>(</mo><mi>t</mi><mo>)</mo><mo>,</mo></mrow></math></td><td class="eq-no">(2.1)</td></tr></table>
+<!-- l. 12 --><p class="noindent">with <!-- l. 13 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mo>∈</mo><msup><mrow><mo>ℝ</mo></mrow><mrow><mi>N</mi><mo>×</mo><mi>N</mi></mrow></msup></mrow></math>,
+<!-- l. 13 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mo>∈</mo><msup><mrow><mo>ℝ</mo></mrow><mrow><mi>N</mi><mo>×</mo><mi>M</mi></mrow></msup></mrow></math>,
+<!-- l. 13 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle><mo>∈</mo><msup><mrow><mo>ℝ</mo></mrow><mrow><mi>K</mi><mo>×</mo><mi>N</mi></mrow></msup></mrow></math> and
+<!-- l. 13 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle><mo>∈</mo><msup><mrow><mo>ℝ</mo></mrow><mrow><mi>K</mi><mo>×</mo><mi>M</mi></mrow></msup></mrow></math>. The entry
                                                                      
 
                                                                      
-<!-- l. 13 --><math display="inline"><msub><mrow>a</mrow><mrow>ij</mrow></msub></math> tells how strongly the
-state variable <!-- l. 13 --><math display="inline"><msub><mrow>x</mrow><mrow>j</mrow></msub></math> influences
-the rate of change of <!-- l. 13 --><math display="inline"><msub><mrow>x</mrow><mrow>i</mrow></msub></math>.
+<!-- l. 13 --><math display="inline"><msub><mrow><mi>a</mi></mrow><mrow><mi>ij</mi></mrow></msub></math> tells how strongly the
+state variable <!-- l. 13 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></math> influences
+the rate of change of <!-- l. 13 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></math>.
 Forgetting the values and keeping only whether an entry is zero leaves
 a directed network: the nodes are the state variables, and an edge
-<!-- l. 13 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>j</mrow></msub> →<msub><mrow>x</mrow><mrow>i</mrow></msub></mrow></math> is drawn
-whenever <!-- l. 13 --><math display="inline"><mrow><msub><mrow>a</mrow><mrow>ij</mrow></msub>≠0</mrow></math>
+<!-- l. 13 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math> is drawn
+whenever <!-- l. 13 --><math display="inline"><mrow><msub><mrow><mi>a</mi></mrow><mrow><mi>ij</mi></mrow></msub><mo>≠</mo><mn>0</mn></mrow></math>
 (fig. <a href="#from-state-equations-to-the-network-of-the-state-variables">2.1</a>). The adjacency matrix of this network, whose row
-<!-- l. 13 --><math display="inline">j</math> lists the
-successors of <!-- l. 13 --><math display="inline"><msub><mrow>x</mrow><mrow>j</mrow></msub></math>, is
+<!-- l. 13 --><math display="inline"><mi>j</mi></math> lists the
+successors of <!-- l. 13 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></math>, is
 the transpose of <!-- l. 13 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></math>.
 Inputs become extra nodes with edges into the states they act on, outputs extra
 nodes with edges from the states they measure.
@@ -74,12 +73,12 @@ nodes with edges from the states they measure.
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.1.           </span></span><span class="content"><span class="ec-lmr-10">From           state           equations           to           the
 network         of         the         state         variables.         Every         non-zero</span>
-<!-- l. 42 --><math display="inline"><msub><mrow>a</mrow><mrow>ij</mrow></msub></math>
-<span class="ec-lmr-10">of the state matrix becomes an edge </span><!-- l. 42 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>j</mrow></msub> →<msub><mrow>x</mrow><mrow>i</mrow></msub></mrow></math><span class="ec-lmr-10">,
-the diagonal entry </span><!-- l. 42 --><math display="inline"><msub><mrow>a</mrow><mrow>11</mrow></msub></math>
+<!-- l. 42 --><math display="inline"><msub><mrow><mi>a</mi></mrow><mrow><mi>ij</mi></mrow></msub></math>
+<span class="ec-lmr-10">of the state matrix becomes an edge </span><!-- l. 42 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math><span class="ec-lmr-10">,
+the diagonal entry </span><!-- l. 42 --><math display="inline"><msub><mrow><mi>a</mi></mrow><mrow><mn>11</mn></mrow></msub></math>
 <span class="ec-lmr-10">a    self-loop;    the    input    is    an    extra    node    with    an    edge    into</span>
-<!-- l. 42 --><math display="inline"><msub><mrow>x</mrow><mrow>1</mrow></msub></math><span class="ec-lmr-10">,
-the output an extra node fed by </span><!-- l. 42 --><math display="inline"><msub><mrow>x</mrow><mrow>4</mrow></msub></math><span class="ec-lmr-10">.
+<!-- l. 42 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math><span class="ec-lmr-10">,
+the output an extra node fed by </span><!-- l. 42 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub></math><span class="ec-lmr-10">.
 The  adjacency  matrix  of  the  network  is  the  transpose  of  the  pattern  of</span>
 <!-- l. 42 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></math><span class="ec-lmr-10">.</span>
 </span></figcaption><!-- tex4ht:label?: x4-14002r1  -->
@@ -96,26 +95,26 @@ possible.
 <h3 class="sectionHead" id="theory"><span class="titlemark">2.2   </span> <a id="x4-150002.2"></a>Theory</h3>
 <h4 class="subsectionHead" id="controllability-and-observability"><span class="titlemark">2.2.1   </span> <a id="x4-160002.2.1"></a>Controllability and observability</h4>
 <!-- l. 52 --><p class="noindent">The system eq. (<a href="#x4-14001r1">2.1</a>) is <span class="ec-lmri-10x-x-109">controllable </span>if for every initial state
-<!-- l. 52 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle>(0)</mrow></math> and every target
-<!-- l. 52 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>f</mrow></msub></math> there is an input that
-drives the state to <!-- l. 52 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>f</mrow></msub></math>
+<!-- l. 52 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle><mo>(</mo><mn>0</mn><mo>)</mo></mrow></math> and every target
+<!-- l. 52 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>f</mi></mrow></msub></math> there is an input that
+drives the state to <!-- l. 52 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>f</mi></mrow></msub></math>
 in finite time, and <span class="ec-lmri-10x-x-109">observable </span>if the initial state can be determined from the input
 and the output over a finite interval. Kalman’s criterion [<a id="x4-16001"></a><a href="#X0-kalman_1963">4</a>] reduces both to rank
 conditions, </p><table class="equation"><tr><td>
 <!-- l. 53 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x4-16002r2"></mstyle><!-- endlabel --><mtable class="aligned" displaystyle="true" rowlines="" style=""><mtr><mtd columnalign="right">rank<!-- nolimits --><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="script"><mtext mathvariant="script">𝒞</mtext></mstyle></mtd><mtd columnalign="left"> = N,</mtd><mtd columnalign="right"><mstyle mathvariant="script"><mtext mathvariant="script">𝒞</mtext></mstyle></mtd><mtd columnalign="left"> =[<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle>,<mspace class="nbsp" width="0.33em"></mspace><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle>,<mspace class="nbsp" width="0.33em"></mspace>…,<mspace class="nbsp" width="0.33em"></mspace><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></mrow><mrow>N−1</mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle>],</mtd> <mtd columnalign="right"></mtd>
-</mtr><mtr><mtd columnalign="right">rank<!-- nolimits --><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="script"><mtext mathvariant="script">𝒪</mtext></mstyle></mtd><mtd columnalign="left"> = N,</mtd><mtd columnalign="right"><mstyle mathvariant="script"><mtext mathvariant="script">𝒪</mtext></mstyle></mtd><mtd columnalign="left"> =<msup><mrow>[<msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup>,<mspace class="nbsp" width="0.33em"></mspace><msup><mrow>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle>)</mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup>,<mspace class="nbsp" width="0.33em"></mspace>…,<mspace class="nbsp" width="0.33em"></mspace><msup><mrow>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></mrow><mrow>N−1</mrow></msup>)</mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup>]</mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup>.</mtd>
+<mstyle class="label" id="x4-16002r2"></mstyle><!-- endlabel --><mtable class="aligned" displaystyle="true" rowlines="" style=""><mtr><mtd columnalign="right"><mi>rank</mi><!-- nolimits --><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="script"><mtext mathvariant="script">𝒞</mtext></mstyle></mtd><mtd columnalign="left"><mo>=</mo><mi>N</mi><mo>,</mo></mtd><mtd columnalign="right"><mstyle mathvariant="script"><mtext mathvariant="script">𝒞</mtext></mstyle></mtd><mtd columnalign="left"><mo>=</mo><mo>[</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mo>,</mo><mspace class="nbsp" width="0.33em"></mspace><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mo>,</mo><mspace class="nbsp" width="0.33em"></mspace><mo>…</mo><mo>,</mo><mspace class="nbsp" width="0.33em"></mspace><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></mrow><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mo>]</mo><mo>,</mo></mtd> <mtd columnalign="right"></mtd>
+</mtr><mtr><mtd columnalign="right"><mi>rank</mi><!-- nolimits --><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="script"><mtext mathvariant="script">𝒪</mtext></mstyle></mtd><mtd columnalign="left"><mo>=</mo><mi>N</mi><mo>,</mo></mtd><mtd columnalign="right"><mstyle mathvariant="script"><mtext mathvariant="script">𝒪</mtext></mstyle></mtd><mtd columnalign="left"><mo>=</mo><msup><mrow><mo>[</mo><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mo>,</mo><mspace class="nbsp" width="0.33em"></mspace><msup><mrow><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mo>)</mo></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mo>,</mo><mspace class="nbsp" width="0.33em"></mspace><mo>…</mo><mo>,</mo><mspace class="nbsp" width="0.33em"></mspace><msup><mrow><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></mrow><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>)</mo></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mo>]</mo></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mo>.</mo></mtd>
 </mtr> </mtable>
 </mrow></math></td><td class="eq-no">(2.2)</td></tr></table>
 <!-- l. 59 --><p class="noindent">The column space of <!-- l. 60 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒞</mtext></mstyle></math>
 is the <span class="ec-lmri-10x-x-109">controllable subspace</span>: the states that the inputs can reach from the origin. Observability
-of <!-- l. 60 --><math display="inline"><mrow>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle>)</mrow></math> is controllability
-of the dual pair <!-- l. 60 --><math display="inline"><mrow>(<msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup>,<msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup>)</mrow></math>,
+of <!-- l. 60 --><math display="inline"><mrow><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mo>,</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle><mo>)</mo></mrow></math> is controllability
+of the dual pair <!-- l. 60 --><math display="inline"><mrow><mo>(</mo><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mo>,</mo><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mo>)</mo></mrow></math>,
 so every result on controllability has an observability counterpart obtained by reversing all
 edges of the network. The Popov–Belevitch–Hautus (PBH) test gives the same answer mode
-by mode: <!-- l. 60 --><math display="inline"><mrow>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle>)</mrow></math> is
-controllable iff <!-- l. 60 --><math display="inline"><mrow>rank<!-- nolimits -->[<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle> −λ<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐈</mtext></mstyle>,<mspace class="nbsp" width="0.33em"></mspace><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle>] = N</mrow></math> for
-every eigenvalue <!-- l. 60 --><math display="inline">λ</math>
+by mode: <!-- l. 60 --><math display="inline"><mrow><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mo>,</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mo>)</mo></mrow></math> is
+controllable iff <!-- l. 60 --><math display="inline"><mrow><mi>rank</mi><!-- nolimits --><mo>[</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mo>−</mo><mi>λ</mi><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐈</mtext></mstyle><mo>,</mo><mspace class="nbsp" width="0.33em"></mspace><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mo>]</mo><mo>=</mo><mi>N</mi></mrow></math> for
+every eigenvalue <!-- l. 60 --><math display="inline"><mi>λ</mi></math>
 of <!-- l. 60 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></math>; an
 eigenvalue that violates the condition is an uncontrollable mode.
 </p><!-- l. 62 --><p class="indent">   Numerically, the Kalman matrix is a poor object: its columns are the powers of
@@ -124,7 +123,7 @@ to <!-- l. 62 --><math display="inline"><mstyle mathvariant="bold"><mtext mathva
 which grow or shrink geometrically, and its rank is ill-determined for systems of
 more than a few dozen states. <span class="ec-lmtt-10x-x-109">nocad </span>computes the dimension of the controllable
 subspace with an orthogonal Krylov iteration instead: the space spanned by
-<!-- l. 62 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle>,…<mspace class="thinspace" width="0.17em"></mspace></mrow></math> is
+<!-- l. 62 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mo>,</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mo>,</mo><mo>…</mo><mspace class="thinspace" width="0.17em"></mspace></mrow></math> is
 built one orthonormal direction at a time, and the iteration stops when
 <!-- l. 62 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></math> maps
 the current block into the space already found (algorithm <a href="#x4-16003r1">2.1</a>). This is the
@@ -138,7 +137,7 @@ values of the free parameters except those on a proper algebraic variety, a set 
 measure zero. Controllability is generic in this sense: if it holds for one
 numerical realization of the pattern, it holds for almost all of them, and the
 system is then called <span class="ec-lmri-10x-x-109">structurally controllable </span>[<a id="x4-17001"></a><a id="page.27"></a><a href="#X0-lin_1974">5</a>, <a id="x4-17002"></a><a href="#X0-shields_1976">6</a>]. The <span class="ec-lmri-10x-x-109">generic rank</span>
-<!-- l. 83 --><math display="inline"><mrow>rank<!-- nolimits -->g</mrow></math> of
+<!-- l. 83 --><math display="inline"><mrow><mi>rank</mi><!-- nolimits --><mi>g</mi></mrow></math> of
 a structured matrix is the rank of almost all its realizations; it equals
 the largest number of non-zero entries no two of which share a row or
 a column, the size of a maximum matching between the rows and the
@@ -151,19 +150,19 @@ attained.
    
 </p>
 <h4 class="subsectionHead" id="the-network-of-the-state-variables"><span class="titlemark">2.2.3   </span> <a id="x4-180002.2.3"></a>The network of the state variables</h4>
-<!-- l. 87 --><p class="noindent">The <span class="ec-lmri-10x-x-109">state network </span><!-- l. 87 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒢</mtext></mstyle>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle>) = (<mstyle mathvariant="script"><mtext mathvariant="script">𝒱 </mtext></mstyle>,<mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle>)</mrow></math>
+<!-- l. 87 --><p class="noindent">The <span class="ec-lmri-10x-x-109">state network </span><!-- l. 87 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒢</mtext></mstyle><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mo>)</mo><mo>=</mo><mo>(</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒱 </mtext></mstyle><mo>,</mo><mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle><mo>)</mo></mrow></math>
 has the state variables as nodes and an edge
-<!-- l. 87 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>j</mrow></msub> →<msub><mrow>x</mrow><mrow>i</mrow></msub></mrow></math> for every
-<!-- l. 87 --><math display="inline"><mrow><msub><mrow>a</mrow><mrow>ij</mrow></msub>≠0</mrow></math>; a diagonal entry
-<!-- l. 87 --><math display="inline"><mrow><msub><mrow>a</mrow><mrow>ii</mrow></msub>≠0</mrow></math> is a self-loop. Its
-adjacency matrix is <!-- l. 87 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle> =<msup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup></mrow></math>.
-The <span class="ec-lmri-10x-x-109">system graph </span><!-- l. 87 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒢</mtext></mstyle>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle>)</mrow></math>
-adds the inputs <!-- l. 87 --><math display="inline"><msub><mrow>u</mrow><mrow>l</mrow></msub></math>
-with edges <!-- l. 87 --><math display="inline"><mrow><msub><mrow>u</mrow><mrow>l</mrow></msub> →<msub><mrow>x</mrow><mrow>i</mrow></msub></mrow></math>
-for <!-- l. 87 --><math display="inline"><mrow><msub><mrow>b</mrow><mrow>il</mrow></msub>≠0</mrow></math> and the
-outputs <!-- l. 87 --><math display="inline"><msub><mrow>y</mrow><mrow>k</mrow></msub></math>
-with edges <!-- l. 87 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>j</mrow></msub> →<msub><mrow>y</mrow><mrow>k</mrow></msub></mrow></math>
-for <!-- l. 87 --><math display="inline"><mrow><msub><mrow>c</mrow><mrow>kj</mrow></msub>≠0</mrow></math>.
+<!-- l. 87 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math> for every
+<!-- l. 87 --><math display="inline"><mrow><msub><mrow><mi>a</mi></mrow><mrow><mi>ij</mi></mrow></msub><mo>≠</mo><mn>0</mn></mrow></math>; a diagonal entry
+<!-- l. 87 --><math display="inline"><mrow><msub><mrow><mi>a</mi></mrow><mrow><mi>ii</mi></mrow></msub><mo>≠</mo><mn>0</mn></mrow></math> is a self-loop. Its
+adjacency matrix is <!-- l. 87 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle><mo>=</mo><msup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup></mrow></math>.
+The <span class="ec-lmri-10x-x-109">system graph </span><!-- l. 87 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒢</mtext></mstyle><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mo>,</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mo>,</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle><mo>)</mo></mrow></math>
+adds the inputs <!-- l. 87 --><math display="inline"><msub><mrow><mi>u</mi></mrow><mrow><mi>l</mi></mrow></msub></math>
+with edges <!-- l. 87 --><math display="inline"><mrow><msub><mrow><mi>u</mi></mrow><mrow><mi>l</mi></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math>
+for <!-- l. 87 --><math display="inline"><mrow><msub><mrow><mi>b</mi></mrow><mrow><mi>il</mi></mrow></msub><mo>≠</mo><mn>0</mn></mrow></math> and the
+outputs <!-- l. 87 --><math display="inline"><msub><mrow><mi>y</mi></mrow><mrow><mi>k</mi></mrow></msub></math>
+with edges <!-- l. 87 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>→</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow></math>
+for <!-- l. 87 --><math display="inline"><mrow><msub><mrow><mi>c</mi></mrow><mrow><mi>kj</mi></mrow></msub><mo>≠</mo><mn>0</mn></mrow></math>.
 A state that receives an edge from an input is a <span class="ec-lmri-10x-x-109">driver node</span>, a state that sends
 an edge to an output a <span class="ec-lmri-10x-x-109">sensor node</span>. Paths, cycles, and strongly connected
                                                                      
@@ -178,31 +177,31 @@ the notation of the book.
 <!-- l. 89 --><p class="indent"> </p><figure class="float" id="x4-18001r1"><span id="notation-of-the-book-the-docstrings-and-the-code"></span>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 2.1. </span></span><span class="content"><span class="ec-lmr-10">Notation of the book, the docstrings, and the code.</span> </span></figcaption><!-- tex4ht:label?: x4-18001r1  -->
 <table class="tabular" id="TBL-3"><colgroup id="TBL-3-1g"><col id="TBL-3-1"/><col id="TBL-3-2"/><col id="TBL-3-3"/></colgroup><tr id="TBL-3-1-"><td class="td01" id="TBL-3-1-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">Symbol                                                                                                                                                                                                                 </span></td><td class="td11" id="TBL-3-1-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">Meaning</span> </p> </td><td class="td10" id="TBL-3-1-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">Code                            </span></td>
-</tr><tr id="TBL-3-2-"><td class="td01" id="TBL-3-2-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline"><mrow>N,<mspace class="nbsp" width="0.33em"></mspace>M,<mspace class="nbsp" width="0.33em"></mspace>K</mrow></math> </td><td class="td11" id="TBL-3-2-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">numbers
+</tr><tr id="TBL-3-2-"><td class="td01" id="TBL-3-2-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline"><mrow><mi>N</mi><mo>,</mo><mspace class="nbsp" width="0.33em"></mspace><mi>M</mi><mo>,</mo><mspace class="nbsp" width="0.33em"></mspace><mi>K</mi></mrow></math> </td><td class="td11" id="TBL-3-2-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">numbers
   of
   states,
   inputs,
   outputs</span> </p> </td><td class="td10" id="TBL-3-2-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">n_states              </span></td>
-</tr><tr id="TBL-3-3-"><td class="td01" id="TBL-3-3-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow></math> </td><td class="td11" id="TBL-3-3-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">state-space
+</tr><tr id="TBL-3-3-"><td class="td01" id="TBL-3-3-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mo>,</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mo>,</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle><mo>,</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow></math> </td><td class="td11" id="TBL-3-3-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">state-space
   matrices;</span>
-<!-- l. 106 --><math display="inline"><mrow><msub><mrow>a</mrow><mrow>ij</mrow></msub>≠0</mrow></math>
+<!-- l. 106 --><math display="inline"><mrow><msub><mrow><mi>a</mi></mrow><mrow><mi>ij</mi></mrow></msub><mo>≠</mo><mn>0</mn></mrow></math>
 <span class="ec-lmr-10">iff</span>
-<!-- l. 106 --><math display="inline"><msub><mrow>x</mrow><mrow>j</mrow></msub></math>
+<!-- l. 106 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></math>
 <span class="ec-lmr-10">appears
   in</span>
-<!-- l. 106 --><math display="inline"><msub><mrow>ẋ</mrow><mrow>i</mrow></msub></math></p></td><td class="td10" id="TBL-3-3-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">A, B, C, D            </span></td>
-</tr><tr id="TBL-3-4-"><td class="td01" id="TBL-3-4-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle> =<msup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup></mrow></math> </td><td class="td11" id="TBL-3-4-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">adjacency
+<!-- l. 106 --><math display="inline"><msub><mrow><mo>ẋ</mo></mrow><mrow><mi>i</mi></mrow></msub></math></p></td><td class="td10" id="TBL-3-3-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">A, B, C, D            </span></td>
+</tr><tr id="TBL-3-4-"><td class="td01" id="TBL-3-4-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle><mo>=</mo><msup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup></mrow></math> </td><td class="td11" id="TBL-3-4-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">adjacency
   matrix
   of
   the
   state
   network,
   row</span>
-<!-- l. 106 --><math display="inline">j</math><span class="ec-lmr-10">:
+<!-- l. 106 --><math display="inline"><mi>j</mi></math><span class="ec-lmr-10">:
   successors
   of</span>
-<!-- l. 106 --><math display="inline"><msub><mrow>x</mrow><mrow>j</mrow></msub></math> </p></td><td class="td10" id="TBL-3-4-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">adj                   </span></td>
-</tr><tr id="TBL-3-5-"><td class="td01" id="TBL-3-5-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒢</mtext></mstyle> = (<mstyle mathvariant="script"><mtext mathvariant="script">𝒱 </mtext></mstyle>,<mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle>)</mrow></math><span class="ec-lmr-10">, </span><!-- l. 106 --><math display="inline"><msup><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒢</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup></math> </td><td class="td11" id="TBL-3-5-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">state
+<!-- l. 106 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></math> </p></td><td class="td10" id="TBL-3-4-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">adj                   </span></td>
+</tr><tr id="TBL-3-5-"><td class="td01" id="TBL-3-5-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒢</mtext></mstyle><mo>=</mo><mo>(</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒱 </mtext></mstyle><mo>,</mo><mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle><mo>)</mo></mrow></math><span class="ec-lmr-10">, </span><!-- l. 106 --><math display="inline"><msup><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒢</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup></math> </td><td class="td11" id="TBL-3-5-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">state
   network
   and
   the
@@ -216,52 +215,52 @@ the notation of the book.
   or
   end
   node</span> </p> </td><td class="td10" id="TBL-3-6-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">Matching              </span></td>
-</tr><tr id="TBL-3-7-"><td class="td01" id="TBL-3-7-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline"><mrow><msubsup><mrow>x</mrow><mrow>i</mrow><mrow>+</mrow></msubsup>,<mspace class="nbsp" width="0.33em"></mspace><msubsup><mrow>x</mrow><mrow>i</mrow><mrow>−</mrow></msubsup></mrow></math> </td><td class="td11" id="TBL-3-7-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">out-copy
+</tr><tr id="TBL-3-7-"><td class="td01" id="TBL-3-7-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline"><mrow><msubsup><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow><mrow><mo>+</mo></mrow></msubsup><mo>,</mo><mspace class="nbsp" width="0.33em"></mspace><msubsup><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow><mrow><mo>−</mo></mrow></msubsup></mrow></math> </td><td class="td11" id="TBL-3-7-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">out-copy
   and
   in-copy
   of</span>
-<!-- l. 106 --><math display="inline"><msub><mrow>x</mrow><mrow>i</mrow></msub></math>
+<!-- l. 106 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></math>
 <span class="ec-lmr-10">in
   the
   bipartite
   representation</span> </p> </td><td class="td10" id="TBL-3-7-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">—                          </span></td>
-</tr><tr id="TBL-3-8-"><td class="td01" id="TBL-3-8-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle>,<mspace class="nbsp" width="0.33em"></mspace><msub><mrow>N</mrow><mrow>D</mrow></msub></mrow></math> </td><td class="td11" id="TBL-3-8-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">driver
+</tr><tr id="TBL-3-8-"><td class="td01" id="TBL-3-8-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle><mo>,</mo><mspace class="nbsp" width="0.33em"></mspace><msub><mrow><mi>N</mi></mrow><mrow><mi>D</mi></mrow></msub></mrow></math> </td><td class="td11" id="TBL-3-8-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">driver
   nodes
   and
   their
   number</span> </p> </td><td class="td10" id="TBL-3-8-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">driver_nodes_         </span></td>
-</tr><tr id="TBL-3-9-"><td class="td01" id="TBL-3-9-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒮</mtext></mstyle>,<mspace class="nbsp" width="0.33em"></mspace><msub><mrow>N</mrow><mrow>S</mrow></msub></mrow></math> </td><td class="td11" id="TBL-3-9-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">sensor
+</tr><tr id="TBL-3-9-"><td class="td01" id="TBL-3-9-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒮</mtext></mstyle><mo>,</mo><mspace class="nbsp" width="0.33em"></mspace><msub><mrow><mi>N</mi></mrow><mrow><mi>S</mi></mrow></msub></mrow></math> </td><td class="td11" id="TBL-3-9-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">sensor
   nodes
   and
   their
   number</span> </p> </td><td class="td10" id="TBL-3-9-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">sensor_nodes_         </span></td>
-</tr><tr id="TBL-3-10-"><td class="td01" id="TBL-3-10-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒞</mtext></mstyle></mrow><mrow>1</mrow></msub>,…,<msub><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒞</mtext></mstyle></mrow><mrow>p</mrow></msub></mrow></math> </td><td class="td11" id="TBL-3-10-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">strongly
+</tr><tr id="TBL-3-10-"><td class="td01" id="TBL-3-10-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒞</mtext></mstyle></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒞</mtext></mstyle></mrow><mrow><mi>p</mi></mrow></msub></mrow></math> </td><td class="td11" id="TBL-3-10-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">strongly
   connected
   components</span> </p> </td><td class="td10" id="TBL-3-10-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">condensation          </span></td>
-</tr><tr id="TBL-3-11-"><td class="td01" id="TBL-3-11-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline"><msub><mrow>ℓ</mrow><mrow>ij</mrow></msub></math> </td><td class="td11" id="TBL-3-11-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">length
+</tr><tr id="TBL-3-11-"><td class="td01" id="TBL-3-11-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline"><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>ij</mi></mrow></msub></math> </td><td class="td11" id="TBL-3-11-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">length
   of
   the
   shortest
   path</span>
-<!-- l. 106 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>i</mrow></msub> →⋯ →<msub><mrow>x</mrow><mrow>j</mrow></msub></mrow></math>
-<span class="ec-lmr-10">(</span><!-- l. 106 --><math display="inline">∞</math>
+<!-- l. 106 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>→</mo><mo>⋯</mo><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow></math>
+<span class="ec-lmr-10">(</span><!-- l. 106 --><math display="inline"><mo>∞</mo></math>
 <span class="ec-lmr-10">if
   none)</span> </p> </td><td class="td10" id="TBL-3-11-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">geodesic_distances    </span></td>
-</tr><tr id="TBL-3-12-"><td class="td01" id="TBL-3-12-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline"><mrow><msub><mrow>r</mrow><mrow>kl</mrow></msub> = <msub><mrow>ℓ</mrow><mrow><msub><mrow>d</mrow><mrow>l</mrow></msub><msub><mrow>s</mrow><mrow>k</mrow></msub></mrow></msub> + 1</mrow></math> </td><td class="td11" id="TBL-3-12-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">relative
+</tr><tr id="TBL-3-12-"><td class="td01" id="TBL-3-12-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline"><mrow><msub><mrow><mi>r</mi></mrow><mrow><mi>kl</mi></mrow></msub><mo>=</mo><msub><mrow><mi>ℓ</mi></mrow><mrow><msub><mrow><mi>d</mi></mrow><mrow><mi>l</mi></mrow></msub><msub><mrow><mi>s</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow></msub><mo>+</mo><mn>1</mn></mrow></math> </td><td class="td11" id="TBL-3-12-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">relative
   degree
   of</span>
-<!-- l. 106 --><math display="inline"><msub><mrow>y</mrow><mrow>k</mrow></msub></math>
+<!-- l. 106 --><math display="inline"><msub><mrow><mi>y</mi></mrow><mrow><mi>k</mi></mrow></msub></math>
 <span class="ec-lmr-10">with
   respect
   to</span>
-<!-- l. 106 --><math display="inline"><msub><mrow>u</mrow><mrow>l</mrow></msub></math> </p></td><td class="td10" id="TBL-3-12-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">relative_degree_matrix</span></td>
-</tr><tr id="TBL-3-13-"><td class="td01" id="TBL-3-13-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline"><mrow><msubsup><mrow>ρ</mrow><mrow>i</mrow><mrow>C</mrow></msubsup>,<mspace class="nbsp" width="0.33em"></mspace><msubsup><mrow>ρ</mrow><mrow>i</mrow><mrow>O</mrow></msubsup></mrow></math> </td><td class="td11" id="TBL-3-13-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">control
+<!-- l. 106 --><math display="inline"><msub><mrow><mi>u</mi></mrow><mrow><mi>l</mi></mrow></msub></math> </p></td><td class="td10" id="TBL-3-12-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">relative_degree_matrix</span></td>
+</tr><tr id="TBL-3-13-"><td class="td01" id="TBL-3-13-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline"><mrow><msubsup><mrow><mi>ρ</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>C</mi></mrow></msubsup><mo>,</mo><mspace class="nbsp" width="0.33em"></mspace><msubsup><mrow><mi>ρ</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>O</mi></mrow></msubsup></mrow></math> </td><td class="td11" id="TBL-3-13-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">control
   and
   observation
   depth
   of</span>
-<!-- l. 106 --><math display="inline"><msub><mrow>x</mrow><mrow>i</mrow></msub></math> </p></td><td class="td10" id="TBL-3-13-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">control_depth         </span></td>
-</tr><tr id="TBL-3-14-"><td class="td01" id="TBL-3-14-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline">β</math> </td><td class="td11" id="TBL-3-14-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">weight
+<!-- l. 106 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></math> </p></td><td class="td10" id="TBL-3-13-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">control_depth         </span></td>
+</tr><tr id="TBL-3-14-"><td class="td01" id="TBL-3-14-1" style="text-align:left; white-space:nowrap;"><!-- l. 106 --><math display="inline"><mi>β</mi></math> </td><td class="td11" id="TBL-3-14-2" style="text-align:left;"> <!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">weight
   of
   the
   worst
@@ -277,33 +276,33 @@ the notation of the book.
 <!-- l. 111 --><p class="noindent">Two structural defects make a system uncontrollable for all parameter
 values. A state is <span class="ec-lmri-10x-x-109">inaccessible </span>if no input can reach it in the system
 graph: its value is not influenced by the inputs at all. A set
-<!-- l. 111 --><math display="inline">S</math> of states contains
-a <span class="ec-lmri-10x-x-109">dilation </span>if the set <!-- l. 111 --><math display="inline">T(S)</math>
+<!-- l. 111 --><math display="inline"><mi>S</mi></math> of states contains
+a <span class="ec-lmri-10x-x-109">dilation </span>if the set <!-- l. 111 --><math display="inline"><mi>T</mi><mo>(</mo><mi>S</mi><mo>)</mo></math>
 of nodes (states or inputs) with an edge into
-<!-- l. 111 --><math display="inline">S</math> is smaller
-than <!-- l. 111 --><math display="inline">S</math>:
-<!-- l. 111 --><math display="inline">|T(S)|&lt; |S|</math>. Then the
-<!-- l. 111 --><math display="inline">|S|</math> rows of
-<!-- l. 111 --><math display="inline"><mrow>[<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle>]</mrow></math> that belong
-to <!-- l. 111 --><math display="inline">S</math> have their
-non-zeros in only <!-- l. 111 --><math display="inline">|T(S)|</math>
+<!-- l. 111 --><math display="inline"><mi>S</mi></math> is smaller
+than <!-- l. 111 --><math display="inline"><mi>S</mi></math>:
+<!-- l. 111 --><math display="inline"><mo>|</mo><mi>T</mi><mo>(</mo><mi>S</mi><mo>)</mo><mo>|</mo><mo>&lt;</mo><mo>|</mo><mi>S</mi><mo>|</mo></math>. Then the
+<!-- l. 111 --><math display="inline"><mo>|</mo><mi>S</mi><mo>|</mo></math> rows of
+<!-- l. 111 --><math display="inline"><mrow><mo>[</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mo>,</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mo>]</mo></mrow></math> that belong
+to <!-- l. 111 --><math display="inline"><mi>S</mi></math> have their
+non-zeros in only <!-- l. 111 --><math display="inline"><mo>|</mo><mi>T</mi><mo>(</mo><mi>S</mi><mo>)</mo><mo>|</mo></math>
 columns, the matrix cannot have full rank, and some combination of the states in
-<!-- l. 111 --><math display="inline">S</math>
+<!-- l. 111 --><math display="inline"><mi>S</mi></math>
 cannot be steered independently. The simplest dilation is a star: one node
-<!-- l. 111 --><math display="inline"><msub><mrow>x</mrow><mrow>1</mrow></msub></math> feeding
-<!-- l. 111 --><math display="inline"><msub><mrow>x</mrow><mrow>2</mrow></msub></math> and
-<!-- l. 111 --><math display="inline"><msub><mrow>x</mrow><mrow>3</mrow></msub></math>,
+<!-- l. 111 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math> feeding
+<!-- l. 111 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub></math> and
+<!-- l. 111 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msub></math>,
 which have no other parents (fig. <a href="#the-two-defects-of-lins-theorem-and-a-cactus">2.2</a>).
 </p>
 <div class="newtheorem">
 <!-- l. 113 --><p class="noindent"><span class="head">
 <a id="x4-19001r1"></a>
 <span class="ec-lmbx-10x-x-109">Definition 2.1 </span>(structural controllability [<a id="x4-19002"></a><a id="page.32"></a><a href="#X0-lin_1974">5</a>, <a id="x4-19003"></a><a href="#X0-shields_1976">6</a>])<span class="ec-lmbx-10x-x-109">. </span> </span>The    structured    pair
-<!-- l. 114 --><math display="inline"><mrow>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle>)</mrow></math>
+<!-- l. 114 --><math display="inline"><mrow><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mo>,</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mo>)</mo></mrow></math>
 is structurally controllable iff (i) every state is accessible from an input in
-<!-- l. 114 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒢</mtext></mstyle>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle>)</mrow></math>
-and (ii) <!-- l. 114 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒢</mtext></mstyle>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle>)</mrow></math>
-contains no dilation, equivalently <!-- l. 114 --><math display="inline"><mrow>rank<!-- nolimits -->g[<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle>,<mspace class="nbsp" width="0.33em"></mspace><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle>] = N</mrow></math>.
+<!-- l. 114 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒢</mtext></mstyle><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mo>,</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mo>)</mo></mrow></math>
+and (ii) <!-- l. 114 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒢</mtext></mstyle><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mo>,</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mo>)</mo></mrow></math>
+contains no dilation, equivalently <!-- l. 114 --><math display="inline"><mrow><mi>rank</mi><!-- nolimits --><mi>g</mi><mo>[</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mo>,</mo><mspace class="nbsp" width="0.33em"></mspace><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mo>]</mo><mo>=</mo><mi>N</mi></mrow></math>.
                                                                      
 
                                                                      
@@ -311,7 +310,7 @@ contains no dilation, equivalently <!-- l. 114 --><math display="inline"><mrow>r
 </div>
 <!-- l. 115 --><p class="indent">
 </p><!-- l. 117 --><p class="indent">   Condition (ii) is a matching condition:
-<!-- l. 117 --><math display="inline"><mrow>rank<!-- nolimits -->g[<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle>] = N</mrow></math>
+<!-- l. 117 --><math display="inline"><mrow><mi>rank</mi><!-- nolimits --><mi>g</mi><mo>[</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mo>,</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mo>]</mo><mo>=</mo><mi>N</mi></mrow></math>
 means that a matching in the bipartite graph between the columns (states and
 inputs) and the rows (states) covers every row, so that every state can be
 assigned a distinct parent. Lin also gave a constructive form of the theorem. A
@@ -325,7 +324,7 @@ earlier.
 <!-- l. 119 --><p class="noindent"><span class="head">
 <a id="x4-19004r1"></a>
 <span class="ec-lmbx-10x-x-109">Remark 2.1 </span>(cactus theorem)<span class="ec-lmbx-10x-x-109">. </span>
-</span><!-- l. 120 --><math display="inline"><mrow>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle>)</mrow></math>
+</span><!-- l. 120 --><math display="inline"><mrow><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mo>,</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mo>)</mo></mrow></math>
 is structurally controllable iff the system graph is spanned by a disjoint union
 of cacti [<a id="x4-19005"></a><a id="page.33"></a><a href="#X0-lin_1974">5</a>]. A design found by maximum matching contains such a spanning
 set: its matched edges form the stems and the cycles, and an unmatched
@@ -341,7 +340,7 @@ edge anchors every cycle (section <a href="04-visualizing-controllability-and-o
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.2.                                      </span></span><span class="content"><span class="ec-lmr-10">The                                      two
 defects of Lin’s theorem and a cactus. (a) A dilation: two states depend on a single
 parent, so one input cannot steer them independently. (b) An inaccessible state:</span>
-<!-- l. 157 --><math display="inline"><msub><mrow>x</mrow><mrow>3</mrow></msub></math>
+<!-- l. 157 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msub></math>
 <span class="ec-lmr-10">is not reachable from the input. (c) A cactus: a stem (blue) with a bud (a cycle of
 the matching, green) attached by its distinguished edge (orange, dashed); a system
 spanned by cacti is structurally controllable.</span>
@@ -349,7 +348,7 @@ spanned by cacti is structurally controllable.</span>
 </figure>
 <!-- l. 161 --><p class="indent">   Lin’s two conditions are tested in linear time: a breadth-first search from the driver
 nodes decides accessibility, and a maximum bipartite matching between the columns and
-the rows of <!-- l. 161 --><math display="inline"><mrow>[<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle>]</mrow></math>
+the rows of <!-- l. 161 --><math display="inline"><mrow><mo>[</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mo>,</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mo>]</mo></mrow></math>
 decides the generic rank (algorithm <a href="#x4-19007r2">2.2</a>). Observability is tested on the reversed
 network with the outputs as inputs.
 </p>
@@ -361,13 +360,13 @@ network with the outputs as inputs.
 <li class="itemize">A   structured   system   is   structurally   controllable   if   almost   all
      realizations of its pattern are controllable.
      </li>
-<li class="itemize">Lin’s theorem: every state accessible from an input, and <!-- l. 179 --><math display="inline"><mrow>rank<!-- nolimits -->g[<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle>] = N</mrow></math>
+<li class="itemize">Lin’s theorem: every state accessible from an input, and <!-- l. 179 --><math display="inline"><mrow><mi>rank</mi><!-- nolimits --><mi>g</mi><mo>[</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mo>,</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mo>]</mo><mo>=</mo><mi>N</mi></mrow></math>
      (no dilation).
      </li>
 <li class="itemize">Equivalently, the system graph is spanned by disjoint cacti: stems from
      the inputs with buds attached.
      </li>
-<li class="itemize">Both conditions are checked in <!-- l. 181 --><math display="inline"><mrow>O(|<mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle>|<msqrt><mrow>N</mrow></msqrt>)</mrow></math>
+<li class="itemize">Both conditions are checked in <!-- l. 181 --><math display="inline"><mrow><mi>O</mi><mo>(</mo><mo>|</mo><mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle><mo>|</mo><msqrt><mrow><mi>N</mi></mrow></msqrt><mo>)</mo></mrow></math>
      time; observability is the same test on the reversed network.
      </li>
 <li class="itemize">Special  parameter  values  (identical  subsystems)  can  still  destroy
@@ -379,7 +378,7 @@ book. A network is passed as its adjacency matrix <span class="ec-lmtt-10x-x-109
 sparse matrix, a NetworkX <span class="ec-lmtt-10x-x-109">DiGraph</span>, or a square pandas <span class="ec-lmtt-10x-x-109">DataFrame</span>);
 <span class="ec-lmtt-10x-x-109">nocad.as_adjacency </span>converts any of these to a boolean sparse matrix.
 Functions of a <span class="ec-lmri-10x-x-109">network </span>take <span class="ec-lmtt-10x-x-109">adj</span>; functions of a <span class="ec-lmri-10x-x-109">system </span>take the state matrix
-<span class="ec-lmtt-10x-x-109">A</span><!-- l. 188 --><math display="inline"><mrow><mspace class="thinspace" width="0.17em"></mspace> = <mspace class="thinspace" width="0.17em"></mspace></mrow></math><span class="ec-lmtt-10x-x-109">adj.T</span>
+<span class="ec-lmtt-10x-x-109">A</span><!-- l. 188 --><math display="inline"><mrow><mspace class="thinspace" width="0.17em"></mspace><mo>=</mo><mspace class="thinspace" width="0.17em"></mspace></mrow></math><span class="ec-lmtt-10x-x-109">adj.T</span>
 and the input or output matrix: <span class="ec-lmtt-10x-x-109">driver_nodes(adj) </span>but <span class="ec-lmtt-10x-x-109">is_controllable(A,
 B)</span>. Nodes are numbered from zero. Estimators follow the scikit-learn style:
 parameters in the constructor, <span class="ec-lmtt-10x-x-109">fit(adj) </span>returns the estimator, results are
@@ -468,7 +467,7 @@ roles, and every file written by <span class="ec-lmtt-10x-x-109">nocad </span>is
   summary sheets</span> </p></td>
 </tr><tr id="TBL-6-12-"><td class="td01" id="TBL-6-12-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">MATLAB           </span></td><td class="td11" id="TBL-6-12-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">.mat      </span></td><td class="td11" id="TBL-6-12-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">yes   </span></td><td class="td11" id="TBL-6-12-4" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">yes   </span></td><td class="td10" id="TBL-6-12-5" style="text-align:left;"> <!-- l. 222 --><p class="noindent"><span class="ec-lmr-10">the             NOCAD
   MATLAB     toolbox:</span>
-<!-- l. 222 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow></math>
+<!-- l. 222 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mo>,</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mo>,</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle><mo>,</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow></math>
 <span class="ec-lmr-10">and labels</span> </p></td>
 </tr><tr id="TBL-6-13-"><td class="td01" id="TBL-6-13-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">NumPy              </span></td><td class="td11" id="TBL-6-13-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">.npz      </span></td><td class="td11" id="TBL-6-13-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">yes   </span></td><td class="td11" id="TBL-6-13-4" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">yes   </span></td><td class="td10" id="TBL-6-13-5" style="text-align:left;"> <!-- l. 222 --><p class="noindent"><span class="ec-lmr-10">compact         binary
   storage</span> </p></td>
@@ -507,14 +506,14 @@ back:  </p><!-- l. 230 --><pre class="lstinputlisting" id="listing-4"><span clas
 <h4 class="subsectionHead" id="pipes-are-not-state-equations"><span class="titlemark">2.4.1   </span> <a id="x4-230002.4.1"></a>Pipes are not state equations</h4>
 <!-- l. 236 --><p class="noindent">Three tanks, the first feeding the other two, are read in three ways (fig. <a href="#three-readings-of-the-same-three-tanks">2.3</a>).
 The physical topology has one edge per pipe; it contains a dilation at
-<!-- l. 236 --><math display="inline"><msub><mrow>h</mrow><mrow>1</mrow></msub></math> and
+<!-- l. 236 --><math display="inline"><msub><mrow><mi>h</mi></mrow><mrow><mn>1</mn></mrow></msub></math> and
 two sinks, so two inputs and two outputs are needed. If the outflow of every tank
 depends on its own level, every state has a self-loop. A self-loop lets
 a state be matched by itself, which removes the dilation: one input at
                                                                      
 
                                                                      
-<!-- l. 236 --><math display="inline"><msub><mrow>h</mrow><mrow>1</mrow></msub></math>
+<!-- l. 236 --><math display="inline"><msub><mrow><mi>h</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
 controls all three tanks. The two sinks remain, and with them the two outputs. If
 the tanks are connected vessels, the flow through a pipe depends on
 the levels at both ends, every pipe contributes a pair of edges, and the
@@ -541,15 +540,15 @@ every tank, self-loops reduce the inputs to one, and connected vessels need a si
 input and a single output.</span> </span></figcaption><!-- tex4ht:label?: x4-23002r4  -->
 </figure>
 <h4 class="subsectionHead" id="structurally-controllable-numerically-not-always"><span class="titlemark">2.4.2   </span> <a id="x4-240002.4.2"></a>Structurally controllable, numerically not always</h4>
-<!-- l. 244 --><p class="noindent">A hub <!-- l. 244 --><math display="inline"><msub><mrow>x</mrow><mrow>1</mrow></msub></math>
+<!-- l. 244 --><p class="noindent">A hub <!-- l. 244 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
 driving three leaves is the textbook dilation (fig. <a href="#a-star-driven-from-its-hub-is-not-structurally-controllable-left-a-dilation-with-selfloops-on-the-leaves-it-is-right">2.5</a>, left): one input at
 the hub cannot control the leaves independently, and Lin’s test fails.
 Self-loops on the leaves remove the dilation and the pattern becomes
 structurally controllable (right). Whether a particular realization is controllable
 depends on the values: when the three leaves have the same dynamics
-(<!-- l. 244 --><math display="inline"><mrow><msub><mrow>a</mrow><mrow>ii</mrow></msub> = −1</mrow></math>), the input
+(<!-- l. 244 --><math display="inline"><mrow><msub><mrow><mi>a</mi></mrow><mrow><mi>ii</mi></mrow></msub><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math>), the input
 acts on them identically and the controllable subspace has dimension two only, whereas
-distinct values (<!-- l. 244 --><math display="inline"> −1,−2,−3</math>)
+distinct values (<!-- l. 244 --><math display="inline"><mo>−</mo><mn>1</mn><mo>,</mo><mo>−</mo><mn>2</mn><mo>,</mo><mo>−</mo><mn>3</mn></math>)
 give the full dimension four. Figure <a href="#share-of-controllable-realizations-of-the-selflooped-star-when-the-leaf-dynamics-take-one-of-k-values-coincidences-make-realizations-uncontrollable-continuous-random-values-never-do">2.6</a> quantifies the effect. When the leaf
 dynamics are drawn from a small set of values, coincidences are frequent and
 many realizations are uncontrollable. With continuous random values
@@ -567,7 +566,7 @@ dilation); with self-loops on the leaves it is (right).</span> </span></figcapti
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.6.                                      </span></span><span class="content"><span class="ec-lmr-10">Share                                      of
 controllable realizations of the self-looped star when the leaf dynamics take one of</span>
-<!-- l. 248 --><math display="inline">k</math>
+<!-- l. 248 --><math display="inline"><mi>k</mi></math>
 <span class="ec-lmr-10">values: coincidences make realizations uncontrollable, continuous random values
 never do.</span> </span></figcaption><!-- tex4ht:label?: x4-24002r6  -->
 </figure>
@@ -584,7 +583,7 @@ node is intermittent, since the self-loops and the recycle leave many
 maximum matchings. Figure <a href="#two-columns-of-the-annotation-table-drawn-with-plotannotation-on-a-networkx-layout-the-control-depth-of-every-node-left-and-its-part-in-the-control-cactus-right">2.8</a> shows two further columns of the table with
 <span class="ec-lmtt-10x-x-109">plot_annotation </span>on a NetworkX layout: the control depth, which reaches four
 at the jacket temperature <span class="ec-lmtt-10x-x-109">TJ</span>, and the part of the control cactus, a stem
-<!-- l. 252 --><math display="inline"><mrow><msub><mrow>u</mrow><mrow>1</mrow></msub> →</mrow></math><span class="ec-lmtt-10x-x-109">hS</span><!-- l. 252 --><math display="inline"> →</math><span class="ec-lmtt-10x-x-109">cS</span><!-- l. 252 --><math display="inline"> →</math><span class="ec-lmtt-10x-x-109">cP</span>
+<!-- l. 252 --><math display="inline"><mrow><msub><mrow><mi>u</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>→</mo></mrow></math><span class="ec-lmtt-10x-x-109">hS</span><!-- l. 252 --><math display="inline"><mo>→</mo></math><span class="ec-lmtt-10x-x-109">cS</span><!-- l. 252 --><math display="inline"><mo>→</mo></math><span class="ec-lmtt-10x-x-109">cP</span>
 with the other states on buds hanging from it. For the frontal neurons of <span class="ec-lmri-10x-x-109">C.
 elegans </span>the same tables show at once that the ten critical neurons all start stems,
 and that the two driver nodes which are not source neurons are internal

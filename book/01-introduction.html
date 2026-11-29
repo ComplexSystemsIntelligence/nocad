@@ -128,7 +128,7 @@ modules are reproduced by <span class="ec-lmtt-10x-x-109">nocad</span>:
 </p>
 <ul class="itemize1">
 <li class="itemize"><span class="ec-lmri-10x-x-109">network mapping</span>: maximum matching corrected by the path-finding or
-     the signal-sharing method, and the state-space matrices <!-- l. 54 --><math display="inline"><mrow>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle>)</mrow></math>
+     the signal-sharing method, and the state-space matrices <!-- l. 54 --><math display="inline"><mrow><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mo>,</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mo>,</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle><mo>,</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle><mo>)</mo></mrow></math>
      of a controllable and observable system (<span class="ec-lmtt-10x-x-109">nocad.design</span>);
      </li>
 <li class="itemize"><span class="ec-lmri-10x-x-109">system characterisation</span>: about fifty network, node, and edge measures,
@@ -169,13 +169,13 @@ has to travel:
 </span><span class="label"><a id="x3-10009r9"></a></span><span style="color:#000000"><span class="ec-lmtt-9">plot_control_cacti</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">adj</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">                         </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">why: one stem and two buds</span> 
 </span><span class="label"><a id="x3-10010r10"></a></span><span style="color:#000000"><span class="ec-lmtt-9">plot_operability_plane</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">adj</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">design.driver_nodes_, design.sensor_nodes_)</span></span></pre>
 <!-- l. 78 --><p class="noindent">The code numbers the nodes from zero; the book prints them as
-<!-- l. 78 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>1</mrow></msub>,…,<msub><mrow>x</mrow><mrow>N</mrow></msub></mrow></math>, so the driver
-node <span class="ec-lmtt-10x-x-109">7 </span>is <!-- l. 78 --><math display="inline"><msub><mrow>x</mrow><mrow>8</mrow></msub></math> and the
-sensor nodes are <!-- l. 78 --><math display="inline"><msub><mrow>x</mrow><mrow>1</mrow></msub></math>
-and <!-- l. 78 --><math display="inline"><msub><mrow>x</mrow><mrow>9</mrow></msub></math>.
+<!-- l. 78 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>N</mi></mrow></msub></mrow></math>, so the driver
+node <span class="ec-lmtt-10x-x-109">7 </span>is <!-- l. 78 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub></math> and the
+sensor nodes are <!-- l. 78 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
+and <!-- l. 78 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>9</mn></mrow></msub></math>.
 A network is passed as its adjacency matrix <span class="ec-lmtt-10x-x-109">adj</span>, whose row
-<!-- l. 78 --><math display="inline">j</math> lists the
-successors of <!-- l. 78 --><math display="inline"><msub><mrow>x</mrow><mrow>j</mrow></msub></math>;
+<!-- l. 78 --><math display="inline"><mi>j</mi></math> lists the
+successors of <!-- l. 78 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></math>;
 this matrix is the transpose of the state matrix
 <!-- l. 78 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></math>
 (section <a href="02-foundations-controllability-and-observability-of.html#the-network-of-the-state-variables">2.2.3</a>).

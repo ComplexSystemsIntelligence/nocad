@@ -41,16 +41,16 @@ robustness).
 nodes. In general the number of maximum matchings grows exponentially with the
 size of the network, and enumerating them is out of the question beyond toy examples
 [<a id="x7-59001"></a><a id="page.171"></a><a href="#X0-uno_1997">48</a>]. All maximum matchings are, however, connected by simple exchanges. If
-<!-- l. 8 --><math display="inline"><msub><mrow>x</mrow><mrow>u</mrow></msub></math> is unmatched and
-an edge <!-- l. 8 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>j</mrow></msub> →<msub><mrow>x</mrow><mrow>u</mrow></msub></mrow></math> leaves
-a node <!-- l. 8 --><math display="inline"><msub><mrow>x</mrow><mrow>j</mrow></msub></math> that is
-matched to <!-- l. 8 --><math display="inline"><msub><mrow>x</mrow><mrow>v</mrow></msub></math>, then
-replacing <!-- l. 8 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>j</mrow></msub> →<msub><mrow>x</mrow><mrow>v</mrow></msub></mrow></math> by
-<!-- l. 8 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>j</mrow></msub> →<msub><mrow>x</mrow><mrow>u</mrow></msub></mrow></math> gives another maximum
-matching in which <!-- l. 8 --><math display="inline"><msub><mrow>x</mrow><mrow>v</mrow></msub></math> is
-unmatched instead of <!-- l. 8 --><math display="inline"><msub><mrow>x</mrow><mrow>u</mrow></msub></math>
+<!-- l. 8 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>u</mi></mrow></msub></math> is unmatched and
+an edge <!-- l. 8 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>u</mi></mrow></msub></mrow></math> leaves
+a node <!-- l. 8 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></math> that is
+matched to <!-- l. 8 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>v</mi></mrow></msub></math>, then
+replacing <!-- l. 8 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>v</mi></mrow></msub></mrow></math> by
+<!-- l. 8 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>u</mi></mrow></msub></mrow></math> gives another maximum
+matching in which <!-- l. 8 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>v</mi></mrow></msub></math> is
+unmatched instead of <!-- l. 8 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>u</mi></mrow></msub></math>
 (fig. <a href="#exchanging-a-matched-edge-moves-the-driver-node">5.1</a>). Repeating the exchange walks along an <span class="ec-lmri-10x-x-109">alternating path</span>
-<!-- l. 8 --><math display="inline"><mrow><msubsup><mrow>x</mrow><mrow>u</mrow><mrow>−</mrow></msubsup>,<msubsup><mrow>x</mrow><mrow>j</mrow><mrow>+</mrow></msubsup>,<msubsup><mrow>x</mrow><mrow>v</mrow><mrow>−</mrow></msubsup>,…<mspace class="thinspace" width="0.17em"></mspace></mrow></math> that
+<!-- l. 8 --><math display="inline"><mrow><msubsup><mrow><mi>x</mi></mrow><mrow><mi>u</mi></mrow><mrow><mo>−</mo></mrow></msubsup><mo>,</mo><msubsup><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow><mrow><mo>+</mo></mrow></msubsup><mo>,</mo><msubsup><mrow><mi>x</mi></mrow><mrow><mi>v</mi></mrow><mrow><mo>−</mo></mrow></msubsup><mo>,</mo><mo>…</mo><mspace class="thinspace" width="0.17em"></mspace></mrow></math> that
 uses non-matching and matching edges in turn. The symmetric difference of two
 maximum matchings consists of exactly such even alternating paths and of
 alternating cycles [<a id="x7-59002"></a><a href="#X0-hopcroft_1973">28</a>], so a single maximum matching and a search for
@@ -62,14 +62,14 @@ can be matched.
 <a id="x7-59003r1"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.1.   </span></span><span class="content"><span class="ec-lmr-10">Exchanging   a   matched   edge   moves   the   driver   node.   (a)</span>
-<!-- l. 36 --><math display="inline"><msub><mrow>x</mrow><mrow>j</mrow></msub></math>
-<span class="ec-lmr-10">is matched to </span><!-- l. 36 --><math display="inline"><msub><mrow>x</mrow><mrow>v</mrow></msub></math>
-<span class="ec-lmr-10">and also points to the unmatched node </span><!-- l. 36 --><math display="inline"><msub><mrow>x</mrow><mrow>u</mrow></msub></math><span class="ec-lmr-10">.
+<!-- l. 36 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></math>
+<span class="ec-lmr-10">is matched to </span><!-- l. 36 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>v</mi></mrow></msub></math>
+<span class="ec-lmr-10">and also points to the unmatched node </span><!-- l. 36 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>u</mi></mrow></msub></math><span class="ec-lmr-10">.
 (b)  Exchanging  the  two  edges  keeps  the  size  of  the  matching  and  frees</span>
-<!-- l. 36 --><math display="inline"><msub><mrow>x</mrow><mrow>v</mrow></msub></math><span class="ec-lmr-10">.
+<!-- l. 36 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>v</mi></mrow></msub></math><span class="ec-lmr-10">.
 (c)       The       same       step       in       the       bipartite       representation
 is       an       even       alternating       path       from       the       free       in-copy</span>
-<!-- l. 36 --><math display="inline"><msubsup><mrow>x</mrow><mrow>u</mrow><mrow>−</mrow></msubsup></math><span class="ec-lmr-10">.</span>
+<!-- l. 36 --><math display="inline"><msubsup><mrow><mi>x</mi></mrow><mrow><mi>u</mi></mrow><mrow><mo>−</mo></mrow></msubsup></math><span class="ec-lmr-10">.</span>
 </span></figcaption><!-- tex4ht:label?: x7-59003r1  -->
 </figure>
 <!-- l. 40 --><p class="indent">   The same exchanges explain which edges matter. An edge that lies in every
@@ -99,13 +99,13 @@ that is not perfect. (a) A node is critical iff it has no incoming edge. (b)
 A node is unmatched in some maximum matching iff it is unmatched in
 <!-- l. 49 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">M</mtext></mstyle></math>
 or can be reached from an unmatched node of <!-- l. 49 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">M</mtext></mstyle></math>
-by an even alternating path <!-- l. 49 --><math display="inline"><mrow><msubsup><mrow>x</mrow><mrow>u</mrow><mrow>−</mrow></msubsup>,<msubsup><mrow>x</mrow><mrow><msub><mrow>j</mrow><mrow>1</mrow></msub></mrow><mrow>+</mrow></msubsup>,<msubsup><mrow>x</mrow><mrow><msub><mrow>v</mrow><mrow>1</mrow></msub></mrow><mrow>−</mrow></msubsup>,<msubsup><mrow>x</mrow><mrow><msub><mrow>j</mrow><mrow>2</mrow></msub></mrow><mrow>+</mrow></msubsup>,<msubsup><mrow>x</mrow><mrow><msub><mrow>v</mrow><mrow>2</mrow></msub></mrow><mrow>−</mrow></msubsup>,…<mspace class="thinspace" width="0.17em"></mspace></mrow></math>
-in <!-- l. 49 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">B</mtext></mstyle>(<mstyle mathvariant="script"><mtext mathvariant="script">𝒢</mtext></mstyle>)</mrow></math>,
+by an even alternating path <!-- l. 49 --><math display="inline"><mrow><msubsup><mrow><mi>x</mi></mrow><mrow><mi>u</mi></mrow><mrow><mo>−</mo></mrow></msubsup><mo>,</mo><msubsup><mrow><mi>x</mi></mrow><mrow><msub><mrow><mi>j</mi></mrow><mrow><mn>1</mn></mrow></msub></mrow><mrow><mo>+</mo></mrow></msubsup><mo>,</mo><msubsup><mrow><mi>x</mi></mrow><mrow><msub><mrow><mi>v</mi></mrow><mrow><mn>1</mn></mrow></msub></mrow><mrow><mo>−</mo></mrow></msubsup><mo>,</mo><msubsup><mrow><mi>x</mi></mrow><mrow><msub><mrow><mi>j</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow><mrow><mo>+</mo></mrow></msubsup><mo>,</mo><msubsup><mrow><mi>x</mi></mrow><mrow><msub><mrow><mi>v</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow><mrow><mo>−</mo></mrow></msubsup><mo>,</mo><mo>…</mo><mspace class="thinspace" width="0.17em"></mspace></mrow></math>
+in <!-- l. 49 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">B</mtext></mstyle><mo>(</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒢</mtext></mstyle><mo>)</mo></mrow></math>,
                                                                      
 
                                                                      
-in which the steps <!-- l. 49 --><math display="inline"><mrow><msup><mrow>x</mrow><mrow>−</mrow></msup> →<msup><mrow>x</mrow><mrow>+</mrow></msup></mrow></math>
-follow non-matching edges and the steps <!-- l. 49 --><math display="inline"><mrow><msup><mrow>x</mrow><mrow>+</mrow></msup> →<msup><mrow>x</mrow><mrow>−</mrow></msup></mrow></math>
+in which the steps <!-- l. 49 --><math display="inline"><mrow><msup><mrow><mi>x</mi></mrow><mrow><mo>−</mo></mrow></msup><mo>→</mo><msup><mrow><mi>x</mi></mrow><mrow><mo>+</mo></mrow></msup></mrow></math>
+follow non-matching edges and the steps <!-- l. 49 --><math display="inline"><mrow><msup><mrow><mi>x</mi></mrow><mrow><mo>+</mo></mrow></msup><mo>→</mo><msup><mrow><mi>x</mi></mrow><mrow><mo>−</mo></mrow></msup></mrow></math>
 matching edges.
 </p>
 </div>
@@ -114,29 +114,29 @@ matching edges.
 <div class="proof">
 <!-- l. 52 --><p class="indent"> <span class="head">
 <span class="ec-lmri-10x-x-109">Proof.</span> </span>(a)  A  node  without  incoming  edges  can  never  be  matched.  If
-<!-- l. 52 --><math display="inline"><msub><mrow>x</mrow><mrow>i</mrow></msub></math>
-has a parent <!-- l. 52 --><math display="inline"><msub><mrow>x</mrow><mrow>j</mrow></msub></math>
-and is unmatched, either <!-- l. 52 --><math display="inline"><msubsup><mrow>x</mrow><mrow>j</mrow><mrow>+</mrow></msubsup></math>
-is free, and <!-- l. 52 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>j</mrow></msub> →<msub><mrow>x</mrow><mrow>i</mrow></msub></mrow></math>
-can be added, contradicting maximality, or <!-- l. 52 --><math display="inline"><msub><mrow>x</mrow><mrow>j</mrow></msub></math>
-is matched to some <!-- l. 52 --><math display="inline"><msub><mrow>x</mrow><mrow>v</mrow></msub></math>,
-and the exchange of fig. <a href="#exchanging-a-matched-edge-moves-the-driver-node">5.1</a> gives a maximum matching in which <!-- l. 52 --><math display="inline"><msub><mrow>x</mrow><mrow>i</mrow></msub></math>
+<!-- l. 52 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></math>
+has a parent <!-- l. 52 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></math>
+and is unmatched, either <!-- l. 52 --><math display="inline"><msubsup><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow><mrow><mo>+</mo></mrow></msubsup></math>
+is free, and <!-- l. 52 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math>
+can be added, contradicting maximality, or <!-- l. 52 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></math>
+is matched to some <!-- l. 52 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>v</mi></mrow></msub></math>,
+and the exchange of fig. <a href="#exchanging-a-matched-edge-moves-the-driver-node">5.1</a> gives a maximum matching in which <!-- l. 52 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></math>
 is  matched.  (b)  Exchanging  along  an  even  alternating  path  from  a  free
 in-copy frees its last in-copy and keeps the size, which proves sufficiency.
-Conversely, if <!-- l. 52 --><math display="inline"><msub><mrow>x</mrow><mrow>v</mrow></msub></math>
-is unmatched in a maximum matching <!-- l. 52 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">M</mtext></mstyle>′</mrow></math>
+Conversely, if <!-- l. 52 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>v</mi></mrow></msub></math>
+is unmatched in a maximum matching <!-- l. 52 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">M</mtext></mstyle><mo>′</mo></mrow></math>
 and matched in <!-- l. 52 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">M</mtext></mstyle></math>,
-the component of <!-- l. 52 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">M</mtext></mstyle> ⊕<mstyle mathvariant="script"><mtext mathvariant="script">M</mtext></mstyle>′</mrow></math>
-that contains <!-- l. 52 --><math display="inline"><msubsup><mrow>x</mrow><mrow>v</mrow><mrow>−</mrow></msubsup></math>
-is an even alternating path that ends at <!-- l. 52 --><math display="inline"><msubsup><mrow>x</mrow><mrow>v</mrow><mrow>−</mrow></msubsup></math>
+the component of <!-- l. 52 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">M</mtext></mstyle><mo>⊕</mo><mstyle mathvariant="script"><mtext mathvariant="script">M</mtext></mstyle><mo>′</mo></mrow></math>
+that contains <!-- l. 52 --><math display="inline"><msubsup><mrow><mi>x</mi></mrow><mrow><mi>v</mi></mrow><mrow><mo>−</mo></mrow></msubsup></math>
+is an even alternating path that ends at <!-- l. 52 --><math display="inline"><msubsup><mrow><mi>x</mi></mrow><mrow><mi>v</mi></mrow><mrow><mo>−</mo></mrow></msubsup></math>
 and starts at an in-copy that is free in <!-- l. 52 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">M</mtext></mstyle></math>
 [<a id="x7-61003"></a><a id="page.176"></a><a href="#X0-hopcroft_1973">28</a>].                                                                                            □
 </p>
 </div>
 <!-- l. 55 --><p class="noindent">The search of (b) is a breadth-first search over the in-copies and takes
-<!-- l. 55 --><math display="inline"><mrow>O(|<mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle>|)</mrow></math> time;
+<!-- l. 55 --><math display="inline"><mrow><mi>O</mi><mo>(</mo><mo>|</mo><mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle><mo>|</mo><mo>)</mo></mrow></math> time;
 with a perfect matching a single driver node suffices and, by the convention
-<!-- l. 55 --><math display="inline"><mrow><msub><mrow>N</mrow><mrow>D</mrow></msub> = max(N −|<mstyle mathvariant="script"><mtext mathvariant="script">M</mtext></mstyle>|,1)</mrow></math>,
+<!-- l. 55 --><math display="inline"><mrow><msub><mrow><mi>N</mi></mrow><mrow><mi>D</mi></mrow></msub><mo>=</mo><mi>max</mi><mo>(</mo><mi>N</mi><mo>−</mo><mo>|</mo><mstyle mathvariant="script"><mtext mathvariant="script">M</mtext></mstyle><mo>|</mo><mo>,</mo><mn>1</mn><mo>)</mo></mrow></math>,
 every node may be it, so all nodes are intermittent. Jia et al. observed that
                                                                      
 
@@ -153,14 +153,14 @@ driver nodes can be chosen almost freely.
 number of driver nodes), <span class="ec-lmri-10x-x-109">redundant </span>if it belongs to none (its removal never
 changes the minimum driver sets), and <span class="ec-lmri-10x-x-109">ordinary </span>otherwise. Orient the bipartite
 graph so that non-matching edges point from out-copies to in-copies,
-<!-- l. 59 --><math display="inline"><mrow><msubsup><mrow>x</mrow><mrow>j</mrow><mrow>+</mrow></msubsup> →<msubsup><mrow>x</mrow><mrow>i</mrow><mrow>−</mrow></msubsup></mrow></math>, and
+<!-- l. 59 --><math display="inline"><mrow><msubsup><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow><mrow><mo>+</mo></mrow></msubsup><mo>→</mo><msubsup><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow><mrow><mo>−</mo></mrow></msubsup></mrow></math>, and
 matching edges from in-copies to out-copies. Tassa [<a id="x7-62002"></a><a href="#X0-tassa_2012">50</a>] showed that an edge lies
 in some maximum matching iff it is matched, or both its ends lie in one strongly
 connected component of the oriented graph (an alternating cycle), or it lies on an
 even alternating path from a free vertex; a matched edge is missing from some
 maximum matching under the same conditions. One strongly connected
 components computation and two reachability searches therefore classify all edges
-in <!-- l. 59 --><math display="inline"><mrow>O(N + |<mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle>|)</mrow></math>
+in <!-- l. 59 --><math display="inline"><mrow><mi>O</mi><mo>(</mo><mi>N</mi><mo>+</mo><mo>|</mo><mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle><mo>|</mo><mo>)</mo></mrow></math>
 time (algorithm <a href="#x7-62003r1">5.1</a>).
 </p>
 <p><img alt="Algorithm\special {t4ht^+}" class="algobox" src="main_web13x.svg"/><a id="x7-62003r1"></a><a id="x7-62004r7"></a><a id="x7-62005r1"></a><a id="x7-62006r2"></a><a id="x7-62007r3"></a><a id="x7-62008r4"></a><a id="x7-62009r5"></a><a id="x7-62010r6"></a><a id="x7-62011r7"></a><a id="x7-62012r8"></a><a id="x7-62013r9"></a><a id="x7-62014r10"></a>
@@ -170,14 +170,13 @@ types</h4>
 structures: <span class="ec-lmri-10x-x-109">source nodes</span>, which have no parents; <span class="ec-lmri-10x-x-109">external dilations</span>, a surplus of
 sink nodes (no children) over source nodes, which cannot all be matched to
 distinct parents; and <span class="ec-lmri-10x-x-109">internal dilations</span>, which account for the rest. With
-<!-- l. 83 --><math display="inline"><msub><mrow>N</mrow><mrow>s</mrow></msub></math> source
-and <!-- l. 83 --><math display="inline"><msub><mrow>N</mrow><mrow>t</mrow></msub></math>
+<!-- l. 83 --><math display="inline"><msub><mrow><mi>N</mi></mrow><mrow><mi>s</mi></mrow></msub></math> source
+and <!-- l. 83 --><math display="inline"><msub><mrow><mi>N</mi></mrow><mrow><mi>t</mi></mrow></msub></math>
 sink nodes, </p><table class="equation"><tr><td>
 <!-- l. 84 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x7-63002r1"></mstyle><!-- endlabel --><msub><mrow>N</mrow><mrow>e</mrow></msub> = max(0,<msub><mrow>N</mrow><mrow>t</mrow></msub> −<msub><mrow>N</mrow><mrow>s</mrow></msub>),<mspace class="qquad" width="2em"></mspace><msub><mrow>N</mrow><mrow>i</mrow></msub> = <msub><mrow>N</mrow><mrow>D</mrow></msub> −<msub><mrow>N</mrow><mrow>s</mrow></msub> −<msub><mrow>N</mrow><mrow>e</mrow></msub>,<mspace class="qquad" width="2em"></mspace>(<msub><mrow>η</mrow><mrow>s</mrow></msub>,<msub><mrow>η</mrow><mrow>e</mrow></msub>,<msub><mrow>η</mrow><mrow>i</mrow></msub>) = <mfrac><mrow>(<msub><mrow>N</mrow><mrow>s</mrow></msub>,<msub><mrow>N</mrow><mrow>e</mrow></msub>,<msub><mrow>N</mrow><mrow>i</mrow></msub>)</mrow>
-<mrow><msub><mrow>N</mrow><mrow>D</mrow></msub></mrow></mfrac>       ,
-</mrow></math></td><td class="eq-no">(5.1)</td></tr></table>
-<!-- l. 87 --><p class="noindent">and the <span class="ec-lmri-10x-x-109">control profile </span><!-- l. 88 --><math display="inline"><mrow>(<msub><mrow>η</mrow><mrow>s</mrow></msub>,<msub><mrow>η</mrow><mrow>e</mrow></msub>,<msub><mrow>η</mrow><mrow>i</mrow></msub>)</mrow></math>
+<mstyle class="label" id="x7-63002r1"></mstyle><!-- endlabel --><msub><mrow><mi>N</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>=</mo><mi>max</mi><mo>(</mo><mn>0</mn><mo>,</mo><msub><mrow><mi>N</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>−</mo><msub><mrow><mi>N</mi></mrow><mrow><mi>s</mi></mrow></msub><mo>)</mo><mo>,</mo><mspace class="qquad" width="2em"></mspace><msub><mrow><mi>N</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>=</mo><msub><mrow><mi>N</mi></mrow><mrow><mi>D</mi></mrow></msub><mo>−</mo><msub><mrow><mi>N</mi></mrow><mrow><mi>s</mi></mrow></msub><mo>−</mo><msub><mrow><mi>N</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>,</mo><mspace class="qquad" width="2em"></mspace><mo>(</mo><msub><mrow><mi>η</mi></mrow><mrow><mi>s</mi></mrow></msub><mo>,</mo><msub><mrow><mi>η</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>,</mo><msub><mrow><mi>η</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>)</mo><mo>=</mo><mfrac><mrow><mo>(</mo><msub><mrow><mi>N</mi></mrow><mrow><mi>s</mi></mrow></msub><mo>,</mo><msub><mrow><mi>N</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>,</mo><msub><mrow><mi>N</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>)</mo></mrow>
+<mrow><msub><mrow><mi>N</mi></mrow><mrow><mi>D</mi></mrow></msub></mrow></mfrac><mo>,</mo></mrow></math></td><td class="eq-no">(5.1)</td></tr></table>
+<!-- l. 87 --><p class="noindent">and the <span class="ec-lmri-10x-x-109">control profile </span><!-- l. 88 --><math display="inline"><mrow><mo>(</mo><msub><mrow><mi>η</mi></mrow><mrow><mi>s</mi></mrow></msub><mo>,</mo><msub><mrow><mi>η</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>,</mo><msub><mrow><mi>η</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>)</mo></mrow></math>
 places every network in a triangle. Networks in the source corner need inputs
 because nothing influences parts of them; networks in the dilation corners need
 them because of bottlenecks, which additional connections can remove. Ruths
@@ -188,12 +187,12 @@ dominated by external dilations [<a id="x7-63003"></a><a id="page.179"></a><a hr
 same spirit [<a id="x7-63004"></a><a href="#X0-nocad_matlab">19</a>]: a driver node is of type <span class="ec-lmri-10x-x-109">source </span>if it has no incoming edge, <span class="ec-lmri-10x-x-109">external </span>if
 it has no outgoing edge, <span class="ec-lmri-10x-x-109">internal </span>if it belongs to an internal dilation, and <span class="ec-lmri-10x-x-109">inaccessible</span>
 otherwise. To test for an internal dilation, the MATLAB code grows the parents
-<!-- l. 90 --><math display="inline">P</math> of the driver node
-and their children <!-- l. 90 --><math display="inline">Q</math>
+<!-- l. 90 --><math display="inline"><mi>P</mi></math> of the driver node
+and their children <!-- l. 90 --><math display="inline"><mi>Q</mi></math>
 alternately (children of the parents, parents of the children) until they no longer
 change; the closure is the connected component of the driver’s in-copy in
-<!-- l. 90 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">B</mtext></mstyle>(<mstyle mathvariant="script"><mtext mathvariant="script">𝒢</mtext></mstyle>)</mrow></math>, and
-<!-- l. 90 --><math display="inline">|Q|&gt; |P|</math>
+<!-- l. 90 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">B</mtext></mstyle><mo>(</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒢</mtext></mstyle><mo>)</mo></mrow></math>, and
+<!-- l. 90 --><math display="inline"><mo>|</mo><mi>Q</mi><mo>|</mo><mo>&gt;</mo><mo>|</mo><mi>P</mi><mo>|</mo></math>
 means that it has more in-copies than out-copies, a dilation. A component can,
 however, be balanced as a whole and still contain a dilation, so <span class="ec-lmtt-10x-x-109">nocad </span>also
 classifies a driver node as internal if some maximum matching leaves it
@@ -211,15 +210,15 @@ the network, a node disappears with its edges and with the input or
 
                                                                      
 output attached to it. A configuration is <span class="ec-lmri-10x-x-109">robust </span>against the loss of
-<!-- l. 94 --><math display="inline"><msub><mrow>x</mrow><mrow>v</mrow></msub></math>
+<!-- l. 94 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>v</mi></mrow></msub></math>
 if the damaged system, with the remaining driver nodes, is
 still structurally controllable; its <span class="ec-lmri-10x-x-109">robustness </span>is the share of the
-<!-- l. 94 --><math display="inline">N</math>
+<!-- l. 94 --><math display="inline"><mi>N</mi></math>
 single-node removals it survives, and the nodes whose removal destroys
 controllability are its <span class="ec-lmri-10x-x-109">critical nodes </span>(the <span class="ec-lmtt-10x-x-109">robust </span>function of the MATLAB
 toolbox). Each test is one application of Lin’s theorem, so the full evaluation
-takes <!-- l. 94 --><math display="inline">N</math>
-matchings, <!-- l. 94 --><math display="inline"><mrow>O(N|<mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle>|<msqrt><mrow>N</mrow></msqrt>)</mrow></math>
+takes <!-- l. 94 --><math display="inline"><mi>N</mi></math>
+matchings, <!-- l. 94 --><math display="inline"><mrow><mi>O</mi><mo>(</mo><mi>N</mi><mo>|</mo><mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle><mo>|</mo><msqrt><mrow><mi>N</mi></mrow></msqrt><mo>)</mo></mrow></math>
 time. Losing a node on a stem cuts the stem, and the nodes behind the cut must
 then be reached in another way; a minimal design, in which every stem is the
 only route to its nodes, is typically fragile, and every additional driver node
@@ -239,7 +238,7 @@ way.
      oriented bipartite graph (Tassa): critical edges are in every maximum
      matching, redundant edges in none.
      </li>
-<li class="itemize">The control profile splits <!-- l. 100 --><math display="inline"><msub><mrow>N</mrow><mrow>D</mrow></msub></math>
+<li class="itemize">The control profile splits <!-- l. 100 --><math display="inline"><msub><mrow><mi>N</mi></mrow><mrow><mi>D</mi></mrow></msub></math>
      into source nodes, external and internal dilations; driver types explain
      the driver nodes of a given design.
      </li>
@@ -256,7 +255,7 @@ way.
 <span class="ec-lmtt-10x-x-109">edge_classes(adj) </span>a dictionary from <span class="ec-lmtt-10x-x-109">(start, end) </span>to <span class="ec-lmtt-10x-x-109">"critical"</span>, <span class="ec-lmtt-10x-x-109">"ordinary"</span>,
 <span class="ec-lmtt-10x-x-109">"redundant"</span>; <span class="ec-lmtt-10x-x-109">all_maximum_matchings(adj) </span>enumerates the matchings of small
 networks for checking; <span class="ec-lmtt-10x-x-109">control_profile(adj) </span>and <span class="ec-lmtt-10x-x-109">observation_profile(adj)</span>
-return <!-- l. 108 --><math display="inline"><mrow><msub><mrow>η</mrow><mrow>s</mrow></msub>,<msub><mrow>η</mrow><mrow>e</mrow></msub>,<msub><mrow>η</mrow><mrow>i</mrow></msub></mrow></math>
+return <!-- l. 108 --><math display="inline"><mrow><msub><mrow><mi>η</mi></mrow><mrow><mi>s</mi></mrow></msub><mo>,</mo><msub><mrow><mi>η</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>,</mo><msub><mrow><mi>η</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math>
 and the counts; <span class="ec-lmtt-10x-x-109">driver_types(A, B) </span>and <span class="ec-lmtt-10x-x-109">sensor_types(A, C) </span>return boolean
 masks per type; <span class="ec-lmtt-10x-x-109">node_removal_robustness(adj, drivers, sensors) </span>returns
 <span class="ec-lmtt-10x-x-109">controllable</span>, <span class="ec-lmtt-10x-x-109">control_robustness</span>, <span class="ec-lmtt-10x-x-109">control_critical </span>and their observability
@@ -298,12 +297,12 @@ Robustness of two configurations of the NOCAD example:  <!-- l. 122 --></p><pre 
 (fig. <a href="#node-roles-of-a-random-network-with-nodes-critical-nodes-vermilion-need-an-input-in-every-minimum-design-intermittent-nodes-blue-in-some-redundant-nodes-gray-in-none">5.2</a>). Three of them are critical, the nodes without parents; five further nodes
 are intermittent, and any three of them complete a minimum design; the remaining
 22 nodes are redundant and never need an input. One maximum matching chooses
-<!-- l. 128 --><math display="inline"><msub><mrow>x</mrow><mrow>1</mrow></msub></math>,
-<!-- l. 128 --><math display="inline"><msub><mrow>x</mrow><mrow>4</mrow></msub></math>,
-<!-- l. 128 --><math display="inline"><msub><mrow>x</mrow><mrow>7</mrow></msub></math>,
-<!-- l. 128 --><math display="inline"><msub><mrow>x</mrow><mrow>18</mrow></msub></math>,
-<!-- l. 128 --><math display="inline"><msub><mrow>x</mrow><mrow>25</mrow></msub></math> and
-<!-- l. 128 --><math display="inline"><msub><mrow>x</mrow><mrow>26</mrow></msub></math>.
+<!-- l. 128 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math>,
+<!-- l. 128 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub></math>,
+<!-- l. 128 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>7</mn></mrow></msub></math>,
+<!-- l. 128 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>18</mn></mrow></msub></math>,
+<!-- l. 128 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>25</mn></mrow></msub></math> and
+<!-- l. 128 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>26</mn></mrow></msub></math>.
 </p>
 <figure class="figure">
 <!-- l. 130 --><p class="noindent" id="node-roles-of-a-random-network-with-nodes-critical-nodes-vermilion-need-an-input-in-every-minimum-design-intermittent-nodes-blue-in-some-redundant-nodes-gray-in-none"><img alt="Figure 5.2" class="exfig" src="figures/03_roles_robustness/plot_01_node_roles_1.png"/> <a id="x7-67001r2"></a>
@@ -330,19 +329,19 @@ redundant share.</span> </span></figcaption><!-- tex4ht:label?: x7-67002r3  -->
 <h4 class="subsectionHead" id="control-profiles"><span class="titlemark">5.4.2   </span> <a id="x7-680005.4.2"></a>Control profiles</h4>
 <!-- l. 138 --><p class="noindent">The bundled networks of the NOCAD study occupy different parts of the triangle
 (fig. <a href="#control-profiles-of-the-bundled-networks-in-the-triangle-of-source-nodes-external-and-internal-dilations">5.4</a>). The <span class="ec-lmri-10x-x-109">E. coli </span>transcription network is controlled through its sources
-(<!-- l. 138 --><math display="inline"><mrow><msub><mrow>η</mrow><mrow>s</mrow></msub> = 0.99</mrow></math>,
+(<!-- l. 138 --><math display="inline"><mrow><msub><mrow><mi>η</mi></mrow><mrow><mi>s</mi></mrow></msub><mo>=</mo><mn>0.99</mn></mrow></math>,
 314 driver nodes), the neural networks of <span class="ec-lmri-10x-x-109">C. elegans </span>and of the
 macaque cortex mainly through sources as well. The yeast network and
 the food webs <span class="ec-lmri-10x-x-109">grass </span>and <span class="ec-lmri-10x-x-109">ythan </span>are dominated by external dilations
-(<!-- l. 138 --><math display="inline"><mrow><msub><mrow>η</mrow><mrow>e</mrow></msub> = 0.82</mrow></math> and
-<!-- l. 138 --><math display="inline">0.74</math>),
+(<!-- l. 138 --><math display="inline"><mrow><msub><mrow><mi>η</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>=</mo><mn>0.82</mn></mrow></math> and
+<!-- l. 138 --><math display="inline"><mn>0.74</mn></math>),
 the electronic circuits <span class="ec-lmri-10x-x-109">s208</span>, <span class="ec-lmri-10x-x-109">s420 </span>and <span class="ec-lmri-10x-x-109">s838 </span>by internal dilations
-(<!-- l. 138 --><math display="inline"><mrow><msub><mrow>η</mrow><mrow>i</mrow></msub> ≈0.7</mrow></math>).
+(<!-- l. 138 --><math display="inline"><mrow><msub><mrow><mi>η</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>≈</mo><mn>0.7</mn></mrow></math>).
 The dolphin network is stored with one direction per tie and therefore has
 many source nodes. The state matrices of the dynamical benchmarks
 of Set III have non-zero diagonals and a perfect matching; their
 single driver node counts as an internal dilation by the convention
-<!-- l. 138 --><math display="inline"><mrow><msub><mrow>N</mrow><mrow>D</mrow></msub> = max(N −|<mstyle mathvariant="script"><mtext mathvariant="script">M</mtext></mstyle>|,1)</mrow></math>,
+<!-- l. 138 --><math display="inline"><mrow><msub><mrow><mi>N</mi></mrow><mrow><mi>D</mi></mrow></msub><mo>=</mo><mi>max</mi><mo>(</mo><mi>N</mi><mo>−</mo><mo>|</mo><mstyle mathvariant="script"><mtext mathvariant="script">M</mtext></mstyle><mo>|</mo><mo>,</mo><mn>1</mn><mo>)</mo></mrow></math>,
 which puts them all in the internal corner.
 </p>
 <figure class="figure">
@@ -353,12 +352,12 @@ nodes, external and internal dilations.</span> </span></figcaption><!-- tex4ht:l
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/nocad/blob/gh-pages/notebooks/auto_examples/03_roles_robustness/plot_02_control_profiles.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/03_roles_robustness/plot_02_control_profiles.html" target="_blank" rel="noopener">Example <code>plot_02_control_profiles.py</code> in the gallery</a></p></figure>
 <!-- l. 142 --><p class="indent">   Random networks move from the source corner toward the internal corner as
 the density grows (fig. <a href="#control-profiles-of-erdosrenyi-and-scalefree-networks-with-nodes-labels-give-the-mean-degree">5.5</a>): Erdős–Rényi networks with mean degree 0.8 have
-<!-- l. 142 --><math display="inline"><mrow><msub><mrow>η</mrow><mrow>s</mrow></msub> = 0.86</mrow></math>, with mean
-degree 3 still <!-- l. 142 --><math display="inline">0.68</math>,
+<!-- l. 142 --><math display="inline"><mrow><msub><mrow><mi>η</mi></mrow><mrow><mi>s</mi></mrow></msub><mo>=</mo><mn>0.86</mn></mrow></math>, with mean
+degree 3 still <!-- l. 142 --><math display="inline"><mn>0.68</mn></math>,
 and with mean degree 6 they have a perfect matching. Their external share
 is zero, because sources and sinks are equally frequent; heterogeneous
 (scale-free) networks of mean degree 6 develop a small external share
-(<!-- l. 142 --><math display="inline"><mrow><msub><mrow>η</mrow><mrow>e</mrow></msub> = 0.13</mrow></math>),
+(<!-- l. 142 --><math display="inline"><mrow><msub><mrow><mi>η</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>=</mo><mn>0.13</mn></mrow></math>),
 but neither model reaches the external corner of the food webs, in line with the
 observation of Ruths and Ruths.
 </p>
@@ -369,7 +368,7 @@ observation of Ruths and Ruths.
 nodes; labels give the mean degree.</span> </span></figcaption><!-- tex4ht:label?: x7-68002r5  -->
 </figure>
 <h4 class="subsectionHead" id="driver-types-of-a-design"><span class="titlemark">5.4.3   </span> <a id="x7-690005.4.3"></a>Driver types of a design</h4>
-<!-- l. 148 --><p class="noindent">The single driver node <!-- l. 148 --><math display="inline"><msub><mrow>x</mrow><mrow>8</mrow></msub></math>
+<!-- l. 148 --><p class="noindent">The single driver node <!-- l. 148 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub></math>
 of the NOCAD example is a source. A path-finding design of a random network
 with 60 nodes and mean degree 1.5 has 14 driver nodes: eight sources, four
 external ones (three of them isolated nodes, which are sources as well) and five
@@ -386,24 +385,24 @@ only.
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.6.  </span></span><span class="content"><span class="ec-lmr-10">Driver  types  of  path-finding  designs  of  Erdős–Rényi  networks
 (200  nodes,  three  networks  per  point)  against  the  mean  degree,  relative  to</span>
-<!-- l. 150 --><math display="inline">N</math><span class="ec-lmr-10">;
+<!-- l. 150 --><math display="inline"><mi>N</mi></math><span class="ec-lmr-10">;
 isolated nodes count as source and external.</span> </span></figcaption><!-- tex4ht:label?: x7-69001r6  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/nocad/blob/gh-pages/notebooks/auto_examples/03_roles_robustness/plot_03_driver_types.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/03_roles_robustness/plot_03_driver_types.html" target="_blank" rel="noopener">Example <code>plot_03_driver_types.py</code> in the gallery</a></p></figure>
 <h4 class="subsectionHead" id="robustness"><span class="titlemark">5.4.4   </span> <a id="x7-700005.4.4"></a>Robustness</h4>
-<!-- l. 154 --><p class="noindent">With the single driver <!-- l. 154 --><math display="inline"><msub><mrow>x</mrow><mrow>8</mrow></msub></math>,
+<!-- l. 154 --><p class="noindent">With the single driver <!-- l. 154 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub></math>,
 the NOCAD example survives the loss of only three of its nine states (fig. <a href="#robustness-maps-of-the-nocad-example-with-the-driver-x-left-and-the-drivers-x-x-right-nodes-whose-loss-destroys-controllability-critical-nodes-are-vermilion-nodes-whose-loss-is-tolerated-green-driver-nodes-are-ringed">5.7</a>,
-left): <!-- l. 154 --><math display="inline"><msub><mrow>x</mrow><mrow>1</mrow></msub></math>,
-<!-- l. 154 --><math display="inline"><msub><mrow>x</mrow><mrow>2</mrow></msub></math>,
-<!-- l. 154 --><math display="inline"><msub><mrow>x</mrow><mrow>4</mrow></msub></math>,
-<!-- l. 154 --><math display="inline"><msub><mrow>x</mrow><mrow>6</mrow></msub></math>,
-<!-- l. 154 --><math display="inline"><msub><mrow>x</mrow><mrow>7</mrow></msub></math> and
-<!-- l. 154 --><math display="inline"><msub><mrow>x</mrow><mrow>8</mrow></msub></math> are critical.
-Adding the driver <!-- l. 154 --><math display="inline"><msub><mrow>x</mrow><mrow>4</mrow></msub></math>,
+left): <!-- l. 154 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math>,
+<!-- l. 154 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub></math>,
+<!-- l. 154 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub></math>,
+<!-- l. 154 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>6</mn></mrow></msub></math>,
+<!-- l. 154 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>7</mn></mrow></msub></math> and
+<!-- l. 154 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub></math> are critical.
+Adding the driver <!-- l. 154 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub></math>,
 the improvement proposed in the NOCAD manual, raises the robustness to five of
-nine; <!-- l. 154 --><math display="inline"><msub><mrow>x</mrow><mrow>2</mrow></msub></math>,
-<!-- l. 154 --><math display="inline"><msub><mrow>x</mrow><mrow>4</mrow></msub></math>,
-<!-- l. 154 --><math display="inline"><msub><mrow>x</mrow><mrow>7</mrow></msub></math> and
-<!-- l. 154 --><math display="inline"><msub><mrow>x</mrow><mrow>8</mrow></msub></math>
+nine; <!-- l. 154 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub></math>,
+<!-- l. 154 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub></math>,
+<!-- l. 154 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>7</mn></mrow></msub></math> and
+<!-- l. 154 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub></math>
 remain critical. On the heat exchanger network (fig. <a href="#heat-exchanger-network-share-of-tolerated-node-removals-and-largest-control-depth-against-the-number-of-drivers-added-by-gdfcmsa">5.8</a>) the drivers added by
 GDFCMSA to lower the largest control depth from seven to one also
 raise the robustness, from 36% with one driver to 73–77% with seven or
@@ -415,9 +414,9 @@ average.
 <!-- l. 156 --><p class="noindent" id="robustness-maps-of-the-nocad-example-with-the-driver-x-left-and-the-drivers-x-x-right-nodes-whose-loss-destroys-controllability-critical-nodes-are-vermilion-nodes-whose-loss-is-tolerated-green-driver-nodes-are-ringed"><img alt="Figure 5.7" class="exfig" src="figures/03_roles_robustness/plot_04_robustness_1.png"/> <a id="x7-70001r7"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.7.   </span></span><span class="content"><span class="ec-lmr-10">Robustness   maps   of   the   NOCAD   example   with   the   driver</span>
-<!-- l. 156 --><math display="inline"><msub><mrow>x</mrow><mrow>8</mrow></msub></math>
-<span class="ec-lmr-10">(left) and the drivers </span><!-- l. 156 --><math display="inline"><msub><mrow>x</mrow><mrow>4</mrow></msub></math><span class="ec-lmr-10">,</span>
-<!-- l. 156 --><math display="inline"><msub><mrow>x</mrow><mrow>8</mrow></msub></math>
+<!-- l. 156 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub></math>
+<span class="ec-lmr-10">(left) and the drivers </span><!-- l. 156 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub></math><span class="ec-lmr-10">,</span>
+<!-- l. 156 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub></math>
 <span class="ec-lmr-10">(right):  nodes  whose  loss  destroys  controllability  (critical  nodes)  are  vermilion,
 nodes whose loss is tolerated green; driver nodes are ringed.</span> </span></figcaption><!-- tex4ht:label?: x7-70001r7  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/nocad/blob/gh-pages/notebooks/auto_examples/03_roles_robustness/plot_04_robustness.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/03_roles_robustness/plot_04_robustness.html" target="_blank" rel="noopener">Example <code>plot_04_robustness.py</code> in the gallery</a></p></figure>

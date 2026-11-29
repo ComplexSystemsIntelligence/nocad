@@ -46,9 +46,9 @@ input–output linearization needs, and a large relative degree makes a loop
 sluggish and sensitive to uncertainty [<a id="x10-99001"></a><a id="page.261"></a><a href="#X0-isidori_1995">17</a>, <a id="x10-99002"></a><a href="#X0-daoutidis_1992">18</a>]. Daoutidis and Kravaris [<a href="#X0-daoutidis_1992">18</a>]
 showed that, for generic parameters, it can be read from the structure
 of the system as a path length. A minimal configuration of a chain of
-<!-- l. 8 --><math display="inline">N</math>
+<!-- l. 8 --><math display="inline"><mi>N</mi></math>
 states needs one input and one output and has relative degree
-<!-- l. 8 --><math display="inline">N</math>; an
+<!-- l. 8 --><math display="inline"><mi>N</mi></math>; an
 additional driver in the middle halves the largest distance (fig. <a href="#an-additional-driver-halves-the-largest-distance">8.1</a>). The
 placement problem is to add as few driver or sensor nodes as possible
 so that every state lies within a required distance, or to place a given
@@ -63,34 +63,34 @@ and solved them by set covering, centrality and simulated annealing [<a id="x10-
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.1.       </span></span><span class="content"><span class="ec-lmr-10">An       additional       driver       halves       the       largest
 distance.     Numbers     below     the     nodes     are     the     control     depths</span>
-<!-- l. 30 --><math display="inline"><msubsup><mrow>ρ</mrow><mrow>i</mrow><mrow>C</mrow></msubsup></math><span class="ec-lmr-10">;
-the relative degree of an output at </span><!-- l. 30 --><math display="inline"><msub><mrow>x</mrow><mrow>i</mrow></msub></math>
-<span class="ec-lmr-10">with respect to the nearest input is </span><!-- l. 30 --><math display="inline"><mrow><msubsup><mrow>ρ</mrow><mrow>i</mrow><mrow>C</mrow></msubsup> + 1</mrow></math><span class="ec-lmr-10">.</span>
+<!-- l. 30 --><math display="inline"><msubsup><mrow><mi>ρ</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>C</mi></mrow></msubsup></math><span class="ec-lmr-10">;
+the relative degree of an output at </span><!-- l. 30 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></math>
+<span class="ec-lmr-10">with respect to the nearest input is </span><!-- l. 30 --><math display="inline"><mrow><msubsup><mrow><mi>ρ</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>C</mi></mrow></msubsup><mo>+</mo><mn>1</mn></mrow></math><span class="ec-lmr-10">.</span>
 </span></figcaption><!-- tex4ht:label?: x10-99005r1  -->
 </figure>
 <h3 class="sectionHead" id="theory6"><span class="titlemark">8.2   </span> <a id="x10-1000008.2"></a>Theory</h3>
 <h4 class="subsectionHead" id="relative-degree-and-network-distance"><span class="titlemark">8.2.1   </span> <a id="x10-1010008.2.1"></a>Relative degree and network distance</h4>
-<!-- l. 38 --><p class="noindent">The relative degree <!-- l. 38 --><math display="inline"><msub><mrow>r</mrow><mrow>kl</mrow></msub></math>
-of output <!-- l. 38 --><math display="inline"><mrow><msub><mrow>y</mrow><mrow>k</mrow></msub> =<msub><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐜</mtext></mstyle></mrow><mrow>k</mrow></msub><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow></math> with
-respect to input <!-- l. 38 --><math display="inline"><msub><mrow>u</mrow><mrow>l</mrow></msub></math>
-(acting through <!-- l. 38 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐛</mtext></mstyle></mrow><mrow>l</mrow></msub></math>)
-is the smallest <!-- l. 38 --><math display="inline">r</math>
-with <!-- l. 38 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐜</mtext></mstyle></mrow><mrow>k</mrow></msub><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></mrow><mrow>r−1</mrow></msup><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐛</mtext></mstyle></mrow><mrow>l</mrow></msub>≠0</mrow></math>: the input
-appears in the <!-- l. 38 --><math display="inline">r</math>-th
+<!-- l. 38 --><p class="noindent">The relative degree <!-- l. 38 --><math display="inline"><msub><mrow><mi>r</mi></mrow><mrow><mi>kl</mi></mrow></msub></math>
+of output <!-- l. 38 --><math display="inline"><mrow><msub><mrow><mi>y</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>=</mo><msub><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐜</mtext></mstyle></mrow><mrow><mi>k</mi></mrow></msub><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow></math> with
+respect to input <!-- l. 38 --><math display="inline"><msub><mrow><mi>u</mi></mrow><mrow><mi>l</mi></mrow></msub></math>
+(acting through <!-- l. 38 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐛</mtext></mstyle></mrow><mrow><mi>l</mi></mrow></msub></math>)
+is the smallest <!-- l. 38 --><math display="inline"><mi>r</mi></math>
+with <!-- l. 38 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐜</mtext></mstyle></mrow><mrow><mi>k</mi></mrow></msub><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></mrow><mrow><mi>r</mi><mo>−</mo><mn>1</mn></mrow></msup><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐛</mtext></mstyle></mrow><mrow><mi>l</mi></mrow></msub><mo>≠</mo><mn>0</mn></mrow></math>: the input
+appears in the <!-- l. 38 --><math display="inline"><mi>r</mi></math>-th
 derivative of the output and not earlier.
 </p>
 <div class="newtheorem">
 <!-- l. 40 --><p class="noindent"><span class="head">
 <a id="x10-101001r1"></a>
-<span class="ec-lmbx-10x-x-109">Proposition 8.1 </span>(Daoutidis and Kravaris [<a id="x10-101002"></a><a id="page.265"></a><a href="#X0-daoutidis_1992">18</a>])<span class="ec-lmbx-10x-x-109">. </span> </span> Let <!-- l. 41 --><math display="inline"><msub><mrow>u</mrow><mrow>l</mrow></msub></math>
-act on the driver node <!-- l. 41 --><math display="inline">d</math>
-and <!-- l. 41 --><math display="inline"><msub><mrow>y</mrow><mrow>k</mrow></msub></math>
-read the sensor node <!-- l. 41 --><math display="inline">s</math>.
-For generic values of the free parameters, <!-- l. 41 --><math display="inline"><mrow><msub><mrow>r</mrow><mrow>kl</mrow></msub> = <msub><mrow>ℓ</mrow><mrow>ds</mrow></msub> + 1</mrow></math>,
-where <!-- l. 41 --><math display="inline"><msub><mrow>ℓ</mrow><mrow>ds</mrow></msub></math>
-is the length of the shortest path from <!-- l. 41 --><math display="inline">d</math>
-to <!-- l. 41 --><math display="inline">s</math>
-(<!-- l. 41 --><math display="inline"><mrow><msub><mrow>r</mrow><mrow>kl</mrow></msub> = ∞</mrow></math>
+<span class="ec-lmbx-10x-x-109">Proposition 8.1 </span>(Daoutidis and Kravaris [<a id="x10-101002"></a><a id="page.265"></a><a href="#X0-daoutidis_1992">18</a>])<span class="ec-lmbx-10x-x-109">. </span> </span> Let <!-- l. 41 --><math display="inline"><msub><mrow><mi>u</mi></mrow><mrow><mi>l</mi></mrow></msub></math>
+act on the driver node <!-- l. 41 --><math display="inline"><mi>d</mi></math>
+and <!-- l. 41 --><math display="inline"><msub><mrow><mi>y</mi></mrow><mrow><mi>k</mi></mrow></msub></math>
+read the sensor node <!-- l. 41 --><math display="inline"><mi>s</mi></math>.
+For generic values of the free parameters, <!-- l. 41 --><math display="inline"><mrow><msub><mrow><mi>r</mi></mrow><mrow><mi>kl</mi></mrow></msub><mo>=</mo><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>ds</mi></mrow></msub><mo>+</mo><mn>1</mn></mrow></math>,
+where <!-- l. 41 --><math display="inline"><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>ds</mi></mrow></msub></math>
+is the length of the shortest path from <!-- l. 41 --><math display="inline"><mi>d</mi></math>
+to <!-- l. 41 --><math display="inline"><mi>s</mi></math>
+(<!-- l. 41 --><math display="inline"><mrow><msub><mrow><mi>r</mi></mrow><mrow><mi>kl</mi></mrow></msub><mo>=</mo><mo>∞</mo></mrow></math>
 if there is none).
 </p>
 </div>
@@ -98,13 +98,13 @@ if there is none).
 </p>
 <div class="proof">
 <!-- l. 44 --><p class="indent"> <span class="head">
-<span class="ec-lmri-10x-x-109">Proof.</span> </span>The entry <!-- l. 44 --><math display="inline"><msub><mrow>(<msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></mrow><mrow>t</mrow></msup>)</mrow><mrow>sd</mrow></msub></math>
-is the sum, over all walks of length <!-- l. 44 --><math display="inline">t</math>
-from <!-- l. 44 --><math display="inline">d</math>
-to <!-- l. 44 --><math display="inline">s</math>,
+<span class="ec-lmri-10x-x-109">Proof.</span> </span>The entry <!-- l. 44 --><math display="inline"><msub><mrow><mo>(</mo><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msup><mo>)</mo></mrow><mrow><mi>sd</mi></mrow></msub></math>
+is the sum, over all walks of length <!-- l. 44 --><math display="inline"><mi>t</mi></math>
+from <!-- l. 44 --><math display="inline"><mi>d</mi></math>
+to <!-- l. 44 --><math display="inline"><mi>s</mi></math>,
 of the products of the edge weights along the walk. It vanishes identically for
-<!-- l. 44 --><math display="inline"><mrow>t &lt; <msub><mrow>ℓ</mrow><mrow>ds</mrow></msub></mrow></math>.
-For <!-- l. 44 --><math display="inline"><mrow>t = <msub><mrow>ℓ</mrow><mrow>ds</mrow></msub></mrow></math>
+<!-- l. 44 --><math display="inline"><mrow><mi>t</mi><mo>&lt;</mo><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>ds</mi></mrow></msub></mrow></math>.
+For <!-- l. 44 --><math display="inline"><mrow><mi>t</mi><mo>=</mo><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>ds</mi></mrow></msub></mrow></math>
 the walks are the shortest paths; distinct shortest paths use distinct sets
 of edges, so their products are distinct monomials in the free parameters
 and their sum is a non-zero polynomial, which is non-zero for almost all
@@ -112,41 +112,38 @@ parameter values.                                                               
 </p>
 </div>
 <!-- l. 47 --><p class="noindent">When disturbances may act on every state, the worst case over the states matters. With
-<!-- l. 47 --><math display="inline"><msub><mrow>ρ</mrow><mrow>i</mrow></msub></math> the control
-depth <!-- l. 47 --><math display="inline"><msubsup><mrow>ρ</mrow><mrow>i</mrow><mrow>C</mrow></msubsup></math>
+<!-- l. 47 --><math display="inline"><msub><mrow><mi>ρ</mi></mrow><mrow><mi>i</mi></mrow></msub></math> the control
+depth <!-- l. 47 --><math display="inline"><msubsup><mrow><mi>ρ</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>C</mi></mrow></msubsup></math>
 (distance from the nearest driver node) or the observation depth
-<!-- l. 47 --><math display="inline"><msubsup><mrow>ρ</mrow><mrow>i</mrow><mrow>O</mrow></msubsup></math> (distance
+<!-- l. 47 --><math display="inline"><msubsup><mrow><mi>ρ</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>O</mi></mrow></msubsup></math> (distance
 to the nearest sensor node) of section <a href="04-visualizing-controllability-and-observability.html#depth-maps-and-regions">4.2.5</a>, the <span class="ec-lmri-10x-x-109">relative order </span>of a configuration
-is <!-- l. 47 --><math display="inline"><mrow><msub><mrow>max </mrow><mrow>i</mrow></msub><msub><mrow>ρ</mrow><mrow>i</mrow></msub></mrow></math>,
+is <!-- l. 47 --><math display="inline"><mrow><msub><mrow><mi>max</mi></mrow><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>ρ</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math>,
 and the NOCAD papers measure its quality by </p><table class="equation"><tr><td>
 <!-- l. 48 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x10-101003r1"></mstyle><!-- endlabel --><mstyle mathvariant="normal"><mtext mathvariant="normal">cost</mtext></mstyle>(<mstyle mathvariant="script"><mtext mathvariant="script">𝒮</mtext></mstyle>,β) = β<msub><mrow>max </mrow><mrow>i</mrow></msub><msub><mrow>ρ</mrow><mrow>i</mrow></msub> + (1 −β) <mfrac><mrow>1</mrow>
-<mrow>N</mrow></mfrac><munderover accent="false" accentunder="false"><mrow>∑
-  </mrow><mrow>i=1</mrow><mrow>N</mrow></munderover><msub><mrow>ρ</mrow><mrow>
-i</mrow></msub>,
-</mrow></math></td><td class="eq-no">(8.1)</td></tr></table>
+<mstyle class="label" id="x10-101003r1"></mstyle><!-- endlabel --><mstyle mathvariant="normal"><mtext mathvariant="normal">cost</mtext></mstyle><mo>(</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒮</mtext></mstyle><mo>,</mo><mi>β</mi><mo>)</mo><mo>=</mo><mi>β</mi><msub><mrow><mi>max</mi></mrow><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>ρ</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>+</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>β</mi><mo>)</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mi>N</mi></mrow></mfrac><munderover accent="false" accentunder="false"><mrow><mo>∑</mo></mrow><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>N</mi></mrow></munderover><msub><mrow><mi>ρ</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>,</mo></mrow></math></td><td class="eq-no">(8.1)</td></tr></table>
 <!-- l. 51 --><p class="noindent">which weighs the worst state against the average [<a id="x10-101004"></a><a id="page.266"></a><a href="#X0-leitold_2018_sensors">20</a>]. States
 that no configured node reaches are given the distance
-<!-- l. 52 --><math display="inline">N</math>, as in
+<!-- l. 52 --><math display="inline"><mi>N</mi></math>, as in
 the MATLAB code.
    
 </p>
 <h4 class="subsectionHead" id="set-covering"><span class="titlemark">8.2.2   </span> <a id="x10-1020008.2.2"></a>Set covering</h4>
-<!-- l. 56 --><p class="noindent">Let <!-- l. 56 --><math display="inline"><mrow><msub><mrow>R</mrow><mrow>v</mrow></msub>(r)</mrow></math> be the set of states
-that node <!-- l. 56 --><math display="inline">v</math> reaches
-within <!-- l. 56 --><math display="inline">r</math> steps. Every state
-lies within distance <!-- l. 56 --><math display="inline"><msub><mrow>r</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub></math>
+<!-- l. 56 --><p class="noindent">Let <!-- l. 56 --><math display="inline"><mrow><msub><mrow><mi>R</mi></mrow><mrow><mi>v</mi></mrow></msub><mo>(</mo><mi>r</mi><mo>)</mo></mrow></math> be the set of states
+that node <!-- l. 56 --><math display="inline"><mi>v</mi></math> reaches
+within <!-- l. 56 --><math display="inline"><mi>r</mi></math> steps. Every state
+lies within distance <!-- l. 56 --><math display="inline"><msub><mrow><mi>r</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub></math>
 of a configuration <!-- l. 56 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒮</mtext></mstyle></math>
-iff the sets <!-- l. 56 --><math display="inline"><mrow><msub><mrow>R</mrow><mrow>v</mrow></msub>(<msub><mrow>r</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub>)</mrow></math>,
-<!-- l. 56 --><math display="inline"><mrow>v ∈<mstyle mathvariant="script"><mtext mathvariant="script">𝒮</mtext></mstyle></mrow></math>,
+iff the sets <!-- l. 56 --><math display="inline"><mrow><msub><mrow><mi>R</mi></mrow><mrow><mi>v</mi></mrow></msub><mo>(</mo><msub><mrow><mi>r</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub><mo>)</mo></mrow></math>,
+<!-- l. 56 --><math display="inline"><mrow><mi>v</mi><mo>∈</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒮</mtext></mstyle></mrow></math>,
 cover all states: the smallest such configuration is a minimum set cover.
 Set cover is NP-hard, and the greedy algorithm, which repeatedly
 takes the set that covers most uncovered states, is within a factor
-<!-- l. 56 --><math display="inline"><mrow>H(<msub><mrow>max </mrow><mrow>v</mrow></msub>|<msub><mrow>R</mrow><mrow>v</mrow></msub>|) ≤1 + <mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->N</mrow></math> of
+<!-- l. 56 --><math display="inline"><mrow><mi>H</mi><mo>(</mo><msub><mrow><mi>max</mi></mrow><mrow><mi>v</mi></mrow></msub><mo>|</mo><msub><mrow><mi>R</mi></mrow><mrow><mi>v</mi></mrow></msub><mo>|</mo><mo>)</mo><mo>≤</mo><mn>1</mn><mo>+</mo><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mi>N</mi></mrow></math> of
 the optimum [<a id="x10-102001"></a><a id="page.267"></a><a href="#X0-chvatal_1979">64</a>]. <span class="ec-lmri-10x-x-109">Grassroot </span>set covering applies it to the whole network. It
 ignores the matching condition and can lose controllability: in a star
-<!-- l. 56 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>1</mrow></msub> →{<msub><mrow>x</mrow><mrow>2</mrow></msub>,<msub><mrow>x</mrow><mrow>3</mrow></msub>,<msub><mrow>x</mrow><mrow>4</mrow></msub>}</mrow></math> the single
-node <!-- l. 56 --><math display="inline"><msub><mrow>x</mrow><mrow>1</mrow></msub></math>
+<!-- l. 56 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>→</mo><mo>{</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>,</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msub><mo>,</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub><mo>}</mo></mrow></math> the single
+node <!-- l. 56 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
 covers every state within one step, but two leaves remain unmatched. <span class="ec-lmri-10x-x-109">Retrofit </span>set
 covering keeps the nodes of a matching-based design and covers only what they
 leave uncovered. Since adding dedicated inputs to a structurally controllable
@@ -158,7 +155,7 @@ annealing methods below.
 <h4 class="subsectionHead" id="centralitybased-retrofit"><span class="titlemark">8.2.3   </span> <a id="x10-1030008.2.3"></a>Centrality-based retrofit</h4>
 <!-- l. 60 --><p class="noindent">The MATLAB function <span class="ec-lmtt-10x-x-109">analyseComponents </span>assigns the states to their nearest configured
 node (the control regions of section <a href="04-visualizing-controllability-and-observability.html#depth-maps-and-regions">4.2.5</a>) and, in every region whose largest depth
-exceeds <!-- l. 60 --><math display="inline"><msub><mrow>r</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub></math>,
+exceeds <!-- l. 60 --><math display="inline"><msub><mrow><mi>r</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub></math>,
                                                                      
 
                                                                      
@@ -171,17 +168,17 @@ interact.
    
 </p>
 <h4 class="subsectionHead" id="simulated-annealing-mclasa-and-gdfcmsa"><span class="titlemark">8.2.4   </span> <a id="x10-1040008.2.4"></a>Simulated annealing: mCLASA and GDFCMSA</h4>
-<!-- l. 64 --><p class="noindent">With a fixed number <!-- l. 64 --><math display="inline"><msup><mrow>K</mrow><mrow>+</mrow></msup></math>
+<!-- l. 64 --><p class="noindent">With a fixed number <!-- l. 64 --><math display="inline"><msup><mrow><mi>K</mi></mrow><mrow><mo>+</mo></mrow></msup></math>
 of additional nodes, eq. (<a href="#x10-101003r1">8.1</a>) is a medoid problem on the network: the configured
 nodes are medoids and every state belongs to its closest one [<a id="x10-104001"></a><a id="page.268"></a><a href="#X0-kaufman_1990">65</a>]. The
-<!-- l. 64 --><math display="inline">K</math> nodes of
+<!-- l. 64 --><math display="inline"><mi>K</mi></math> nodes of
 the matching-based design stay fixed; the additional ones move. Simulated annealing
 [<a id="x10-104002"></a><a href="#X0-kirkpatrick_1983">66</a>] proposes to replace a randomly chosen additional node by another state,
 accepts the move if it does not increase the cost, and otherwise with probability
-<!-- l. 64 --><math display="inline"><mrow><mi class="loglike">exp</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->(−<mi mathvariant="normal">Δ</mi>∕T)</mrow></math>,
+<!-- l. 64 --><math display="inline"><mrow><mi class="loglike">exp</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mo>(</mo><mo>−</mo><mi mathvariant="normal">Δ</mi><mo>∕</mo><mi>T</mi><mo>)</mo></mrow></math>,
 while the temperature decreases geometrically from
-<!-- l. 64 --><math display="inline"><mrow><msub><mrow>T</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub> = 10</mrow></math> to
-<!-- l. 64 --><math display="inline"><mrow><msub><mrow>T</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub> = 0.01</mrow></math>. The
+<!-- l. 64 --><math display="inline"><mrow><msub><mrow><mi>T</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub><mo>=</mo><mn>10</mn></mrow></math> to
+<!-- l. 64 --><math display="inline"><mrow><msub><mrow><mi>T</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub><mo>=</mo><mn>0.01</mn></mrow></math>. The
 two methods differ in the proposal [<a id="x10-104003"></a><a href="#X0-leitold_2018_sensors">20</a>]: </p>
 <ul class="itemize1">
 <li class="itemize"><span class="ec-lmri-10x-x-109">mCLASA</span>, a modified clustering-large-applications method based on
@@ -190,19 +187,17 @@ two methods differ in the proposal [<a id="x10-104003"></a><a href="#X0-leitold_
      </li>
 <li class="itemize">
 <!-- l. 67 --><p class="noindent"><span class="ec-lmri-10x-x-109">GDFCMSA</span>, geodesic-distance-based fuzzy
-     <!-- l. 67 --><math display="inline">c</math>-medoid
+     <!-- l. 67 --><math display="inline"><mi>c</mi></math>-medoid
      clustering with simulated annealing [<a id="x10-104005"></a><a href="#X0-kiraly_2016_gdfcm">68</a>, <a id="x10-104006"></a><a href="#X0-feil_2007_geodesic">69</a>], draws it by roulette wheel
      from the fuzzy memberships of the states in the removed medoid,
      </p><table class="equation"><tr><td>
 <!-- l. 68 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x10-104007r2"></mstyle><!-- endlabel --><msub><mrow>μ</mrow><mrow>ij</mrow></msub> =<msup><mrow>[<msub><mrow>∑
-   </mrow><mrow>k</mrow></msub><msup><mrow>(<msub><mrow>d</mrow><mrow>ij</mrow></msub>∕<msub><mrow>d</mrow><mrow>kj</mrow></msub>)</mrow><mrow>2∕(m−1)</mrow></msup>]</mrow><mrow>−1</mrow></msup>,
-</mrow></math></td><td class="eq-no">(8.2)</td></tr></table>
+<mstyle class="label" id="x10-104007r2"></mstyle><!-- endlabel --><msub><mrow><mi>μ</mi></mrow><mrow><mi>ij</mi></mrow></msub><mo>=</mo><msup><mrow><mo>[</mo><msub><mrow><mo>∑</mo></mrow><mrow><mi>k</mi></mrow></msub><msup><mrow><mo>(</mo><msub><mrow><mi>d</mi></mrow><mrow><mi>ij</mi></mrow></msub><mo>∕</mo><msub><mrow><mi>d</mi></mrow><mrow><mi>kj</mi></mrow></msub><mo>)</mo></mrow><mrow><mn>2</mn><mo>∕</mo><mo>(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow></msup><mo>]</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>,</mo></mrow></math></td><td class="eq-no">(8.2)</td></tr></table>
 <!-- l. 71 --><p class="noindent">computed from symmetrized geodesic distances, with a fuzziness exponent
-     <!-- l. 72 --><math display="inline">m</math>
+     <!-- l. 72 --><math display="inline"><mi>m</mi></math>
      that falls from 10 to 2 along the run: early moves explore widely, late moves
      stay close to the hard assignment.</p></li></ul>
-<!-- l. 74 --><p class="noindent">To meet a bound <!-- l. 74 --><math display="inline"><msub><mrow>r</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub></math>,
+<!-- l. 74 --><p class="noindent">To meet a bound <!-- l. 74 --><math display="inline"><msub><mrow><mi>r</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub></math>,
 the number of additional nodes is increased one at a time, with several
 independent runs for each, until the best configuration found satisfies it
 (algorithm <a href="#x10-104008r1">8.1</a>).
@@ -212,11 +207,11 @@ independent runs for each, until the best configuration found satisfies it
 <!-- l. 96 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Placement</span>
 </p>
 <ul class="itemize1">
-<li class="itemize">Generically, relative degree <!-- l. 98 --><math display="inline"> =</math>
-     network distance <!-- l. 98 --><math display="inline"> + 1</math>;
+<li class="itemize">Generically, relative degree <!-- l. 98 --><math display="inline"><mo>=</mo></math>
+     network distance <!-- l. 98 --><math display="inline"><mo>+</mo><mn>1</mn></math>;
      the relative order of a configuration is the largest depth of a state.
      </li>
-<li class="itemize">Cost: <!-- l. 99 --><math display="inline"><mrow>β<msub><mrow>max </mrow><mrow>i</mrow></msub><msub><mrow>ρ</mrow><mrow>i</mrow></msub> + (1 −β)<mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">mean</mtext></mstyle></mrow><mrow>i</mrow></msub><mspace class="thinspace" width="0.17em"></mspace><msub><mrow>ρ</mrow><mrow>i</mrow></msub></mrow></math>.
+<li class="itemize">Cost: <!-- l. 99 --><math display="inline"><mrow><mi>β</mi><msub><mrow><mi>max</mi></mrow><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>ρ</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>+</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>β</mi><mo>)</mo><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">mean</mtext></mstyle></mrow><mrow><mi>i</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>ρ</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math>.
      </li>
 <li class="itemize">Grassroot  set  covering  bounds  the  relative  order  with  few  nodes
      but  may  lose  controllability;  retrofit  set  covering,  centrality-based
@@ -279,50 +274,50 @@ All five methods at once, with their robustness:  <!-- l. 122 --></p><pre class=
    </pre>
 <h3 class="sectionHead" id="examples6"><span class="titlemark">8.4   </span> <a id="x10-1060008.4"></a>Examples</h3>
 <h4 class="subsectionHead" id="relative-degrees-and-the-cost"><span class="titlemark">8.4.1   </span> <a id="x10-1070008.4.1"></a>Relative degrees and the cost</h4>
-<!-- l. 128 --><p class="noindent">With the input at <!-- l. 128 --><math display="inline"><msub><mrow>x</mrow><mrow>8</mrow></msub></math>, the
-relative degrees of outputs at <!-- l. 128 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>1</mrow></msub>,…,<msub><mrow>x</mrow><mrow>9</mrow></msub></mrow></math>
+<!-- l. 128 --><p class="noindent">With the input at <!-- l. 128 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub></math>, the
+relative degrees of outputs at <!-- l. 128 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>9</mn></mrow></msub></mrow></math>
 are 5, 4, 5, 3, 4, 2, 3, 1 and 4; the first non-zero Markov parameter of a
 random realization gives the same numbers (fig. <a href="#relative-degree-of-an-output-at-every-state-with-respect-to-the-input-at-x-network-distance-plus-one-blue-and-the-first-nonzero-markov-parameter-of-a-random-realization-green">8.2</a>). The sensors
-<!-- l. 128 --><math display="inline"><msub><mrow>x</mrow><mrow>1</mrow></msub></math> and
-<!-- l. 128 --><math display="inline"><msub><mrow>x</mrow><mrow>9</mrow></msub></math>
+<!-- l. 128 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math> and
+<!-- l. 128 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>9</mn></mrow></msub></math>
 of the minimal design have relative degrees five and four; the
 relative order of the configuration is four. With the single driver
-<!-- l. 128 --><math display="inline"><msub><mrow>x</mrow><mrow>8</mrow></msub></math> the cost
-with <!-- l. 128 --><math display="inline">β = 0.5</math>
+<!-- l. 128 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub></math> the cost
+with <!-- l. 128 --><math display="inline"><mi>β</mi><mo>=</mo><mn>0.5</mn></math>
 is 3.22 (largest depth four, mean 2.44); a second driver at
-<!-- l. 128 --><math display="inline"><msub><mrow>x</mrow><mrow>4</mrow></msub></math>
+<!-- l. 128 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub></math>
 lowers it to 1.56 (largest depth two, mean 1.11), the improvement suggested in
 the NOCAD manual. Ranking all second drivers (fig. <a href="#cost-of-the-configurations-xxk-for-three-values-of-">8.3</a>) shows that
-<!-- l. 128 --><math display="inline"><msub><mrow>x</mrow><mrow>4</mrow></msub></math> and
-<!-- l. 128 --><math display="inline"><msub><mrow>x</mrow><mrow>5</mrow></msub></math> tie as the best
-choice for every <!-- l. 128 --><math display="inline">β</math>,
+<!-- l. 128 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub></math> and
+<!-- l. 128 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>5</mn></mrow></msub></math> tie as the best
+choice for every <!-- l. 128 --><math display="inline"><mi>β</mi></math>,
 whereas the order of the others depends on the weight: with
-<!-- l. 128 --><math display="inline">β = 1</math> the
-drivers <!-- l. 128 --><math display="inline"><msub><mrow>x</mrow><mrow>1</mrow></msub></math>,
-<!-- l. 128 --><math display="inline"><msub><mrow>x</mrow><mrow>2</mrow></msub></math>,
-<!-- l. 128 --><math display="inline"><msub><mrow>x</mrow><mrow>3</mrow></msub></math> and
-<!-- l. 128 --><math display="inline"><msub><mrow>x</mrow><mrow>6</mrow></msub></math> tie, with
-<!-- l. 128 --><math display="inline">β = 0</math> the mean
-distance prefers <!-- l. 128 --><math display="inline"><msub><mrow>x</mrow><mrow>2</mrow></msub></math>.
+<!-- l. 128 --><math display="inline"><mi>β</mi><mo>=</mo><mn>1</mn></math> the
+drivers <!-- l. 128 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math>,
+<!-- l. 128 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub></math>,
+<!-- l. 128 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msub></math> and
+<!-- l. 128 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>6</mn></mrow></msub></math> tie, with
+<!-- l. 128 --><math display="inline"><mi>β</mi><mo>=</mo><mn>0</mn></math> the mean
+distance prefers <!-- l. 128 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub></math>.
 </p>
 <figure class="figure">
 <!-- l. 130 --><p class="noindent" id="relative-degree-of-an-output-at-every-state-with-respect-to-the-input-at-x-network-distance-plus-one-blue-and-the-first-nonzero-markov-parameter-of-a-random-realization-green"><img alt="Figure 8.2" class="exfig" src="figures/06_placement/plot_01_relative_degree_1.png"/> <a id="x10-107001r2"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.2. </span></span><span class="content"><span class="ec-lmr-10">Relative degree of an output at every state with respect to the input at</span>
-<!-- l. 130 --><math display="inline"><msub><mrow>x</mrow><mrow>8</mrow></msub></math><span class="ec-lmr-10">:
+<!-- l. 130 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub></math><span class="ec-lmr-10">:
 network distance plus one (blue) and the first non-zero Markov parameter of a
 random realization (green).</span> </span></figcaption><!-- tex4ht:label?: x10-107001r2  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/nocad/blob/gh-pages/notebooks/auto_examples/06_placement/plot_01_relative_degree.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_placement/plot_01_relative_degree.html" target="_blank" rel="noopener">Example <code>plot_01_relative_degree.py</code> in the gallery</a></p></figure>
 <figure class="figure">
 <!-- l. 132 --><p class="noindent" id="cost-of-the-configurations-xxk-for-three-values-of-"><img alt="Figure 8.3" class="exfig" src="figures/06_placement/plot_01_relative_degree_2.png"/> <a id="x10-107002r3"></a>
 </p>
-<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.3. </span></span><span class="content"><span class="ec-lmr-10">Cost of the configurations </span><!-- l. 132 --><math display="inline"><mrow>{<msub><mrow>x</mrow><mrow>8</mrow></msub>,<msub><mrow>x</mrow><mrow>k</mrow></msub>}</mrow></math>
-<span class="ec-lmr-10">for three values of </span><!-- l. 132 --><math display="inline">β</math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x10-107002r3  -->
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.3. </span></span><span class="content"><span class="ec-lmr-10">Cost of the configurations </span><!-- l. 132 --><math display="inline"><mrow><mo>{</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub><mo>,</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>}</mo></mrow></math>
+<span class="ec-lmr-10">for three values of </span><!-- l. 132 --><math display="inline"><mi>β</mi></math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x10-107002r3  -->
 </figure>
 <h4 class="subsectionHead" id="heuristics"><span class="titlemark">8.4.2   </span> <a id="x10-1080008.4.2"></a>Heuristics</h4>
 <!-- l. 136 --><p class="noindent">The minimal design of the heat exchanger network has three
 sensors and observation depths up to six. With the bound
-<!-- l. 136 --><math display="inline"><mrow><msub><mrow>r</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub> = 2</mrow></math>
+<!-- l. 136 --><math display="inline"><mrow><msub><mrow><mi>r</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub><mo>=</mo><mn>2</mn></mrow></math>
 (fig. <a href="#observation-depth-maps-of-the-heat-exchanger-network-for-the-sensors-placed-by-grassroot-set-covering-retrofit-set-covering-and-centralitybased-retrofit-with-r-max">8.4</a>), grassroot set covering needs seven sensors (mean depth 0.95), retrofit
 set covering adds four to the three of the minimal design (mean depth 1.00), and
 the centrality-based retrofit adds five (mean depth 0.86, the lowest cost). As the
@@ -330,11 +325,11 @@ bound is relaxed from zero, where every state needs a sensor, to six, the number
 of sensors falls from 22 to three for every heuristic (fig. <a href="#number-of-sensors-needed-by-the-three-heuristics-on-the-heat-exchanger-network-against-the-bound-r-max">8.5</a>); on this network all
 configurations remain observable. The star of section <a href="#set-covering">8.2.2</a> shows the
 failure that grassroot set covering can cause: it returns the single driver
-<!-- l. 136 --><math display="inline"><msub><mrow>x</mrow><mrow>1</mrow></msub></math>,
+<!-- l. 136 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math>,
 which leaves two leaves uncontrollable, while retrofit returns
-<!-- l. 136 --><math display="inline"><msub><mrow>x</mrow><mrow>1</mrow></msub></math>,
-<!-- l. 136 --><math display="inline"><msub><mrow>x</mrow><mrow>3</mrow></msub></math> and
-<!-- l. 136 --><math display="inline"><msub><mrow>x</mrow><mrow>4</mrow></msub></math>.
+<!-- l. 136 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math>,
+<!-- l. 136 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msub></math> and
+<!-- l. 136 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub></math>.
 </p>
 <figure class="figure">
 <!-- l. 138 --><p class="noindent" id="observation-depth-maps-of-the-heat-exchanger-network-for-the-sensors-placed-by-grassroot-set-covering-retrofit-set-covering-and-centralitybased-retrofit-with-r-max"><img alt="Figure 8.4" class="exfig" src="figures/06_placement/plot_02_heuristics_1.png"/> <a id="x10-108001r4"></a>
@@ -342,14 +337,14 @@ which leaves two leaves uncontrollable, while retrofit returns
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.4.     </span></span><span class="content"><span class="ec-lmr-10">Observation     depth     maps     of     the     heat     exchanger
 network     for     the     sensors     placed     by     grassroot     set     covering,
 retrofit       set       covering       and       centrality-based       retrofit       with</span>
-<!-- l. 138 --><math display="inline"><mrow><msub><mrow>r</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub> = 2</mrow></math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x10-108001r4  -->
+<!-- l. 138 --><math display="inline"><mrow><msub><mrow><mi>r</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub><mo>=</mo><mn>2</mn></mrow></math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x10-108001r4  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/nocad/blob/gh-pages/notebooks/auto_examples/06_placement/plot_02_heuristics.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_placement/plot_02_heuristics.html" target="_blank" rel="noopener">Example <code>plot_02_heuristics.py</code> in the gallery</a></p></figure>
 <figure class="figure">
 <!-- l. 140 --><p class="noindent" id="number-of-sensors-needed-by-the-three-heuristics-on-the-heat-exchanger-network-against-the-bound-r-max"><img alt="Figure 8.5" class="exfig" src="figures/06_placement/plot_02_heuristics_2.png"/> <a id="x10-108002r5"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.5.      </span></span><span class="content"><span class="ec-lmr-10">Number      of      sensors      needed      by      the      three
 heuristics     on     the     heat     exchanger     network     against     the     bound</span>
-<!-- l. 140 --><math display="inline"><msub><mrow>r</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub></math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x10-108002r5  -->
+<!-- l. 140 --><math display="inline"><msub><mrow><mi>r</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub></math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x10-108002r5  -->
 </figure>
 <h4 class="subsectionHead" id="simulated-annealing"><span class="titlemark">8.4.3   </span> <a id="x10-1090008.4.3"></a>Simulated annealing</h4>
 <!-- l. 144 --><p class="noindent">For the sensors of the heat exchanger network both annealing methods find the
@@ -366,7 +361,7 @@ iterations.
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.6.                                     </span></span><span class="content"><span class="ec-lmr-10">Best                                     cost
 (left) and largest relative order (right) of five annealing runs against the number</span>
-<!-- l. 146 --><math display="inline"><msup><mrow>K</mrow><mrow>+</mrow></msup></math>
+<!-- l. 146 --><math display="inline"><msup><mrow><mi>K</mi></mrow><mrow><mo>+</mo></mrow></msup></math>
 <span class="ec-lmr-10">of additional sensors of the heat exchanger network; the curves of the two methods
 coincide.</span> </span></figcaption><!-- tex4ht:label?: x10-109001r6  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/nocad/blob/gh-pages/notebooks/auto_examples/06_placement/plot_03_annealing.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_placement/plot_03_annealing.html" target="_blank" rel="noopener">Example <code>plot_03_annealing.py</code> in the gallery</a></p></figure>
@@ -374,29 +369,29 @@ coincide.</span> </span></figcaption><!-- tex4ht:label?: x10-109001r6  -->
 <!-- l. 148 --><p class="noindent" id="final-cost-of-twenty-runs-with-k-against-the-number-of-iterations-mean-and-the-range"><img alt="Figure 8.7" class="exfig" src="figures/06_placement/plot_03_annealing_2.png"/> <a id="x10-109002r7"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.7.         </span></span><span class="content"><span class="ec-lmr-10">Final         cost         of         twenty         runs         with</span>
-<!-- l. 148 --><math display="inline"><mrow><msup><mrow>K</mrow><mrow>+</mrow></msup> = 4</mrow></math>
+<!-- l. 148 --><math display="inline"><mrow><msup><mrow><mi>K</mi></mrow><mrow><mo>+</mo></mrow></msup><mo>=</mo><mn>4</mn></mrow></math>
 <span class="ec-lmr-10">against the number of iterations: mean and the 10–90% range.</span> </span></figcaption><!-- tex4ht:label?: x10-109002r7  -->
 </figure>
 <h4 class="subsectionHead" id="comparison-of-the-five-methods"><span class="titlemark">8.4.4   </span> <a id="x10-1100008.4.4"></a>Comparison of the five methods</h4>
-<!-- l. 152 --><p class="noindent">On the NOCAD example with <!-- l. 152 --><math display="inline"><mrow><msub><mrow>r</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub> = 2</mrow></math>, all
-five methods add one driver to <!-- l. 152 --><math display="inline"><msub><mrow>x</mrow><mrow>8</mrow></msub></math>,
-at <!-- l. 152 --><math display="inline"><msub><mrow>x</mrow><mrow>4</mrow></msub></math> (four
-methods) or <!-- l. 152 --><math display="inline"><msub><mrow>x</mrow><mrow>5</mrow></msub></math>
+<!-- l. 152 --><p class="noindent">On the NOCAD example with <!-- l. 152 --><math display="inline"><mrow><msub><mrow><mi>r</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub><mo>=</mo><mn>2</mn></mrow></math>, all
+five methods add one driver to <!-- l. 152 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub></math>,
+at <!-- l. 152 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub></math> (four
+methods) or <!-- l. 152 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>5</mn></mrow></msub></math>
 (mCLASA), with the same cost 1.56. The two choices differ in robustness: with
-<!-- l. 152 --><math display="inline"><msub><mrow>x</mrow><mrow>5</mrow></msub></math>
+<!-- l. 152 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>5</mn></mrow></msub></math>
 the configuration tolerates seven of nine node removals, with
-<!-- l. 152 --><math display="inline"><msub><mrow>x</mrow><mrow>4</mrow></msub></math> five.
+<!-- l. 152 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub></math> five.
 For the sensors, grassroot set covering replaces the matching-based sensor
-<!-- l. 152 --><math display="inline"><msub><mrow>x</mrow><mrow>1</mrow></msub></math> by
-<!-- l. 152 --><math display="inline"><msub><mrow>x</mrow><mrow>2</mrow></msub></math> and
-<!-- l. 152 --><math display="inline"><msub><mrow>x</mrow><mrow>7</mrow></msub></math> (cost 1.44); the
-other methods keep <!-- l. 152 --><math display="inline"><msub><mrow>x</mrow><mrow>1</mrow></msub></math>
-and <!-- l. 152 --><math display="inline"><msub><mrow>x</mrow><mrow>9</mrow></msub></math> and
-add <!-- l. 152 --><math display="inline"><msub><mrow>x</mrow><mrow>4</mrow></msub></math> or
-<!-- l. 152 --><math display="inline"><msub><mrow>x</mrow><mrow>7</mrow></msub></math> (cost 1.39).
+<!-- l. 152 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math> by
+<!-- l. 152 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub></math> and
+<!-- l. 152 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>7</mn></mrow></msub></math> (cost 1.44); the
+other methods keep <!-- l. 152 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
+and <!-- l. 152 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>9</mn></mrow></msub></math> and
+add <!-- l. 152 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub></math> or
+<!-- l. 152 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>7</mn></mrow></msub></math> (cost 1.39).
 On the heat exchanger network (fig. <a href="#number-of-driver-and-sensor-nodes-found-by-the-five-methods-on-the-heat-exchanger-network-for-r-max-left-and-r-max-right">8.8</a>) the methods need between nine and twelve nodes
-for <!-- l. 152 --><math display="inline"><mrow><msub><mrow>r</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub> = 1</mrow></math> and five
-to seven for <!-- l. 152 --><math display="inline"><mrow><msub><mrow>r</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub> = 3</mrow></math>;
+for <!-- l. 152 --><math display="inline"><mrow><msub><mrow><mi>r</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub><mo>=</mo><mn>1</mn></mrow></math> and five
+to seven for <!-- l. 152 --><math display="inline"><mrow><msub><mrow><mi>r</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub><mo>=</mo><mn>3</mn></mrow></math>;
 the centrality-based retrofit needs the most in three of the four cases, the
 annealing methods always need the fewest, and no configuration loses
 controllability or observability.
@@ -406,9 +401,9 @@ controllability or observability.
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.8. </span></span><span class="content"><span class="ec-lmr-10">Number of driver and sensor nodes found by the five methods on the
 heat                         exchanger                         network                         for</span>
-<!-- l. 154 --><math display="inline"><mrow><msub><mrow>r</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub> = 1</mrow></math>
+<!-- l. 154 --><math display="inline"><mrow><msub><mrow><mi>r</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub><mo>=</mo><mn>1</mn></mrow></math>
 <span class="ec-lmr-10">(left)                                                                                                 and</span>
-<!-- l. 154 --><math display="inline"><mrow><msub><mrow>r</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub> = 3</mrow></math>
+<!-- l. 154 --><math display="inline"><mrow><msub><mrow><mi>r</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub><mo>=</mo><mn>3</mn></mrow></math>
 <span class="ec-lmr-10">(right).</span> </span></figcaption><!-- tex4ht:label?: x10-110001r8  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/nocad/blob/gh-pages/notebooks/auto_examples/06_placement/plot_04_method_comparison.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_placement/plot_04_method_comparison.html" target="_blank" rel="noopener">Example <code>plot_04_method_comparison.py</code> in the gallery</a></p></figure>
 <h3 class="sectionHead" id="further-reading7"><span class="titlemark">8.5   </span> <a id="x10-1110008.5"></a>Further reading</h3>
@@ -418,7 +413,7 @@ methods are from Leitold, Vathy-Fogarassy and Abonyi [<a id="x10-111003"></a><a 
 to heat exchanger networks from [<a id="x10-111005"></a><a href="#X0-leitold_2018_cet">21</a>, <a id="x10-111006"></a><a href="#X0-leitold_2019_energies">22</a>]. Greedy set cover is analyzed by Chvátal
 [<a id="x10-111007"></a><a href="#X0-chvatal_1979">64</a>], simulated annealing introduced by Kirkpatrick, Gelatt and Vecchi [<a id="x10-111008"></a><a href="#X0-kirkpatrick_1983">66</a>],
 medoid clustering described by Kaufman and Rousseeuw [<a id="x10-111009"></a><a href="#X0-kaufman_1990">65</a>], and geodesic fuzzy
-<!-- l. 158 --><math display="inline">c</math>-medoid
+<!-- l. 158 --><math display="inline"><mi>c</mi></math>-medoid
 clustering by Király, Vathy-Fogarassy and Abonyi [<a id="x10-111010"></a><a href="#X0-kiraly_2016_gdfcm">68</a>]. Summers, Cortesi
 and Lygeros [<a id="x10-111011"></a><a href="#X0-summers_2016">70</a>] and Pasqualetti, Zampieri and Bullo [<a id="x10-111012"></a><a href="#X0-pasqualetti_2014">16</a>] study input
 placement from the energy point of view, a complementary, numerical

@@ -90,8 +90,8 @@ is acyclic, so its components can be drawn on horizontal levels with all edges
 pointing downward, as in the layered drawing method of Sugiyama, Tagawa and
 Toda [<a id="x6-42001"></a><a id="page.99"></a><a href="#X0-sugiyama_1981">38</a>]. Three choices adapt the method to controllability.
 </p><!-- l. 46 --><p class="indent"> <span class="ec-lmri-10x-x-109">Layering. </span>Component <!-- l. 46 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒞</mtext></mstyle></math>
-is put on level <!-- l. 46 --><math display="inline"><mrow>λ(<mstyle mathvariant="script"><mtext mathvariant="script">𝒞</mtext></mstyle>) = 0</mrow></math> if it has no
-predecessor and on level <!-- l. 46 --><math display="inline"><mrow>λ(<mstyle mathvariant="script"><mtext mathvariant="script">𝒞</mtext></mstyle>) = 1 +<msub><mrow> max </mrow><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒞</mtext></mstyle>′→<mstyle mathvariant="script"><mtext mathvariant="script">𝒞</mtext></mstyle></mrow></msub>λ(<mstyle mathvariant="script"><mtext mathvariant="script">𝒞</mtext></mstyle>′)</mrow></math>
+is put on level <!-- l. 46 --><math display="inline"><mrow><mi>λ</mi><mo>(</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒞</mtext></mstyle><mo>)</mo><mo>=</mo><mn>0</mn></mrow></math> if it has no
+predecessor and on level <!-- l. 46 --><math display="inline"><mrow><mi>λ</mi><mo>(</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒞</mtext></mstyle><mo>)</mo><mo>=</mo><mn>1</mn><mo>+</mo><msub><mrow><mi>max</mi></mrow><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒞</mtext></mstyle><mo>′</mo><mo>→</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒞</mtext></mstyle></mrow></msub><mi>λ</mi><mo>(</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒞</mtext></mstyle><mo>′</mo><mo>)</mo></mrow></math>
 otherwise (longest-path layering [<a id="x6-42002"></a><a href="#X0-gansner_1993">39</a>]). The top level then consists of exactly the
 source components: every component drawn on top needs a driver node, every
 component below receives the influence of some component above it. For
@@ -118,33 +118,33 @@ arcs. The vertical gap between two levels adapts to the largest circles
                                                                      
 on them, so that circles of adjacent levels never overlap. Algorithm <a href="#x6-42006r1">4.1</a>
 summarizes the layout; with Tarjan’s algorithm for the components [<a id="x6-42005"></a><a href="#X0-tarjan_1972">42</a>] it takes
-<!-- l. 50 --><math display="inline"><mrow>O(N + |<mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle>|)</mrow></math> time
-plus <!-- l. 50 --><math display="inline"><mrow>O(s<mspace class="thinspace" width="0.17em"></mspace>|<msub><mrow><mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle></mrow><mrow>c</mrow></msub>|)</mrow></math> for
-<!-- l. 50 --><math display="inline">s</math> sweeps
-over the <!-- l. 50 --><math display="inline"><mrow>|<msub><mrow><mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle></mrow><mrow>c</mrow></msub>|</mrow></math>
+<!-- l. 50 --><math display="inline"><mrow><mi>O</mi><mo>(</mo><mi>N</mi><mo>+</mo><mo>|</mo><mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle><mo>|</mo><mo>)</mo></mrow></math> time
+plus <!-- l. 50 --><math display="inline"><mrow><mi>O</mi><mo>(</mo><mi>s</mi><mspace class="thinspace" width="0.17em"></mspace><mo>|</mo><msub><mrow><mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle></mrow><mrow><mi>c</mi></mrow></msub><mo>|</mo><mo>)</mo></mrow></math> for
+<!-- l. 50 --><math display="inline"><mi>s</mi></math> sweeps
+over the <!-- l. 50 --><math display="inline"><mrow><mo>|</mo><msub><mrow><mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle></mrow><mrow><mi>c</mi></mrow></msub><mo>|</mo></mrow></math>
 edges of the condensation.
 </p>
 <p><img alt="Algorithm\special {t4ht^+}" class="algobox" src="main_web9x.svg"/><a id="x6-42006r1"></a><a id="x6-42007r5"></a><a id="x6-42008r1"></a><a id="x6-42009r2"></a><a id="x6-42010r3"></a><a id="x6-42011r4"></a><a id="x6-42012r5"></a><a id="x6-42013r6"></a><a id="x6-42014r7"></a><a id="x6-42015r8"></a><a id="x6-42016r9"></a><a id="x6-42017r10"></a><a id="x6-42018r11"></a>
 </p><h4 class="subsectionHead" id="the-bipartite-view"><span class="titlemark">4.2.2   </span> <a id="x6-430004.2.2"></a>The bipartite view</h4>
-<!-- l. 70 --><p class="noindent">In the bipartite representation <!-- l. 70 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">B</mtext></mstyle>(<mstyle mathvariant="script"><mtext mathvariant="script">𝒢</mtext></mstyle>)</mrow></math>
-(section <a href="03-maximum-matching-and-the-design.html#matchings-in-directed-networks">3.2.1</a>) the out-copies <!-- l. 70 --><math display="inline"><msubsup><mrow>x</mrow><mrow>j</mrow><mrow>+</mrow></msubsup></math>
+<!-- l. 70 --><p class="noindent">In the bipartite representation <!-- l. 70 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">B</mtext></mstyle><mo>(</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒢</mtext></mstyle><mo>)</mo></mrow></math>
+(section <a href="03-maximum-matching-and-the-design.html#matchings-in-directed-networks">3.2.1</a>) the out-copies <!-- l. 70 --><math display="inline"><msubsup><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow><mrow><mo>+</mo></mrow></msubsup></math>
                                                                      
 
                                                                      
 are drawn in a left column, the in-copies
-<!-- l. 70 --><math display="inline"><msubsup><mrow>x</mrow><mrow>i</mrow><mrow>−</mrow></msubsup></math> in a
+<!-- l. 70 --><math display="inline"><msubsup><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow><mrow><mo>−</mo></mrow></msubsup></math> in a
 right column. The out-copies keep the natural order; the in-copy of every matched
-node <!-- l. 70 --><math display="inline"><msub><mrow>x</mrow><mrow>i</mrow></msub></math>
+node <!-- l. 70 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></math>
 is placed level with the out-copy of its matching partner, and the in-copies
 of the unmatched nodes fill the remaining rows. Because a matching
 pairs distinct out-copies with distinct in-copies, this is a valid placement,
 and it makes every matched edge horizontal: the matching reads as a
 stack of parallel lines, and the unmatched in-copies, the driver nodes,
 are the right-hand ends without a horizontal line. A dilation, a set
-<!-- l. 70 --><math display="inline">S</math> of states with fewer
-distinct parents <!-- l. 70 --><math display="inline">T(S)</math>
+<!-- l. 70 --><math display="inline"><mi>S</mi></math> of states with fewer
+distinct parents <!-- l. 70 --><math display="inline"><mi>T</mi><mo>(</mo><mi>S</mi><mo>)</mo></math>
 than members, appears as a fan: few out-copies joined to many in-copies, at least
-<!-- l. 70 --><math display="inline">|S|−|T(S)|</math> of
+<!-- l. 70 --><math display="inline"><mo>|</mo><mi>S</mi><mo>|</mo><mo>−</mo><mo>|</mo><mi>T</mi><mo>(</mo><mi>S</mi><mo>)</mo><mo>|</mo></math> of
 which stay unmatched by Hall’s theorem. Edges are colored by their class
 (critical, ordinary, redundant; section <a href="05-node-roles-control-profiles-and.html#edge-classes">5.2.2</a>), so the view also shows which
 horizontal lines could be exchanged for others.
@@ -171,10 +171,10 @@ cycles.
 <span class="ec-lmbx-10x-x-109">Proposition 4.1. </span> </span> Let <!-- l. 93 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">M</mtext></mstyle></math>
 be a matching of <!-- l. 93 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒢</mtext></mstyle></math>,
 <!-- l. 93 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle></math>
-its unmatched nodes and <!-- l. 93 --><math display="inline"><msub><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒮</mtext></mstyle></mrow><mrow>sh</mrow></msub></math>
+its unmatched nodes and <!-- l. 93 --><math display="inline"><msub><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒮</mtext></mstyle></mrow><mrow><mi>sh</mi></mrow></msub></math>
 the nodes that receive a shared input. Algorithm <a href="#x6-44002r2">4.2</a> attaches every bud iff
 every node of <!-- l. 93 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒢</mtext></mstyle></math>
-is reachable from <!-- l. 93 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle> ∪<msub><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒮</mtext></mstyle></mrow><mrow>sh</mrow></msub></mrow></math>.
+is reachable from <!-- l. 93 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle><mo>∪</mo><msub><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒮</mtext></mstyle></mrow><mrow><mi>sh</mi></mrow></msub></mrow></math>.
 The attached stems and buds then form a spanning set of disjoint cacti,
 and the depth of every bud is the smallest number of buds through which
 it can be reached from a stem or a shared input.
@@ -187,16 +187,16 @@ it can be reached from a stem or a shared input.
 <span class="ec-lmri-10x-x-109">Proof.</span> </span>If all buds are attached, every node lies on a stem or on a bud that is
 reached through a chain of distinguished edges from a stem or from a shared
 input, so it is reachable. Conversely, suppose the algorithm stops with a
-nonempty set <!-- l. 96 --><math display="inline">X</math>
+nonempty set <!-- l. 96 --><math display="inline"><mi>X</mi></math>
 of nodes on unattached buds. No edge leads from an attached node into
-<!-- l. 96 --><math display="inline">X</math>,
-otherwise the loop would continue; all nodes outside <!-- l. 96 --><math display="inline">X</math>
+<!-- l. 96 --><math display="inline"><mi>X</mi></math>,
+otherwise the loop would continue; all nodes outside <!-- l. 96 --><math display="inline"><mi>X</mi></math>
 are attached, because stems are attached from the start. Hence no edge
-enters <!-- l. 96 --><math display="inline">X</math>
-from outside, and <!-- l. 96 --><math display="inline">X</math>
+enters <!-- l. 96 --><math display="inline"><mi>X</mi></math>
+from outside, and <!-- l. 96 --><math display="inline"><mi>X</mi></math>
 contains no node of <!-- l. 96 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle></math>
-(stems are attached) and no node of <!-- l. 96 --><math display="inline"><msub><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒮</mtext></mstyle></mrow><mrow>sh</mrow></msub></math>
-(buds with a shared node are attached first): the nodes of <!-- l. 96 --><math display="inline">X</math>
+(stems are attached) and no node of <!-- l. 96 --><math display="inline"><msub><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒮</mtext></mstyle></mrow><mrow><mi>sh</mi></mrow></msub></math>
+(buds with a shared node are attached first): the nodes of <!-- l. 96 --><math display="inline"><mi>X</mi></math>
 are  not  reachable.  For  the  depths,  the  depths  of  the  anchors  chosen  in
 successive steps never decrease: an anchor of smaller depth that was available
 earlier would have been chosen earlier, because the bud it leads to was
@@ -230,7 +230,7 @@ bud is drawn as a circle whose node on the distinguished edge faces the
 anchor, the others following along the cycle. The cacti of different inputs
 are stacked vertically, buds fed by a shared input hang below the first
 cactus, and unattached buds go to the bottom row. The layout takes
-<!-- l. 101 --><math display="inline">O(N)</math> time
+<!-- l. 101 --><math display="inline"><mi>O</mi><mo>(</mo><mi>N</mi><mo>)</mo></math> time
 after the decomposition.
 </p>
 <figure class="figure">
@@ -238,12 +238,12 @@ after the decomposition.
 <a id="x6-45003r2"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.2.           </span></span><span class="content"><span class="ec-lmr-10">The           cactus           layout.           The           stem</span>
-<!-- l. 123 --><math display="inline"><mrow><msub><mrow>u</mrow><mrow>1</mrow></msub> →<msub><mrow>x</mrow><mrow>1</mrow></msub> →<msub><mrow>x</mrow><mrow>2</mrow></msub> →<msub><mrow>x</mrow><mrow>3</mrow></msub> →<msub><mrow>x</mrow><mrow>4</mrow></msub></mrow></math>
-<span class="ec-lmr-10">(blue) is the spine; the bud </span><!-- l. 123 --><math display="inline"><mrow>{<msub><mrow>x</mrow><mrow>5</mrow></msub>,<msub><mrow>x</mrow><mrow>6</mrow></msub>}</mrow></math>
-<span class="ec-lmr-10">is attached by the distinguished edge </span><!-- l. 123 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>2</mrow></msub> →<msub><mrow>x</mrow><mrow>5</mrow></msub></mrow></math>
-<span class="ec-lmr-10">(dashed orange) and carries the bud </span><!-- l. 123 --><math display="inline"><mrow>{<msub><mrow>x</mrow><mrow>7</mrow></msub>,<msub><mrow>x</mrow><mrow>8</mrow></msub>}</mrow></math>
-<span class="ec-lmr-10">in its own row; the self-loop bud </span><!-- l. 123 --><math display="inline"><msub><mrow>x</mrow><mrow>9</mrow></msub></math>
-<span class="ec-lmr-10">hangs from </span><!-- l. 123 --><math display="inline"><msub><mrow>x</mrow><mrow>3</mrow></msub></math><span class="ec-lmr-10">.
+<!-- l. 123 --><math display="inline"><mrow><msub><mrow><mi>u</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub></mrow></math>
+<span class="ec-lmr-10">(blue) is the spine; the bud </span><!-- l. 123 --><math display="inline"><mrow><mo>{</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>5</mn></mrow></msub><mo>,</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>6</mn></mrow></msub><mo>}</mo></mrow></math>
+<span class="ec-lmr-10">is attached by the distinguished edge </span><!-- l. 123 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>5</mn></mrow></msub></mrow></math>
+<span class="ec-lmr-10">(dashed orange) and carries the bud </span><!-- l. 123 --><math display="inline"><mrow><mo>{</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>7</mn></mrow></msub><mo>,</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub><mo>}</mo></mrow></math>
+<span class="ec-lmr-10">in its own row; the self-loop bud </span><!-- l. 123 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>9</mn></mrow></msub></math>
+<span class="ec-lmr-10">hangs from </span><!-- l. 123 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msub></math><span class="ec-lmr-10">.
 Each subtree gets a band (shaded) whose height is computed before placement, so
 subtrees never overlap.</span>
 </span></figcaption><!-- tex4ht:label?: x6-45003r2  -->
@@ -257,10 +257,10 @@ subtrees never overlap.</span>
 <mtd><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle></mtd>
 <mtd><mstyle mathvariant="bold"><mtext mathvariant="bold">0</mtext></mstyle></mtd>
 </mtr> </mtable></mrow><mo fence="true" form="postfix">]</mo></mrow></math>with rows for the
-equations <!-- l. 129 --><math display="inline"><msub><mrow>ẋ</mrow><mrow>i</mrow></msub></math> and
-columns for the states <!-- l. 129 --><math display="inline"><msub><mrow>x</mrow><mrow>j</mrow></msub></math>;
-the non-zero <!-- l. 129 --><math display="inline"><msub><mrow>a</mrow><mrow>ij</mrow></msub></math>
-is the edge <!-- l. 129 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>j</mrow></msub> →<msub><mrow>x</mrow><mrow>i</mrow></msub></mrow></math>.
+equations <!-- l. 129 --><math display="inline"><msub><mrow><mo>ẋ</mo></mrow><mrow><mi>i</mi></mrow></msub></math> and
+columns for the states <!-- l. 129 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></math>;
+the non-zero <!-- l. 129 --><math display="inline"><msub><mrow><mi>a</mi></mrow><mrow><mi>ij</mi></mrow></msub></math>
+is the edge <!-- l. 129 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math>.
 Ordering the states by a topological order of the strongly
 connected components, source components first, makes
 <!-- l. 129 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></math> block
@@ -274,7 +274,7 @@ this is accessibility. The entries of the control matching are a
 transversal, non-zeros in distinct rows and columns; the rows they
 leave uncovered are the rows of the driver nodes, which the entries of
 <!-- l. 129 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></math> cover, so
-<!-- l. 129 --><math display="inline"><mrow>[<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle>]</mrow></math> has full
+<!-- l. 129 --><math display="inline"><mrow><mo>[</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mo>]</mo></mrow></math> has full
 generic rank. Dually, the columns of a sink block have non-zeros only inside the
 block, so <!-- l. 129 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle></math>
 needs a non-zero in one of them.
@@ -282,31 +282,29 @@ needs a non-zero in one of them.
 </p>
 <h4 class="subsectionHead" id="depth-maps-and-regions"><span class="titlemark">4.2.5   </span> <a id="x6-470004.2.5"></a>Depth maps and regions</h4>
 <!-- l. 133 --><p class="noindent">For a set <!-- l. 133 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle></math> of driver nodes,
-the <span class="ec-lmri-10x-x-109">control depth </span>of state <!-- l. 133 --><math display="inline"><msub><mrow>x</mrow><mrow>i</mrow></msub></math>
+the <span class="ec-lmri-10x-x-109">control depth </span>of state <!-- l. 133 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></math>
 is its distance from the nearest driver node and its <span class="ec-lmri-10x-x-109">control region </span>is that driver,
                                                                      
 
                                                                      
 </p><table class="equation"><tr><td>
 <!-- l. 134 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x6-47001r1"></mstyle><!-- endlabel --><msubsup><mrow>ρ</mrow><mrow>i</mrow><mrow>C</mrow></msubsup> =<msub><mrow> min </mrow><mrow>
-d∈<mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle></mrow></msub><msub><mrow>ℓ</mrow><mrow>di</mrow></msub>,<mspace class="qquad" width="2em"></mspace><msub><mrow>R</mrow><mrow>C</mrow></msub>(i) = <mi class="loglike">arg</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><msub><mrow>min </mrow><mrow>d∈<mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle></mrow></msub><msub><mrow>ℓ</mrow><mrow>di</mrow></msub>,
-</mrow></math></td><td class="eq-no">(4.1)</td></tr></table>
+<mstyle class="label" id="x6-47001r1"></mstyle><!-- endlabel --><msubsup><mrow><mi>ρ</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>C</mi></mrow></msubsup><mo>=</mo><msub><mrow><mi>min</mi></mrow><mrow><mi>d</mi><mo>∈</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle></mrow></msub><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>di</mi></mrow></msub><mo>,</mo><mspace class="qquad" width="2em"></mspace><msub><mrow><mi>R</mi></mrow><mrow><mi>C</mi></mrow></msub><mo>(</mo><mi>i</mi><mo>)</mo><mo>=</mo><mi class="loglike">arg</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><msub><mrow><mi>min</mi></mrow><mrow><mi>d</mi><mo>∈</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle></mrow></msub><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>di</mi></mrow></msub><mo>,</mo></mrow></math></td><td class="eq-no">(4.1)</td></tr></table>
 <!-- l. 137 --><p class="noindent">with ties broken in favor of the smaller index. Both follow from
 one breadth-first search started from all driver nodes at once, in
-<!-- l. 138 --><math display="inline"><mrow>O(N + |<mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle>|)</mrow></math> time; the regions
+<!-- l. 138 --><math display="inline"><mrow><mi>O</mi><mo>(</mo><mi>N</mi><mo>+</mo><mo>|</mo><mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle><mo>|</mo><mo>)</mo></mrow></math> time; the regions
 are the cells of the graph Voronoi diagram of the driver nodes [<a id="x6-47002"></a><a id="page.108"></a><a href="#X0-erwig_2000">45</a>]. The observation depth
-<!-- l. 138 --><math display="inline"><msubsup><mrow>ρ</mrow><mrow>i</mrow><mrow>O</mrow></msubsup></math> and region
-<!-- l. 138 --><math display="inline"><mrow><msub><mrow>R</mrow><mrow>O</mrow></msub>(i)</mrow></math> are the same
+<!-- l. 138 --><math display="inline"><msubsup><mrow><mi>ρ</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>O</mi></mrow></msubsup></math> and region
+<!-- l. 138 --><math display="inline"><mrow><msub><mrow><mi>R</mi></mrow><mrow><mi>O</mi></mrow></msub><mo>(</mo><mi>i</mi><mo>)</mo></mrow></math> are the same
 quantities for the sensor nodes on the reversed network. For generic parameters, a state
-<!-- l. 138 --><math display="inline"><msub><mrow>x</mrow><mrow>i</mrow></msub></math> at distance
-<!-- l. 138 --><math display="inline"><msub><mrow>ℓ</mrow><mrow>di</mrow></msub></math> from the driver node
-of input <!-- l. 138 --><math display="inline"><msub><mrow>u</mrow><mrow>k</mrow></msub></math> has relative
-degree <!-- l. 138 --><math display="inline"><mrow><msub><mrow>ℓ</mrow><mrow>di</mrow></msub> + 1</mrow></math> with respect to
-<!-- l. 138 --><math display="inline"><msub><mrow>u</mrow><mrow>k</mrow></msub></math> [<a id="x6-47003"></a><a href="#X0-daoutidis_1992">18</a>]: the input appears
-in the <!-- l. 138 --><math display="inline"><mrow>(<msub><mrow>ℓ</mrow><mrow>di</mrow></msub> + 1)</mrow></math>-th time derivative
-of <!-- l. 138 --><math display="inline"><msub><mrow>x</mrow><mrow>i</mrow></msub></math> and not earlier.
-The largest depth <!-- l. 138 --><math display="inline"><mrow><msub><mrow>max </mrow><mrow>i</mrow></msub><msubsup><mrow>ρ</mrow><mrow>i</mrow><mrow>C</mrow></msubsup></mrow></math>
+<!-- l. 138 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></math> at distance
+<!-- l. 138 --><math display="inline"><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>di</mi></mrow></msub></math> from the driver node
+of input <!-- l. 138 --><math display="inline"><msub><mrow><mi>u</mi></mrow><mrow><mi>k</mi></mrow></msub></math> has relative
+degree <!-- l. 138 --><math display="inline"><mrow><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>di</mi></mrow></msub><mo>+</mo><mn>1</mn></mrow></math> with respect to
+<!-- l. 138 --><math display="inline"><msub><mrow><mi>u</mi></mrow><mrow><mi>k</mi></mrow></msub></math> [<a id="x6-47003"></a><a href="#X0-daoutidis_1992">18</a>]: the input appears
+in the <!-- l. 138 --><math display="inline"><mrow><mo>(</mo><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>di</mi></mrow></msub><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>-th time derivative
+of <!-- l. 138 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></math> and not earlier.
+The largest depth <!-- l. 138 --><math display="inline"><mrow><msub><mrow><mi>max</mi></mrow><mrow><mi>i</mi></mrow></msub><msubsup><mrow><mi>ρ</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>C</mi></mrow></msubsup></mrow></math>
 is the <span class="ec-lmri-10x-x-109">relative order </span>of the configuration used by the placement methods of
 chapter <a href="08-placement-of-additional-drivers-and.html#placement-of-additional-drivers-and-sensors">8</a>. A depth map colors every state by its depth on a discrete sequential
 scale (blues for control, oranges for observation), outlines the regions
@@ -319,15 +317,12 @@ toolbox).
 </p>
 <h4 class="subsectionHead" id="the-operability-plane"><span class="titlemark">4.2.6   </span> <a id="x6-480004.2.6"></a>The operability plane</h4>
 <!-- l. 142 --><p class="noindent">The operability plane places every state at the point
-<!-- l. 142 --><math display="inline"><mrow>(<msubsup><mrow>ρ</mrow><mrow>i</mrow><mrow>C</mrow></msubsup>,<msubsup><mrow>ρ</mrow><mrow>i</mrow><mrow>O</mrow></msubsup>)</mrow></math>.
+<!-- l. 142 --><math display="inline"><mrow><mo>(</mo><msubsup><mrow><mi>ρ</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>C</mi></mrow></msubsup><mo>,</mo><msubsup><mrow><mi>ρ</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>O</mi></mrow></msubsup><mo>)</mo></mrow></math>.
 Because the minima in eq. (<a href="#x6-47001r1">4.1</a>) separate, </p><table class="equation"><tr><td>
 <!-- l. 143 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x6-48001r2"></mstyle><!-- endlabel --><msubsup><mrow>ρ</mrow><mrow>i</mrow><mrow>C</mrow></msubsup> + <msubsup><mrow>ρ</mrow><mrow>
-i</mrow><mrow>O</mrow></msubsup> =<msub><mrow> min </mrow><mrow>
-d∈<mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle>,<mspace class="nbsp" width="0.33em"></mspace>s∈<mstyle mathvariant="script"><mtext mathvariant="script">𝒮</mtext></mstyle></mrow></msub>(<msub><mrow>ℓ</mrow><mrow>di</mrow></msub> + <msub><mrow>ℓ</mrow><mrow>is</mrow></msub>),
-</mrow></math></td><td class="eq-no">(4.2)</td></tr></table>
+<mstyle class="label" id="x6-48001r2"></mstyle><!-- endlabel --><msubsup><mrow><mi>ρ</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>C</mi></mrow></msubsup><mo>+</mo><msubsup><mrow><mi>ρ</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>O</mi></mrow></msubsup><mo>=</mo><msub><mrow><mi>min</mi></mrow><mrow><mi>d</mi><mo>∈</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle><mo>,</mo><mspace class="nbsp" width="0.33em"></mspace><mi>s</mi><mo>∈</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒮</mtext></mstyle></mrow></msub><mo>(</mo><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>di</mi></mrow></msub><mo>+</mo><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>is</mi></mrow></msub><mo>)</mo><mo>,</mo></mrow></math></td><td class="eq-no">(4.2)</td></tr></table>
 <!-- l. 146 --><p class="noindent">the length of the shortest walk from a driver node to a sensor node through
-<!-- l. 147 --><math display="inline"><msub><mrow>x</mrow><mrow>i</mrow></msub></math>;
+<!-- l. 147 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></math>;
 the dotted anti-diagonals of the plane are its level lines. States in the
 lower left corner are close to both an input and an output; states to
 the right are slow to steer, states at the top slow to see, and the largest
@@ -430,25 +425,25 @@ are one call each:  <!-- l. 178 --></p><pre class="lstinputlisting" id="listing-
 <h3 class="sectionHead" id="examples2"><span class="titlemark">4.4   </span> <a id="x6-500004.4"></a>Examples</h3>
 <h4 class="subsectionHead" id="the-scc-hierarchy1"><span class="titlemark">4.4.1   </span> <a id="x6-510004.4.1"></a>The SCC hierarchy</h4>
 <!-- l. 186 --><p class="noindent">The nine-state example has five components (fig. <a href="#control-view-of-the-scc-hierarchy-of-the-nocad-example-the-source-component-blue-halo-on-top-carries-the-driver-node-x-matched-edges-in-green">4.3</a>): the source
-<!-- l. 186 --><math display="inline"><mrow>{<msub><mrow>x</mrow><mrow>8</mrow></msub>}</mrow></math> on top, the cycle
-<!-- l. 186 --><math display="inline"><mrow>{<msub><mrow>x</mrow><mrow>4</mrow></msub>,<msub><mrow>x</mrow><mrow>5</mrow></msub>,<msub><mrow>x</mrow><mrow>6</mrow></msub>}</mrow></math> below it, the cycle
-<!-- l. 186 --><math display="inline"><mrow>{<msub><mrow>x</mrow><mrow>1</mrow></msub>,<msub><mrow>x</mrow><mrow>2</mrow></msub>,<msub><mrow>x</mrow><mrow>3</mrow></msub>}</mrow></math> and the node
-<!-- l. 186 --><math display="inline"><msub><mrow>x</mrow><mrow>7</mrow></msub></math> on the third level and
-the sink <!-- l. 186 --><math display="inline"><msub><mrow>x</mrow><mrow>9</mrow></msub></math> at the bottom.
-The single driver node <!-- l. 186 --><math display="inline"><msub><mrow>x</mrow><mrow>8</mrow></msub></math>
+<!-- l. 186 --><math display="inline"><mrow><mo>{</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub><mo>}</mo></mrow></math> on top, the cycle
+<!-- l. 186 --><math display="inline"><mrow><mo>{</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub><mo>,</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>5</mn></mrow></msub><mo>,</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>6</mn></mrow></msub><mo>}</mo></mrow></math> below it, the cycle
+<!-- l. 186 --><math display="inline"><mrow><mo>{</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>,</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msub><mo>}</mo></mrow></math> and the node
+<!-- l. 186 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>7</mn></mrow></msub></math> on the third level and
+the sink <!-- l. 186 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>9</mn></mrow></msub></math> at the bottom.
+The single driver node <!-- l. 186 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub></math>
 sits on the only source component; the green matched edges run from it down
 through all levels. The observation view (fig. <a href="#observation-view-of-the-same-network-levels-are-counted-upward-from-the-sink-components-vermilion-halos-which-carry-the-sensor-nodes-x-and-x">4.4</a>) counts the levels from the sinks,
-<!-- l. 186 --><math display="inline"><mrow>{<msub><mrow>x</mrow><mrow>1</mrow></msub>,<msub><mrow>x</mrow><mrow>2</mrow></msub>,<msub><mrow>x</mrow><mrow>3</mrow></msub>}</mrow></math> and
-<!-- l. 186 --><math display="inline"><mrow>{<msub><mrow>x</mrow><mrow>9</mrow></msub>}</mrow></math>, which carry the
-two sensor nodes <!-- l. 186 --><math display="inline"><msub><mrow>x</mrow><mrow>1</mrow></msub></math>
-and <!-- l. 186 --><math display="inline"><msub><mrow>x</mrow><mrow>9</mrow></msub></math>.
+<!-- l. 186 --><math display="inline"><mrow><mo>{</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>,</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msub><mo>}</mo></mrow></math> and
+<!-- l. 186 --><math display="inline"><mrow><mo>{</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>9</mn></mrow></msub><mo>}</mo></mrow></math>, which carry the
+two sensor nodes <!-- l. 186 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
+and <!-- l. 186 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>9</mn></mrow></msub></math>.
 </p>
 <figure class="figure">
 <!-- l. 188 --><p class="noindent" id="control-view-of-the-scc-hierarchy-of-the-nocad-example-the-source-component-blue-halo-on-top-carries-the-driver-node-x-matched-edges-in-green"><img alt="Figure 4.3" class="exfig" src="figures/02_visualization/plot_01_scc_hierarchy_1.png"/> <a id="x6-51001r3"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.3.  </span></span><span class="content"><span class="ec-lmr-10">Control  view  of  the  SCC  hierarchy  of  the  NOCAD  example:
 the   source   component   (blue   halo)   on   top   carries   the   driver   node</span>
-<!-- l. 188 --><math display="inline"><msub><mrow>x</mrow><mrow>8</mrow></msub></math><span class="ec-lmr-10">;
+<!-- l. 188 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub></math><span class="ec-lmr-10">;
 matched edges in green.</span> </span></figcaption><!-- tex4ht:label?: x6-51001r3  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/nocad/blob/gh-pages/notebooks/auto_examples/02_visualization/plot_01_scc_hierarchy.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/02_visualization/plot_01_scc_hierarchy.html" target="_blank" rel="noopener">Example <code>plot_01_scc_hierarchy.py</code> in the gallery</a></p></figure>
 <figure class="figure">
@@ -456,8 +451,8 @@ matched edges in green.</span> </span></figcaption><!-- tex4ht:label?: x6-51001r
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.4. </span></span><span class="content"><span class="ec-lmr-10">Observation view of the same network: levels are counted upward
 from  the  sink  components  (vermilion  halos),  which  carry  the  sensor  nodes</span>
-<!-- l. 190 --><math display="inline"><msub><mrow>x</mrow><mrow>1</mrow></msub></math>
-<span class="ec-lmr-10">and </span><!-- l. 190 --><math display="inline"><msub><mrow>x</mrow><mrow>9</mrow></msub></math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x6-51002r4  -->
+<!-- l. 190 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
+<span class="ec-lmr-10">and </span><!-- l. 190 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>9</mn></mrow></msub></math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x6-51002r4  -->
 </figure>
 <!-- l. 192 --><p class="indent">   A sparse random network with 30 nodes and mean degree 1.4 decomposes
 into 28 components on nine levels (fig. <a href="#scc-hierarchy-of-a-sparse-random-network-nodes-mean-degree-many-trivial-source-components-on-top-each-with-its-own-driver-node">4.5</a>); its nine source and eleven
@@ -481,26 +476,26 @@ frequent.
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.6.     </span></span><span class="content"><span class="ec-lmr-10">Number     of     components,     source     components     and
 levels     of     the     condensation     of     random     networks     (100     nodes,
 five    networks    per    point)    against    the    mean    degree,    relative    to</span>
-<!-- l. 196 --><math display="inline">N</math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x6-51004r6  -->
+<!-- l. 196 --><math display="inline"><mi>N</mi></math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x6-51004r6  -->
 </figure>
 <h4 class="subsectionHead" id="the-bipartite-view1"><span class="titlemark">4.4.2   </span> <a id="x6-520004.4.2"></a>The bipartite view</h4>
 <!-- l. 200 --><p class="noindent">In the bipartite view of the NOCAD example (fig. <a href="#bipartite-view-of-the-nocad-example-with-matched-edges-horizontal-left-and-the-edge-classes-on-the-network-right">4.7</a>) eight of the
 nine rows carry a horizontal matched edge; the remaining in-copy
-<!-- l. 200 --><math display="inline"><msubsup><mrow>x</mrow><mrow>8</mrow><mrow>−</mrow></msubsup></math> has no edge at
-all, because <!-- l. 200 --><math display="inline"><msub><mrow>x</mrow><mrow>8</mrow></msub></math>
+<!-- l. 200 --><math display="inline"><msubsup><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow><mrow><mo>−</mo></mrow></msubsup></math> has no edge at
+all, because <!-- l. 200 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub></math>
 has no parent. The edge classes on the network show which matched edges are
-indispensable: <!-- l. 200 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>1</mrow></msub> →<msub><mrow>x</mrow><mrow>2</mrow></msub></mrow></math>,
-<!-- l. 200 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>2</mrow></msub> →<msub><mrow>x</mrow><mrow>3</mrow></msub></mrow></math>,
-<!-- l. 200 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>3</mrow></msub> →<msub><mrow>x</mrow><mrow>1</mrow></msub></mrow></math>,
-<!-- l. 200 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>4</mrow></msub> →<msub><mrow>x</mrow><mrow>5</mrow></msub></mrow></math>,
-<!-- l. 200 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>7</mrow></msub> →<msub><mrow>x</mrow><mrow>9</mrow></msub></mrow></math> and
-<!-- l. 200 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>8</mrow></msub> →<msub><mrow>x</mrow><mrow>6</mrow></msub></mrow></math> are
-critical, <!-- l. 200 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>5</mrow></msub> →<msub><mrow>x</mrow><mrow>4</mrow></msub></mrow></math>,
-<!-- l. 200 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>5</mrow></msub> →<msub><mrow>x</mrow><mrow>7</mrow></msub></mrow></math>,
-<!-- l. 200 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>6</mrow></msub> →<msub><mrow>x</mrow><mrow>4</mrow></msub></mrow></math> and
-<!-- l. 200 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>6</mrow></msub> →<msub><mrow>x</mrow><mrow>7</mrow></msub></mrow></math>
+indispensable: <!-- l. 200 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow></math>,
+<!-- l. 200 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msub></mrow></math>,
+<!-- l. 200 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></mrow></math>,
+<!-- l. 200 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>5</mn></mrow></msub></mrow></math>,
+<!-- l. 200 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>7</mn></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>9</mn></mrow></msub></mrow></math> and
+<!-- l. 200 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>6</mn></mrow></msub></mrow></math> are
+critical, <!-- l. 200 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>5</mn></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub></mrow></math>,
+<!-- l. 200 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>5</mn></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>7</mn></mrow></msub></mrow></math>,
+<!-- l. 200 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>6</mn></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub></mrow></math> and
+<!-- l. 200 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>6</mn></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>7</mn></mrow></msub></mrow></math>
 ordinary, and the remaining five edges redundant. A star
-<!-- l. 200 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>1</mrow></msub> →{<msub><mrow>x</mrow><mrow>2</mrow></msub>,<msub><mrow>x</mrow><mrow>3</mrow></msub>,<msub><mrow>x</mrow><mrow>4</mrow></msub>}</mrow></math> is the
+<!-- l. 200 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>→</mo><mo>{</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>,</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msub><mo>,</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub><mo>}</mo></mrow></math> is the
 smallest dilation (fig. <a href="#a-dilation-in-the-bipartite-view-the-outcopy-x-fans-out-to-three-incopies-two-of-which-remain-unmatched-in-every-maximum-matching">4.8</a>): one out-copy and three in-copies form a fan, two
 leaves stay unmatched, and since any leaf may be the matched one, all three
 edges are ordinary. Across random networks (fig. <a href="#shares-of-critical-ordinary-and-redundant-edges-of-erdosrenyi-networks-with-nodes-against-the-mean-degree">4.9</a>) critical edges are frequent
@@ -518,7 +513,7 @@ edges.
 <!-- l. 204 --><p class="noindent" id="a-dilation-in-the-bipartite-view-the-outcopy-x-fans-out-to-three-incopies-two-of-which-remain-unmatched-in-every-maximum-matching"><img alt="Figure 4.8" class="exfig" src="figures/02_visualization/plot_02_bipartite_view_2.png"/> <a id="x6-52002r8"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.8.     </span></span><span class="content"><span class="ec-lmr-10">A     dilation     in     the     bipartite     view:     the     out-copy</span>
-<!-- l. 204 --><math display="inline"><msubsup><mrow>x</mrow><mrow>1</mrow><mrow>+</mrow></msubsup></math>
+<!-- l. 204 --><math display="inline"><msubsup><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow><mrow><mo>+</mo></mrow></msubsup></math>
 <span class="ec-lmr-10">fans out to three in-copies, two of which remain unmatched in every maximum
 matching.</span> </span></figcaption><!-- tex4ht:label?: x6-52002r8  -->
 </figure>
@@ -530,24 +525,24 @@ networks with 150 nodes against the mean degree.</span> </span></figcaption><!--
 </figure>
 <h4 class="subsectionHead" id="control-cacti1"><span class="titlemark">4.4.3   </span> <a id="x6-530004.4.3"></a>Control cacti</h4>
 <!-- l. 210 --><p class="noindent">The control cactus of the NOCAD example (fig. <a href="#control-cactus-of-the-nocad-example-the-stem-blue-starts-at-the-input-u-buds-green-cycles-hang-from-distinguished-edges-dashed-orange-the-other-edges-of-the-network-in-light-gray">4.10</a>) has the stem
-<!-- l. 210 --><math display="inline"><mrow><msub><mrow>u</mrow><mrow>1</mrow></msub> →<msub><mrow>x</mrow><mrow>8</mrow></msub> →<msub><mrow>x</mrow><mrow>6</mrow></msub> →<msub><mrow>x</mrow><mrow>7</mrow></msub> →<msub><mrow>x</mrow><mrow>9</mrow></msub></mrow></math> and two
-buds: <!-- l. 210 --><math display="inline"><mrow>{<msub><mrow>x</mrow><mrow>4</mrow></msub>,<msub><mrow>x</mrow><mrow>5</mrow></msub>}</mrow></math>,
-attached by <!-- l. 210 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>6</mrow></msub> →<msub><mrow>x</mrow><mrow>4</mrow></msub></mrow></math>,
-and <!-- l. 210 --><math display="inline"><mrow>{<msub><mrow>x</mrow><mrow>1</mrow></msub>,<msub><mrow>x</mrow><mrow>2</mrow></msub>,<msub><mrow>x</mrow><mrow>3</mrow></msub>}</mrow></math>,
-attached by <!-- l. 210 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>4</mrow></msub> →<msub><mrow>x</mrow><mrow>2</mrow></msub></mrow></math>
+<!-- l. 210 --><math display="inline"><mrow><msub><mrow><mi>u</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>6</mn></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>7</mn></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>9</mn></mrow></msub></mrow></math> and two
+buds: <!-- l. 210 --><math display="inline"><mrow><mo>{</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub><mo>,</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>5</mn></mrow></msub><mo>}</mo></mrow></math>,
+attached by <!-- l. 210 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>6</mn></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub></mrow></math>,
+and <!-- l. 210 --><math display="inline"><mrow><mo>{</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>,</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msub><mo>}</mo></mrow></math>,
+attached by <!-- l. 210 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow></math>
 to the first bud, at depth two, because no edge leads to it from the stem. The
 observation cacti (fig. <a href="#observation-cacti-of-the-nocad-example-drawn-mirrored-the-stems-end-at-the-outputs-y-and-y">4.11</a>) mirror the picture: two stems end at the sensors,
-<!-- l. 210 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>2</mrow></msub> →<msub><mrow>x</mrow><mrow>3</mrow></msub> →<msub><mrow>x</mrow><mrow>1</mrow></msub></mrow></math> and
-<!-- l. 210 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>8</mrow></msub> →<msub><mrow>x</mrow><mrow>6</mrow></msub> →<msub><mrow>x</mrow><mrow>7</mrow></msub> →<msub><mrow>x</mrow><mrow>9</mrow></msub></mrow></math>, and the bud
-<!-- l. 210 --><math display="inline"><mrow>{<msub><mrow>x</mrow><mrow>4</mrow></msub>,<msub><mrow>x</mrow><mrow>5</mrow></msub>}</mrow></math> is seen through
-the edge <!-- l. 210 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>4</mrow></msub> →<msub><mrow>x</mrow><mrow>2</mrow></msub></mrow></math>.
+<!-- l. 210 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></mrow></math> and
+<!-- l. 210 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>6</mn></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>7</mn></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>9</mn></mrow></msub></mrow></math>, and the bud
+<!-- l. 210 --><math display="inline"><mrow><mo>{</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub><mo>,</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>5</mn></mrow></msub><mo>}</mo></mrow></math> is seen through
+the edge <!-- l. 210 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub><mo>→</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow></math>.
 </p>
 <figure class="figure">
 <!-- l. 212 --><p class="noindent" id="control-cactus-of-the-nocad-example-the-stem-blue-starts-at-the-input-u-buds-green-cycles-hang-from-distinguished-edges-dashed-orange-the-other-edges-of-the-network-in-light-gray"><img alt="Figure 4.10" class="exfig" src="figures/02_visualization/plot_03_control_cacti_1.png"/> <a id="x6-53001r10"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.10.          </span></span><span class="content"><span class="ec-lmr-10">Control          cactus          of          the          NOCAD
 example:        the        stem        (blue)        starts        at        the        input</span>
-<!-- l. 212 --><math display="inline"><msub><mrow>u</mrow><mrow>1</mrow></msub></math><span class="ec-lmr-10">,
+<!-- l. 212 --><math display="inline"><msub><mrow><mi>u</mi></mrow><mrow><mn>1</mn></mrow></msub></math><span class="ec-lmr-10">,
 buds  (green  cycles)  hang  from  distinguished  edges  (dashed  orange);  the  other
 edges of the network in light gray.</span> </span></figcaption><!-- tex4ht:label?: x6-53001r10  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/nocad/blob/gh-pages/notebooks/auto_examples/02_visualization/plot_03_control_cacti.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/02_visualization/plot_03_control_cacti.html" target="_blank" rel="noopener">Example <code>plot_03_control_cacti.py</code> in the gallery</a></p></figure>
@@ -556,11 +551,11 @@ edges of the network in light gray.</span> </span></figcaption><!-- tex4ht:label
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.11.      </span></span><span class="content"><span class="ec-lmr-10">Observation      cacti      of      the      NOCAD      example,
 drawn        mirrored:        the        stems        end        at        the        outputs</span>
-<!-- l. 214 --><math display="inline"><msub><mrow>y</mrow><mrow>1</mrow></msub></math>
-<span class="ec-lmr-10">and </span><!-- l. 214 --><math display="inline"><msub><mrow>y</mrow><mrow>2</mrow></msub></math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x6-53002r11  -->
+<!-- l. 214 --><math display="inline"><msub><mrow><mi>y</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
+<span class="ec-lmr-10">and </span><!-- l. 214 --><math display="inline"><msub><mrow><mi>y</mi></mrow><mrow><mn>2</mn></mrow></msub></math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x6-53002r11  -->
 </figure>
 <!-- l. 216 --><p class="indent">   The two designs of the cycle with a tail differ visibly (fig. <a href="#the-cycle-with-a-tail-with-signal-sharing-left-the-matched-source-cycle-is-a-bud-on-the-shared-input-dotted-with-path-finding-right-it-is-part-of-the-stem">4.12</a>): with signal sharing
-the cycle <!-- l. 216 --><math display="inline"><mrow>{<msub><mrow>x</mrow><mrow>1</mrow></msub>,<msub><mrow>x</mrow><mrow>2</mrow></msub>}</mrow></math>
+the cycle <!-- l. 216 --><math display="inline"><mrow><mo>{</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>}</mo></mrow></math>
 stays a bud fed directly by the shared input, with path finding it has been
 opened into the stem. In the heat exchanger network of chapter <a href="09-applications.html#applications">9</a> every
 exchanger contributes a two-node cycle and every unit a self-loop; one input
@@ -587,10 +582,10 @@ seven.</span> </span></figcaption><!-- tex4ht:label?: x6-53004r13  -->
 left); in SCC order (right) they form a block lower triangular pattern
 whose diagonal blocks are the five components. The single non-zero of
 <!-- l. 224 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></math> lies in the row of
-the source block <!-- l. 224 --><math display="inline"><mrow>{<msub><mrow>x</mrow><mrow>8</mrow></msub>}</mrow></math>,
+the source block <!-- l. 224 --><math display="inline"><mrow><mo>{</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub><mo>}</mo></mrow></math>,
 the two non-zeros of <!-- l. 224 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle></math>
 in columns of the sink blocks, and the matched entries (green rings) cover every row except
-that of <!-- l. 224 --><math display="inline"><msub><mrow>x</mrow><mrow>8</mrow></msub></math>.
+that of <!-- l. 224 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub></math>.
 For the heat exchanger network (fig. <a href="#structure-matrix-of-the-heat-exchanger-network-for-the-path-finding-left-and-signal-sharing-right-designs-the-same-b-different-c">4.15</a>) the design methods differ in
 <!-- l. 224 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle></math>: path
 finding uses three outputs, one per sink component, signal sharing one output
@@ -620,41 +615,41 @@ the   path   finding   (left)   and   signal   sharing   (right)   designs:   th
 different </span><!-- l. 228 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle></math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x6-54002r15  -->
 </figure>
 <h4 class="subsectionHead" id="depth-maps-and-the-distance-matrix"><span class="titlemark">4.4.5   </span> <a id="x6-550004.4.5"></a>Depth maps and the distance matrix</h4>
-<!-- l. 232 --><p class="noindent">With the single driver <!-- l. 232 --><math display="inline"><msub><mrow>x</mrow><mrow>8</mrow></msub></math>
+<!-- l. 232 --><p class="noindent">With the single driver <!-- l. 232 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub></math>
 the control depths of the NOCAD example are
-<!-- l. 232 --><math display="inline">(4,3,4,2,3,1,2,0,3)</math> for
-<!-- l. 232 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>1</mrow></msub>,…,<msub><mrow>x</mrow><mrow>9</mrow></msub></mrow></math> (fig. <a href="#control-depth-map-with-the-driver-x-left-and-observation-depth-map-with-the-sensors-x-and-x-right-shaded-hulls-are-the-regions">4.16</a>): the
-states of the cycle <!-- l. 232 --><math display="inline"><mrow>{<msub><mrow>x</mrow><mrow>1</mrow></msub>,<msub><mrow>x</mrow><mrow>2</mrow></msub>,<msub><mrow>x</mrow><mrow>3</mrow></msub>}</mrow></math>
+<!-- l. 232 --><math display="inline"><mo>(</mo><mn>4</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>3</mn><mo>)</mo></math> for
+<!-- l. 232 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>9</mn></mrow></msub></mrow></math> (fig. <a href="#control-depth-map-with-the-driver-x-left-and-observation-depth-map-with-the-sensors-x-and-x-right-shaded-hulls-are-the-regions">4.16</a>): the
+states of the cycle <!-- l. 232 --><math display="inline"><mrow><mo>{</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>,</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msub><mo>}</mo></mrow></math>
 are reached only after four edges, so their relative degree is five. The observation depths
-are <!-- l. 232 --><math display="inline">(0,1,1,2,2,2,1,3,0)</math>; the
-sensor <!-- l. 232 --><math display="inline"><msub><mrow>x</mrow><mrow>1</mrow></msub></math> is
-responsible for <!-- l. 232 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>1</mrow></msub>,…,<msub><mrow>x</mrow><mrow>5</mrow></msub></mrow></math>,
-the sensor <!-- l. 232 --><math display="inline"><msub><mrow>x</mrow><mrow>9</mrow></msub></math>
-for <!-- l. 232 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>6</mrow></msub>,…,<msub><mrow>x</mrow><mrow>9</mrow></msub></mrow></math>. The
+are <!-- l. 232 --><math display="inline"><mo>(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>0</mn><mo>)</mo></math>; the
+sensor <!-- l. 232 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math> is
+responsible for <!-- l. 232 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>5</mn></mrow></msub></mrow></math>,
+the sensor <!-- l. 232 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>9</mn></mrow></msub></math>
+for <!-- l. 232 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>6</mn></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>9</mn></mrow></msub></mrow></math>. The
 distance matrix (fig. <a href="#distance-matrices-number-of-derivations-for-one-driver-x-left-and-for-the-drivers-x-and-x-right-rows-sorted-by-region-and-depth">4.17</a>) shows the same numbers per driver; adding the driver
-<!-- l. 232 --><math display="inline"><msub><mrow>x</mrow><mrow>4</mrow></msub></math> takes over all
-states except <!-- l. 232 --><math display="inline"><msub><mrow>x</mrow><mrow>8</mrow></msub></math>
+<!-- l. 232 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub></math> takes over all
+states except <!-- l. 232 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub></math>
 and lowers the largest depth from four to two.
 </p>
 <figure class="figure">
 <!-- l. 234 --><p class="noindent" id="control-depth-map-with-the-driver-x-left-and-observation-depth-map-with-the-sensors-x-and-x-right-shaded-hulls-are-the-regions"><img alt="Figure 4.16" class="exfig" src="figures/02_visualization/plot_05_depth_maps_1.png"/> <a id="x6-55001r16"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.16.        </span></span><span class="content"><span class="ec-lmr-10">Control        depth        map        with        the        driver</span>
-<!-- l. 234 --><math display="inline"><msub><mrow>x</mrow><mrow>8</mrow></msub></math>
+<!-- l. 234 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub></math>
 <span class="ec-lmr-10">(left)       and       observation       depth       map       with       the       sensors</span>
-<!-- l. 234 --><math display="inline"><msub><mrow>x</mrow><mrow>1</mrow></msub></math>
+<!-- l. 234 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
 <span class="ec-lmr-10">and</span>
-<!-- l. 234 --><math display="inline"><msub><mrow>x</mrow><mrow>9</mrow></msub></math>
+<!-- l. 234 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>9</mn></mrow></msub></math>
 <span class="ec-lmr-10">(right); shaded hulls are the regions.</span> </span></figcaption><!-- tex4ht:label?: x6-55001r16  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/nocad/blob/gh-pages/notebooks/auto_examples/02_visualization/plot_05_depth_maps.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/02_visualization/plot_05_depth_maps.html" target="_blank" rel="noopener">Example <code>plot_05_depth_maps.py</code> in the gallery</a></p></figure>
 <figure class="figure">
 <!-- l. 236 --><p class="noindent" id="distance-matrices-number-of-derivations-for-one-driver-x-left-and-for-the-drivers-x-and-x-right-rows-sorted-by-region-and-depth"><img alt="Figure 4.17" class="exfig" src="figures/02_visualization/plot_05_depth_maps_2.png"/> <a id="x6-55002r17"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.17.        </span></span><span class="content"><span class="ec-lmr-10">Distance        matrices        (number        of        derivations</span>
-<!-- l. 236 --><math display="inline">ℓ + 1</math><span class="ec-lmr-10">)
-for one driver, </span><!-- l. 236 --><math display="inline"><msub><mrow>x</mrow><mrow>8</mrow></msub></math>
-<span class="ec-lmr-10">(left), and for the drivers </span><!-- l. 236 --><math display="inline"><msub><mrow>x</mrow><mrow>4</mrow></msub></math>
-<span class="ec-lmr-10">and </span><!-- l. 236 --><math display="inline"><msub><mrow>x</mrow><mrow>8</mrow></msub></math>
+<!-- l. 236 --><math display="inline"><mi>ℓ</mi><mo>+</mo><mn>1</mn></math><span class="ec-lmr-10">)
+for one driver, </span><!-- l. 236 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub></math>
+<span class="ec-lmr-10">(left), and for the drivers </span><!-- l. 236 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msub></math>
+<span class="ec-lmr-10">and </span><!-- l. 236 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mn>8</mn></mrow></msub></math>
 <span class="ec-lmr-10">(right); rows sorted by region and depth.</span> </span></figcaption><!-- tex4ht:label?: x6-55002r17  -->
 </figure>
 <!-- l. 238 --><p class="indent">   On the heat exchanger network (fig. <a href="#control-depth-maps-of-the-heat-exchanger-network-with-one-three-and-five-driver-nodes">4.18</a>) the single driver <span class="ec-lmtt-10x-x-109">E9.h </span>controls all
