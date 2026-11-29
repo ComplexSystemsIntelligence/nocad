@@ -28,6 +28,11 @@ jobs:
             texlive-science texlive-pictures texlive-extra-utils biber latexmk poppler-utils dvisvgm
       - run: pip install -e ".[book]"
       - run: book/build.sh
+      - name: Check that the display face is embedded
+        run: |
+          for f in book/_build/main.pdf book/cover/cover.pdf; do
+            pdffonts "$f" | grep -q Raleway || { echo "::error::Raleway is missing from $f"; exit 1; }
+          done
       - run: python book/epub/make_epub.py
       - run: python book/web/make_web.py
       - uses: actions/upload-artifact@v4
