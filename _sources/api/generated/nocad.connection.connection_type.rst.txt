@@ -1,0 +1,12 @@
+﻿nocad.connection.connection\_type
+=================================
+
+.. currentmodule:: nocad.connection
+
+.. autofunction:: connection_type
+
+.. include:: nocad.connection.connection_type.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

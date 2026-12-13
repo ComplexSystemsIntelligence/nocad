@@ -1,0 +1,12 @@
+﻿nocad.connection.connection\_type\_counts
+=========================================
+
+.. currentmodule:: nocad.connection
+
+.. autofunction:: connection_type_counts
+
+.. include:: nocad.connection.connection_type_counts.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

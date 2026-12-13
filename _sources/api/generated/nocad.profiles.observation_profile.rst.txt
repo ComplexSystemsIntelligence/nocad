@@ -1,0 +1,12 @@
+﻿nocad.profiles.observation\_profile
+===================================
+
+.. currentmodule:: nocad.profiles
+
+.. autofunction:: observation_profile
+
+.. include:: nocad.profiles.observation_profile.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

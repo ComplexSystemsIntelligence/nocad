@@ -1,0 +1,121 @@
+
+
+.. _sphx_glr_auto_examples_01_basics:
+
+Networks, matchings and input/output design
+-------------------------------------------
+
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A linear system \dot{\mathbf{x}}=\mathbf{A}\mathbf{x}+\mathbf{B}\mathbf{u} is turned into a network by drawing an edge x_j\to x_i for every non-zero a_{ij}: the adjacency matrix is \mathbf{A}^{\mathsf T}. Three water tanks, the first feeding the other two, show why the physical topology (the pipes) is not the network of the state variables: if the outflow of a tank depends on its level, every state has a self-loop; if the tanks are connected vessels, the flow depends on both levels and every pipe gives a pair of edges. The driver and sensor nodes, computed by maximum matching, change accordingly.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_01_state_space_network_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_01_state_space_network`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">From a state-space model to the network of its state variables</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A matching is a set of edges without common start or end nodes; a node is matched when a matching edge ends in it. Liu, Slotine and Barabási proved that the unmatched nodes of a maximum matching form a minimum set of driver nodes (the minimum input theorem). The four-node network of the NOCAD manual, a three-cycle with a tail, has several maximum matchings: the number of driver nodes is fixed, their positions are not. On random networks the share of driver nodes falls with the mean degree, the classical result of network controllability.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_02_maximum_matching_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_02_maximum_matching`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Maximum matching and the minimum number of driver nodes</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The unmatched nodes of a maximum matching are not always enough: a strongly connected component without incoming edges whose nodes are all matched (by cycles of the matching) receives no input. Signal sharing feeds such a component with the signal of an existing input; path finding (Leitold, Vathy-Fogarassy and Abonyi) exchanges one matched edge so that the stem of a new driver node runs through the component into an unmatched node outside, and every input drives a single node. Path finding processes the components greedily; the minimum method of nocad computes the smallest number of such dedicated inputs exactly, by one maximum matching on a graph extended with a slack vertex per source component.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_03_path_finding_signal_sharing_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_03_path_finding_signal_sharing`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Source components: signal sharing, path finding and the exact minimum</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Kalman&#x27;s criterion tests a numerical pair (\mathbf{A},\mathbf{B}); Lin&#x27;s theorem tests a zero pattern: a structured system is structurally controllable iff every state is reachable from an input and the generic rank of [\mathbf{A},\mathbf{B}] is N (no dilation). A star driven from its hub shows both conditions: without self-loops the leaves form a dilation; with self-loops the pattern is structurally controllable, yet a realization with identical leaf dynamics is not, because two leaves that behave the same cannot be told apart by one input. Almost every other realization is controllable.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_04_structural_vs_numeric_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_04_structural_vs_numeric`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Structural and numerical controllability</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="nocad takes networks from NetworkX, igraph, pandas edge lists, state-space matrices, python-control systems and a dozen file formats, and gives them back with every node and edge labelled by its role: driver or sensor node, critical, intermittent or redundant across all maximum matchings, driver type, strongly connected component and level of the hierarchy, control and observation depth, stem or bud of a cactus, matched edge, edge class, connection type. A small process with named state variables is built in NetworkX, designed, annotated, written to GraphML, GEXF (Gephi), Cytoscape JSON, Graphviz DOT, CSV, Excel and MATLAB files, read back, and drawn both with NetworkX&#x27;s own functions and with nocad.viz.plot_annotation.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_05_interoperability_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_05_interoperability`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Interoperability: NetworkX, files and role annotations</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/01_basics/plot_01_state_space_network
+   /auto_examples/01_basics/plot_02_maximum_matching
+   /auto_examples/01_basics/plot_03_path_finding_signal_sharing
+   /auto_examples/01_basics/plot_04_structural_vs_numeric
+   /auto_examples/01_basics/plot_05_interoperability
+

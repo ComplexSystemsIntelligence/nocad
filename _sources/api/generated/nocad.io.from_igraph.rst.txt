@@ -1,0 +1,12 @@
+﻿nocad.io.from\_igraph
+=====================
+
+.. currentmodule:: nocad.io
+
+.. autofunction:: from_igraph
+
+.. include:: nocad.io.from_igraph.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

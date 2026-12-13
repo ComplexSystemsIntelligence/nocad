@@ -1,0 +1,12 @@
+﻿nocad.profiles.control\_profile
+===============================
+
+.. currentmodule:: nocad.profiles
+
+.. autofunction:: control_profile
+
+.. include:: nocad.profiles.control_profile.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

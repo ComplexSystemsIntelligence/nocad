@@ -1,0 +1,12 @@
+﻿nocad.viz.plot\_operability\_plane
+==================================
+
+.. currentmodule:: nocad.viz
+
+.. autofunction:: plot_operability_plane
+
+.. include:: nocad.viz.plot_operability_plane.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

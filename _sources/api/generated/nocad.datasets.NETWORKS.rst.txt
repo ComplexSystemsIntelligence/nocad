@@ -1,0 +1,6 @@
+﻿nocad.datasets.NETWORKS
+=======================
+
+.. currentmodule:: nocad.datasets
+
+.. autodata:: NETWORKS

@@ -1,0 +1,85 @@
+
+
+.. _sphx_glr_auto_examples_05_measures:
+
+System characterisation
+-----------------------
+
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The second module of NOCAD computes about fifty measures of a system from its state-space matrices: network-level values (size, density, diameter, degree centralization, assortativity, relative degree, the share of self-loops and of symmetric edges), node centralities (degrees, closeness, betweenness, PageRank, control and observe centrality) and the clustering and similarity measures of the drivers, sensors and edges. nocad.measures.measures_tables returns them as pandas tables. For the nine-state example of the NOCAD manual the density, diameter, degree variance, Freeman centralization and share of symmetric edges agree with the values printed in the manual.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_measures/images/thumb/sphx_glr_plot_01_network_measures_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_measures/plot_01_network_measures`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">System characterisation: network and node measures</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The control centrality of a node (Liu, Slotine and Barabási 2012) is the dimension of the subspace it can control alone: the generic rank of [\mathbf{b}_i,\mathbf{A}\mathbf{b}_i,\dots,\mathbf{A}^{N-1}\mathbf{b}_i]. nocad.control_centrality computes it from random realizations of the pattern with an orthogonal Krylov iteration. It is bounded by the number of nodes the node can reach, and the gap between the two measures the dilations on its way. The MATLAB toolbox took the structural rank of the numerically formed Kalman matrix, an upper bound (``method=&quot;sprank&quot;``).">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_measures/images/thumb/sphx_glr_plot_02_control_centrality_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_measures/plot_02_control_centrality`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Control centrality</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The NOCAD toolbox introduced three similarity measures built on reachability. Two driver nodes are similar if they influence the same states after a similar number of derivations (Jaccard index of the controlled sets, weighted by the agreement of the distances); the endpoint similarity of an edge compares what its two endpoints control and observe, and is one on cycles; the edge similarity of two edges compares the four sets of their endpoints and reveals parts of the network with redundancy.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_measures/images/thumb/sphx_glr_plot_03_similarity_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_measures/plot_03_similarity`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Similarity of drivers, sensors and edges</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/05_measures/plot_01_network_measures
+   /auto_examples/05_measures/plot_02_control_centrality
+   /auto_examples/05_measures/plot_03_similarity
+

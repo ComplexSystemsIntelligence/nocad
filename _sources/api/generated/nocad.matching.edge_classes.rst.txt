@@ -1,0 +1,12 @@
+﻿nocad.matching.edge\_classes
+============================
+
+.. currentmodule:: nocad.matching
+
+.. autofunction:: edge_classes
+
+.. include:: nocad.matching.edge_classes.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿nocad.robustness.robustness\_table
+==================================
+
+.. currentmodule:: nocad.robustness
+
+.. autofunction:: robustness_table
+
+.. include:: nocad.robustness.robustness_table.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

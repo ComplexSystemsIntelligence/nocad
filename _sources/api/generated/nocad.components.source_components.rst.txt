@@ -1,0 +1,12 @@
+﻿nocad.components.source\_components
+===================================
+
+.. currentmodule:: nocad.components
+
+.. autofunction:: source_components
+
+.. include:: nocad.components.source_components.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

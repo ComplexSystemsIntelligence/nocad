@@ -1,0 +1,85 @@
+
+
+.. _sphx_glr_auto_examples_04_connection_types:
+
+Connection types and system dynamics
+------------------------------------
+
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Between two connected state variables x_i\to x_j the block \left[\begin{smallmatrix}a_{ii}&amp;a_{ij}\a_{ji}&amp;a_{jj}\end{smallmatrix}\right] can take seven essentially different patterns (Leitold, Vathy-Fogarassy and Abonyi 2017): the bare edge (a), a self-loop on the source (b) or on the target (c) or on both (d), an interaction (e), and the interaction with one (f) or two (g) self-loops. Self-loops stand for capacities (accumulation, the dependence of a flow on the level it drains), symmetric pairs for flows driven by differences. Turning every edge of a network into one type changes its driver and sensor nodes.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_connection_types/images/thumb/sphx_glr_plot_01_connection_types_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_connection_types/plot_01_connection_types`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The seven connection types</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Leitold, Vathy-Fogarassy and Abonyi compared three sets of networks: networks used in controllability studies whose dynamics can be interpreted (Set I), networks without system dynamics (Set II) and the state matrices of real dynamical systems (Set III). Self-influence and interactions are common in Set III and rare elsewhere; adding them to Set I and II removes most driver and sensor nodes, while the counts of the real dynamical systems hardly change, because they contain these dynamics already.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_connection_types/images/thumb/sphx_glr_plot_02_network_sets_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_connection_types/plot_02_network_sets`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Networks with and without system dynamics</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="How quickly do the driver and sensor nodes disappear as self-influence and interactions are added? nocad.dynamics_heatmap adds a share of the missing self-loops and of the missing reverse edges at random, repeats this for every point of a grid and records the mean numbers of driver and sensor nodes (MATLAB heatmaps). The C. elegans frontal network and the dolphin social network reproduce the pattern of the NOCAD study: the counts fall in both directions, much faster along the interaction axis, because a reverse edge gives every source node a parent.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_connection_types/images/thumb/sphx_glr_plot_03_dynamics_heatmap_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_connection_types/plot_03_dynamics_heatmap`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Heat maps of node and edge dynamics</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/04_connection_types/plot_01_connection_types
+   /auto_examples/04_connection_types/plot_02_network_sets
+   /auto_examples/04_connection_types/plot_03_dynamics_heatmap
+

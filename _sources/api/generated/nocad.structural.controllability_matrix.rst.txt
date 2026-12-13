@@ -1,0 +1,12 @@
+﻿nocad.structural.controllability\_matrix
+========================================
+
+.. currentmodule:: nocad.structural
+
+.. autofunction:: controllability_matrix
+
+.. include:: nocad.structural.controllability_matrix.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

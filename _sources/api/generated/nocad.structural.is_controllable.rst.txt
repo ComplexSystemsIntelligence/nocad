@@ -1,0 +1,12 @@
+﻿nocad.structural.is\_controllable
+=================================
+
+.. currentmodule:: nocad.structural
+
+.. autofunction:: is_controllable
+
+.. include:: nocad.structural.is_controllable.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

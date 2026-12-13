@@ -1,0 +1,12 @@
+﻿nocad.measures.pearson\_dir
+===========================
+
+.. currentmodule:: nocad.measures
+
+.. autofunction:: pearson_dir
+
+.. include:: nocad.measures.pearson_dir.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

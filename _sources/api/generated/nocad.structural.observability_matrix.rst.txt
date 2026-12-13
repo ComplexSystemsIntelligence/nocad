@@ -1,0 +1,12 @@
+﻿nocad.structural.observability\_matrix
+======================================
+
+.. currentmodule:: nocad.structural
+
+.. autofunction:: observability_matrix
+
+.. include:: nocad.structural.observability_matrix.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

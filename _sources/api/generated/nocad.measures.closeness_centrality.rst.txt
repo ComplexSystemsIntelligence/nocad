@@ -1,0 +1,12 @@
+﻿nocad.measures.closeness\_centrality
+====================================
+
+.. currentmodule:: nocad.measures
+
+.. autofunction:: closeness_centrality
+
+.. include:: nocad.measures.closeness_centrality.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿nocad.placement.improve\_configuration
+======================================
+
+.. currentmodule:: nocad.placement
+
+.. autofunction:: improve_configuration
+
+.. include:: nocad.placement.improve_configuration.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

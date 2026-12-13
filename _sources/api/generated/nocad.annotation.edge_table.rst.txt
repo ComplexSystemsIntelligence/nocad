@@ -1,0 +1,12 @@
+﻿nocad.annotation.edge\_table
+============================
+
+.. currentmodule:: nocad.annotation
+
+.. autofunction:: edge_table
+
+.. include:: nocad.annotation.edge_table.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

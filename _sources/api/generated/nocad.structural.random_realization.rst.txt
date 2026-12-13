@@ -1,0 +1,12 @@
+﻿nocad.structural.random\_realization
+====================================
+
+.. currentmodule:: nocad.structural
+
+.. autofunction:: random_realization
+
+.. include:: nocad.structural.random_realization.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿nocad.viz.hierarchy\_layout
+===========================
+
+.. currentmodule:: nocad.viz
+
+.. autofunction:: hierarchy_layout
+
+.. include:: nocad.viz.hierarchy_layout.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

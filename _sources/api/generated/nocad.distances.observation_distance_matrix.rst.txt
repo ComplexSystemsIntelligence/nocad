@@ -1,0 +1,12 @@
+﻿nocad.distances.observation\_distance\_matrix
+=============================================
+
+.. currentmodule:: nocad.distances
+
+.. autofunction:: observation_distance_matrix
+
+.. include:: nocad.distances.observation_distance_matrix.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

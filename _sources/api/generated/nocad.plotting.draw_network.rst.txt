@@ -1,0 +1,12 @@
+﻿nocad.plotting.draw\_network
+============================
+
+.. currentmodule:: nocad.plotting
+
+.. autofunction:: draw_network
+
+.. include:: nocad.plotting.draw_network.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

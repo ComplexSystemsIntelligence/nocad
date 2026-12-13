@@ -1,0 +1,12 @@
+﻿nocad.structural.generic\_controllable\_dimension
+=================================================
+
+.. currentmodule:: nocad.structural
+
+.. autofunction:: generic_controllable_dimension
+
+.. include:: nocad.structural.generic_controllable_dimension.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

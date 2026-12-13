@@ -1,0 +1,12 @@
+﻿nocad.structural.accessible\_states
+===================================
+
+.. currentmodule:: nocad.structural
+
+.. autofunction:: accessible_states
+
+.. include:: nocad.structural.accessible_states.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

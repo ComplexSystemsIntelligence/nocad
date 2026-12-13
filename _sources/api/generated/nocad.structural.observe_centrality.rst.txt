@@ -1,0 +1,12 @@
+﻿nocad.structural.observe\_centrality
+====================================
+
+.. currentmodule:: nocad.structural
+
+.. autofunction:: observe_centrality
+
+.. include:: nocad.structural.observe_centrality.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿nocad.viz.cycle\_order
+======================
+
+.. currentmodule:: nocad.viz
+
+.. autofunction:: cycle_order
+
+.. include:: nocad.viz.cycle_order.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿nocad.structural.control\_centrality
+====================================
+
+.. currentmodule:: nocad.structural
+
+.. autofunction:: control_centrality
+
+.. include:: nocad.structural.control_centrality.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

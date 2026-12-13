@@ -1,0 +1,12 @@
+﻿nocad.profiles.sensor\_types
+============================
+
+.. currentmodule:: nocad.profiles
+
+.. autofunction:: sensor_types
+
+.. include:: nocad.profiles.sensor_types.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

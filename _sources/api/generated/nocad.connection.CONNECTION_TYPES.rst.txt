@@ -1,0 +1,6 @@
+﻿nocad.connection.CONNECTION\_TYPES
+==================================
+
+.. currentmodule:: nocad.connection
+
+.. autodata:: CONNECTION_TYPES

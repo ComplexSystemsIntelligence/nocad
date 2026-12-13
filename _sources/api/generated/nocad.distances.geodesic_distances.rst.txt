@@ -1,0 +1,12 @@
+﻿nocad.distances.geodesic\_distances
+===================================
+
+.. currentmodule:: nocad.distances
+
+.. autofunction:: geodesic_distances
+
+.. include:: nocad.distances.geodesic_distances.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

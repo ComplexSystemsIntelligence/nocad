@@ -1,0 +1,12 @@
+﻿nocad.io.to\_pandas
+===================
+
+.. currentmodule:: nocad.io
+
+.. autofunction:: to_pandas
+
+.. include:: nocad.io.to_pandas.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

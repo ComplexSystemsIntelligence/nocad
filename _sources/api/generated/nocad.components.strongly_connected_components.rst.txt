@@ -1,0 +1,12 @@
+﻿nocad.components.strongly\_connected\_components
+================================================
+
+.. currentmodule:: nocad.components
+
+.. autofunction:: strongly_connected_components
+
+.. include:: nocad.components.strongly_connected_components.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿nocad.distances.control\_regions
+================================
+
+.. currentmodule:: nocad.distances
+
+.. autofunction:: control_regions
+
+.. include:: nocad.distances.control_regions.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>
