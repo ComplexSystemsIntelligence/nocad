@@ -17,6 +17,8 @@ node roles and edge classes, control profiles, robustness analysis, and a
 visualization module whose layouts make the structural conditions of
 controllability visible.
 
+How does nocad compare with other packages for structural controllability and observability? See [choosing a package](https://complexsystemsintelligence.github.io/nocad/choosing.html).
+
 | Module | Contents |
 |---|---|
 | `nocad.design`, `nocad.matching` | maximum matching (Hopcroft–Karp), path finding, signal sharing, exact minimum of dedicated inputs; driver and sensor nodes; generation of B, C, D; node roles and edge classes |
@@ -108,7 +110,7 @@ Please cite the software and the original publications of the methods you use:
 
 * J. Abonyi, D. Leitold, Á. Vathy-Fogarassy: *nocad: network-based observability and
   controllability analysis of dynamical systems in Python*, version 1.0.1 (2026),
-  doi:[10.5281/zenodo.24646321](https://doi.org/10.5281/zenodo.24646321);
+  doi:[10.5281/zenodo.24646320](https://doi.org/10.5281/zenodo.24646320);
 * D. Leitold, Á. Vathy-Fogarassy, J. Abonyi: Controllability and observability in
   complex networks – the effect of connection types. *Scientific Reports* 7, 151
   (2017), doi:10.1038/s41598-017-00160-5;

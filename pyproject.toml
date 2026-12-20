@@ -54,6 +54,10 @@ Repository = "https://github.com/ComplexSystemsIntelligence/nocad"
 Issues = "https://github.com/ComplexSystemsIntelligence/nocad/issues"
 Changelog = "https://github.com/ComplexSystemsIntelligence/nocad/blob/main/CHANGELOG.md"
 "Book (PDF)" = "https://complexsystemsintelligence.github.io/nocad/nocad-book.pdf"
+"Book (online)" = "https://complexsystemsintelligence.github.io/nocad/book/"
+Citation = "https://complexsystemsintelligence.github.io/nocad/citing.html"
+DOI = "https://doi.org/10.5281/zenodo.24646320"
+"Choosing a package" = "https://complexsystemsintelligence.github.io/nocad/choosing.html"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/nocad"]
