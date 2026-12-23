@@ -244,4 +244,16 @@ def test_driver_types_use_koenig_criterion():
     assert nocad.driver_types(A, B)["inaccessible"].sum() == 1  # perfect matching: accessibility only
     worm = nocad.datasets.load_network("celegans131")
     types = annotate(worm.adj).nodes.query("driver").driver_type.value_counts().to_dict()
-    assert types == {"source": 10, "internal": 2}
+    assert types == {"source": 7, "internal": 4, "external": 1}
+
+
+def test_edges_point_from_cause_to_effect():
+    # a few regulators act on many operons, not the reverse (Shen-Orr et al. 2002)
+    for name in ("ecoli", "yeast"):
+        A = nocad.datasets.load_network(name).adj
+        assert A.sum(axis=1).max() > 2 * A.sum(axis=0).max(), name
+    assert nocad.datasets.load_network("ecoli").adj.sum(axis=1).max() == 72
+    # the sensory neuron ASHL projects to the command interneurons (White et al. 1986)
+    b = nocad.datasets.load_network("celegans131")
+    out = {b.labels[j] for j in np.flatnonzero(b.adj[[b.labels.index("ASHL")], :].toarray())}
+    assert {"AVAL", "AVBL", "AVDL"} <= out

@@ -17,9 +17,32 @@ Vathy-Fogarassy and Abonyi 2017):
 * ``celegans131`` -- the 131 frontal neurons of *C. elegans* with positions and labels
   (Kaiser and Hilgetag 2006), used in the NOCAD software paper.
 
-For sets I and II the stored matrix is the adjacency matrix of the network; for set III
-it is the state-transition matrix :math:`\mathbf{A}`, so the network is its transpose
-(``Bunch.adj``), in line with the convention of the package.
+**Direction of the edges.** ``Bunch.adj[i, j]`` is the edge :math:`i\to j`, from cause to
+effect, in every network:
+
+* ``ecoli`` and ``yeast``: from the regulator to the regulated operon or gene. The hubs are
+  regulators with many targets (at most 72 and 71 outgoing edges). The source file of
+  ``ecoli`` stores the reverse direction and is transposed by :func:`load_network`.
+* ``celegans131``: from the presynaptic to the postsynaptic neuron; for example, the sensory
+  neuron ASHL projects to the command interneurons AVAL, AVBL and AVDL. The source file
+  stores the reverse direction and is transposed by :func:`load_network`.
+* ``celegans``: from the presynaptic to the postsynaptic neuron, as in the source file (the
+  neuron with the most connections, 134, receives them).
+* ``s208``, ``s420``, ``s838``: from the driving to the driven gate, as in the source files
+  (the 10, 18 and 34 inputs of the circuits are the nodes without incoming edges, and the
+  single output is the node without outgoing edges).
+* ``mac71``, ``mac95`` and set II: as in the source files; there is no node label to check the
+  direction against.
+* Set III: the source files hold the state-transition matrix :math:`\mathbf{A}`, in which
+  :math:`a_{ij}` is the effect of :math:`x_j` on :math:`x_i`, so the network is its transpose.
+
+The systems ``mna_1`` ... ``mna_5``, ``peec`` and ``tline`` are descriptor systems,
+:math:`\mathbf{E}\dot{\mathbf{x}}=\mathbf{A}\mathbf{x}+\mathbf{B}\mathbf{u}`. Only the
+pattern of :math:`\mathbf{A}` is bundled, which is not the network of their state variables
+as long as :math:`\mathbf{E}` is not the identity; interpret their driver nodes accordingly.
+
+Up to version 1.0.1, ``ecoli`` and ``celegans131`` were returned with reversed edges, which
+exchanged the roles of their driver and sensor nodes.
 """
 
 from __future__ import annotations
@@ -108,6 +131,9 @@ _DESCR = {
     ),
 }
 
+# stored against the direction of influence in the source files (see the module docstring)
+_REVERSED = ("ecoli", "celegans131")
+
 NETWORKS = {name: group for group, names in _SET.items() for name in names}
 _CACHE: dict = {}
 
@@ -157,7 +183,7 @@ def load_network(name: str) -> Bunch:
         (np.ones(d[f"{key}__row"].size, dtype=bool), (d[f"{key}__row"], d[f"{key}__col"])), shape=(n, n)
     )
     group = NETWORKS[key]
-    adj = sp.csr_array(M.T) if group == "III" else M
+    adj = sp.csr_array(M.T) if group == "III" or key in _REVERSED else M
     adj = as_adjacency(adj)
     out = Bunch(adj=adj, name=key, group=group, n_states=n, n_edges=int(adj.nnz), DESCR=_DESCR[key])
     if key == "celegans131":
