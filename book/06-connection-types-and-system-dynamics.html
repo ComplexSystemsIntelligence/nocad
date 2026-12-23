@@ -4,20 +4,18 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>6 Connection types and system dynamics · Network-Based Controllability and Observability Analysis in Python</title>
-<meta name="description" content="The networks used in controllability studies are often taken as they are recorded: who regulates whom, who links to whom." />
+<meta name="description" content="Open-access book on network-based controllability and observability analysis of dynamical systems in Python with the nocad toolbox: structural controllability, maximum matching, input and output design, visualization of controllability, node roles, connection types, measures, sensor placement and applications, with runnable Colab examples." />
 <meta name="author" content="János Abonyi, Dániel Leitold, Ágnes Vathy-Fogarassy" />
 <link rel="canonical" href="https://complexsystemsintelligence.github.io/nocad/book/06-connection-types-and-system-dynamics.html" />
 <meta property="og:title" content="6 Connection types and system dynamics · Network-Based Controllability and Observability Analysis in Python" />
 <meta property="og:type" content="book" />
 <meta property="og:url" content="https://complexsystemsintelligence.github.io/nocad/book/06-connection-types-and-system-dynamics.html" />
 <meta property="og:image" content="https://complexsystemsintelligence.github.io/nocad/book/cover.png" />
-<meta property="og:description" content="The networks used in controllability studies are often taken as they are recorded: who regulates whom, who links to whom." />
+<meta property="og:description" content="Open-access book on network-based controllability and observability analysis of dynamical systems in Python with the nocad toolbox: structural controllability, maximum matching, input and output design, visualization of controllability, node roles, connection types, measures, sensor placement and applications, with runnable Colab examples." />
 <link rel="icon" href="../_static/favicon.png" />
 <link rel="stylesheet" href="main_web.css" />
 <link rel="stylesheet" href="web.css" />
 <script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/nocad/book/06-connection-types-and-system-dynamics.html#chapter","name":"6 Connection types and system dynamics","url":"https://complexsystemsintelligence.github.io/nocad/book/06-connection-types-and-system-dynamics.html","description":"The networks used in controllability studies are often taken as they are recorded: who regulates whom, who links to whom.","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/nocad/book/#book","name":"Network-Based Controllability and Observability Analysis in Python","url":"https://complexsystemsintelligence.github.io/nocad/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/nocad/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","@id":"https://orcid.org/0000-0001-8593-1493","identifier":"https://orcid.org/0000-0001-8593-1493","sameAs":"https://orcid.org/0000-0001-8593-1493","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}}}</script>
-<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/nocad/book/06-connection-types-and-system-dynamics.md">
 </head>
 <body class="">
 <header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Network-Based Controllability and Observability Analysis in Python</b><small>The nocad toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../nocad-book.pdf'>PDF</a><a href='../nocad-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/nocad' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
@@ -325,7 +323,7 @@ for the original networks and after turning every edge into type d, e or g.</spa
 <h4 class="subsectionHead" id="heat-maps"><span class="titlemark">6.4.3   </span> <a id="x8-830006.4.3"></a>Heat maps</h4>
 <!-- l. 150 --><p class="noindent">The frontal network of <span class="ec-lmri-10x-x-109">C. elegans </span>(131 neurons, 764 edges, 20% symmetric edges)
 needs twelve driver nodes as recorded (fig. <a href="#mean-numbers-of-driver-left-and-sensor-right-nodes-of-the-c-elegans-frontal-network-as-shares-of-the-missing-selfloops-rows-and-reverse-edges-columns-are-added">6.6</a>). Self-loops alone reduce them
-only to ten, because most driver nodes sit on neurons without incoming edges;
+only to seven, because most driver nodes sit on neurons without incoming edges;
 interactions alone bring them down to one, and so do both together,
 since the network is weakly connected. The dolphin network (62 nodes,
 stored with one direction per tie) behaves similarly (fig. <a href="#heat-maps-of-the-dolphin-social-network-interactions-remove-the-driver-and-sensor-nodes-much-faster-than-selfloops">6.7</a>): 19 driver

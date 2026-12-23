@@ -4,20 +4,18 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>5 Node roles, control profiles and robustness · Network-Based Controllability and Observability Analysis in Python</title>
-<meta name="description" content="A network usually has many maximum matchings, so a design is one choice among many." />
+<meta name="description" content="Open-access book on network-based controllability and observability analysis of dynamical systems in Python with the nocad toolbox: structural controllability, maximum matching, input and output design, visualization of controllability, node roles, connection types, measures, sensor placement and applications, with runnable Colab examples." />
 <meta name="author" content="János Abonyi, Dániel Leitold, Ágnes Vathy-Fogarassy" />
 <link rel="canonical" href="https://complexsystemsintelligence.github.io/nocad/book/05-node-roles-control-profiles-and.html" />
 <meta property="og:title" content="5 Node roles, control profiles and robustness · Network-Based Controllability and Observability Analysis in Python" />
 <meta property="og:type" content="book" />
 <meta property="og:url" content="https://complexsystemsintelligence.github.io/nocad/book/05-node-roles-control-profiles-and.html" />
 <meta property="og:image" content="https://complexsystemsintelligence.github.io/nocad/book/cover.png" />
-<meta property="og:description" content="A network usually has many maximum matchings, so a design is one choice among many." />
+<meta property="og:description" content="Open-access book on network-based controllability and observability analysis of dynamical systems in Python with the nocad toolbox: structural controllability, maximum matching, input and output design, visualization of controllability, node roles, connection types, measures, sensor placement and applications, with runnable Colab examples." />
 <link rel="icon" href="../_static/favicon.png" />
 <link rel="stylesheet" href="main_web.css" />
 <link rel="stylesheet" href="web.css" />
 <script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/nocad/book/05-node-roles-control-profiles-and.html#chapter","name":"5 Node roles, control profiles and robustness","url":"https://complexsystemsintelligence.github.io/nocad/book/05-node-roles-control-profiles-and.html","description":"A network usually has many maximum matchings, so a design is one choice among many.","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/nocad/book/#book","name":"Network-Based Controllability and Observability Analysis in Python","url":"https://complexsystemsintelligence.github.io/nocad/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/nocad/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","@id":"https://orcid.org/0000-0001-8593-1493","identifier":"https://orcid.org/0000-0001-8593-1493","sameAs":"https://orcid.org/0000-0001-8593-1493","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}}}</script>
-<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/nocad/book/05-node-roles-control-profiles-and.md">
 </head>
 <body class="">
 <header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Network-Based Controllability and Observability Analysis in Python</b><small>The nocad toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../nocad-book.pdf'>PDF</a><a href='../nocad-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/nocad' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
@@ -330,15 +328,16 @@ distributed.
 redundant share.</span> </span></figcaption><!-- tex4ht:label?: x7-67002r3  -->
 </figure>
 <h4 class="subsectionHead" id="control-profiles"><span class="titlemark">5.4.2   </span> <a id="x7-680005.4.2"></a>Control profiles</h4>
-<!-- l. 138 --><p class="noindent">The bundled networks of the NOCAD study occupy different parts of the triangle
-(fig. <a href="#control-profiles-of-the-bundled-networks-in-the-triangle-of-source-nodes-external-and-internal-dilations">5.4</a>). The <span class="ec-lmri-10x-x-109">E. coli </span>transcription network is controlled through its sources
-(<!-- l. 138 --><math display="inline"><mrow><msub><mrow><mi>η</mi></mrow><mrow><mi>s</mi></mrow></msub><mo>=</mo><mn>0.99</mn></mrow></math>,
-314 driver nodes), the neural networks of <span class="ec-lmri-10x-x-109">C. elegans </span>and of the
-macaque cortex mainly through sources as well. The yeast network and
+<!-- l. 138 --><p class="noindent">The bundled networks of the NOCAD study occupy different parts of
+the triangle (fig. <a href="#control-profiles-of-the-bundled-networks-in-the-triangle-of-source-nodes-external-and-internal-dilations">5.4</a>). The transcription networks of <span class="ec-lmri-10x-x-109">E. coli </span>(314 driver
+nodes) and yeast, in which a few regulators act on many targets, and
 the food webs <span class="ec-lmri-10x-x-109">grass </span>and <span class="ec-lmri-10x-x-109">ythan </span>are dominated by external dilations
-(<!-- l. 138 --><math display="inline"><mrow><msub><mrow><mi>η</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>=</mo><mn>0.82</mn></mrow></math> and
-<!-- l. 138 --><math display="inline"><mn>0.74</mn></math>),
-the electronic circuits <span class="ec-lmri-10x-x-109">s208</span>, <span class="ec-lmri-10x-x-109">s420 </span>and <span class="ec-lmri-10x-x-109">s838 </span>by internal dilations
+(<!-- l. 138 --><math display="inline"><mrow><msub><mrow><mi>η</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>=</mo><mn>0.75</mn></mrow></math>,
+<!-- l. 138 --><math display="inline"><mn>0.82</mn></math>,
+<!-- l. 138 --><math display="inline"><mn>0.74</mn></math> and
+<!-- l. 138 --><math display="inline"><mn>0.74</mn></math>). The
+neural networks of <span class="ec-lmri-10x-x-109">C. elegans </span>and of the macaque cortex are controlled mainly through
+their sources, the electronic circuits <span class="ec-lmri-10x-x-109">s208</span>, <span class="ec-lmri-10x-x-109">s420 </span>and <span class="ec-lmri-10x-x-109">s838 </span>through internal dilations
 (<!-- l. 138 --><math display="inline"><mrow><msub><mrow><mi>η</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>≈</mo><mn>0.7</mn></mrow></math>).
 The dolphin network is stored with one direction per tie and therefore has
 many source nodes. The state matrices of the dynamical benchmarks

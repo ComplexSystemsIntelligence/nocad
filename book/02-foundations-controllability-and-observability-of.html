@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>2 Foundations: controllability and observability of structured
 systems · Network-Based Controllability and Observability Analysis in Python</title>
-<meta name="description" content="This chapter collects the notions the rest of the book builds on: linear state-space models, controllability and observability with the tests of Kalman and of Popov, Belevitch and Hautus, structured systems and their generic…" />
+<meta name="description" content="Open-access book on network-based controllability and observability analysis of dynamical systems in Python with the nocad toolbox: structural controllability, maximum matching, input and output design, visualization of controllability, node roles, connection types, measures, sensor placement and applications, with runnable Colab examples." />
 <meta name="author" content="János Abonyi, Dániel Leitold, Ágnes Vathy-Fogarassy" />
 <link rel="canonical" href="https://complexsystemsintelligence.github.io/nocad/book/02-foundations-controllability-and-observability-of.html" />
 <meta property="og:title" content="2 Foundations: controllability and observability of structured
@@ -13,13 +13,11 @@ systems · Network-Based Controllability and Observability Analysis in Python" /
 <meta property="og:type" content="book" />
 <meta property="og:url" content="https://complexsystemsintelligence.github.io/nocad/book/02-foundations-controllability-and-observability-of.html" />
 <meta property="og:image" content="https://complexsystemsintelligence.github.io/nocad/book/cover.png" />
-<meta property="og:description" content="This chapter collects the notions the rest of the book builds on: linear state-space models, controllability and observability with the tests of Kalman and of Popov, Belevitch and Hautus, structured systems and their generic…" />
+<meta property="og:description" content="Open-access book on network-based controllability and observability analysis of dynamical systems in Python with the nocad toolbox: structural controllability, maximum matching, input and output design, visualization of controllability, node roles, connection types, measures, sensor placement and applications, with runnable Colab examples." />
 <link rel="icon" href="../_static/favicon.png" />
 <link rel="stylesheet" href="main_web.css" />
 <link rel="stylesheet" href="web.css" />
 <script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/nocad/book/02-foundations-controllability-and-observability-of.html#chapter","name":"2 Foundations: controllability and observability of structured systems","url":"https://complexsystemsintelligence.github.io/nocad/book/02-foundations-controllability-and-observability-of.html","description":"This chapter collects the notions the rest of the book builds on: linear state-space models, controllability and observability with the tests of Kalman and of Popov, Belevitch and Hautus, structured systems and their generic…","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/nocad/book/#book","name":"Network-Based Controllability and Observability Analysis in Python","url":"https://complexsystemsintelligence.github.io/nocad/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/nocad/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","@id":"https://orcid.org/0000-0001-8593-1493","identifier":"https://orcid.org/0000-0001-8593-1493","sameAs":"https://orcid.org/0000-0001-8593-1493","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}}}</script>
-<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/nocad/book/02-foundations-controllability-and-observability-of.md">
 </head>
 <body class="">
 <header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Network-Based Controllability and Observability Analysis in Python</b><small>The nocad toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../nocad-book.pdf'>PDF</a><a href='../nocad-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/nocad' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
@@ -588,9 +586,9 @@ maximum matchings. Figure <a href="#two-columns-of-the-annotation-table-drawn-w
 at the jacket temperature <span class="ec-lmtt-10x-x-109">TJ</span>, and the part of the control cactus, a stem
 <!-- l. 252 --><math display="inline"><mrow><msub><mrow><mi>u</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>→</mo></mrow></math><span class="ec-lmtt-10x-x-109">hS</span><!-- l. 252 --><math display="inline"><mo>→</mo></math><span class="ec-lmtt-10x-x-109">cS</span><!-- l. 252 --><math display="inline"><mo>→</mo></math><span class="ec-lmtt-10x-x-109">cP</span>
 with the other states on buds hanging from it. For the frontal neurons of <span class="ec-lmri-10x-x-109">C.
-elegans </span>the same tables show at once that the ten critical neurons all start stems,
-and that the two driver nodes which are not source neurons are internal
-dilations.
+elegans </span>the same tables show at once that the seven critical neurons all start
+stems, and that of the five driver nodes which are not source neurons four are
+internal dilations and one is an external dilation.
 </p>
 <figure class="figure">
 <!-- l. 254 --><p class="noindent" id="the-annotated-process-network-drawn-by-networkx-alone-layers-from-the-controllevel-attribute-colors-from-iorole-matched-edges-green-selfloops-included-from-controlmatched"><img alt="Figure 2.7" class="exfig" src="figures/01_basics/plot_05_interoperability_1.png"/> <a id="x4-25001r7"></a>

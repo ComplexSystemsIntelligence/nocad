@@ -4,20 +4,18 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>9 Applications · Network-Based Controllability and Observability Analysis in Python</title>
-<meta name="description" content="The last chapter applies the whole workflow to three kinds of systems studied with the NOCAD toolbox: a heat exchanger network, where the network of state variables follows from the balance equations;" />
+<meta name="description" content="Open-access book on network-based controllability and observability analysis of dynamical systems in Python with the nocad toolbox: structural controllability, maximum matching, input and output design, visualization of controllability, node roles, connection types, measures, sensor placement and applications, with runnable Colab examples." />
 <meta name="author" content="János Abonyi, Dániel Leitold, Ágnes Vathy-Fogarassy" />
 <link rel="canonical" href="https://complexsystemsintelligence.github.io/nocad/book/09-applications.html" />
 <meta property="og:title" content="9 Applications · Network-Based Controllability and Observability Analysis in Python" />
 <meta property="og:type" content="book" />
 <meta property="og:url" content="https://complexsystemsintelligence.github.io/nocad/book/09-applications.html" />
 <meta property="og:image" content="https://complexsystemsintelligence.github.io/nocad/book/cover.png" />
-<meta property="og:description" content="The last chapter applies the whole workflow to three kinds of systems studied with the NOCAD toolbox: a heat exchanger network, where the network of state variables follows from the balance equations;" />
+<meta property="og:description" content="Open-access book on network-based controllability and observability analysis of dynamical systems in Python with the nocad toolbox: structural controllability, maximum matching, input and output design, visualization of controllability, node roles, connection types, measures, sensor placement and applications, with runnable Colab examples." />
 <link rel="icon" href="../_static/favicon.png" />
 <link rel="stylesheet" href="main_web.css" />
 <link rel="stylesheet" href="web.css" />
 <script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/nocad/book/09-applications.html#chapter","name":"9 Applications","url":"https://complexsystemsintelligence.github.io/nocad/book/09-applications.html","description":"The last chapter applies the whole workflow to three kinds of systems studied with the NOCAD toolbox: a heat exchanger network, where the network of state variables follows from the balance equations;","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/nocad/book/#book","name":"Network-Based Controllability and Observability Analysis in Python","url":"https://complexsystemsintelligence.github.io/nocad/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/nocad/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","@id":"https://orcid.org/0000-0001-8593-1493","identifier":"https://orcid.org/0000-0001-8593-1493","sameAs":"https://orcid.org/0000-0001-8593-1493","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}}}</script>
-<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/nocad/book/09-applications.md">
 </head>
 <body class="">
 <header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Network-Based Controllability and Observability Analysis in Python</b><small>The nocad toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../nocad-book.pdf'>PDF</a><a href='../nocad-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/nocad' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
@@ -135,14 +133,18 @@ bound two (right).</span> </span></figcaption><!-- tex4ht:label?: x11-114018r4  
 <!-- l. 70 --><p class="noindent">The NOCAD software paper [<a id="x11-115001"></a><a id="page.307"></a><a href="#X0-leitold_2019_nocad">2</a>] analyzed the 131 frontal neurons of <span class="ec-lmri-10x-x-109">C. elegans</span>
 with their anatomical positions from Kaiser and Hilgetag [<a id="x11-115002"></a><a href="#X0-kaiser_2006">71</a>]. The network has
 764 connections and 22 strongly connected components; its condensation is a bow
-tie (fig. <a href="#scc-hierarchy-of-the-frontal-neural-network-of-c-elegans-source-neurons-on-top-the-core-of-neurons-sink-components-at-the-bottom">9.5</a>): ten source neurons feed a core of 109 neurons, which feeds seven
+tie (fig. <a href="#scc-hierarchy-of-the-frontal-neural-network-of-c-elegans-source-neurons-on-top-the-core-of-neurons-sink-components-at-the-bottom">9.5</a>): seven source neurons feed a core of 109 neurons, which feeds ten
 sink components, on five levels. All design methods agree on twelve driver and
-twelve sensor neurons; ten of the driver neurons are the source neurons (critical
-nodes), the remaining two come from dilations and can be chosen among 30
-intermittent neurons; 91 neurons are redundant. On the anatomical layout
-(fig. <a href="#control-depth-of-the-frontal-neurons-of-c-elegans-on-their-anatomical-positions">9.6</a>) the control depth shows how far control has to travel: 98 of the 131
+twelve sensor neurons; seven of the driver neurons are the source neurons (critical
+nodes), the remaining five come from dilations and can be chosen among 51
+intermittent neurons; 73 neurons are redundant. The driver neurons are mostly
+sensory neurons (among them ASHL, AWAL and the IL2 and URY cells)
+and the sensors are mostly motor neurons and interneurons of the head
+(RME, SIA, SIB, SMDDR), as expected when the edges point from the
+presynaptic to the postsynaptic neuron. On the anatomical layout (fig. <a href="#control-depth-of-the-frontal-neurons-of-c-elegans-on-their-anatomical-positions">9.6</a>)
+the control depth shows how far control has to travel: 116 of the 131
 neurons lie within two connections of a driver neuron, the farthest at
-six.
+three.
 </p>
 <!-- l. 72 --><pre class="lstinputlisting" id="listing-28"><span class="label"><a id="x11-115003r25"></a></span><span style="color:#000000"><span class="ec-lmtt-9">design</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= nocad.InputOutputDesign().fit(net.adj)</span> 
 </span><span class="label"><a id="x11-115004r26"></a></span><span style="color:#000000"><span class="ec-lmtt-9">cond</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= nocad.condensation(net.adj)</span> 
