@@ -7,10 +7,10 @@ date-released: 2026-12-23
 doi: 10.5281/zenodo.24646320
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.24646320
-    description: "Version 1.0.1 (Zenodo)"
+    value: "10.5281/zenodo.25567297"
+    description: "Version 1.0.2 (Zenodo)"
   - type: doi
-    value: 10.5281/zenodo.24646320
+    value: "10.5281/zenodo.24646320"
     description: "All versions (Zenodo concept DOI)"
 license: MIT
 repository-code: "https://github.com/ComplexSystemsIntelligence/nocad"
