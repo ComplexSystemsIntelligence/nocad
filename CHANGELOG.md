@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.2 (2026-12-23)
+
+* Fixed: `load_network("ecoli")` and `load_network("celegans131")` returned the networks with reversed edges. `adj[i, j]` is now the edge from cause to effect in every bundled network: from the regulator to the regulated operon (at most 72 targets) and from the presynaptic to the postsynaptic neuron (ASHL to AVAL, AVBL, AVDL).
+* Results that change: for these two networks driver and sensor nodes, control and observation measures, control profiles, node roles and depths are exchanged or different. The number of driver nodes stays 314 and 12. **Remove any transposition of these two networks from your own code.** All other networks are unchanged.
+* The documentation of `nocad.datasets` states the direction of the edges of every network, and that `mna_1`–`mna_5`, `peec` and `tline` are descriptor systems of which only the pattern of the state matrix is bundled.
+* Book: the *C. elegans* and *E. coli* examples of chapters 2, 5, 6 and 9 follow the corrected networks.
+
 ## 1.0.1 (2026-11-29)
 
 * First release archived on Zenodo, with a DOI.

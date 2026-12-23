@@ -109,7 +109,7 @@ book (notation, API contract, layout, templates).
 Please cite the software and the original publications of the methods you use:
 
 * J. Abonyi, D. Leitold, Á. Vathy-Fogarassy: *nocad: network-based observability and
-  controllability analysis of dynamical systems in Python*, version 1.0.1 (2026),
+  controllability analysis of dynamical systems in Python*, version 1.0.2 (2026),
   doi:[10.5281/zenodo.24646320](https://doi.org/10.5281/zenodo.24646320);
 * D. Leitold, Á. Vathy-Fogarassy, J. Abonyi: Controllability and observability in
   complex networks – the effect of connection types. *Scientific Reports* 7, 151
