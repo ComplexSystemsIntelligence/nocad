@@ -1,0 +1,6 @@
+﻿nocad.plotting.LAYOUTS
+======================
+
+.. currentmodule:: nocad.plotting
+
+.. autodata:: LAYOUTS

@@ -1,0 +1,12 @@
+﻿nocad.plotting.legend\_handles
+==============================
+
+.. currentmodule:: nocad.plotting
+
+.. autofunction:: legend_handles
+
+.. include:: nocad.plotting.legend_handles.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

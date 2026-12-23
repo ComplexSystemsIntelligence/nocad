@@ -1,0 +1,12 @@
+﻿nocad.design.output\_matrix
+===========================
+
+.. currentmodule:: nocad.design
+
+.. autofunction:: output_matrix
+
+.. include:: nocad.design.output_matrix.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

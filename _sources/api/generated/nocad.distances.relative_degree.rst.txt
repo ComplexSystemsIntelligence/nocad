@@ -1,0 +1,12 @@
+﻿nocad.distances.relative\_degree
+================================
+
+.. currentmodule:: nocad.distances
+
+.. autofunction:: relative_degree
+
+.. include:: nocad.distances.relative_degree.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

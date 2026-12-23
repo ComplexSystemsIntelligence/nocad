@@ -1,0 +1,12 @@
+﻿nocad.distances.diameter
+========================
+
+.. currentmodule:: nocad.distances
+
+.. autofunction:: diameter
+
+.. include:: nocad.distances.diameter.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

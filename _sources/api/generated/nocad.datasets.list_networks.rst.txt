@@ -1,0 +1,12 @@
+﻿nocad.datasets.list\_networks
+=============================
+
+.. currentmodule:: nocad.datasets
+
+.. autofunction:: list_networks
+
+.. include:: nocad.datasets.list_networks.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

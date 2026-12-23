@@ -1,0 +1,12 @@
+﻿nocad.design.maximum\_matching\_pf
+==================================
+
+.. currentmodule:: nocad.design
+
+.. autofunction:: maximum_matching_pf
+
+.. include:: nocad.design.maximum_matching_pf.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

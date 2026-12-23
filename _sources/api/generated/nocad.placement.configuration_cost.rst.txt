@@ -1,0 +1,12 @@
+﻿nocad.placement.configuration\_cost
+===================================
+
+.. currentmodule:: nocad.placement
+
+.. autofunction:: configuration_cost
+
+.. include:: nocad.placement.configuration_cost.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

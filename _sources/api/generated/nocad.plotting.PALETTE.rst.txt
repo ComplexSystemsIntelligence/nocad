@@ -1,0 +1,6 @@
+﻿nocad.plotting.PALETTE
+======================
+
+.. currentmodule:: nocad.plotting
+
+.. autodata:: PALETTE

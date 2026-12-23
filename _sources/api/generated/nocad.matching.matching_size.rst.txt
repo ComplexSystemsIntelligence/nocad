@@ -1,0 +1,12 @@
+﻿nocad.matching.matching\_size
+=============================
+
+.. currentmodule:: nocad.matching
+
+.. autofunction:: matching_size
+
+.. include:: nocad.matching.matching_size.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

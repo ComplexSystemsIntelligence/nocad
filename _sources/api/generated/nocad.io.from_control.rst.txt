@@ -1,0 +1,12 @@
+﻿nocad.io.from\_control
+======================
+
+.. currentmodule:: nocad.io
+
+.. autofunction:: from_control
+
+.. include:: nocad.io.from_control.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

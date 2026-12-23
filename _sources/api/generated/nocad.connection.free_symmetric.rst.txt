@@ -1,0 +1,12 @@
+﻿nocad.connection.free\_symmetric
+================================
+
+.. currentmodule:: nocad.connection
+
+.. autofunction:: free_symmetric
+
+.. include:: nocad.connection.free_symmetric.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

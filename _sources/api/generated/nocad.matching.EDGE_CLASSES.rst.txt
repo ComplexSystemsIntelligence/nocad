@@ -1,0 +1,6 @@
+﻿nocad.matching.EDGE\_CLASSES
+============================
+
+.. currentmodule:: nocad.matching
+
+.. autodata:: EDGE_CLASSES

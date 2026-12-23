@@ -1,0 +1,6 @@
+﻿nocad.placement.PLACEMENT\_METHODS
+==================================
+
+.. currentmodule:: nocad.placement
+
+.. autodata:: PLACEMENT_METHODS

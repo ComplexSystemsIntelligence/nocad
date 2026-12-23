@@ -1,0 +1,12 @@
+﻿nocad.viz.plot\_scc\_hierarchy
+==============================
+
+.. currentmodule:: nocad.viz
+
+.. autofunction:: plot_scc_hierarchy
+
+.. include:: nocad.viz.plot_scc_hierarchy.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

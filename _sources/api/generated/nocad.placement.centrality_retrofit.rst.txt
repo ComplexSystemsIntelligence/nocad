@@ -1,0 +1,12 @@
+﻿nocad.placement.centrality\_retrofit
+====================================
+
+.. currentmodule:: nocad.placement
+
+.. autofunction:: centrality_retrofit
+
+.. include:: nocad.placement.centrality_retrofit.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

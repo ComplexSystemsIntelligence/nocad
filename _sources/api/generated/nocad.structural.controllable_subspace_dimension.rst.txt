@@ -1,0 +1,12 @@
+﻿nocad.structural.controllable\_subspace\_dimension
+==================================================
+
+.. currentmodule:: nocad.structural
+
+.. autofunction:: controllable_subspace_dimension
+
+.. include:: nocad.structural.controllable_subspace_dimension.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

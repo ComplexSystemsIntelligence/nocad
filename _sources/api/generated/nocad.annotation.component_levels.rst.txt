@@ -1,0 +1,12 @@
+﻿nocad.annotation.component\_levels
+==================================
+
+.. currentmodule:: nocad.annotation
+
+.. autofunction:: component_levels
+
+.. include:: nocad.annotation.component_levels.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

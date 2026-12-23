@@ -1,0 +1,12 @@
+﻿nocad.measures.node\_betweenness
+================================
+
+.. currentmodule:: nocad.measures
+
+.. autofunction:: node_betweenness
+
+.. include:: nocad.measures.node_betweenness.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

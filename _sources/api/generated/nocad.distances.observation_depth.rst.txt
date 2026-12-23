@@ -1,0 +1,12 @@
+﻿nocad.distances.observation\_depth
+==================================
+
+.. currentmodule:: nocad.distances
+
+.. autofunction:: observation_depth
+
+.. include:: nocad.distances.observation_depth.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

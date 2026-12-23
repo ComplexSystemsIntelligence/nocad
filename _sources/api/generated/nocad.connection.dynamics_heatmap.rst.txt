@@ -1,0 +1,12 @@
+﻿nocad.connection.dynamics\_heatmap
+==================================
+
+.. currentmodule:: nocad.connection
+
+.. autofunction:: dynamics_heatmap
+
+.. include:: nocad.connection.dynamics_heatmap.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

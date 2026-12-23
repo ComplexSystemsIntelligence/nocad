@@ -1,0 +1,6 @@
+﻿nocad.annotation.NODE\_COLUMNS
+==============================
+
+.. currentmodule:: nocad.annotation
+
+.. autodata:: NODE_COLUMNS

@@ -1,0 +1,12 @@
+﻿nocad.robustness.node\_removal\_robustness
+==========================================
+
+.. currentmodule:: nocad.robustness
+
+.. autofunction:: node_removal_robustness
+
+.. include:: nocad.robustness.node_removal_robustness.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

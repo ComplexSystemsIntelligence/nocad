@@ -1,0 +1,12 @@
+﻿nocad.connection.add\_edges
+===========================
+
+.. currentmodule:: nocad.connection
+
+.. autofunction:: add_edges
+
+.. include:: nocad.connection.add_edges.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

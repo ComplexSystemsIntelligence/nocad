@@ -1,0 +1,12 @@
+﻿nocad.distances.relative\_degree\_matrix
+========================================
+
+.. currentmodule:: nocad.distances
+
+.. autofunction:: relative_degree_matrix
+
+.. include:: nocad.distances.relative_degree_matrix.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>
